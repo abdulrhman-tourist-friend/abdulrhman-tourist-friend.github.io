@@ -311,7 +311,18 @@ QAadd([
 "voltage",
 "adapter",
 "power outlet",
-"socket"
+"socket",
+"الكهرباء",
+"كهرباء",
+"الفيشه",
+"نوع الفيشه",
+"فيشه كهربا",
+"الجهد",
+"electricity",
+"power socket",
+"plug type",
+"plug adapter",
+"what plug"
 ],
 "src": {
 "label": "power-plugs-sockets.com (Egypt)",
@@ -337,7 +348,21 @@ QAadd([
 "tap water",
 "drink water",
 "bottled water",
-"safe water"
+"safe water",
+"ماية الحنفيه",
+"مياه الحنفيه تتشرب",
+"المياه تتشرب",
+"ماء الصنبور",
+"اشرب من الحنفيه",
+"المياه امنه",
+"ماي الحنفيه",
+"مياه تتشرب",
+"is tap water safe",
+"tap water safe",
+"can i drink the water",
+"is water safe",
+"drinking water",
+"safe to drink"
 ],
 "src": {
 "label": "CDC Travelers' Health: Egypt",
@@ -618,7 +643,13 @@ QAadd([
 "friday shops",
 "working days",
 "days off",
-"opening days"
+"opening days",
+"ويك اند",
+"الويك اند",
+"ايام الويك اند",
+"ايام الاجازه الاسبوعيه",
+"weekend in egypt",
+"what days is the weekend"
 ],
 "src": null
 },
@@ -2694,20 +2725,26 @@ QAadd([
 "en": "What is Egypt's population and capital?"
 },
 "a": {
-"ar": "العاصمة القاهرة، وعدد سكان مصر أكتر من ١١٠ مليون نسمة (التقدير المنشور لمايو ٢٠٢٥ حوالي ١١٩ مليون)، وحوالي ٩٥٪ منهم بيعيشوا على ضفاف النيل والدلتا وقناة السويس.",
-"en": "The capital is Cairo and Egypt has more than 110 million people (a May 2025 estimate is about 119 million), and about 95 percent live along the Nile, in the Delta and along the Suez Canal."
+"ar": "العاصمة القاهرة، وعدد سكان مصر حوالي ١٢٠ مليون نسمة (تقدير ٢٠٢٦ على ويكيبيديا، وتعداد ٢٠١٧ كان ٩٤٫٨ مليون). الغالبية الساحقة عايشة على النيل والدلتا. الأرقام تقديرية وبتتغير.",
+"en": "The capital is Cairo, and Egypt has about 120 million people (Wikipedia's 2026 estimate; the 2017 census counted 94.8 million). The vast majority live along the Nile and Delta. Figures are estimates and keep changing."
 },
 "k": [
 "عدد سكان مصر",
-"عاصمه مصر",
 "كام مليون",
 "population of egypt",
-"capital of egypt",
-"how many people"
+"how many people",
+"عدد السكان",
+"سكان مصر",
+"مصر عدد سكانها كام",
+"عدد المصريين",
+"كام مليون في مصر",
+"population",
+"egypt population",
+"how many people live in egypt"
 ],
 "src": {
-"label": "Wikipedia: Demographics of Egypt",
-"href": "https://en.wikipedia.org/wiki/Demographics_of_Egypt"
+"label": "Wikipedia: Egypt",
+"href": "https://en.wikipedia.org/wiki/Egypt"
 }
 },
 {
