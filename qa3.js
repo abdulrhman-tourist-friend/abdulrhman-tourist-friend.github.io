@@ -259,8 +259,8 @@ QAadd([
 "en": "Thank you"
 },
 "a": {
-"ar": "العفو يا صديقي! أي وقت. لو عندك سؤال تاني عن مصر اسأل.",
-"en": "You're welcome, my friend! Anytime. If you have another question about Egypt, just ask."
+"ar": "العفو يا صديقي! أي وقت. لو عايز تعرف حاجة تانية عن مصر قولي.",
+"en": "You're welcome, my friend! Anytime. If you want to know anything else about Egypt, tell me."
 },
 "k": [
 "شكرا",
