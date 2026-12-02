@@ -2485,8 +2485,8 @@ QAadd([
 "en": "Is food halal? Is there pork?"
 },
 "a": {
-"ar": "أغلب الأكل حلال ولحم الخنزير قليل جداً ومش بيتقدم في المطاعم العادية، وبعض الأماكن بتقدمه لغير المسلمين. لو بتتجنبه اسأل.",
-"en": "Most food is halal and pork is rare and not served in ordinary restaurants. Some places serve it for non-Muslims. If you avoid it, just ask."
+"ar": "أغلب الأكل حلال ولحم الخنزير قليل جداً ومش بيتقدم في المطاعم العادية، وبعض الأماكن بتقدمه لغير المسلمين. لو بتتجنبه، اتأكد من الجرسون وقت الطلب.",
+"en": "Most food is halal and pork is rare and not served in ordinary restaurants. Some places serve it for non-Muslims. If you avoid it, check with the staff when ordering."
 },
 "k": [
 "حلال",
