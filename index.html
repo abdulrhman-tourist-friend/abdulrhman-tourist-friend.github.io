@@ -233,6 +233,7 @@ main{padding-top:54px}
 #mcard small.unc{color:#8a4b00;background:#fff1e0;border-radius:8px;padding:6px 10px}
 #mcard a{color:#1d4f91}
 #mlist button{box-shadow:0 1px 3px #0001}#mlist button:hover{background:#fff7e0;border-color:#c9962b}#mlist button.on:hover{background:#14213d}
+.msg .fu{margin:8px 0 0;padding-top:7px;border-top:1px dashed #d9c58f;font-size:14px;color:#5a4a1c}
 </style></head><body>
 <div id="splash" role="dialog" aria-label="Welcome">
 <div id="sun"></div>
@@ -338,10 +339,14 @@ function add(cls,text,t,type){const d=document.createElement('div');d.className=
  const fin=()=>{p.textContent=text;
   if(t&&t.src){const s=document.createElement('p');s.className='src';s.textContent=UI[L].srcl;const a=document.createElement('a');a.href=t.src.href;a.textContent=t.src.label;a.target='_blank';a.rel='noopener';s.appendChild(a);host.appendChild(s)}
   if(t&&t.kind==='tip'){const s=document.createElement('p');s.className='src';s.textContent=UI[L].tip;host.appendChild(s)}
+  if(type===true&&t){const f=document.createElement('p');f.className='fu';f.textContent=pickFU();host.appendChild(f)}
   d.scrollIntoView({block:'nearest'})};
  $('chat').appendChild(d);
  if(type&&av&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let i=0;av.classList.add('talking');const id=++tk;const h=setInterval(()=>{if(id!==tk){clearInterval(h);av.classList.remove('talking');fin();return}i+=2;p.textContent=text.slice(0,i);d.scrollIntoView({block:'nearest'});if(i>=text.length){clearInterval(h);av.classList.remove('talking');fin()}},30)}else fin()}
 let tk=0;
+const FU={ar:['تحب تعرف أي حاجة تانية؟ أنا هنا 😊 يومك جميل!','لو عندك سؤال تاني اسألني يا صاحبي، يوم سعيد! 🌞','محتاج أي حاجة كمان؟ اتفضل اسأل براحتك، ويومك حلو!','فيه حاجة تانية تحب تعرفها؟ أنا في الخدمة، ويوم سعيد ليك! ✨','سؤالك التاني عليّا، قول يا صديقي! وأتمنالك يوم جميل 🌴','لو عايز تعرف أي حاجة كمان قوللي، وربنا يسهّل رحلتك ويومك يبقى زي الفل! 😄'],
+ en:['Anything else you want to know? I am right here. Have a great day! 😊','Got another question, my friend? Just ask. Enjoy your day! 🌞','Need anything else? Ask away, and have a wonderful day!','Is there something else I can help with? Have a great day! ✨','Your next question is on me, just ask! Hope your day is lovely 🌴','Want to know anything else? Tell me, and I hope your trip goes smoothly and your day is a good one! 😄']};
+let lastFU=-1;function pickFU(){const a=FU[L]||FU.en;let i;do{i=Math.floor(Math.random()*a.length)}while(a.length>1&&i===lastFU);lastFU=i;return a[i]}
 function ask(x){x=x.trim();if(!x)return;const t=find(x),ans=t?t.a[L]:UI[L].fb;hAdd(x,t,ans);add('me',x);add('bot',ans,t,true);$('q').value=''}
 function render(){const u=UI[L];document.documentElement.lang=L;document.documentElement.dir=u.dir;document.title=u.title;$('title').textContent=u.title;$('q').placeholder=u.ph;$('send').textContent=u.send;$('foot').textContent=u.foot;$('sw').textContent=u.sw;$('qb').textContent='☰ '+u.qs;$('sh').textContent=u.sh;$('mapb').textContent=u.map;$('emb').textContent=u.emg.em;if(!$('em').hidden)buildEm();if(!$('ph').hidden)buildPh();$('phb').textContent='💬 '+(L==='ar'?'عبارات مصرية':'Egyptian phrases');if($('msvg').firstChild)mapText();if(!$('guide').classList.contains('show'))$('gtext').textContent=u.gt;$('go').textContent=u.go;$('chat').innerHTML='';add('bot',u.hi);restoreChat();$('hib').textContent='🕘 '+(L==='ar'?'سجل الأسئلة':'History');if(!$('hs').hidden)buildHist();
  const c=$('chips');c.innerHTML='';T.filter(t=>t.q).forEach(t=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t.q[L];b.onclick=()=>{ask(t.q[L]);document.body.classList.remove('drawer');$('qb').setAttribute('aria-expanded','false')};c.appendChild(b)})}
