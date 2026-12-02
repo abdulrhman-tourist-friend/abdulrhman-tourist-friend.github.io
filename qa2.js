@@ -466,7 +466,20 @@ QAadd([
 "khafre height",
 "menkaure height",
 "how tall khafre",
-"how tall menkaure"
+"how tall menkaure",
+"khafre pyramid height",
+"menkaure pyramid height",
+"height of khafre",
+"height of menkaure",
+"how tall is khafre pyramid",
+"how tall is the khafre pyramid",
+"how tall is the menkaure pyramid",
+"khafre pyramid tall",
+"menkaure pyramid tall",
+"khafre tall",
+"menkaure tall",
+"هرم خفرع ارتفاعه",
+"هرم منكاورع ارتفاعه"
 ],
 "src": {
 "label": "Wikipedia: Great Pyramid of Giza",
