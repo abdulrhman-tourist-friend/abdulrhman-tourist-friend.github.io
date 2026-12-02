@@ -104,7 +104,7 @@ main{padding-top:54px}
 @keyframes pop{from{transform:scale(.2) translateY(14px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.av,.av #rarm,.av.talking #rarm{animation:none!important}}
 
-#tools{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}#tools button{width:100%;text-align:start}#mapb{min-height:44px;padding:0 16px;border:1px solid #c9962b;border-radius:22px;background:#14213d;color:#ffe08a;font:inherit;cursor:pointer}
+#tools{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}#tools button{width:100%;text-align:start}#tools .tg{font-size:12px;font-weight:700;color:#7a6a3a;margin:8px 4px 0;letter-spacing:.2px}#mapb{min-height:44px;padding:0 16px;border:1px solid #c9962b;border-radius:22px;background:#14213d;color:#ffe08a;font:inherit;cursor:pointer}
 #map{position:fixed;inset:0;z-index:30;background:#fffaf0;display:flex;flex-direction:column}
 #map[hidden]{display:none}
 #mtop{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#14213d;color:#ffe08a;font-size:18px}
@@ -321,7 +321,7 @@ html.dk img,html.dk svg,html.dk video,html.dk #map,html.dk .leaflet-container{fi
 <div id="at" hidden role="dialog"><div id="attop"><strong id="att"></strong><button id="atx" type="button" aria-label="close">✕</button></div><div id="atbody"></div></div>
 <div id="fd" hidden role="dialog"><div id="fdtop"><strong id="fdt"></strong><button id="fdx" type="button" aria-label="close">✕</button></div><div id="fdbody"></div></div>
 <div id="dr" hidden role="dialog"><div id="drtop"><strong id="drt"></strong><button id="drx" type="button" aria-label="close">✕</button></div><div id="drbody"></div></div> <div id="hg" hidden role="dialog"><div id="hgtop"><strong id="hgt"></strong><button id="hgx" type="button" aria-label="close">✕</button></div><div id="hgbody"></div></div> <div id="pr" hidden role="dialog"><div id="prtop"><strong id="prt"></strong><button id="prx" type="button" aria-label="close">✕</button></div><div id="prbody"></div></div>
-<aside id="side" aria-label="questions"><div id="tools"><button id="mapb" type="button"></button><button id="emb" type="button"></button><button id="phb" type="button"></button><button id="hib" type="button"></button><button id="cub" type="button"></button><button id="prb" type="button"></button><button id="fdb" type="button"></button><button id="drb" type="button"></button><button id="hgb" type="button"></button><button id="atb" type="button"></button><button id="trb" type="button"></button></div><h2 id="sh"></h2><div id="chips"></div></aside>
+<aside id="side" aria-label="questions"><div id="tools"><div class="tg" data-ar="💬 المحادثات" data-en="💬 Chats"></div><button id="hib" type="button"></button><div class="tg" data-ar="🧭 الأماكن والتنقل" data-en="🧭 Places and getting around"></div><button id="mapb" type="button"></button><button id="atb" type="button"></button><div class="tg" data-ar="🍽️ الأكل والشرب" data-en="🍽️ Eating and drinking"></div><button id="fdb" type="button"></button><button id="drb" type="button"></button><div class="tg" data-ar="🏛️ الثقافة والتاريخ" data-en="🏛️ Culture and history"></div><button id="hgb" type="button"></button><button id="trb" type="button"></button><button id="prb" type="button"></button><div class="tg" data-ar="🗣️ اللغة" data-en="🗣️ Language"></div><button id="phb" type="button"></button><div class="tg" data-ar="🛟 معلومات مهمة" data-en="🛟 Practical and safety"></div><button id="cub" type="button"></button><button id="emb" type="button"></button></div><h2 id="sh"></h2><div id="chips"></div></aside>
 <div id="bd"></div>
 <section id="col"><div id="chat" role="log" aria-live="polite"></div>
 <form id="f"><input id="q" dir="auto" autocomplete="off"><button type="button" id="mic" aria-label="mic">🎤</button><button class="send" type="submit" id="send"></button></form><div id="vs" role="status" aria-live="polite"></div>
@@ -959,7 +959,7 @@ if(L!=='ar'&&L!=='en'){L='ar';render()}else{render();$('splash').classList.add('
 <script src="qa1.js"></script>
 <script src="qa2.js"></script>
 <script src="qa3.js"></script>
-<script src="qa4.js"></script>
+<script src="qa4.js"></script><script src="qa5.js"></script><script src="qa6.js"></script><script src="qa7.js"></script><script src="qa8.js"></script><script src="qa9.js"></script><script src="qa10.js"></script><script src="qa11.js"></script><script src="qa12.js"></script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))}</script>
 <button id="dkb" type="button" aria-label="night mode"></button>
 <script>(function(){const b=document.getElementById('dkb'),h=document.documentElement;function u(){const d=h.classList.contains('dk');b.textContent=d?'☀️':'🌙';b.setAttribute('aria-label',(document.documentElement.lang==='en'?(d?'Day mode':'Night mode'):(d?'الوضع النهاري':'الوضع الليلي')));b.title=b.getAttribute('aria-label')}
