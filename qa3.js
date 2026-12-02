@@ -153,8 +153,8 @@ QAadd([
 "en": "What about students?"
 },
 "a": {
-"ar": "للأجانب اللي معاهم كارنيه طالب ساري: تذكرة هضبة الأهرامات ٣٥٠ جنيه (بدل ٧٠٠)، والمتحف المصري الكبير ٩٢٠ جنيه (بدل ١٨٣٠) من ١ نوفمبر ٢٠٢٦. خد الكارنيه معاك، والأسعار بتتغير فتأكد قبل ما تروح. وفي أماكن تانية اسأل عند الشباك.",
-"en": "For foreign visitors with a valid student ID: the Giza Plateau ticket is EGP 350 (instead of 700), and the Grand Egyptian Museum is EGP 920 (instead of 1,830) from 1 November 2026. Bring your ID, and check before you go since prices change. Other sites may differ, so ask at the ticket window."
+"ar": "للأجانب اللي معاهم كارنيه طالب ساري: تذكرة هضبة الأهرامات ٣٥٠ جنيه (بدل ٧٠٠)، والمتحف المصري الكبير ٩٢٠ جنيه (بدل ١٨٣٠) من ١ نوفمبر ٢٠٢٦. خد الكارنيه معاك، والأسعار بتتغير فتأكد قبل ما تروح. وفي أماكن تانية اتأكد عند الشباك.",
+"en": "For foreign visitors with a valid student ID: the Giza Plateau ticket is EGP 350 (instead of 700), and the Grand Egyptian Museum is EGP 920 (instead of 1,830) from 1 November 2026. Bring your ID, and check before you go since prices change. Other sites may differ, so check at the ticket window."
 },
 "k": [
 "وللطلبه",
@@ -207,8 +207,8 @@ QAadd([
 "en": "Where is the best seafood restaurant?"
 },
 "a": {
-"ar": "مش هقولك اسم مطعم من غير مصدر مؤكد، لأن الأماكن والجودة والأسعار بتتغير. اللي أنصح بيه: اسأل فندقك أو ناس من البلد في المدينة اللي إنت فيها، وشوف تقييمات حديثة، واتفق على السعر قبل ما تطلب. ولو قلتلي إنت في أنهي مدينة أساعدك تدور.",
-"en": "I won't name a restaurant without a verified source, because places, quality and prices change. My advice: ask your hotel or locals in the city you are in, check recent reviews, and agree the price before ordering. Tell me which city you are in and I can help you search."
+"ar": "مش هقولك اسم مطعم من غير مصدر مؤكد، لأن الأماكن والجودة والأسعار بتتغير. اللي أنصح بيه: اتأكد من فندقك أو من ناس من البلد في المدينة اللي إنت فيها، وشوف تقييمات حديثة، واتفق على السعر قبل ما تطلب. ولو قلتلي إنت في أنهي مدينة أساعدك تدور.",
+"en": "I won't name a restaurant without a verified source, because places, quality and prices change. My advice: check with your hotel or locals in the city you are in, check recent reviews, and agree the price before ordering. Tell me which city you are in and I can help you search."
 },
 "k": [
 "مطعم سمك",
@@ -297,15 +297,9 @@ QAadd([
 "نورت",
 "اهلا بيك",
 "اهلا وسهلا",
-"عامل ايه",
-"اخبارك",
-"ايه الاخبار",
 "good morning",
 "good evening",
 "good afternoon",
-"how are you",
-"whats up",
-"what s up",
 "howdy"
 ],
 "src": null
@@ -329,6 +323,42 @@ QAadd([
 "salam alaykum",
 "as salamu alaykum",
 "peace be upon you"
+],
+"src": null
+},
+{
+"id": "q-howru",
+"kind": "hello",
+"hq": {
+"ar": "ازيك؟ عامل إيه؟",
+"en": "How are you?"
+},
+"a": {
+"ar": "الحمد لله تمام يا صديقي، ربنا يخليك! وإنت عامل إيه؟ قولي عايز تعرف إيه عن مصر.",
+"en": "I'm doing great, my friend, thanks! How about you? Tell me what you want to know about Egypt."
+},
+"k": [
+"ازيك",
+"ازيك يا صاحبي",
+"ازيك يا صديقي",
+"شلونك",
+"شلونك يا صاحبي",
+"عامل ايه",
+"عامله ايه",
+"اخبارك",
+"اخبارك ايه",
+"ايه اخبارك",
+"ايه الاخبار",
+"اخبارك يا صاحبي",
+"how are you",
+"how r u",
+"how are you doing",
+"hows it going",
+"how is it going",
+"whats up",
+"what s up",
+"how you doing",
+"sup"
 ],
 "src": null
 }
