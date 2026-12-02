@@ -294,7 +294,7 @@ function add(cls,text,t,type){const d=document.createElement('div');d.className=
  $('chat').appendChild(d);
  if(type&&av&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let i=0;av.classList.add('talking');const id=++tk;const h=setInterval(()=>{if(id!==tk){clearInterval(h);av.classList.remove('talking');fin();return}i+=2;p.textContent=text.slice(0,i);d.scrollIntoView({block:'nearest'});if(i>=text.length){clearInterval(h);av.classList.remove('talking');fin()}},30)}else fin()}
 let tk=0;
-function ask(x){x=x.trim();if(!x)return;const t=find(x);hAdd(x,t);add('me',x);add('bot',t?t.a[L]:UI[L].fb,t,true);$('q').value=''}
+function ask(x){x=x.trim();if(!x)return;const t=find(x),ans=t?t.a[L]:UI[L].fb;hAdd(x,t,ans);add('me',x);add('bot',ans,t,true);$('q').value=''}
 function render(){const u=UI[L];document.documentElement.lang=L;document.documentElement.dir=u.dir;document.title=u.title;$('title').textContent=u.title;$('q').placeholder=u.ph;$('send').textContent=u.send;$('foot').textContent=u.foot;$('sw').textContent=u.sw;$('qb').textContent='☰ '+u.qs;$('sh').textContent=u.sh;$('mapb').textContent=u.map;$('emb').textContent=u.emg.em;if(!$('em').hidden)buildEm();if(!$('ph').hidden)buildPh();$('phb').textContent='💬 '+(L==='ar'?'عبارات مصرية':'Egyptian phrases');if($('msvg').firstChild)mapText();if(!$('guide').classList.contains('show'))$('gtext').textContent=u.gt;$('go').textContent=u.go;$('chat').innerHTML='';add('bot',u.hi);restoreChat();$('hib').textContent='🕘 '+(L==='ar'?'سجل الأسئلة':'History');if(!$('hs').hidden)buildHist();
  const c=$('chips');c.innerHTML='';T.filter(t=>t.q).forEach(t=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t.q[L];b.onclick=()=>{ask(t.q[L]);document.body.classList.remove('drawer');$('qb').setAttribute('aria-expanded','false')};c.appendChild(b)})}
 let spk=0;
@@ -547,8 +547,8 @@ $('emb').onclick=()=>{document.body.classList.remove('drawer');buildEm();$('em')
 $('sw').onclick=()=>setLang(L==='ar'?'en':'ar');
 function hLoad(){try{const a=JSON.parse(localStorage.getItem('hist')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
 function hSave(a){try{localStorage.setItem('hist',JSON.stringify(a.slice(-200)))}catch(e){}}
-function hAdd(q,t){const a=hLoad();a.push({q:q,i:t?T.indexOf(t):-1,ts:Date.now()});hSave(a);if(!$('hs').hidden)buildHist()}
-function hAns(e){const t=e.i>=0?T[e.i]:null;return{t:t,a:t?t.a[L]:UI[L].fb}}
+function hAdd(q,t,ans){const a=hLoad();a.push({q:q,i:t?T.indexOf(t):-1,a:ans||'',l:L,ts:Date.now()});hSave(a);if(!$('hs').hidden)buildHist()}
+function hAns(e){const t=e.i>=0?T[e.i]:null;return{t:t,a:t?t.a[L]:(e.a||UI[L].fb)}}
 function restoreChat(){const a=hLoad().slice(-20);a.forEach(e=>{const r=hAns(e);add('me',e.q);add('bot',r.a,r.t,false)});document.querySelectorAll('.av').forEach(x=>{x.classList.add('still');x.classList.remove('talking')})}
 function buildHist(){const ar=L==='ar',b=$('hsbody');b.innerHTML='';
  $('hst').textContent=ar?'سجل الأسئلة':'Question history';
