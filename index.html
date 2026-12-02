@@ -136,6 +136,26 @@ main{padding-top:54px}
 #msvg .pin text{font-size:11px;font-weight:700;fill:#14213d;stroke:#fffbe9;stroke-width:3px;paint-order:stroke;pointer-events:none;font-family:inherit}
 @media (max-width:760px){#mbody{flex-direction:column}#mwrap{flex:none;width:100%;height:52vh;min-height:0}#mside{flex:none;min-width:0;overflow:visible}}
 
+#phb{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#1f7a4d;color:#fff;font:inherit;cursor:pointer}
+#ph{position:fixed;inset:0;z-index:40;background:#fffaf0;display:flex;flex-direction:column}
+#ph[hidden]{display:none}
+#phtop{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#1f7a4d;color:#fff;font-size:18px}
+#phx{min-width:44px;min-height:44px;border:0;border-radius:22px;background:rgba(255,255,255,.18);color:#fff;font-size:20px;cursor:pointer}
+#phbody{flex:1;overflow:auto;padding:14px;max-width:760px;width:100%;margin:0 auto}
+#phq{width:100%;min-height:44px;padding:0 14px;border:1px solid #c9962b;border-radius:22px;font:inherit;background:#fff}
+#phcats{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#phcats button{min-height:38px;padding:0 12px;border:1px solid #e6d3a3;border-radius:19px;background:#fff;color:#14213d;font:inherit;font-size:14px;cursor:pointer}
+#phcats button.on{background:#1f7a4d;color:#fff;border-color:#1f7a4d}
+.phlg{font-size:12.5px;color:#4a5568;margin:4px 0 10px}
+.phc{background:#fff;border:1px solid #e6d3a3;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.pha{font-size:24px;font-weight:700;color:#14213d}
+.pht{font-size:16px;color:#1f7a4d;font-weight:600;margin-top:2px}
+.phe{font-size:15px;margin-top:2px}
+.phtip{font-size:14px;color:#4a5568;margin-top:6px}
+.phbt{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.phbt button{min-height:40px;padding:0 14px;border:1px solid #1f7a4d;border-radius:20px;background:#eaf6ef;color:#14213d;font:inherit;cursor:pointer}
+#phmsg{position:fixed;left:12px;right:12px;bottom:16px;background:#14213d;color:#ffe08a;padding:12px 14px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .25s;text-align:center}
+#phmsg.show{opacity:1}
 #emb{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#b3261e;color:#fff;font:inherit;cursor:pointer}
 #em{position:fixed;inset:0;z-index:40;background:#fffaf0;display:flex;flex-direction:column}
 #em[hidden]{display:none}
@@ -196,13 +216,14 @@ main{padding-top:54px}
 </div>
 <div id="map" hidden role="dialog"><div id="mtop"><strong id="mt"></strong><button id="mx" type="button" aria-label="close">✕</button></div>
 <div id="mbody"><div id="mwrap"><svg id="msvg" role="img" aria-label="Egypt" preserveAspectRatio="xMidYMid meet"></svg><div id="zc"><button id="zi" type="button">+</button><button id="zo" type="button">&minus;</button><button id="zr" type="button">&#x27F2;</button></div></div><div id="mside"><div id="mcard"></div><div id="mlist"></div></div></div></div>
+<div id="ph" hidden role="dialog"><div id="phtop"><strong id="pht"></strong><button id="phx" type="button" aria-label="close">✕</button></div><div id="phbody"></div><div id="phmsg" role="status"></div></div>
 <div id="em" hidden role="dialog"><div id="etop"><strong id="et"></strong><button id="ex" type="button" aria-label="close">✕</button></div><div id="ebody"></div></div>
 <button id="sw" type="button"></button>
 <main>
 <header id="hd"><svg class="logo" viewBox="0 0 120 64" role="img"><circle cx="100" cy="14" r="7" fill="#e0a526"/><polygon points="4,56 34,22 64,56" fill="#14213d"/><polygon points="34,56 66,12 98,56" fill="#c9962b"/><polygon points="70,56 92,30 114,56" fill="#14213d"/><rect x="0" y="56" width="120" height="3" fill="#14213d"/></svg>
 <h1 id="title"></h1><button id="qb" type="button" aria-expanded="false"></button></header>
 <div id="app">
-<aside id="side" aria-label="questions"><div id="tools"><button id="mapb" type="button"></button><button id="emb" type="button"></button></div><h2 id="sh"></h2><div id="chips"></div></aside>
+<aside id="side" aria-label="questions"><div id="tools"><button id="mapb" type="button"></button><button id="emb" type="button"></button><button id="phb" type="button"></button></div><h2 id="sh"></h2><div id="chips"></div></aside>
 <div id="bd"></div>
 <section id="col"><div id="chat" role="log" aria-live="polite"></div>
 <form id="f"><input id="q" dir="auto" autocomplete="off"><button class="send" type="submit" id="send"></button></form>
@@ -260,7 +281,7 @@ function add(cls,text,t,type){const d=document.createElement('div');d.className=
  if(type&&av&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let i=0;av.classList.add('talking');const id=++tk;const h=setInterval(()=>{if(id!==tk){clearInterval(h);av.classList.remove('talking');fin();return}i+=2;p.textContent=text.slice(0,i);d.scrollIntoView({block:'nearest'});if(i>=text.length){clearInterval(h);av.classList.remove('talking');fin()}},30)}else fin()}
 let tk=0;
 function ask(x){x=x.trim();if(!x)return;const t=find(x);add('me',x);add('bot',t?t.a[L]:UI[L].fb,t,true);$('q').value=''}
-function render(){const u=UI[L];document.documentElement.lang=L;document.documentElement.dir=u.dir;document.title=u.title;$('title').textContent=u.title;$('q').placeholder=u.ph;$('send').textContent=u.send;$('foot').textContent=u.foot;$('sw').textContent=u.sw;$('qb').textContent='☰ '+u.qs;$('sh').textContent=u.sh;$('mapb').textContent=u.map;$('emb').textContent=u.emg.em;if(!$('em').hidden)buildEm();if($('msvg').firstChild)mapText();if(!$('guide').classList.contains('show'))$('gtext').textContent=u.gt;$('go').textContent=u.go;$('chat').innerHTML='';add('bot',u.hi);
+function render(){const u=UI[L];document.documentElement.lang=L;document.documentElement.dir=u.dir;document.title=u.title;$('title').textContent=u.title;$('q').placeholder=u.ph;$('send').textContent=u.send;$('foot').textContent=u.foot;$('sw').textContent=u.sw;$('qb').textContent='☰ '+u.qs;$('sh').textContent=u.sh;$('mapb').textContent=u.map;$('emb').textContent=u.emg.em;if(!$('em').hidden)buildEm();if(!$('ph').hidden)buildPh();$('phb').textContent='💬 '+(L==='ar'?'عبارات مصرية':'Egyptian phrases');if($('msvg').firstChild)mapText();if(!$('guide').classList.contains('show'))$('gtext').textContent=u.gt;$('go').textContent=u.go;$('chat').innerHTML='';add('bot',u.hi);
  const c=$('chips');c.innerHTML='';T.filter(t=>t.q).forEach(t=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t.q[L];b.onclick=()=>{ask(t.q[L]);document.body.classList.remove('drawer');$('qb').setAttribute('aria-expanded','false')};c.appendChild(b)})}
 let spk=0;
 function speak(){const full=UI[L].gt,el=$('gtext'),ch=$('gchar'),id=++spk;
@@ -363,6 +384,104 @@ function pickPin(k){selPin=k;const m=LM[k];sel=GOV.findIndex(x=>x.en===m.g);mark
  window.addEventListener('resize',()=>{if(!$('map').hidden&&s.firstChild)upd()})})();
 $('mapb').onclick=()=>{document.body.classList.remove('drawer');$('map').hidden=false;if(!$('msvg').firstChild)buildMap();else{mapText();setVB()}};
 $('mx').onclick=()=>{$('map').hidden=true};
+
+const PHC=[['all','الكل','All'],['greet','تحيات','Greetings'],['polite','مجاملات','Polite'],['basic','أساسيات','Basics'],['shop','تسوق ومساومة','Shopping'],['taxi','تاكسي واتجاهات','Taxi & directions'],['food','أكل وشرب','Food & drink'],['slang','سلانج','Slang']];
+const PH=[
+['greet','إزيك؟','ezzayyak? (to a woman: ezzayyek?)','How are you?','تقولها لأي حد تعرفه. لو بتكلم ست قول "إزيّك" بكسرة في الآخر.','Say it to anyone you know. To a woman, end with "-ek" instead of "-ak".'],
+['greet','أنا كويس، الحمد لله','ana kwayyes, el-Hamdu lillah','I am good, thank God','الرد المعتاد على "إزيك؟". "الحمد لله" بتتقال في كل حاجة تقريباً.','The usual answer to "ezzayyak?". Egyptians add "el-Hamdu lillah" to almost everything.'],
+['greet','صباح الخير','sabaaH el-kheer','Good morning','الرد: "صباح النور" (sabaaH en-noor).','The reply is "sabaaH en-noor" (morning of light).'],
+['greet','مساء الخير','masaa\' el-kheer','Good evening','الرد: "مساء النور". بتتقال من بعد الضهر.','Reply with "masaa\' en-noor". Used from the afternoon on.'],
+['greet','أهلاً','ahlan','Hello / welcome','الرد: "أهلاً بيك" (ahlan beek). كلمة سهلة وكل الناس بتحبها.','Reply "ahlan beek". Easy, friendly, works everywhere.'],
+['greet','السلام عليكم','es-salaamu 3alaykum','Peace be upon you (formal hello)','الرد: "وعليكم السلام". مناسبة للكبار وللناس المحترمين.','Reply "wa 3alaykum es-salaam". Nice and respectful, especially with older people.'],
+['greet','مع السلامة','ma3a s-salaama','Goodbye','الرد: "الله يسلمك" (allaah yesallemak).','The reply is "allaah yesallemak" (God keep you safe).'],
+['greet','تصبح على خير','teSbaH 3ala kheer (to a woman: teSbaHi)','Good night','بتقولها قبل النوم. الرد: "وإنت من أهل الخير".','Said before sleep. Reply: "wenta men ahl el-kheer" (and you too).'],
+['polite','شكراً','shukran','Thank you','أشهر كلمة تقولها. ولو عايز تبقى أكتر مصري قول "متشكر".','The easiest word to start with. For a more local feel say "mutashakker".'],
+['polite','العفو','el-3afw','You are welcome','الرد على "شكراً". كمان بتتقال لما حد يعتذر.','The reply to "shukran". Also used when someone apologises.'],
+['polite','من فضلك','min faDlak (to a woman: min faDlik)','Please','بتحطها قبل أي طلب وهتلاقي الناس أطيب معاك.','Put it before any request and people will be even nicer to you.'],
+['polite','لو سمحت','law samaHt (to a woman: law samaHti)','Excuse me / please','لو عايز تسأل حد في الشارع ابدأ بيها.','Start with it when you stop someone in the street to ask something.'],
+['polite','آسف','aasef (woman: aasfa)','Sorry','للاعتذار الجد. للمواقف البسيطة قول "معلش".','For a real apology. For small things use "ma3lesh".'],
+['polite','معلش','ma3lesh','Never mind / sorry / it is okay','كلمة سحرية! بتعتذر بيها وبتهدّي بيها حد وبتقولها لما حاجة تضيع.','A magic word! Use it to say sorry, to calm someone, or when something goes slightly wrong.'],
+['polite','ولا يهمك','wala yehimmak','Do not worry about it','لو حد شكرك أو اعتذرلك تقدر ترد بيها.','A warm reply when someone thanks you or apologises.'],
+['polite','ألف مبروك','alf mabrook','Congratulations (a thousand blessings)','للنجاح والجواز والبيت الجديد. الرد: "الله يبارك فيك".','For graduation, weddings, a new home. The reply is "allaah yebaarek feek".'],
+['polite','إن شاء الله','inshaa\' allaah','God willing','بتتقال عن أي حاجة في المستقبل. ممكن تعني "أكيد" وممكن تعني "ممكن".','Said about anything in the future. It can mean "for sure" or "maybe", so read the tone.'],
+['polite','ما شاء الله','maashaa\' allaah','Wow, God bless it','لما تعجب بحاجة أو بحد. ولو بتمدح طفل قولها.','Say it to admire something or someone. A must when you compliment a baby.'],
+['polite','الحمد لله','el-Hamdu lillaah','Thank God','للشكر وللرد على "إزيك". بتتقال كل يوم مية مرة.','Used to say thanks and to answer "how are you?". You will hear it a hundred times a day.'],
+['basic','أيوه','aywa','Yes','أسهل "أيوه" في الدنيا. كمان ممكن تقول "آه" (aah).','The easy way to say yes. You can also say "aah".'],
+['basic','لأ','la\'','No','قصيرة وواضحة. ولو عايز تبقى مهذب قول "لأ شكراً".','Short and clear. Be polite with "la\' shukran" (no, thanks).'],
+['basic','ماشي','maashi','OK / deal','لما توافق على حاجة. زي "okay" بالظبط.','Exactly like "okay" when you agree.'],
+['basic','تمام','tamaam','Perfect / all good','تقولها لما كل حاجة ماشية صح.','Say it when everything is as it should be.'],
+['basic','خلاص','khalaaS','Done / that is it / enough','يعني "انتهى" أو "كفاية". استخدمها لما تخلص أكل أو تقرر حاجة.','Means "finished" or "enough". Use it when you finish eating or decide something.'],
+['basic','طيب','Tayyib','OK / alright / good','للموافقة أو لما تفكر قبل ما ترد.','For agreeing, or when you are thinking before you answer.'],
+['basic','مش فاهم','mish faahem (woman: mish fahma)','I do not understand','قولها بابتسامة وهيكلموك أبطأ ويساعدوك.','Say it with a smile and people will speak slower and help.'],
+['basic','بتتكلم إنجليزي؟','betetkallem engleezi?','Do you speak English?','لو بتسأل ست: "بتتكلمي إنجليزي؟" (betetkallemi).','To a woman say "betetkallemi engleezi?".'],
+['basic','مش عارف','mish 3aaref (woman: mish 3arfa)','I do not know','لما متأكدش من حاجة. صريحة ومفيش فيها مشكلة.','Totally fine to say when you are not sure.'],
+['basic','عايز مساعدة','3ayez musaa3da (woman: 3ayza)','I need help','لو تهت أو محتاج حد يساعدك.','If you are lost or need someone to help.'],
+['shop','بكام ده؟','bikaam da?','How much is this?','أهم جملة في السوق. الفرق في السعر ممكن يكون كبير.','The most useful sentence in a market. Prices can change a lot.'],
+['shop','ده غالي أوي','da ghaali awi','That is very expensive','بداية المساومة. قولها بابتسامة ومش هتزعل حد.','The start of bargaining. Say it with a smile and nobody gets offended.'],
+['shop','آخر سعر؟','aakher si3r?','Final price?','لما تحس إننا قربنا من اتفاق.','Use it when you feel you are close to a deal.'],
+['shop','ينفع تخفّض؟','yenfa3 tekhaffaD?','Can you lower the price?','طريقة مؤدبة للمساومة.','A polite way to bargain.'],
+['shop','عندك حاجة أرخص؟','3andak Haaga arkhaS?','Do you have something cheaper?','مفيدة في المحلات والسوق.','Handy in shops and markets.'],
+['shop','هاخد ده','haakhod da','I will take this','لما تقرر تشتري. دلوقتي ادفع واتشكر.','When you decide to buy. Then pay and say thanks.'],
+['shop','مش عايز، شكراً','mish 3ayez, shukran (woman: mish 3ayza)','I do not want it, thanks','الطريقة المؤدبة لتقول لأ للبياعين اللي بيلحوا عليك.','The polite way to say no to sellers who keep calling you.'],
+['taxi','على طول','3ala Tool','Straight ahead','تقولها للسواق لما تحب يكمل مستقيم.','Tell the driver to keep going straight.'],
+['taxi','يمين / شمال','yameen / shemaal','Right / left','اتعلمهم، هتحتاجهم في أي تاكسي.','Learn these two, you will need them in any taxi.'],
+['taxi','هنا من فضلك','hena min faDlak','Here, please (stop here)','لما توصل المكان وعايز السواق يقف.','When you arrive and want the driver to stop.'],
+['taxi','وصلنا','waSalna','We have arrived','السواق بيقولها. وإنت كمان ممكن تقولها.','The driver says it, but you can too.'],
+['taxi','العدّاد من فضلك','el-3addaad min faDlak','The meter, please','بتحميك من الأسعار الغريبة. اتفق على السعر قبل ما تركب لو مفيش عداد.','Protects you from odd prices. If there is no meter, agree on the price before you get in.'],
+['taxi','فين ...؟','feen ...?','Where is ...?','ضيف المكان بعدها. مثلاً: "فين الحمام؟" (feen el-Hammaam).','Add a place after it. For example "feen el-Hammaam?" (where is the toilet?).'],
+['taxi','هنوصل إمتى؟','hanewSal emta?','When will we arrive?','لما تكون متحمس تعرف الوقت.','Good when you want to know how long it will take.'],
+['food','عايز ميّه','3ayez mayya (woman: 3ayza)','I want water','أهم حاجة في الصيف! وقول "ميّه ساقعة" لو عايزها باردة.','Very useful in summer. Say "mayya saa\'3a" for cold water.'],
+['food','الحساب من فضلك','el-Hisaab min faDlak','The bill, please','في المطعم لما تخلص.','At a restaurant when you finish.'],
+['food','بالهنا والشفا','bil-hanaa wesh-shifaa','Enjoy your meal','بتقولها لحد بياكل. الرد: "الله يسلمك".','Say it to someone eating. They reply "allaah yesallemak".'],
+['food','تسلم إيدك','teslam eedak (woman cooked: teslam eedek)','Bless your hands (great cooking!)','أحلى مجاملة لحد طبخ. هتفرحه جداً.','The best compliment for whoever cooked. It makes people really happy.'],
+['food','من غير سكر','min gheir sukkar','Without sugar','في الشاي والقهوة المصريين بيحطوا سكر كتير، فاطلبها بدري.','Tea and coffee come very sweet, so say it early.'],
+['food','حاجة ساقعة','Haaga saa\'3a','A cold drink (soda)','حرفياً "حاجة باردة". بتطلبها في أي كشك.','Literally "a cold thing". Order it at any kiosk.'],
+['slang','يلا','yalla','Let us go / come on','أشهر كلمة! للتحفيز وللمشي وللتشجيع.','The most famous one! For "let us go", "hurry up" and cheering.'],
+['slang','يا عم','ya 3am','Hey man / dude (lit. uncle)','بتتقال بين الصحاب. ممكن تتقال بتعجب أو بزعل خفيف حسب النبرة.','Between friends. Can show surprise or mild annoyance depending on tone.'],
+['slang','يا باشا','ya baasha','Boss / sir (friendly address)','بتنادي بيها أي حد بإحترام ودي. مفيش مشكلة تقولها.','A friendly respectful way to call anyone. Safe to use.'],
+['slang','يا حبيبي','ya Habiibi','My dear (to anyone)','بتتقال لحد قريب وكمان للغريب. مش رومانسية خالص.','Said to friends and strangers. It is not romantic at all.'],
+['slang','حلو','Helw','Nice / cool','لأي حاجة عجبتك: أكل، مكان، فكرة.','For anything you like: food, a place, an idea.'],
+['slang','جامد','gaamed','Awesome / strong','سلانج. "الفيلم جامد" يعني الفيلم رائع.','Slang. "el-film gaamed" means the movie is great.'],
+['slang','على راسي','3ala raasi','On my head (with pleasure)','لما حد يطلب منك حاجة وإنت موافق بحب.','When someone asks you for something and you gladly agree.'],
+['slang','مفيش مشكلة','mafeesh moshkela','No problem','زي "no worries". هتسمعها كتير.','Like "no worries". You will hear it a lot.'],
+['slang','إيه ده؟','eh da?','What is this?','لما تشوف حاجة غريبة أو جديدة.','When you see something strange or new.'],
+['slang','سلامتك','salaamtak','Get well soon / bless you','لما حد يتعب أو يعطس. كمان لما حد يعدي من موقف خطر.','When someone is sick or sneezes. Also after someone survives a scare.'],
+['slang','يا ساتر','ya saater','Oh my God / yikes','لما تتفاجئ بحاجة سيئة.','When you are shocked by something bad.'],
+['slang','بسرعة','bi-sor3a','Quickly','لما تكون مستعجل.','When you are in a hurry.'],
+['slang','براحة','bi-raaHa','Slowly / take it easy','تقولها للسواق لو بيسوق بسرعة، أو لحد عايز يهدى.','Tell a fast driver, or someone who needs to calm down.'],
+['slang','النجدة','en-nagda','Help! (emergency)','للطوارئ بس. اتصل 122 للشرطة أو 123 للإسعاف.','For real emergencies only. Call 122 for police or 123 for an ambulance.']
+];
+
+let phCat='all',phQ='',phLoaded=false;
+function phVoice(){if(phLoaded)return;phLoaded=true;const s=document.createElement('script');s.src='voices.js';s.onerror=()=>{};document.head.appendChild(s)}
+function phMsg(t){const m=$('phmsg');m.textContent=t;m.classList.add('show');clearTimeout(phMsg.t);phMsg.t=setTimeout(()=>m.classList.remove('show'),4000)}
+function phSpeak(text,lang,id){
+ if(lang==='ar'&&window.VOICE&&VOICE[id]){try{const a=new Audio(VOICE[id]);a.play().catch(()=>{});return}catch(e){}}
+ if(!('speechSynthesis' in window)){phMsg(L==='ar'?'الجهاز ده مفيهوش نطق صوتي.':'This device has no speech voice.');return}
+ const vs=speechSynthesis.getVoices(),pre=lang==='ar'?'ar':'en';
+ let v=vs.find(x=>x.lang.toLowerCase().replace('_','-')===(lang==='ar'?'ar-eg':'en-us'))||vs.find(x=>x.lang.toLowerCase().startsWith(pre));
+ if(lang==='ar'&&!v){phMsg(L==='ar'?'مفيش صوت عربي على جهازك. جرب جهاز تاني أو فعّل صوت عربي من إعدادات الجهاز.':'No Arabic voice on this device. Try another device or add an Arabic voice in your device settings.');return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=v?v.lang:(lang==='ar'?'ar-EG':'en-US');if(v)u.voice=v;u.rate=.85;speechSynthesis.speak(u)}
+function buildPh(){const b=$('phbody'),ar=L==='ar';b.innerHTML='';
+ $('pht').textContent=ar?'عبارات مصرية':'Egyptian phrases';$('phb').textContent=(ar?'💬 ':'💬 ')+(ar?'عبارات مصرية':'Egyptian phrases');
+ const inp=document.createElement('input');inp.type='search';inp.id='phq';inp.value=phQ;inp.placeholder=ar?'دوّر على كلمة...':'Search a word...';inp.oninput=()=>{phQ=inp.value;list()};b.appendChild(inp);
+ const cs=document.createElement('div');cs.id='phcats';PHC.forEach(c=>{const x=document.createElement('button');x.type='button';x.textContent=ar?c[1]:c[2];x.className=c[0]===phCat?'on':'';x.onclick=()=>{phCat=c[0];cs.querySelectorAll('button').forEach(y=>y.className='');x.className='on';list()};cs.appendChild(x)});b.appendChild(cs);
+ const lg=document.createElement('p');lg.className='phlg';lg.textContent=ar?'الكتابة بالحروف اللاتينية تقريبية. 3 = ع، H = ح، S = ص، T = ط، D = ض، gh = غ، kh = خ، q/\' = ء/ق (في المصري).':'Transliteration is approximate. 3 = ع (throaty "a"), H = ح (breathy "h"), S/T/D = heavy s/t/d, gh = غ, kh = خ, \' = glottal stop.';b.appendChild(lg);
+ const ls=document.createElement('div');ls.id='phlist';b.appendChild(ls);
+ function list(){ls.innerHTML='';const q=phQ.trim().toLowerCase();let n=0;
+  PH.forEach((p,i)=>{if(phCat!=='all'&&p[0]!==phCat)return;if(q&&!(p[1]+' '+p[2]+' '+p[3]).toLowerCase().includes(q))return;n++;
+   const id=String(i+1).padStart(2,'0'),c=document.createElement('div');c.className='phc';
+   const a=document.createElement('div');a.className='pha';a.textContent=p[1];a.lang='ar';a.dir='rtl';
+   const t=document.createElement('div');t.className='pht';t.textContent=p[2];t.dir='ltr';
+   const e=document.createElement('div');e.className='phe';e.textContent=p[3];e.dir='ltr';
+   const tp=document.createElement('div');tp.className='phtip';tp.textContent=ar?p[4]:p[5];
+   const bt=document.createElement('div');bt.className='phbt';
+   const b1=document.createElement('button');b1.type='button';b1.textContent=ar?'🔊 نطق عربي':'🔊 Arabic';b1.onclick=()=>phSpeak(p[1],'ar',id);
+   const b2=document.createElement('button');b2.type='button';b2.textContent=ar?'🔊 إنجليزي':'🔊 English';b2.onclick=()=>phSpeak(p[3],'en',id);
+   bt.append(b1,b2);c.append(a,t,e,tp,bt);ls.appendChild(c)});
+  if(!n){const z=document.createElement('p');z.textContent=ar?'مفيش نتيجة.':'No results.';ls.appendChild(z)}}
+ list()}
+$('phb').onclick=()=>{document.body.classList.remove('drawer');phVoice();buildPh();$('ph').hidden=false};$('phx').onclick=()=>{$('ph').hidden=true;if('speechSynthesis' in window)speechSynthesis.cancel()};
 
 const EMN=[
 {n:'122',t:'tel:122',big:1,ar:'الشرطة',en:'Police'},
