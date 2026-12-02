@@ -881,6 +881,13 @@ const CV={aw:null,asked:{},last:-1};
 function cvPick(k){const a=CVQ[k][L==='ar'?'ar':'en'];return a[Math.floor(Math.random()*a.length)]}
 function CVnext(matched){for(const k of ['when','stay','where','now']){if(!CV.asked[k]){CV.asked[k]=1;CV.aw=k;return cvPick(k)}}CV.aw=null;return matched?pickFU():null}
 function CVreply(x){const ar=L==='ar',aw=CV.aw;if(!aw)return null;
+ if(aw==='where'){const nz=s=>String(s).toLowerCase().replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/(^|\s)ال/g,'$1').replace(/[^a-z0-9\u0621-\u064a ]/g,' ').replace(/\s+/g,' ').trim(),q=nz(x);if(q.length<2)return null;
+  const AL=[[['cairo','قاهره'],['Cairo','Giza']],[['giza','جيزه','اهرام','pyramids'],['Giza']],[['red sea','بحر احمر','بحر'],['Red Sea']],[['sinai','سينا'],['South Sinai']],[['north coast','ساحل'],['Matrouh']],[['alamein','علمين'],['Matrouh']],[['siwa','سيوه'],['Matrouh']],[['desert','صحرا','فرافره'],['New Valley']]];
+  let gs=null;for(const [ks,g] of AL){if(ks.some(k=>q===k||q.indexOf(k)>=0&&k.length>2)){gs=g;break}}
+  let hits=LM.filter(m=>{const a=nz(m.ar),e=nz(m.en);return a===q||e===q||(q.length>3&&(a.indexOf(q)>=0||e.indexOf(q)>=0))||(gs&&gs.indexOf(m.g)>=0)});
+  if(!hits.length){const g=GOV.find(z=>nz(z.ar)===q||nz(z.en)===q);if(g)hits=LM.filter(m=>m.g===g.en)}
+  if(!hits.length)return null;CV.aw=null;hits=hits.slice(0,3);
+  return{text:(ar?'حلو الاختيار! 🇪🇬 ':'Great choice! 🇪🇬 ')+'\n'+hits.map(m=>'📍 '+m[ar?'ar':'en']+': '+(ar?m.da:m.de)).join('\n')+'\n'+(ar?'(معلومات عامة، وتقدر تدوس على المكان في الخريطة).':'(General information; you can also tap the place on the map.)'),t:{}}}
  if(aw==='when'){const w=parseWhen(x);if(w){CV.aw=null;return{text:seasonText(w),t:{src:{href:'https://en.wikipedia.org/wiki/Luxor',label:'Wikipedia climate tables (Luxor, Cairo, Alexandria, Aswan, Hurghada, Sharm El Sheikh, Siwa)'}}}}return null}
  if(aw==='stay'){const m=x.match(/\d+/),w=/اسبوع|أسبوع|week/i.test(x),n=m?(+m[0])*(w?7:1):(w?7:0);if(!n)return null;CV.aw=null;
   const msg=n<=3?(ar?'يومين تلاتة؟ كفاية تشوف القاهرة والجيزة (الأهرامات والمتحف) بشكل حلو.':'A couple of days? Enough to see Cairo and Giza (the pyramids and a museum) nicely.'):n<=7?(ar?'تمام! أسبوع تقريباً يكفيك القاهرة والجيزة وتضيف الأقصر وأسوان أو الإسكندرية.':'Nice! About a week fits Cairo and Giza, plus Luxor and Aswan or Alexandria.'):(ar?'حلو! وقت طويل، تقدر تجمع القاهرة والأقصر وأسوان ومعاهم يومين على البحر الأحمر أو سيوة.':'Lovely! That is plenty of time to combine Cairo, Luxor and Aswan, plus a few days on the Red Sea or in Siwa.');
