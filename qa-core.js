@@ -10,16 +10,20 @@ function stem(w){
   return w}
 function toks(s){var a=norm(s).replace(/['\u2019]s\b/g,'').replace(/[^a-z0-9\u0600-\u06FF ]/g,' ').split(' ').filter(Boolean);var r=a.filter(function(w){return !SW[w]});if(!r.length)r=a;return r.map(stem)}
 window.QAtoks=toks;
-function prep(e){var seen={},ks=[];(e.k||[]).concat([e.hq.ar,e.hq.en]).forEach(function(k){var t=toks(k);if(!t.length)return;if(t.length===1&&t[0].length<3)return;var key=t.join(' ');if(seen[key])return;seen[key]=1;ks.push(t)});e._kt=ks}
+function prep(e){var seen={},ks=[];(e.k||[]).concat(e.loc?[]:[e.hq.ar,e.hq.en]).forEach(function(k){var t=toks(k);if(!t.length)return;if(t.length===1&&t[0].length<3)return;var key=t.join(' ');if(seen[key])return;seen[key]=1;ks.push(t)});e._kt=ks}
 function qaScore(e,qs){var sc=0;for(var i=0;i<e._kt.length;i++){var t=e._kt[i],ok=true,len=0;for(var j=0;j<t.length;j++){if(qs[t[j]]){len+=t[j].length}else{ok=false;break}}if(ok)sc+=len+(t.length>1?2*t.length:0)}return sc}
 var oldFind=find;
 function oldScore(x){var n=' '+norm(x)+' ',bs=0;for(var i=0;i<T.length;i++){var t=T[i];if(t._qa)continue;var s=0;for(var j=0;j<t.k.length;j++){var nk=norm(t.k[j]);if(/^[a-z ]+$/.test(nk)?n.indexOf(' '+nk+' ')>-1||(nk.length>3&&n.indexOf(nk)>-1):n.indexOf(nk)>-1)s+=nk.length}if(s>bs)bs=s}return bs}
 function oldPick(x){var n=' '+norm(x)+' ',b=null,bs=0;for(var i=0;i<T.length;i++){var t=T[i];if(t._qa)continue;var s=0;for(var j=0;j<t.k.length;j++){var nk=norm(t.k[j]);if(/^[a-z ]+$/.test(nk)?n.indexOf(' '+nk+' ')>-1||(nk.length>3&&n.indexOf(nk)>-1):n.indexOf(nk)>-1)s+=nk.length}if(s>bs){b=t;bs=s}}return {t:b,s:bs}}
 window.QAadd=function(arr){arr.forEach(function(e){e._qa=1;prep(e);QAX.push(e);T.push(e)})};
+var LI={};('فين وين مكان موقع موجود موجوده فينه فينها location located where situated محافظه محافظة انهي عاصمتها وعاصمتها عاصمه capital its').split(' ').forEach(function(w){LI[w]=1});
+function locBonus(e,qt,qs){var cov={};for(var i=0;i<e._kt.length;i++){var t=e._kt[i],ok=true;for(var j=0;j<t.length;j++){if(!qs[t[j]]){ok=false;break}}if(ok)t.forEach(function(w){cov[w]=1})}
+  var left=0;qt.forEach(function(w){if(!cov[w]&&!LI[w])left++});return left===0}
 window.find=function(q){
   var qt=toks(q),qs={};qt.forEach(function(w){qs[w]=1});
-  var best=null,bs=0;for(var i=0;i<QAX.length;i++){var s=qaScore(QAX[i],qs);if(s>bs){best=QAX[i];bs=s}}
-  var o=oldPick(q);
+  var nq=' '+norm(q)+' ',intent=/ (فين|وين|مكان|موقع|موجود|موجوده|where|location|located|situated|محافظه|انهي) /.test(nq);
+  var o=oldPick(q);var best=null,bs=0,lb=null,ls=0;for(var i=0;i<QAX.length;i++){var e=QAX[i],s=qaScore(e,qs);if(s>0&&e.loc){if(intent&&locBonus(e,qt,qs))s=s*2+20;else{if(s>ls){lb=e;ls=s}continue}}if(s>bs){best=e;bs=s}}
+  if(!best&&o.s===0&&lb&&ls>=3){best=lb;bs=ls}
   if(best&&bs>=3&&bs*1.5>=o.s)return best;
   return o.t};
 })();
