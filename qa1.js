@@ -456,7 +456,7 @@ QAadd([
 },
 "a": {
 "ar": "أشهرها: حد يقولك المكان \"مقفول\" ويوديك محل تاني، وسواقين يقولوا العداد عطلان، وبياعين بيدوك حاجة هدية وبعدين يطلبوا فلوس، وبردي مضروب. اتفق على السعر قبل ما تركب أو تاكل، واستخدم أوبر أو كريم.",
-"en": "Common ones: someone says the place is \"closed\" and takes you to another shop, drivers say the meter is broken, sellers hand you something \"free\" then ask for money, and fake papyrus. Agree on a price first, or use Uber or Careem."
+"en": "Common ones: someone says the place is \"closed\" and takes you to another shop, drivers say the meter is broken, sellers hand you something \"free\" then demand money, and fake papyrus. Agree on a price first, or use Uber or Careem."
 },
 "k": [
 "نصب",
@@ -508,8 +508,8 @@ QAadd([
 "en": "Do I need vaccinations for Egypt?"
 },
 "a": {
-"ar": "مفيش تطعيمات إجبارية للقادمين من أغلب الدول، لكن شهادة الحمى الصفراء مطلوبة لو جاي من بلد فيها المرض. اسأل طبيبك أو موقع الصحة للسفر الرسمي في بلدك.",
-"en": "There are no routine mandatory vaccines for most travellers, but proof of yellow fever vaccination is needed if you arrive from a country where it occurs. Ask your doctor or your national travel-health site."
+"ar": "مفيش تطعيمات إجبارية للقادمين من أغلب الدول، لكن شهادة الحمى الصفراء مطلوبة لو جاي من بلد فيها المرض. راجع طبيبك أو موقع الصحة للسفر الرسمي في بلدك.",
+"en": "There are no routine mandatory vaccines for most travellers, but proof of yellow fever vaccination is needed if you arrive from a country where it occurs. Check with your doctor or your national travel-health site."
 },
 "k": [
 "تطعيم",
@@ -533,8 +533,8 @@ QAadd([
 "en": "What if I get an upset stomach?"
 },
 "a": {
-"ar": "اشرب سوائل كتير واسأل الصيدلية عن أملاح معالجة الجفاف، وكل خفيف. الصيدليات في كل مكان وبتديك مشورة. لو فيه حرارة أو الحالة ما تحسنتش بعد يوم أو اتنين روح لدكتور، واتأكد من التأمين الصحي بتاعك.",
-"en": "Drink lots of fluids and ask a pharmacy for oral rehydration salts, and eat light. Pharmacies are everywhere and give advice. If you have a fever or it does not improve in a day or two, see a doctor and check your travel insurance."
+"ar": "اشرب سوائل كتير واستشر الصيدلية في أملاح معالجة الجفاف، وكل خفيف. الصيدليات في كل مكان وبتديك مشورة. لو فيه حرارة أو الحالة ما تحسنتش بعد يوم أو اتنين روح لدكتور، واتأكد من التأمين الصحي بتاعك.",
+"en": "Drink lots of fluids and consult a pharmacy about oral rehydration salts, and eat light. Pharmacies are everywhere and give advice. If you have a fever or it does not improve in a day or two, see a doctor and check your travel insurance."
 },
 "k": [
 "مغص",
@@ -674,8 +674,8 @@ QAadd([
 "en": "How should I behave when visiting a mosque?"
 },
 "a": {
-"ar": "اخلع الجزمة قبل الدخول، والبس محتشم، والستات عادة بيغطوا شعرهم، وكلم بصوت واطي. تجنب أوقات الصلاة وخاصة ظهر الجمعة، واسأل قبل التصوير.",
-"en": "Take your shoes off, dress modestly, and women usually cover their hair. Speak quietly, avoid prayer times (especially Friday noon), and ask before taking photos."
+"ar": "اخلع الجزمة قبل الدخول، والبس محتشم، والستات عادة بيغطوا شعرهم، وكلم بصوت واطي. تجنب أوقات الصلاة وخاصة ظهر الجمعة، واتأكد من الإذن قبل التصوير.",
+"en": "Take your shoes off, dress modestly, and women usually cover their hair. Speak quietly, avoid prayer times (especially Friday noon), and check permission before taking photos."
 },
 "k": [
 "ادخل جامع",
@@ -747,8 +747,8 @@ QAadd([
 "en": "Where can I take photos, and where not?"
 },
 "a": {
-"ar": "حسب إرشاد الحكومة البريطانية: ممنوع تصوير أو قرب أي منشأة عسكرية، ومنها قناة السويس، وممنوع تصوير الأطفال، ولازم إذن مكتوب من أي مصري قبل ما تصوره، وما تصورش مسؤولين من غير موافقتهم. والدرون ممنوع تستورده أو تستخدمه من غير موافقة مسبقة من وزارة الدفاع، والعقوبة ممكن توصل لسجن لحد ٧ سنين. لو في شك اسأل قبل ما تصور.",
-"en": "Per UK government advice: do not photograph military property or anything near it, including the Suez Canal. Taking pictures of children is prohibited, you need an Egyptian citizen's written permission before photographing them, and you should not photograph officials without consent. Do not import or use a drone without prior permission from the Ministry of Defence; penalties can reach up to 7 years in prison. If in doubt, ask first."
+"ar": "حسب إرشاد الحكومة البريطانية: ممنوع تصوير أو قرب أي منشأة عسكرية، ومنها قناة السويس، وممنوع تصوير الأطفال، ولازم إذن مكتوب من أي مصري قبل ما تصوره، وما تصورش مسؤولين من غير موافقتهم. والدرون ممنوع تستورده أو تستخدمه من غير موافقة مسبقة من وزارة الدفاع، والعقوبة ممكن توصل لسجن لحد ٧ سنين. لو في شك اتأكد من الإذن قبل ما تصور.",
+"en": "Per UK government advice: do not photograph military property or anything near it, including the Suez Canal. Taking pictures of children is prohibited, you need an Egyptian citizen's written permission before photographing them, and you should not photograph officials without consent. Do not import or use a drone without prior permission from the Ministry of Defence; penalties can reach up to 7 years in prison. If in doubt, check permission first."
 },
 "k": [
 "ممنوع التصوير",
@@ -2050,7 +2050,7 @@ QAadd([
 "en": "What is Saint Catherine's Monastery?"
 },
 "a": {
-"ar": "دير بيزنطي من القرن السادس عند سفح جبل سيناء، وبيوصفوه بأقدم دير مسيحي مأهول باستمرار في العالم، ومدرج في اليونسكو. فيه مكتبة بمخطوطات نادرة. مواعيد الزيارة محدودة فاسأل قبل.",
+"ar": "دير بيزنطي من القرن السادس عند سفح جبل سيناء، وبيوصفوه بأقدم دير مسيحي مأهول باستمرار في العالم، ومدرج في اليونسكو. فيه مكتبة بمخطوطات نادرة. مواعيد الزيارة محدودة فاتأكد قبل ما تروح.",
 "en": "A Byzantine monastery from the 6th century at the foot of Mount Sinai, described as the world's oldest continuously inhabited Christian monastery, and a UNESCO site. It holds a library of rare manuscripts. Visiting hours are limited, so check first."
 },
 "k": [
@@ -2098,8 +2098,8 @@ QAadd([
 "en": "What is Ras Mohammed?"
 },
 "a": {
-"ar": "محمية طبيعية بحرية عند طرف سيناء الجنوبي، مشهورة بالغوص والسنوركلينج والشعاب المرجانية. أغلب الناس بتزورها في جولة من شرم الشيخ، فاسأل عن الرسوم وقت الحجز.",
-"en": "A marine national park at the southern tip of Sinai, known for snorkelling, diving and coral reefs. Most people visit on a tour from Sharm El Sheikh, so ask about fees when you book."
+"ar": "محمية طبيعية بحرية عند طرف سيناء الجنوبي، مشهورة بالغوص والسنوركلينج والشعاب المرجانية. أغلب الناس بتزورها في جولة من شرم الشيخ، فاتأكد من الرسوم وقت الحجز.",
+"en": "A marine national park at the southern tip of Sinai, known for snorkelling, diving and coral reefs. Most people visit on a tour from Sharm El Sheikh, so check the fees when you book."
 },
 "k": [
 "راس محمد",
@@ -2146,8 +2146,8 @@ QAadd([
 "en": "What are the Giftun Islands?"
 },
 "a": {
-"ar": "جزر قريبة من الغردقة بشواطئ بيضا ومية صافية، بتروحها برحلة بحرية يوم كامل. السنوركل والغوص فيها حلو. اسأل منظم الرحلة إذا كانت الرسوم داخلة في السعر.",
-"en": "Islands near Hurghada with white beaches and clear water, visited on a full-day boat trip. Snorkelling and diving there are great. Ask the tour operator whether fees are included in the price."
+"ar": "جزر قريبة من الغردقة بشواطئ بيضا ومية صافية، بتروحها برحلة بحرية يوم كامل. السنوركل والغوص فيها حلو. اتأكد مع منظم الرحلة إذا كانت الرسوم داخلة في السعر.",
+"en": "Islands near Hurghada with white beaches and clear water, visited on a full-day boat trip. Snorkelling and diving there are great. Check with the tour operator whether fees are included in the price."
 },
 "k": [
 "جفتون",
