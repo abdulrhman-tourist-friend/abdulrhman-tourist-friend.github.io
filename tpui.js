@@ -8,7 +8,7 @@ const pn=document.createElement('div');pn.id='tp';pn.hidden=true;pn.setAttribute
 pn.innerHTML='<div id="tptop"><strong id="tpt"></strong><button id="tpx" type="button" aria-label="close">✕</button></div><div id="tpbody"></div>';
 document.body.appendChild(pn);
 const bt=document.createElement('button');bt.id='tpb';bt.type='button';
-const anchor=document.getElementById('hgb');anchor.parentNode.insertBefore(bt,anchor.nextSibling);
+const anchor=document.getElementById('atb');anchor.parentNode.insertBefore(bt,anchor.nextSibling);
 let loaded=false,loading=false;
 function load(cb){if(window.TPN>=3){cb&&cb();return}if(loading)return;loading=true;window.TPN=0;['tp1.js','tp2.js','tp3.js'].forEach(f=>{const sc=document.createElement('script');sc.src=f;sc.onload=sc.onerror=()=>{window.TPN++;if(window.TPN===3){loaded=true;cb&&cb()}};document.head.appendChild(sc)})}
 function mk(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -28,7 +28,7 @@ function build(){const ar=L==='ar',b=document.getElementById('tpbody');b.innerHT
   bd.appendChild(cr);c.appendChild(bd);b.appendChild(c)})}
 bt.onclick=()=>{document.body.classList.remove('drawer');build();pn.hidden=false;document.getElementById('tpbody').scrollTop=0;load(()=>{if(!pn.hidden)build()})};
 document.getElementById('tpx').onclick=()=>{pn.hidden=true};
-function lab(){bt.textContent='🚕 '+(L==='ar'?'المواصلات في مصر':'Getting around')}
+function lab(){document.querySelectorAll('#tools .tg').forEach(e=>{e.textContent=e.dataset[L==='ar'?'ar':'en']});bt.textContent='🚕 '+(L==='ar'?'المواصلات في مصر':'Getting around')}
 lab();
 const _r6=render;render=function(){_r6.apply(this,arguments);lab();if(!pn.hidden)build()};
 })();
