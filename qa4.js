@@ -68,7 +68,7 @@ QAadd([
 },
 "a": {
 "ar": "الـ CDC بيقول إن الكلاب المصابة بالسعار بتتلاقي بشكل شائع في مصر. لو اتعرضت لعضة أو خربشة، لقاح السعار ممكن ما يبقاش متوفر غير في المستشفيات الكبيرة في المدن، فاروح فوراً. وأسأل دكتورك قبل السفر لو هتعمل نشاط بيعرضك للحيوانات أو بعيد عن الخدمات الطبية.",
-"en": "The CDC says dogs infected with rabies are commonly found in Egypt. If you are bitten or scratched, rabies vaccines may only be available in larger urban medical facilities, so go straight away. Ask your doctor before you travel if you will be around animals or far from medical care."
+"en": "The CDC says dogs infected with rabies are commonly found in Egypt. If you are bitten or scratched, rabies vaccines may only be available in larger urban medical facilities, so go straight away. Check with your doctor before you travel if you will be around animals or far from medical care."
 },
 "k": [
 "كلب عضني",
@@ -156,8 +156,8 @@ QAadd([
 "en": "Should I use the hotel doctor?"
 },
 "a": {
-"ar": "حسب الإرشاد البريطاني: بعض أطباء الفنادق بالغوا في أسعار العلاج والأدوية، والصيدليات برا الفندق غالباً بتبيع نفس الأدوية بأسعار أقل. ولو الحالة مش طارئة، اسأل عن السعر الأول، وكلم شركة التأمين بسرعة لو اتحولت لمستشفى.",
-"en": "Per UK advice: some hotel doctors have overcharged for treatment and medicines, and pharmacies outside hotels will often supply medication at lower prices. If it is not an emergency, ask the price first, and contact your insurer quickly if you are referred to a hospital."
+"ar": "حسب الإرشاد البريطاني: بعض أطباء الفنادق بالغوا في أسعار العلاج والأدوية، والصيدليات برا الفندق غالباً بتبيع نفس الأدوية بأسعار أقل. ولو الحالة مش طارئة، اتأكد من السعر الأول، وكلم شركة التأمين بسرعة لو اتحولت لمستشفى.",
+"en": "Per UK advice: some hotel doctors have overcharged for treatment and medicines, and pharmacies outside hotels will often supply medication at lower prices. If it is not an emergency, check the price first, and contact your insurer quickly if you are referred to a hospital."
 },
 "k": [
 "دكتور الفندق",
@@ -423,7 +423,7 @@ QAadd([
 },
 "a": {
 "ar": "حسب الإرشاد البريطاني ولوائح وزارة السياحة: لازم إذن كتابي من المصري قبل ما تصوره، وتصوير الأطفال ممنوع، وماتصورش المسؤولين من غير موافقتهم. وكمان حساسية في تصوير السفارات والمباني الحكومية والمباني الدينية. لو في شك، اطلب إذن.",
-"en": "Per UK advice on Ministry of Tourism regulations: you need an Egyptian citizen's written permission before photographing them, photographing children is prohibited, and officials must not be photographed without consent. Embassies, government buildings and religious buildings are also sensitive. If in doubt, ask permission."
+"en": "Per UK advice on Ministry of Tourism regulations: you need an Egyptian citizen's written permission before photographing them, photographing children is prohibited, and officials must not be photographed without consent. Embassies, government buildings and religious buildings are also sensitive. If in doubt, get permission first."
 },
 "k": [
 "اصور الناس",
