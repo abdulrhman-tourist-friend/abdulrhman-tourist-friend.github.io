@@ -38,7 +38,7 @@ QAadd([
 },
 "a": {
 "ar": "الشرطة بتفحص الهويات بانتظام وممكن تطلب الباسبور، وممكن تحتجزك لو معاكش هوية وتأشيرة (أو نسخة ورقية أو رقمية منهم). الأحسن تشيل نسخة، وخلي الباسبور الأصلي في الفندق لو آمن، ومعاك نسخة تانية منفصلة.",
-"en": "Police check ID regularly and will ask to see your passport, and may detain you if you cannot show your ID and visa (or a digital or paper copy). Carry a copy, and keep the original somewhere safe if you can."
+"en": "Police check ID regularly and will want to see your passport, and may detain you if you cannot show your ID and visa (or a digital or paper copy). Carry a copy, and keep the original somewhere safe if you can."
 },
 "k": [
 "اشيل الباسبور",
@@ -249,7 +249,7 @@ QAadd([
 },
 "a": {
 "ar": "الغوص شهير جداً، لكن مستويات الأمان بتختلف بين الشركات والمراكب، وفيه حوادث حصلت لسياح. احجز عن طريق شركة معروفة أو ممثل رحلتك، واطلب إجراءات السلامة على المركب، وما تغوصش أعمق من الحد المسموح في تأمينك (غير كده التأمين مش هيغطي). أسماك القرش هجماتها نادرة لكن حصلت.",
-"en": "Diving is hugely popular, but safety standards vary considerably between operators and boats, and there have been incidents involving tourists. Book through a reputable operator or your tour rep, ask for the safety briefing on board, and never dive deeper than your insurance allows or it will be void. Shark attacks are rare but have happened."
+"en": "Diving is hugely popular, but safety standards vary considerably between operators and boats, and there have been incidents involving tourists. Book through a reputable operator or your tour rep, request the safety briefing on board, and never dive deeper than your insurance allows or it will be void. Shark attacks are rare but have happened."
 },
 "k": [
 "الغوص امان",
@@ -467,10 +467,6 @@ QAadd([
 "menkaure height",
 "how tall khafre",
 "how tall menkaure",
-"how tall khafre pyramid",
-"khafre pyramid height",
-"how tall menkaure pyramid",
-"menkaure pyramid height",
 "khafre pyramid height",
 "menkaure pyramid height",
 "height of khafre",
