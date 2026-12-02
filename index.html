@@ -587,8 +587,8 @@ mic.onclick=()=>{
  if(navigator.onLine===false){msg('off');return}
  clearTimeout(tm);try{stopSay&&stopSay()}catch(e){}
  const r=new SR();rec=r;r.lang=L==='ar'?'ar-EG':'en-US';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
- let fin='',err='',heard=false;
- r.onstart=()=>{mic.classList.add('on');msg('on')};
+ let fin='',err='',heard=false,started=false;
+ r.onstart=()=>{started=true;mic.classList.add('on');msg('on');setTimeout(()=>{if(rec===r)try{r.stop()}catch(e){}},15000)};
  r.onresult=e=>{heard=true;let s='';for(let i=0;i<e.results.length;i++){s+=e.results[i][0].transcript;if(e.results[i].isFinal)fin=s}$('q').value=s;if(e.results[e.results.length-1].isFinal)fin=s};
  r.onerror=e=>{err=e.error||'x'};
  r.onend=()=>{mic.classList.remove('on');rec=null;const txt=($('q').value||'').trim();
@@ -598,7 +598,8 @@ mic.onclick=()=>{
   if(!heard||!txt){msg('no');return}
   vs.textContent=M[L].got+txt;
   tm=setTimeout(()=>{vs.textContent='';ask($('q').value)},1800)};
- try{r.start()}catch(e){rec=null;msg('err')}
+ try{r.start()}catch(e){rec=null;msg('err');return}
+ setTimeout(()=>{if(rec===r&&!started){try{r.abort()}catch(e){}rec=null;mic.classList.remove('on');msg('err')}},7000)
 };
 })();
 if(L!=='ar'&&L!=='en'){L='ar';render()}else{render();$('splash').classList.add('hidden')}
