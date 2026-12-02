@@ -8,7 +8,7 @@ function stem(w){
   else if(w.length>4&&/^[وبلفك]ال/.test(w))w=w.slice(3);
   else if(w.length>4&&/^[وفب]/.test(w)&&false)w=w.slice(1);
   return w}
-function toks(s){return norm(s).replace(/['\u2019]s\b/g,'').replace(/[^a-z0-9\u0600-\u06FF ]/g,' ').split(' ').filter(function(w){return w&&!SW[w]}).map(stem)}
+function toks(s){var a=norm(s).replace(/['\u2019]s\b/g,'').replace(/[^a-z0-9\u0600-\u06FF ]/g,' ').split(' ').filter(Boolean);var r=a.filter(function(w){return !SW[w]});if(!r.length)r=a;return r.map(stem)}
 window.QAtoks=toks;
 function prep(e){var seen={},ks=[];(e.k||[]).concat([e.hq.ar,e.hq.en]).forEach(function(k){var t=toks(k);if(!t.length)return;if(t.length===1&&t[0].length<3)return;var key=t.join(' ');if(seen[key])return;seen[key]=1;ks.push(t)});e._kt=ks}
 function qaScore(e,qs){var sc=0;for(var i=0;i<e._kt.length;i++){var t=e._kt[i],ok=true,len=0;for(var j=0;j<t.length;j++){if(qs[t[j]]){len+=t[j].length}else{ok=false;break}}if(ok)sc+=len+(t.length>1?2*t.length:0)}return sc}
