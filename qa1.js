@@ -759,6 +759,10 @@ QAadd([
 "photography",
 "drone",
 "take pictures",
+"take photos",
+"taking photos",
+"take a photo",
+"photos allowed",
 "photo rules",
 "photos of people"
 ],
@@ -2629,8 +2633,7 @@ QAadd([
 "الكتابه الفرعونيه",
 "hieroglyphs",
 "hieroglyph",
-"ancient writing",
-"cartouche"
+"ancient writing"
 ],
 "src": {
 "label": "Wikipedia: Egyptian hieroglyphs",
