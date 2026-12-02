@@ -387,7 +387,8 @@ let tk=0;
 const FU={ar:['تحب تعرف أي حاجة تانية؟ أنا هنا 😊 يومك جميل!','لو عندك سؤال تاني قوللي يا صاحبي، يوم سعيد! 🌞','محتاج أي حاجة كمان؟ اتفضل قول براحتك، ويومك حلو!','فيه حاجة تانية تحب تعرفها؟ أنا في الخدمة، ويوم سعيد ليك! ✨','سؤالك التاني عليّا، قول يا صديقي! وأتمنالك يوم جميل 🌴','لو عايز تعرف أي حاجة كمان قوللي، وربنا يسهّل رحلتك ويومك يبقى زي الفل! 😄'],
  en:['Anything else you want to know? I am right here. Have a great day! 😊','Got another question, my friend? Send it over. Enjoy your day! 🌞','Need anything else? Ask away, and have a wonderful day!','Is there something else I can help with? Have a great day! ✨','Your next question is on me, send it over! Hope your day is lovely 🌴','Want to know anything else? Tell me, and I hope your trip goes smoothly and your day is a good one! 😄']};
 let lastFU=-1;function pickFU(){const a=FU[L]||FU.en;let i;do{i=Math.floor(Math.random()*a.length)}while(a.length>1&&i===lastFU);lastFU=i;return a[i]}
-function ask(x){x=x.trim();if(!x)return;const r=CVreply(x);if(r){hAdd(x,null,r.text);add('me',x);add('bot',r.text,r.t,true);$('q').value='';return}const t=find(x),ans=t?t.a[L]:UI[L].fb;hAdd(x,t,ans);add('me',x);add('bot',ans,t,true);$('q').value=''}
+const GRT=/^\s*(ازيك|إزيك|ازيكم|اهلا|أهلا|اهلاً|أهلاً|هاي|هلا|مرحبا|سلام|السلام عليكم|شكرا|شكراً|شكرًا|متشكر|تسلم|صباح الخير|مساء الخير|مع السلامة|باي|hello|hi|hey|thanks|thank you|how are you|good morning|good evening|bye|goodbye)[\s!.؟?]*$/i;
+function ask(x){x=x.trim();if(!x)return;const r=GRT.test(x)?null:CVreply(x);if(r){hAdd(x,null,r.text);add('me',x);add('bot',r.text,r.t,true);$('q').value='';return}const t=find(x),ans=t?t.a[L]:UI[L].fb;hAdd(x,t,ans);add('me',x);add('bot',ans,t,true);$('q').value=''}
 function render(){const u=UI[L];document.documentElement.lang=L;document.documentElement.dir=u.dir;document.title=u.title;$('title').textContent=u.title;$('q').placeholder=u.ph;$('send').textContent=u.send;$('foot').textContent=u.foot;$('sw').textContent=u.sw;$('qb').textContent='☰ '+u.qs;$('sh').textContent=u.sh;$('mapb').textContent=u.map;$('emb').textContent=u.emg.em;if(!$('em').hidden)buildEm();if(!$('ph').hidden)buildPh();$('phb').textContent='💬 '+(L==='ar'?'عبارات مصرية':'Egyptian phrases');if($('msvg').firstChild)mapText();if(!$('guide').classList.contains('show'))$('gtext').textContent=u.gt;$('go').textContent=u.go;$('chat').innerHTML='';add('bot',u.hi);restoreChat();$('hib').textContent='🕘 '+(L==='ar'?'سجل المحادثات':'Chat history');$('ncb').textContent=(L==='ar'?'➕ محادثة جديدة':'➕ New chat');if(!$('hs').hidden)buildHist();
  const c=$('chips');c.innerHTML='';T.filter(t=>t.q).forEach(t=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t.q[L];b.onclick=()=>{ask(t.q[L]);document.body.classList.remove('drawer');$('qb').setAttribute('aria-expanded','false')};c.appendChild(b)})}
 let spk=0;
@@ -829,7 +830,7 @@ $('fdb').onclick=()=>{document.body.classList.remove('drawer');buildFd();$('fd')
 $('fdx').onclick=()=>{$('fd').hidden=true};
 const _r3=render;render=function(){_r3.apply(this,arguments);const ar=L==='ar';$('fdb').textContent='🍽️ '+(ar?'الأكل المصري':'Egyptian food');if(!$('fd').hidden)buildFd()};
 function buildDr(){const ar=L==='ar',b=$('drbody');b.innerHTML='';$('drt').textContent=ar?'🥤 المشروبات المصرية':'🥤 Egyptian drinks';
- const n=document.createElement('p');n.className='fnote';n.textContent=ar?'أشهر المشروبات الشعبية في مصر يا صاحبي! لكل مشروب مكوناته وطريقته. لو عندك حساسية من أي حاجة تأكد من المطعم الأول. بعض الصور من ويكيميديا كومنز، وبعضها رسومات توضيحية مرسومة للتطبيق (مكتوب تحتها).':'The most popular drinks in Egypt, my friend! Each one has its ingredients and how it is made. If you have an allergy, ask first. Some photos are from Wikimedia Commons, and some are illustrations drawn for the app (labelled).';b.appendChild(n);
+ const n=document.createElement('p');n.className='fnote';n.textContent=ar?'أشهر المشروبات الشعبية في مصر يا صاحبي! لكل مشروب مكوناته وطريقته. لو عندك حساسية من أي حاجة تأكد من المطعم الأول. بعض الصور من ويكيميديا كومنز، وبعضها رسومات توضيحية مرسومة للتطبيق (مكتوب تحتها).':'The most popular drinks in Egypt, my friend! Each one has its ingredients and how it is made. If you have an allergy, check with the restaurant first. Some photos are from Wikimedia Commons, and some are illustrations drawn for the app (labelled).';b.appendChild(n);
  DR.forEach((d,i)=>{const c=document.createElement('div');c.className='fi';
   const im=document.createElement('img');im.alt=ar?d.a:d.e;im.loading='lazy';if(window.DRIMG)im.src=window.DRIMG[i];c.appendChild(im);
   const bd=document.createElement('div');bd.className='fb';
@@ -884,7 +885,7 @@ function CVreply(x){const ar=L==='ar',aw=CV.aw;if(!aw)return null;
  if(aw==='stay'){const m=x.match(/\d+/),w=/اسبوع|أسبوع|week/i.test(x),n=m?(+m[0])*(w?7:1):(w?7:0);if(!n)return null;CV.aw=null;
   const msg=n<=3?(ar?'يومين تلاتة؟ كفاية تشوف القاهرة والجيزة (الأهرامات والمتحف) بشكل حلو.':'A couple of days? Enough to see Cairo and Giza (the pyramids and a museum) nicely.'):n<=7?(ar?'تمام! أسبوع تقريباً يكفيك القاهرة والجيزة وتضيف الأقصر وأسوان أو الإسكندرية.':'Nice! About a week fits Cairo and Giza, plus Luxor and Aswan or Alexandria.'):(ar?'حلو! وقت طويل، تقدر تجمع القاهرة والأقصر وأسوان ومعاهم يومين على البحر الأحمر أو سيوة.':'Lovely! That is plenty of time to combine Cairo, Luxor and Aswan, plus a few days on the Red Sea or in Siwa.');
   return{text:msg+'\n'+(ar?'(ده اقتراح عام مني مش معلومة رسمية).':'(This is a general suggestion from me, not official information.)'),t:{}}}
- if(aw==='now'){const yes=/(^|\s)(أيوه|ايوه|اه|آه|أه|yes|yeah|yep|already|here|وصلت)/i.test(x),no=/(لسه|لا|لأ|مش|no|not yet|planning|soon)/i.test(x);if(!yes&&!no)return null;CV.aw=null;
+ if(aw==='now'){const yes=/(^|\s)(أيوه|ايوه|اه|آه|أه|yes|yeah|yep|already|here|وصلت)/i.test(x),no=/(^|\s)(لسه|لا|لأ|مش|no|not yet|planning|soon)(\s|$|[.!؟?])/i.test(x);if(!yes&&!no)return null;CV.aw=null;
   return{text:yes?(ar?'يا أهلاً بيك في مصر! 🇪🇬 قولي عن أي مكان أو أكلة أو عبارة، وأنا معاك.':'Welcome to Egypt! 🇪🇬 Tell me about any place, dish or phrase you are curious about, and I am with you.'):(ar?'حلو التخطيط بدري! قولي عن أي حاجة وأنا أساعدك تظبّط رحلتك.':'Planning early is smart! Tell me anything and I will help you shape your trip.'),t:{}}}
  return null}
 
@@ -927,7 +928,7 @@ $('tdx').onclick=()=>{$('td').hidden=true};
 const _r5=render;render=function(){_r5.apply(this,arguments);const ar=L==='ar';$('trb').textContent='🤝 '+(ar?'التقاليد والآداب':'Traditions and etiquette');if(!$('td').hidden)buildTd()};
 $('trb').textContent='🤝 '+(L==='ar'?'التقاليد والآداب':'Traditions and etiquette');
 })();
-const OV={map:'mx',em:'ex',ph:'phx',hs:'hsx',cu:'cux',pr:'prx',fd:'fdx',hg:'hgx',dr:'drx',at:'atx'};
+const OV={map:'mx',em:'ex',ph:'phx',hs:'hsx',cu:'cux',pr:'prx',fd:'fdx',hg:'hgx',dr:'drx',at:'atx',tp:'tpx'};
 let stack=[],ignore=0,pend=0;
 if(history.state&&history.state.ov){try{history.replaceState(null,'')}catch(e){}}
 function push(){try{history.pushState({ov:1},'')}catch(e){}}
@@ -956,5 +957,5 @@ if(L!=='ar'&&L!=='en'){L='ar';render()}else{render();$('splash').classList.add('
 <button id="dkb" type="button" aria-label="night mode"></button>
 <script>(function(){const b=document.getElementById('dkb'),h=document.documentElement;function u(){const d=h.classList.contains('dk');b.textContent=d?'☀️':'🌙';b.setAttribute('aria-label',(document.documentElement.lang==='en'?(d?'Day mode':'Night mode'):(d?'الوضع النهاري':'الوضع الليلي')));b.title=b.getAttribute('aria-label')}
 b.onclick=()=>{h.classList.toggle('dk');try{localStorage.setItem('dk',h.classList.contains('dk')?'1':'0')}catch(e){}u()};u();new MutationObserver(u).observe(h,{attributes:true,attributeFilter:['lang']})})();</script>
-<script src="hgui.js"></script>
+<script src="hgui.js"></script><script src="tpui.js"></script>
 </body></html>
