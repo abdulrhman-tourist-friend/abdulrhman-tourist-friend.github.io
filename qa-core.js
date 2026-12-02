@@ -22,7 +22,7 @@ function locBonus(e,qt,qs){var cov={};for(var i=0;i<e._kt.length;i++){var t=e._k
 window.find=function(q){
   var qt=toks(q),qs={};qt.forEach(function(w){qs[w]=1});
   var nq=' '+norm(q)+' ',intent=/ (فين|وين|مكان|موقع|موجود|موجوده|where|location|located|situated|محافظه|انهي) /.test(nq);
-  var o=oldPick(q);var best=null,bs=0,lb=null,ls=0;for(var i=0;i<QAX.length;i++){var e=QAX[i],s=qaScore(e,qs);if(s>0&&e.loc){if(intent&&locBonus(e,qt,qs))s=s*2+20;else{if(s>ls){lb=e;ls=s}continue}}if(s>bs){best=e;bs=s}}
+  var o=oldPick(q);var best=null,bs=0,lb=null,ls=0;for(var i=0;i<QAX.length;i++){var e=QAX[i],s=qaScore(e,qs);if(s>0&&e.card)s+=2;if(s>0&&e.loc){if(intent&&locBonus(e,qt,qs))s=s*2+20;else{if(s>ls){lb=e;ls=s}continue}}if(s>bs){best=e;bs=s}}
   if(!best&&o.s===0&&lb&&ls>=3){best=lb;bs=ls}
   if(best&&bs>=3&&bs*1.5>=o.s)return best;
   return o.t};
