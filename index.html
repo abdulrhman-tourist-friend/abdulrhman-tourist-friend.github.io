@@ -263,6 +263,9 @@ html.dk img,html.dk svg,html.dk video,html.dk #map,html.dk .leaflet-container{fi
 #tdx{min-width:44px;min-height:44px;border:0;border-radius:22px;background:rgba(255,224,138,.15);color:#ffe08a;font-size:20px;cursor:pointer}
 #tdbody{flex:1;overflow:auto;padding:14px;max-width:820px;width:100%;margin:0 auto}
 #tdbody ul{margin:8px 0;padding-inline-start:20px}#tdbody li{margin:6px 0}
+#ncb{position:fixed;top:10px;inset-inline-end:100px;min-height:36px;padding:0 12px;border:1px solid #c9b27a;border-radius:18px;background:#fff;color:#14213d;font:inherit;font-size:14px;cursor:pointer;z-index:5}
+.hnew{display:block;width:100%;min-height:44px;margin:8px 0;border:0;border-radius:22px;background:#14213d;color:#ffe08a;font:inherit;font-size:16px;cursor:pointer}
+.hsrch{display:block;width:100%;min-height:44px;margin:8px 0;padding:0 14px;border:1px solid #c9b27a;border-radius:22px;font:inherit;color:#14213d;background:#fff}
 </style></head><body>
 <div id="splash" role="dialog" aria-label="Welcome">
 <div id="sun"></div>
@@ -309,7 +312,7 @@ html.dk img,html.dk svg,html.dk video,html.dk #map,html.dk .leaflet-container{fi
 <div id="ph" hidden role="dialog"><div id="phtop"><strong id="pht"></strong><button id="phx" type="button" aria-label="close">✕</button></div><div id="phbody"></div><div id="phmsg" role="status"></div></div>
 <div id="hs" hidden role="dialog"><div id="hstop"><strong id="hst"></strong><button id="hsx" type="button" aria-label="close">✕</button></div><div id="hsbody"></div></div>
 <div id="em" hidden role="dialog"><div id="etop"><strong id="et"></strong><button id="ex" type="button" aria-label="close">✕</button></div><div id="ebody"></div></div>
-<button id="sw" type="button"></button>
+<button id="ncb" type="button"></button><button id="sw" type="button"></button>
 <main>
 <header id="hd"><svg class="logo" viewBox="0 0 120 64" role="img"><circle cx="100" cy="14" r="7" fill="#e0a526"/><polygon points="4,56 34,22 64,56" fill="#14213d"/><polygon points="34,56 66,12 98,56" fill="#c9962b"/><polygon points="70,56 92,30 114,56" fill="#14213d"/><rect x="0" y="56" width="120" height="3" fill="#14213d"/></svg>
 <h1 id="title"></h1><button id="qb" type="button" aria-expanded="false"></button></header>
@@ -326,13 +329,14 @@ html.dk img,html.dk svg,html.dk video,html.dk #map,html.dk .leaflet-container{fi
 </div>
 </main>
 <script>
+window.CID='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function stl(a){setTimeout(()=>{if(a&&a.classList)a.classList.add('still')},3500)}
 (function(){try{if(localStorage.getItem('dk')==='1')document.documentElement.classList.add('dk')}catch(e){}})();
 </script>
 <script>
 const UI={
-ar:{emg:{em:'🚨 طوارئ',et:'أرقام الطوارئ في مصر',h1:'اتصل فوراً',h2:'خطوط رسمية تانية',h3:'إسعافات أولية: الأولويات',h4:'المصادر',dis:'ده إرشاد عام مش بديل عن الطبيب أو الإسعاف. في الحالات الخطيرة اتصل بـ 123 فوراً.',tap:'اضغط على الرقم للاتصال'},map:'🗺 الخريطة',mt:'خريطة مصر',mtap:'اضغط على أي محافظة وهقولك أشهر الأماكن فيها',mp:'أشهر الأماكن:',mn:'معلومات عامة مني، اتأكد قبل ما تروح.',cr:'حدود المحافظات: Natural Earth (ملك عام)',qs:'الأسئلة',sh:'اختار سؤال',hi:'أهلاً يا صديقي، عامل إيه؟ تحب تعرف إيه عن مصر؟ 😊',g1:'أهلاً بيك يا صديقي في مصر!',g2:'أنا هنا عشان أساعدك في أي وقت.',gt:'أهلاً بيك يا صديقي في مصر! أنا هنا عشان أساعدك في أي وقت.',go:'ابدأ',dir:'rtl',title:'صديق السائح',ph:'اكتب سؤالك هنا',send:'إرسال',foot:'تم إنشاء هذا البرنامج باسم عبد الرحمن',sw:'English',srcl:'المصدر: ',tip:'ده كلام عام مني، مش من مصدر رسمي.',fb:'معلش يا صديقي، الإجابة دي لسه مش عندي. أقدر أساعدك في الأهرامات، المتحف المصري الكبير، أحسن وقت للزيارة، الملابس، الأقصر وأسوان، والإسكندرية. جرب واحد منهم!'},
-en:{emg:{em:'🚨 Emergency',et:'Emergency numbers in Egypt',h1:'Call right away',h2:'Other official lines',h3:'First aid: what to do first',h4:'Sources',dis:'This is general guidance, not medical advice and not a replacement for a doctor or the ambulance. In a serious case, call 123 right away.',tap:'Tap a number to call'},map:'🗺 Map',mt:'Map of Egypt',mtap:'Tap any governorate and I will tell you its best-known places',mp:'Best-known places:',mn:'General info from me, check before you go.',cr:'Governorate borders: Natural Earth (public domain)',qs:'Questions',sh:'Pick a question',hi:'Hi my friend, how are you? What would you like to know about Egypt? 😊',g1:"Welcome, my friend, to Egypt!",g2:"I'm here to help you, any time.",gt:"Welcome, my friend, to Egypt! I'm here to help you, any time.",go:'Start',dir:'ltr',title:'Tourist Friend',ph:'Type your question here',send:'Send',foot:'Created by Abdulrhman',sw:'العربية',srcl:'Source: ',tip:'Just a friendly general tip, not from an official source.',fb:'Sorry my friend, I don\'t have that answer yet. I can help with the Pyramids, the Grand Egyptian Museum, the best time to visit, what to wear, Luxor and Aswan, and Alexandria. Try one of those!'}};
+ar:{emg:{em:'🚨 طوارئ',et:'أرقام الطوارئ في مصر',h1:'اتصل فوراً',h2:'خطوط رسمية تانية',h3:'إسعافات أولية: الأولويات',h4:'المصادر',dis:'ده إرشاد عام مش بديل عن الطبيب أو الإسعاف. في الحالات الخطيرة اتصل بـ 123 فوراً.',tap:'اضغط على الرقم للاتصال'},map:'🗺 الخريطة',mt:'خريطة مصر',mtap:'اضغط على أي محافظة وهقولك أشهر الأماكن فيها',mp:'أشهر الأماكن:',mn:'معلومات عامة مني، اتأكد قبل ما تروح.',cr:'حدود المحافظات: Natural Earth (ملك عام)',qs:'الأسئلة',sh:'اختار سؤال',hi:'تحب تعرف إيه عن مصر يا صاحبي؟',g1:'أهلاً بيك يا صديقي في مصر!',g2:'أنا هنا عشان أساعدك في أي وقت.',gt:'أهلاً بيك يا صديقي في مصر! أنا هنا عشان أساعدك في أي وقت.',go:'ابدأ',dir:'rtl',title:'صديق السائح',ph:'اكتب سؤالك هنا',send:'إرسال',foot:'تم إنشاء هذا البرنامج باسم عبد الرحمن',sw:'English',srcl:'المصدر: ',tip:'ده كلام عام مني، مش من مصدر رسمي.',fb:'معلش يا صديقي، الإجابة دي لسه مش عندي. أقدر أساعدك في الأهرامات، المتحف المصري الكبير، أحسن وقت للزيارة، الملابس، الأقصر وأسوان، والإسكندرية. جرب واحد منهم!'},
+en:{emg:{em:'🚨 Emergency',et:'Emergency numbers in Egypt',h1:'Call right away',h2:'Other official lines',h3:'First aid: what to do first',h4:'Sources',dis:'This is general guidance, not medical advice and not a replacement for a doctor or the ambulance. In a serious case, call 123 right away.',tap:'Tap a number to call'},map:'🗺 Map',mt:'Map of Egypt',mtap:'Tap any governorate and I will tell you its best-known places',mp:'Best-known places:',mn:'General info from me, check before you go.',cr:'Governorate borders: Natural Earth (public domain)',qs:'Questions',sh:'Pick a question',hi:'What would you like to know about Egypt, my friend?',g1:"Welcome, my friend, to Egypt!",g2:"I'm here to help you, any time.",gt:"Welcome, my friend, to Egypt! I'm here to help you, any time.",go:'Start',dir:'ltr',title:'Tourist Friend',ph:'Type your question here',send:'Send',foot:'Created by Abdulrhman',sw:'العربية',srcl:'Source: ',tip:'Just a friendly general tip, not from an official source.',fb:'Sorry my friend, I don\'t have that answer yet. I can help with the Pyramids, the Grand Egyptian Museum, the best time to visit, what to wear, Luxor and Aswan, and Alexandria. Try one of those!'}};
 const T=[
 {id:'giza',kind:'price',
  q:{ar:'تذكرة الأهرامات بكام؟',en:'How much is the Pyramids ticket?'},
@@ -384,7 +388,7 @@ const FU={ar:['تحب تعرف أي حاجة تانية؟ أنا هنا 😊 ي�
  en:['Anything else you want to know? I am right here. Have a great day! 😊','Got another question, my friend? Just ask. Enjoy your day! 🌞','Need anything else? Ask away, and have a wonderful day!','Is there something else I can help with? Have a great day! ✨','Your next question is on me, just ask! Hope your day is lovely 🌴','Want to know anything else? Tell me, and I hope your trip goes smoothly and your day is a good one! 😄']};
 let lastFU=-1;function pickFU(){const a=FU[L]||FU.en;let i;do{i=Math.floor(Math.random()*a.length)}while(a.length>1&&i===lastFU);lastFU=i;return a[i]}
 function ask(x){x=x.trim();if(!x)return;const r=CVreply(x);if(r){hAdd(x,null,r.text);add('me',x);add('bot',r.text,r.t,true);$('q').value='';return}const t=find(x),ans=t?t.a[L]:UI[L].fb;hAdd(x,t,ans);add('me',x);add('bot',ans,t,true);$('q').value=''}
-function render(){const u=UI[L];document.documentElement.lang=L;document.documentElement.dir=u.dir;document.title=u.title;$('title').textContent=u.title;$('q').placeholder=u.ph;$('send').textContent=u.send;$('foot').textContent=u.foot;$('sw').textContent=u.sw;$('qb').textContent='☰ '+u.qs;$('sh').textContent=u.sh;$('mapb').textContent=u.map;$('emb').textContent=u.emg.em;if(!$('em').hidden)buildEm();if(!$('ph').hidden)buildPh();$('phb').textContent='💬 '+(L==='ar'?'عبارات مصرية':'Egyptian phrases');if($('msvg').firstChild)mapText();if(!$('guide').classList.contains('show'))$('gtext').textContent=u.gt;$('go').textContent=u.go;$('chat').innerHTML='';add('bot',u.hi);restoreChat();$('hib').textContent='🕘 '+(L==='ar'?'سجل الأسئلة':'History');if(!$('hs').hidden)buildHist();
+function render(){const u=UI[L];document.documentElement.lang=L;document.documentElement.dir=u.dir;document.title=u.title;$('title').textContent=u.title;$('q').placeholder=u.ph;$('send').textContent=u.send;$('foot').textContent=u.foot;$('sw').textContent=u.sw;$('qb').textContent='☰ '+u.qs;$('sh').textContent=u.sh;$('mapb').textContent=u.map;$('emb').textContent=u.emg.em;if(!$('em').hidden)buildEm();if(!$('ph').hidden)buildPh();$('phb').textContent='💬 '+(L==='ar'?'عبارات مصرية':'Egyptian phrases');if($('msvg').firstChild)mapText();if(!$('guide').classList.contains('show'))$('gtext').textContent=u.gt;$('go').textContent=u.go;$('chat').innerHTML='';add('bot',u.hi);restoreChat();$('hib').textContent='🕘 '+(L==='ar'?'سجل المحادثات':'Chat history');$('ncb').textContent=(L==='ar'?'➕ محادثة جديدة':'➕ New chat');if(!$('hs').hidden)buildHist();
  const c=$('chips');c.innerHTML='';T.filter(t=>t.q).forEach(t=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t.q[L];b.onclick=()=>{ask(t.q[L]);document.body.classList.remove('drawer');$('qb').setAttribute('aria-expanded','false')};c.appendChild(b)})}
 let spk=0;
 function speak(){const full=UI[L].gt,el=$('gtext'),ch=$('gchar'),id=++spk;
@@ -641,25 +645,35 @@ function buildEm(){const u=UI[L].emg,b=$('ebody');b.innerHTML='';const E=(t,c,x)
 $('emb').onclick=()=>{document.body.classList.remove('drawer');buildEm();$('em').hidden=false};$('ex').onclick=()=>{$('em').hidden=true};
 $('sw').onclick=()=>setLang(L==='ar'?'en':'ar');
 function hLoad(){try{const a=JSON.parse(localStorage.getItem('hist')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
-function hSave(a){try{localStorage.setItem('hist',JSON.stringify(a.slice(-200)))}catch(e){}}
-function hAdd(q,t,ans){const a=hLoad();a.push({q:q,i:t?T.indexOf(t):-1,a:ans||'',l:L,ts:Date.now()});hSave(a);if(!$('hs').hidden)buildHist()}
+function hSave(a){try{localStorage.setItem('hist',JSON.stringify(a.slice(-1500)))}catch(e){}}
+function hAdd(q,t,ans){const a=hLoad();a.push({q:q,i:t?T.indexOf(t):-1,a:ans||'',l:L,ts:Date.now(),c:CID});hSave(a);if(!$('hs').hidden)buildHist()}
 function hAns(e){const t=e.i>=0?T[e.i]:null;return{t:t,a:t?t.a[L]:(e.a||UI[L].fb)}}
-function restoreChat(){const a=hLoad().slice(-20);a.forEach(e=>{const r=hAns(e);add('me',e.q);add('bot',r.a,r.t,false)});document.querySelectorAll('.av').forEach(x=>{x.classList.add('still');x.classList.remove('talking')})}
+function restoreChat(){const a=hLoad().filter(e=>(e.c||'old')===CID).slice(-60);a.forEach(e=>{const r=hAns(e);add('me',e.q);add('bot',r.a,r.t,false)});document.querySelectorAll('.av').forEach(x=>{x.classList.add('still');x.classList.remove('talking')})}
+function hChats(){const m={};hLoad().forEach(e=>{const c=e.c||'old';if(c===CID)return;(m[c]=m[c]||[]).push(e)});return Object.keys(m).map(c=>({c:c,e:m[c],ts:m[c][m[c].length-1].ts})).sort((x,y)=>y.ts-x.ts)}
+function newChat(){window.CID='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);$('chat').innerHTML='';add('bot',UI[L].hi);document.body.classList.remove('drawer');$('hs').hidden=true;$('q').value='';window.scrollTo(0,0)}
+function openChat(c){window.CID=c;$('chat').innerHTML='';add('bot',UI[L].hi);restoreChat();$('hs').hidden=true;document.body.classList.remove('drawer');window.scrollTo(0,document.body.scrollHeight)}
 function buildHist(){const ar=L==='ar',b=$('hsbody');b.innerHTML='';
- $('hst').textContent=ar?'سجل الأسئلة':'Question history';
- $('hib').textContent='🕘 '+(ar?'سجل الأسئلة':'History');
+ $('hst').textContent=ar?'سجل المحادثات':'Chat history';
+ $('hib').textContent='🕘 '+(ar?'سجل المحادثات':'Chat history');
  const pv=document.createElement('p');pv.className='hspv';pv.textContent=ar?'🔒 السجل محفوظ على جهازك بس. مفيش حاجة بتتبعت لأي مكان ومفيش حد تاني بيشوفه.':'🔒 Your history is saved only on this device. Nothing is sent anywhere and nobody else can see it.';b.appendChild(pv);
- const a=hLoad().slice().reverse();
- if(!a.length){const z=document.createElement('p');z.textContent=ar?'لسه مفيش أسئلة. قولي عايز تعرف إيه!':'No questions yet. Tell me what you want to know!';b.appendChild(z);return}
- const ls=document.createElement('div');a.forEach(e=>{const bt=document.createElement('button');bt.type='button';bt.className='hsi';
-  const q=document.createElement('span');q.className='hq';q.textContent=e.q;const d=document.createElement('span');d.className='hd';d.textContent=new Date(e.ts).toLocaleString(ar?'ar-EG':'en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-  bt.append(q,d);bt.onclick=()=>{$('hs').hidden=true;const r=hAns(e);add('me',e.q);add('bot',r.a,r.t,true)};ls.appendChild(bt)});b.appendChild(ls);
- const c=document.createElement('button');c.type='button';c.className='hclr';c.textContent=ar?'🗑 مسح السجل':'🗑 Clear history';
- c.onclick=()=>{c.style.display='none';const w=document.createElement('div');w.className='hcf';const m=document.createElement('p');m.textContent=ar?'متأكد إنك عايز تمسح كل الأسئلة والمحادثة من الجهاز؟ مش هينفع ترجعها.':'Delete all questions and the conversation from this device? This cannot be undone.';
-  const y=document.createElement('button');y.type='button';y.className='hyes';y.textContent=ar?'أيوه، امسح':'Yes, delete';y.onclick=()=>{try{localStorage.removeItem('hist')}catch(e){}render();buildHist()};
+ const nb=document.createElement('button');nb.type='button';nb.className='hnew';nb.textContent=ar?'➕ محادثة جديدة':'➕ New chat';nb.onclick=newChat;b.appendChild(nb);
+ const sr=document.createElement('input');sr.type='search';sr.className='hsrch';sr.placeholder=ar?'ابحث في المحادثات القديمة':'Search old chats';sr.setAttribute('aria-label',sr.placeholder);b.appendChild(sr);
+ const ls=document.createElement('div');b.appendChild(ls);
+ const all=hChats();
+ function fill(){ls.innerHTML='';const t=sr.value.trim().toLowerCase();
+  const a=all.filter(ch=>!t||ch.e.some(e=>(e.q||'').toLowerCase().includes(t)||(hAns(e).a||'').toLowerCase().includes(t)));
+  if(!a.length){const z=document.createElement('p');z.textContent=all.length?(ar?'مفيش محادثة بالكلمة دي.':'No chats match that.'):(ar?'لسه مفيش محادثات قديمة. قولي عايز تعرف إيه!':'No old chats yet. Tell me what you want to know!');ls.appendChild(z);return}
+  a.forEach(ch=>{const bt=document.createElement('button');bt.type='button';bt.className='hsi';
+   const q=document.createElement('span');q.className='hq';q.textContent=ch.e[0].q;const d=document.createElement('span');d.className='hd';d.textContent=ch.e.length+(ar?' سؤال · ':' questions · ')+new Date(ch.ts).toLocaleString(ar?'ar-EG':'en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+   bt.append(q,d);bt.onclick=()=>openChat(ch.c);ls.appendChild(bt)})}
+ sr.oninput=fill;fill();
+ if(!all.length)return;
+ const c=document.createElement('button');c.type='button';c.className='hclr';c.textContent=ar?'🗑 مسح كل المحادثات':'🗑 Delete all chats';
+ c.onclick=()=>{c.style.display='none';const w=document.createElement('div');w.className='hcf';const m=document.createElement('p');m.textContent=ar?'متأكد إنك عايز تمسح كل المحادثات من الجهاز؟ مش هينفع ترجعها.':'Delete all chats from this device? This cannot be undone.';
+  const y=document.createElement('button');y.type='button';y.className='hyes';y.textContent=ar?'أيوه، امسح':'Yes, delete';y.onclick=()=>{try{localStorage.removeItem('hist')}catch(e){}newChat();buildHist()};
   const n=document.createElement('button');n.type='button';n.textContent=ar?'لأ، سيبها':'Cancel';n.onclick=()=>{w.remove();c.style.display=''};w.append(m,y,n);b.appendChild(w)};b.appendChild(c)}
 $('hib').onclick=()=>{document.body.classList.remove('drawer');buildHist();$('hs').hidden=false};$('hsx').onclick=()=>{$('hs').hidden=true};
-
+$('ncb').onclick=newChat;
 $('f').addEventListener('submit',e=>{e.preventDefault();ask($('q').value)});
 
 (function(){
