@@ -254,6 +254,9 @@ main{padding-top:54px}
 #attop{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#14213d;color:#ffe08a;font-size:18px}
 #atx{min-width:44px;min-height:44px;border:0;border-radius:22px;background:rgba(255,224,138,.15);color:#ffe08a;font-size:20px;cursor:pointer}
 #atbody{flex:1;overflow:auto;padding:14px;max-width:820px;width:100%;margin:0 auto}
+html.dk{filter:invert(1) hue-rotate(180deg);background:#fff}
+html.dk img,html.dk svg,html.dk video,html.dk #map,html.dk .leaflet-container{filter:invert(1) hue-rotate(180deg)}
+#dkb{position:fixed;bottom:14px;inset-inline-start:14px;width:46px;height:46px;border-radius:50%;border:1px solid #c9b27a;background:#14213d;color:#ffe08a;font-size:22px;line-height:1;cursor:pointer;z-index:60;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 </style></head><body>
 <div id="splash" role="dialog" aria-label="Welcome">
 <div id="sun"></div>
@@ -316,6 +319,10 @@ main{padding-top:54px}
 </div>
 </main>
 <script>
+function stl(a){setTimeout(()=>{if(a&&a.classList)a.classList.add('still')},3500)}
+(function(){try{if(localStorage.getItem('dk')==='1')document.documentElement.classList.add('dk')}catch(e){}})();
+</script>
+<script>
 const UI={
 ar:{emg:{em:'🚨 طوارئ',et:'أرقام الطوارئ في مصر',h1:'اتصل فوراً',h2:'خطوط رسمية تانية',h3:'إسعافات أولية: الأولويات',h4:'المصادر',dis:'ده إرشاد عام مش بديل عن الطبيب أو الإسعاف. في الحالات الخطيرة اتصل بـ 123 فوراً.',tap:'اضغط على الرقم للاتصال'},map:'🗺 الخريطة',mt:'خريطة مصر',mtap:'اضغط على أي محافظة وهقولك أشهر الأماكن فيها',mp:'أشهر الأماكن:',mn:'معلومات عامة مني، اتأكد قبل ما تروح.',cr:'حدود المحافظات: Natural Earth (ملك عام)',qs:'الأسئلة',sh:'اختار سؤال',hi:'أهلاً يا صديقي، عامل إيه؟ تحب تعرف إيه عن مصر؟ 😊',g1:'أهلاً بيك يا صديقي في مصر!',g2:'أنا هنا عشان أساعدك في أي وقت.',gt:'أهلاً بيك يا صديقي في مصر! أنا هنا عشان أساعدك في أي وقت.',go:'ابدأ',dir:'rtl',title:'صديق السائح',ph:'اكتب سؤالك هنا',send:'إرسال',foot:'تم إنشاء هذا البرنامج باسم عبد الرحمن',sw:'English',srcl:'المصدر: ',tip:'ده كلام عام مني، مش من مصدر رسمي.',fb:'معلش يا صديقي، الإجابة دي لسه مش عندي. أقدر أساعدك في الأهرامات، المتحف المصري الكبير، أحسن وقت للزيارة، الملابس، الأقصر وأسوان، والإسكندرية. جرب واحد منهم!'},
 en:{emg:{em:'🚨 Emergency',et:'Emergency numbers in Egypt',h1:'Call right away',h2:'Other official lines',h3:'First aid: what to do first',h4:'Sources',dis:'This is general guidance, not medical advice and not a replacement for a doctor or the ambulance. In a serious case, call 123 right away.',tap:'Tap a number to call'},map:'🗺 Map',mt:'Map of Egypt',mtap:'Tap any governorate and I will tell you its best-known places',mp:'Best-known places:',mn:'General info from me, check before you go.',cr:'Governorate borders: Natural Earth (public domain)',qs:'Questions',sh:'Pick a question',hi:'Hi my friend, how are you? What would you like to know about Egypt? 😊',g1:"Welcome, my friend, to Egypt!",g2:"I'm here to help you, any time.",gt:"Welcome, my friend, to Egypt! I'm here to help you, any time.",go:'Start',dir:'ltr',title:'Tourist Friend',ph:'Type your question here',send:'Send',foot:'Created by Abdulrhman',sw:'العربية',srcl:'Source: ',tip:'Just a friendly general tip, not from an official source.',fb:'Sorry my friend, I don\'t have that answer yet. I can help with the Pyramids, the Grand Egyptian Museum, the best time to visit, what to wear, Luxor and Aswan, and Alexandria. Try one of those!'}};
@@ -364,7 +371,7 @@ function add(cls,text,t,type){const d=document.createElement('div');d.className=
   if(type===true){const q=CVnext(!!t);if(q){const f=document.createElement('p');f.className='fu';f.textContent=q;host.appendChild(f)}}
   d.scrollIntoView({block:'nearest'})};
  $('chat').appendChild(d);
- if(type&&av&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let i=0;av.classList.add('talking');const id=++tk;const h=setInterval(()=>{if(id!==tk){clearInterval(h);av.classList.remove('talking');fin();return}i+=2;p.textContent=text.slice(0,i);d.scrollIntoView({block:'nearest'});if(i>=text.length){clearInterval(h);av.classList.remove('talking');fin()}},30)}else fin()}
+ if(type&&av&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let i=0;av.classList.add('talking');const id=++tk;const h=setInterval(()=>{if(id!==tk){clearInterval(h);av.classList.remove('talking');fin();stl(av);return}i+=2;p.textContent=text.slice(0,i);d.scrollIntoView({block:'nearest'});if(i>=text.length){clearInterval(h);av.classList.remove('talking');fin();stl(av)}},30)}else{fin();stl(av)}}
 let tk=0;
 const FU={ar:['تحب تعرف أي حاجة تانية؟ أنا هنا 😊 يومك جميل!','لو عندك سؤال تاني قوللي يا صاحبي، يوم سعيد! 🌞','محتاج أي حاجة كمان؟ اتفضل قول براحتك، ويومك حلو!','فيه حاجة تانية تحب تعرفها؟ أنا في الخدمة، ويوم سعيد ليك! ✨','سؤالك التاني عليّا، قول يا صديقي! وأتمنالك يوم جميل 🌴','لو عايز تعرف أي حاجة كمان قوللي، وربنا يسهّل رحلتك ويومك يبقى زي الفل! 😄'],
  en:['Anything else you want to know? I am right here. Have a great day! 😊','Got another question, my friend? Just ask. Enjoy your day! 🌞','Need anything else? Ask away, and have a wonderful day!','Is there something else I can help with? Have a great day! ✨','Your next question is on me, just ask! Hope your day is lovely 🌴','Want to know anything else? Tell me, and I hope your trip goes smoothly and your day is a good one! 😄']};
@@ -880,4 +887,7 @@ window.addEventListener('popstate',()=>{
 if(L!=='ar'&&L!=='en'){L='ar';render()}else{render();$('splash').classList.add('hidden')}
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))}</script>
+<button id="dkb" type="button" aria-label="night mode"></button>
+<script>(function(){const b=document.getElementById('dkb'),h=document.documentElement;function u(){const d=h.classList.contains('dk');b.textContent=d?'☀️':'🌙';b.setAttribute('aria-label',(document.documentElement.lang==='en'?(d?'Day mode':'Night mode'):(d?'الوضع النهاري':'الوضع الليلي')));b.title=b.getAttribute('aria-label')}
+b.onclick=()=>{h.classList.toggle('dk');try{localStorage.setItem('dk',h.classList.contains('dk')?'1':'0')}catch(e){}u()};u();new MutationObserver(u).observe(h,{attributes:true,attributeFilter:['lang']})})();</script>
 </body></html>
