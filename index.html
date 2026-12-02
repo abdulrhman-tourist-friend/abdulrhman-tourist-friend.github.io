@@ -717,6 +717,26 @@ $('prb').onclick=()=>{document.body.classList.remove('drawer');buildPr();$('pr')
 const _r=render;render=function(){_r.apply(this,arguments);const ar=L==='ar';$('cub').textContent='💵 '+(ar?'العملات المصرية':'Egyptian currency');$('prb').textContent='🕌 '+(ar?'مواقيت الصلاة':'Prayer times')};
 })();
 
+/* ===== back button: overlays close one level at a time ===== */
+(function(){
+const OV={map:'mx',em:'ex',ph:'phx',hs:'hsx',cu:'cux',pr:'prx'};
+let stack=[],ignore=0,pend=0;
+if(history.state&&history.state.ov){try{history.replaceState(null,'')}catch(e){}}
+function push(){try{history.pushState({ov:1},'')}catch(e){}}
+function mapBack(){if(selPin>=0){const m=LM[selPin],gi=GOV.findIndex(x=>x.en===m.g);pick(gi,true);return true}
+ if(sel>=0){sel=-1;mark();card();fly(BW/2,BH/2,BW);return true}return false}
+function onVis(id){const o=$(id),open=!o.hidden,i=stack.indexOf(id);
+ if(open&&i<0){stack.push(id);if(ignore>0)pend++;else push()}
+ else if(!open&&i>=0){stack.splice(i,1);ignore++;try{history.back()}catch(e){ignore--}}}
+const mo=new MutationObserver(ms=>{ms.forEach(m=>onVis(m.target.id))});
+Object.keys(OV).forEach(id=>mo.observe($(id),{attributes:true,attributeFilter:['hidden']}));
+window.addEventListener('popstate',()=>{
+ if(ignore>0){ignore--;if(ignore===0&&pend>0){pend--;push()}return}
+ const top=stack[stack.length-1];if(!top)return;
+ if(top==='map'&&mapBack()){push();return}
+ stack.pop();ignore=0;$(OV[top]).click()});
+})();
+
 if(L!=='ar'&&L!=='en'){L='ar';render()}else{render();$('splash').classList.add('hidden')}
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))}</script>
