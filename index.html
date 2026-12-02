@@ -192,6 +192,30 @@ main{padding-top:54px}
 .note{background:#fff3f1;border:1px solid #f1b5af;border-radius:12px;padding:10px 14px;margin-top:14px;font-size:14px}
 #ebody ul.srcs{font-size:13px;color:#4a5568;padding-inline-start:18px}
 #ebody ul.srcs a{color:#14213d;word-break:break-all}
+#cu,#pr{position:fixed;inset:0;z-index:40;background:#fffaf0;display:flex;flex-direction:column}
+#cu[hidden],#pr[hidden]{display:none}
+#cutop,#prtop{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#14213d;color:#ffe08a;font-size:18px}
+#cux,#prx{min-width:44px;min-height:44px;border:0;border-radius:22px;background:rgba(255,224,138,.15);color:#ffe08a;font-size:20px;cursor:pointer}
+#cubody,#prbody{flex:1;overflow:auto;padding:14px;max-width:760px;width:100%;margin:0 auto}
+#cub{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#a8741a;color:#fff;font:inherit;cursor:pointer}
+#prb{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#2a6f97;color:#fff;font:inherit;cursor:pointer}
+.fxb{background:#fff3d6;border:1px solid #e0b858;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px}
+.fxc{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.fxc label{flex:1;min-width:130px;font-size:13px;color:#4a5568;display:flex;flex-direction:column;gap:2px}
+.fxc input{min-height:44px;font:inherit;padding:0 10px;border:1px solid #c9b27a;border-radius:8px}
+.cur{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #e6d3a3;border-radius:14px;padding:10px;margin:0 0 10px}
+.cur img{width:46%;max-width:230px;border-radius:6px;flex:none;background:#f3ead2}
+.cur img.coin{width:90px;border-radius:50%}
+.cur .cv{font-size:22px;font-weight:700}.cur .cd{font-size:16px;color:#1f7a4d;font-weight:700}
+.cur .ct{font-size:13px;color:#33415c;margin-top:4px}
+.cur .cm{flex:1;min-width:0}
+.cr{font-size:12px;color:#4a5568;margin:14px 0}.cr li{margin:4px 0}.cr a{color:#14213d}
+.prn{background:#e8f1f8;border:1px solid #2a6f9755;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px}
+.prc{display:flex;gap:8px;align-items:center;margin:0 0 12px}.prc select{flex:1;min-height:44px;font:inherit;padding:0 10px;border:1px solid #c9b27a;border-radius:8px;background:#fff;color:#14213d}
+.prr{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:8px 14px;margin-bottom:8px;border:1px solid #e6d3a3;border-radius:12px;background:#fff;font-size:18px}
+.prr.nx{background:#14213d;color:#ffe08a;border-color:#14213d}.prr.sr{background:#fffaf0;color:#4a5568;font-size:15px}
+.prr b{font-variant-numeric:tabular-nums}
+.prs{font-size:12px;color:#4a5568;margin:8px 0}
 </style></head><body>
 <div id="splash" role="dialog" aria-label="Welcome">
 <div id="sun"></div>
@@ -242,8 +266,9 @@ main{padding-top:54px}
 <main>
 <header id="hd"><svg class="logo" viewBox="0 0 120 64" role="img"><circle cx="100" cy="14" r="7" fill="#e0a526"/><polygon points="4,56 34,22 64,56" fill="#14213d"/><polygon points="34,56 66,12 98,56" fill="#c9962b"/><polygon points="70,56 92,30 114,56" fill="#14213d"/><rect x="0" y="56" width="120" height="3" fill="#14213d"/></svg>
 <h1 id="title"></h1><button id="qb" type="button" aria-expanded="false"></button></header>
-<div id="app">
-<aside id="side" aria-label="questions"><div id="tools"><button id="mapb" type="button"></button><button id="emb" type="button"></button><button id="phb" type="button"></button><button id="hib" type="button"></button></div><h2 id="sh"></h2><div id="chips"></div></aside>
+<div id="app"><div id="cu" hidden role="dialog"><div id="cutop"><strong id="cut"></strong><button id="cux" type="button" aria-label="close">✕</button></div><div id="cubody"></div></div>
+<div id="pr" hidden role="dialog"><div id="prtop"><strong id="prt"></strong><button id="prx" type="button" aria-label="close">✕</button></div><div id="prbody"></div></div>
+<aside id="side" aria-label="questions"><div id="tools"><button id="mapb" type="button"></button><button id="emb" type="button"></button><button id="phb" type="button"></button><button id="hib" type="button"></button><button id="cub" type="button"></button><button id="prb" type="button"></button></div><h2 id="sh"></h2><div id="chips"></div></aside>
 <div id="bd"></div>
 <section id="col"><div id="chat" role="log" aria-live="polite"></div>
 <form id="f"><input id="q" dir="auto" autocomplete="off"><button type="button" id="mic" aria-label="mic">🎤</button><button class="send" type="submit" id="send"></button></form><div id="vs" role="status" aria-live="polite"></div>
@@ -602,6 +627,96 @@ mic.onclick=()=>{
  setTimeout(()=>{if(rec===r&&!started){try{r.abort()}catch(e){}rec=null;mic.classList.remove('on');msg('err')}},7000)
 };
 })();
+/* Prayer times: Egyptian General Authority of Survey angles (Fajr 19.5, Isha 17.5), Asr shadow factor 1 */
+const PT=(function(){
+const D=Math.PI/180,sin=a=>Math.sin(a*D),cos=a=>Math.cos(a*D),tan=a=>Math.tan(a*D),asin=x=>Math.asin(x)/D,acos=x=>Math.acos(x)/D,atan2=(y,x)=>Math.atan2(y,x)/D,acot=x=>Math.atan(1/x)/D;
+const fixA=a=>{a=a-360*Math.floor(a/360);return a},fixH=h=>{h=h-24*Math.floor(h/24);return h};
+function jd(y,m,d){if(m<=2){y-=1;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
+function sunPos(j){const d=j-2451545,g=fixA(357.529+.98560028*d),q=fixA(280.459+.98564736*d),L=fixA(q+1.915*sin(g)+.02*sin(2*g)),e=23.439-3.6e-7*d,RA=fixH(atan2(cos(e)*sin(L),cos(L))/15),eq=q/15-RA;return{decl:asin(sin(e)*sin(L)),eq}}
+function compute(y,m,d,lat,lng,tz){
+ const J=jd(y,m,d)-lng/360;
+ const mid=t=>fixH(12-sunPos(J+t).eq);
+ const sat=(ang,t,ccw)=>{const dc=sunPos(J+t).decl,x=(-sin(ang)-sin(dc)*sin(lat))/(cos(dc)*cos(lat));if(x>1||x<-1)return NaN;return mid(t)+(ccw?-1:1)*acos(x)/15};
+ const asr=(f,t)=>{const dc=sunPos(J+t).decl;return sat(-acot(f+tan(Math.abs(lat-dc))),t,false)};
+ const rs=.833;
+ let fajr=sat(19.5,5/24,true),sunrise=sat(rs,6/24,true),dhuhr=mid(12/24),as=asr(1,13/24),sunset=sat(rs,18/24,false),isha=sat(17.5,18/24,false);
+ const off=tz-lng/15;
+ return{fajr:fajr+off,sunrise:sunrise+off,dhuhr:dhuhr+off,asr:as+off,maghrib:sunset+off,isha:isha+off}}
+return{compute}})();
+
+
+/* ===== currency + prayer times ===== */
+(function(){
+const S=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},W=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const FX0={rate:54.118,date:'2026-12-02',src:'Frankfurter'};
+const ND=[
+{v:200,ar:'أكبر فئة في مصر. المحلات الصغيرة والتاكسي غالباً مش بيكون معاهم فكة ليها، فحاول تفكها في فندق أو سوبرماركت.',en:'The biggest note in Egypt. Small shops and taxis often cannot break it, so change it at a hotel or supermarket first.',k:'n200'},
+{v:100,ar:'مقبولة في كل حتة تقريباً، ومناسبة للمطاعم والمشتريات العادية.',en:'Accepted almost everywhere, good for restaurants and normal shopping.',k:'n100'},
+{v:50,ar:'حلوة للتاكسي والمشروبات والأكل الخفيف.',en:'Handy for taxis, drinks and quick bites.',k:'n50'},
+{v:20,ar:'فيه منها نسخة بلاستيك (بوليمر) جديدة، هتعرفها من الشباك الشفاف في الورقة. مفيدة للبقشيش.',en:'There is a newer plastic (polymer) version, you can spot it by the clear window. Useful for tips.',k:'n20'},
+{v:10,ar:'ليها كمان نسخة بوليمر. خلي معاك كام ورقة منها للبقشيش وللمواصلات.',en:'Also comes in polymer. Keep a few for tips and local transport.',k:'n10'},
+{v:5,ar:'أصغر ورقة متداولة. كويسة للبقشيش الصغير وللمياه والحاجات الصغيرة.',en:'The smallest note in everyday use. Good for small tips and water.',k:'n5'},
+{v:1,ar:'عملة معدنية من لونين، عليها قناع توت عنخ آمون. فيه كمان عملات 50 قرش و25 قرش للفكة الصغيرة.',en:'A two-tone metal coin with Tutankhamun’s mask. There are also 50 and 25 piastre coins for small change.',k:'c1',coin:1}];
+const CR={n5:['5 EGP obverse 2013.jpg','Public domain (Commons tag PD-Egypt-official), Central Bank of Egypt'],n10:['10 EGP 2022 Polymer - front.jpg','Public domain (Commons tag PD-Egypt-official), Central Bank of Egypt'],n20:['20 EGP 2022 Polymer - front 01.jpg','Public domain (Commons tag PD-Egypt-official), Central Bank of Egypt'],n50:['50 EGP obverse 2011-5-4.jpg','Public domain (Commons tag PD-Egypt-official), Central Bank of Egypt'],n100:['100 EGP obverse 2014-1-26.jpg','Public domain (Commons tag PD-Egypt-official), Central Bank of Egypt'],n200:['200 EGP obverse 2010-1-2.jpg','Public domain (Commons tag PD-Egypt-official), Central Bank of Egypt'],c1:['Kingtutcoinobv without background.png','CC BY-SA 4.0, photo by Appaches']};
+let fx=S('fx')||FX0,fxLive=false,mloaded=false;
+function loadMoney(cb){if(window.MONEY||mloaded){cb&&cb();return}mloaded=true;const s=document.createElement('script');s.src='money.js';s.onload=()=>cb&&cb();s.onerror=()=>{};document.head.appendChild(s)}
+function fetchFx(done){if(navigator.onLine===false){done&&done();return}
+ const t=u=>fetch(u,{cache:'no-store'}).then(r=>r.json());
+ t('https://api.frankfurter.dev/v2/rate/USD/EGP').then(d=>({rate:+d.rate,date:d.date,src:'Frankfurter'}))
+ .catch(()=>t('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json').then(d=>({rate:+d.usd.egp,date:d.date,src:'fawazahmed0 currency-api'})))
+ .then(o=>{if(o&&o.rate>5&&o.rate<500){o.ts=Date.now();fx=o;fxLive=true;W('fx',o)}done&&done()}).catch(()=>{done&&done()})}
+const usd=v=>{const x=v/fx.rate;return x<0.1?x.toFixed(3):x.toFixed(2)};
+function buildCu(){const ar=L==='ar',b=$('cubody');b.innerHTML='';$('cut').textContent=ar?'💵 العملات المصرية':'💵 Egyptian currency';
+ const bx=document.createElement('div');bx.className='fxb';
+ const stat=fxLive?(ar?'اتحدّث أونلاين':'updated online'):(ar?'سعر محفوظ (بدون نت)':'saved rate (offline)');
+ bx.innerHTML=(ar?'السعر التقريبي: 1 دولار ≈ <b>':'Approximate rate: 1 USD ≈ <b>')+fx.rate.toFixed(2)+(ar?'</b> جنيه':'</b> EGP')+'<br>'+(ar?'تقريبي، السعر بتاريخ ':'approximate, rate as of ')+fx.date+' · '+stat+'<br><small>'+(ar?'المصدر: ':'Source: ')+fx.src+(ar?' (سعر سوق مرجعي مش سعر البنك أو الصراف، وده بيتغير كل يوم. شركات الصرافة بتدي سعر مختلف شوية).':' (a market reference rate, not a bank or exchange-desk rate. It changes daily, and exchange offices give a slightly different rate).')+'</small>';
+ b.appendChild(bx);
+ const c=document.createElement('div');c.className='fxc';c.innerHTML='<label>'+(ar?'جنيه (EGP)':'Pounds (EGP)')+'<input id="fe" inputmode="decimal" placeholder="0"></label><label>'+(ar?'دولار (USD)':'Dollars (USD)')+'<input id="fu" inputmode="decimal" placeholder="0"></label>';b.appendChild(c);
+ const fe=c.querySelector('#fe'),fu=c.querySelector('#fu'),n=s=>parseFloat(String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(',','.'));
+ fe.oninput=()=>{const v=n(fe.value);fu.value=isFinite(v)?(v/fx.rate).toFixed(2):''};fu.oninput=()=>{const v=n(fu.value);fe.value=isFinite(v)?(v*fx.rate).toFixed(2):''};
+ const M=window.MONEY||{};
+ ND.forEach(d=>{const r=document.createElement('div');r.className='cur';const im=M[d.k]?'<img class="'+(d.coin?'coin':'')+'" alt="'+d.v+' EGP" src="'+M[d.k]+'">':'';
+  r.innerHTML=im+'<div class="cm"><div class="cv">'+d.v+' '+(ar?'جنيه':'EGP')+(d.coin?(ar?' (عملة)':' (coin)'):'')+'</div><div class="cd">≈ $'+usd(d.v)+'</div><div class="ct">'+d[ar?'ar':'en']+'</div></div>';b.appendChild(r)});
+ const sm=document.createElement('p');sm.className='prs';sm.textContent=ar?'الفكة الصغيرة: 50 قرش = نص جنيه ≈ $'+usd(.5)+' · 25 قرش = ربع جنيه ≈ $'+usd(.25)+'. (مفيش صور ليهم هنا.) وفي أبريل 2026 مصلحة سك العملة أعلنت عن عملة 2 جنيه جديدة جاية، ولسه ما شفناهاش في التداول.':'Small change: 50 piastres = half a pound ≈ $'+usd(.5)+' · 25 piastres = a quarter ≈ $'+usd(.25)+'. (No pictures for these.) In April 2026 the Egyptian Mint announced a new 2-pound coin; it is not yet in circulation as far as I can confirm.';b.appendChild(sm);
+ const nt=document.createElement('p');nt.className='prs';nt.textContent=ar?'الصور للتوضيح بس. الورق اللي في إيدك ممكن يكون سنة طباعة أو توقيع مختلف شوية لنفس الفئة. دايماً اتأكد من الفلوس قدام الصراف أو البنك.':'Pictures are for illustration only. The note in your hand may have a different print year or signature for the same value. Always check your money with the cashier or bank.';b.appendChild(nt);
+ const cr=document.createElement('ul');cr.className='cr';cr.innerHTML='<li><b>'+(ar?'مصادر الفئات: ':'Denominations: ')+'</b><a href="https://www.cbe.org.eg/en/banknote/printing-house/current-denominations" target="_blank" rel="noopener">Central Bank of Egypt</a> (5, 10, 20, 50, 100, 200 EGP, 50 and 25 piastres, 1 EGP).</li><li><b>'+(ar?'الصور (Wikimedia Commons): ':'Images (Wikimedia Commons): ')+'</b></li>'+Object.keys(CR).map(k=>'<li><a href="https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(CR[k][0].replace(/ /g,'_'))+'" target="_blank" rel="noopener">'+CR[k][0]+'</a>: '+CR[k][1]+'</li>').join('');b.appendChild(cr);
+ if(!M.n5)loadMoney(()=>{if(!$('cu').hidden)buildCu()})}
+$('cub').onclick=()=>{document.body.classList.remove('drawer');buildCu();$('cu').hidden=false;fetchFx(()=>{if(!$('cu').hidden){const e=$('fe')&&$('fe').value,u=$('fu')&&$('fu').value;buildCu();if(e){$('fe').value=e;$('fe').oninput()}else if(u){$('fu').value=u;$('fu').oninput()}}})};$('cux').onclick=()=>{$('cu').hidden=true};
+/* prayer */
+const CT=[['Cairo','القاهرة',30.0444,31.2357],['Giza','الجيزة',30.0131,31.2089],['Alexandria','الإسكندرية',31.2001,29.9187],['Luxor','الأقصر',25.6872,32.6396],['Aswan','أسوان',24.0889,32.8998],['Sharm El-Sheikh','شرم الشيخ',27.9158,34.33],['Hurghada','الغردقة',27.2579,33.8116],['Dahab','دهب',28.5091,34.5136],['Marsa Alam','مرسى علم',25.0676,34.8789],['Port Said','بورسعيد',31.2653,32.3019],['Suez','السويس',29.9668,32.5498],['Mansoura','المنصورة',31.0409,31.3785],['Asyut','أسيوط',27.1783,31.1859],['Siwa','سيوة',29.2032,25.5195],['El Alamein','العلمين',30.8333,28.9548]];
+const PN=[['fajr','الفجر','Fajr'],['sunrise','الشروق','Sunrise'],['dhuhr','الظهر','Dhuhr'],['asr','العصر','Asr'],['maghrib','المغرب','Maghrib'],['isha','العشاء','Isha']];
+function cairoNow(){try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),g=t=>+p.find(x=>x.type===t).value;return{y:g('year'),m:g('month'),d:g('day'),min:(g('hour')%24)*60+g('minute')}}catch(e){const n=new Date();return{y:n.getFullYear(),m:n.getMonth()+1,d:n.getDate(),min:n.getHours()*60+n.getMinutes()}}}
+function cairoTz(y,m,d){try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'numeric',hour12:false}).formatToParts(new Date(Date.UTC(y,m-1,d,12))),h=+p.find(x=>x.type==='hour').value;return h-12}catch(e){const ls=(yy,mm,wd)=>{let x=new Date(Date.UTC(yy,mm+1,0));while(x.getUTCDay()!==wd)x.setUTCDate(x.getUTCDate()-1);return x};const t=Date.UTC(y,m-1,d);return(t>=ls(y,3,5).getTime()&&t<=ls(y,9,4).getTime())?3:2}}
+function calc(c,y,m,d){const r=PT.compute(y,m,d,c[2],c[3],cairoTz(y,m,d)),o={};PN.forEach(p=>{const h=r[p[0]];o[p[0]]=Math.round(h*60)});return o}
+const f12=(min,ar)=>{min=((min%1440)+1440)%1440;let h=Math.floor(min/60),m=min%60;const s=h>=12?(ar?'م':'PM'):(ar?'ص':'AM');h=h%12||12;return h+':'+String(m).padStart(2,'0')+' '+s};
+let pc=+(S('pcity')||0),online=null;
+function dateKey(n){return n.y+'-'+n.m+'-'+n.d}
+function getTimes(n){const c=CT[pc],base=calc(c,n.y,n.m,n.d),cache=S('ptc');
+ if(cache&&cache.city===c[0]&&cache.date===dateKey(n)&&PN.every(p=>Math.abs(cache.t[p[0]]-base[p[0]])<=5))return{t:cache.t,src:'online',ts:cache.ts};return{t:base,src:'calc'}}
+function fetchPt(done){const n=cairoNow(),c=CT[pc];if(navigator.onLine===false){done&&done();return}
+ const u='https://api.aladhan.com/v1/timings/'+String(n.d).padStart(2,'0')+'-'+String(n.m).padStart(2,'0')+'-'+n.y+'?latitude='+c[2]+'&longitude='+c[3]+'&method=5&timezonestring=Africa/Cairo';
+ fetch(u,{cache:'no-store'}).then(r=>r.json()).then(j=>{const T=j.data.timings,mp={fajr:'Fajr',sunrise:'Sunrise',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha'},t={};for(const k in mp){const s=T[mp[k]];t[k]=+s.slice(0,2)*60+ +s.slice(3,5)}
+  const base=calc(c,n.y,n.m,n.d);if(Object.keys(t).every(k=>Math.abs(t[k]-base[k])<=5)){W('ptc',{city:c[0],date:dateKey(n),t,ts:Date.now()})}done&&done()}).catch(()=>{done&&done()})}
+let tick=null;
+function buildPr(){const ar=L==='ar',b=$('prbody');b.innerHTML='';$('prt').textContent=ar?'🕌 مواقيت الصلاة':'🕌 Prayer times';
+ const n=cairoNow(),tm=getTimes(n),t=tm.t;
+ const cw=document.createElement('div');cw.className='prc';const sel=document.createElement('select');sel.setAttribute('aria-label',ar?'المدينة':'City');CT.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=ar?c[1]:c[0];if(i===pc)o.selected=true;sel.appendChild(o)});sel.onchange=()=>{pc=+sel.value;W('pcity',pc);buildPr();fetchPt(()=>{if(!$('pr').hidden)buildPr()})};cw.appendChild(sel);b.appendChild(cw);
+ const dt=document.createElement('p');dt.className='prs';dt.textContent=(ar?'النهارده: ':'Today: ')+n.d+'/'+n.m+'/'+n.y+(ar?' (بتوقيت مصر)':' (Egypt time)');b.appendChild(dt);
+ let nx=null;for(const p of PN){if(p[0]==='sunrise')continue;if(t[p[0]]>n.min){nx=p[0];break}}
+ let nxMin=null,nxTomorrow=false;if(nx)nxMin=t[nx];else{const d2=new Date(Date.UTC(n.y,n.m-1,n.d+1)),t2=calc(CT[pc],d2.getUTCFullYear(),d2.getUTCMonth()+1,d2.getUTCDate());nx='fajr';nxMin=t2.fajr+1440;nxTomorrow=true}
+ const left=nxMin-n.min,lh=Math.floor(left/60),lm=left%60;
+ const nb=document.createElement('p');nb.className='prn';const nm=PN.find(p=>p[0]===nx);nb.innerHTML=(ar?'الصلاة الجاية: <b>':'Next prayer: <b>')+nm[ar?1:2]+'</b> '+(nxTomorrow?(ar?'(بكرة) ':'(tomorrow) '):'')+(ar?'كمان ':'in ')+(lh?lh+(ar?' ساعة و ':'h '):'')+lm+(ar?' دقيقة':'m');b.appendChild(nb);
+ PN.forEach(p=>{const r=document.createElement('div');r.className='prr'+(p[0]===nx&&!nxTomorrow?' nx':'')+(p[0]==='sunrise'?' sr':'');r.innerHTML='<span>'+p[ar?1:2]+'</span><b>'+f12(t[p[0]],ar)+'</b>';b.appendChild(r)});
+ const st=document.createElement('p');st.className='prs';
+ if(tm.src==='online'){const d=new Date(tm.ts);st.textContent=(ar?'آخر تحديث أونلاين: ':'Last updated online: ')+d.toLocaleString(ar?'ar-EG':'en-GB',{timeZone:'Africa/Cairo',hour:'numeric',minute:'2-digit',day:'numeric',month:'short'})+(ar?' (من خدمة Aladhan بنفس طريقة الهيئة المصرية).':' (from the Aladhan service, same Egyptian method).')}
+ else st.textContent=ar?'محسوبة على جهازك بدون نت بطريقة الهيئة المصرية العامة للمساحة (الفجر 19.5°، العشاء 17.5°). لو النت شغال، بتتحدّث لو فيه بيانات أحدث.':'Calculated on your device, no internet needed, with the Egyptian General Authority of Survey method (Fajr 19.5°, Isha 17.5°). When you are online it updates if newer data is available.';
+ b.appendChild(st);
+ const dn=document.createElement('p');dn.className='prn';dn.textContent=ar?'المواعيد تقريبية (ممكن تفرق دقيقة أو اتنين). اعتمد دايماً على أذان المسجد المحلي، هو المرجع الأصح.':'Times are approximate (they can differ by a minute or two). The local mosque’s call to prayer is always the authority.';b.appendChild(dn);
+ clearInterval(tick);tick=setInterval(()=>{if($('pr').hidden){clearInterval(tick);return}buildPr()},60000)}
+$('prb').onclick=()=>{document.body.classList.remove('drawer');buildPr();$('pr').hidden=false;fetchPt(()=>{if(!$('pr').hidden)buildPr()})};$('prx').onclick=()=>{$('pr').hidden=true;clearInterval(tick)};
+const _r=render;render=function(){_r.apply(this,arguments);const ar=L==='ar';$('cub').textContent='💵 '+(ar?'العملات المصرية':'Egyptian currency');$('prb').textContent='🕌 '+(ar?'مواقيت الصلاة':'Prayer times')};
+})();
+
 if(L!=='ar'&&L!=='en'){L='ar';render()}else{render();$('splash').classList.add('hidden')}
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))}</script>
