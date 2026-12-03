@@ -108,6 +108,7 @@ function finish(){state='a';stopT();setBest(lvl);$('qzo').textContent='';$('qzq'
   sv(s);$('qzm').textContent=line+(a?'محتاج 4 صح عشان تعدي.':'You need 4 right to pass.')+extra;mood('think',2400);qi=0;stats();g.textContent=a?'جرب المستوى تاني':'Try the level again';g.onclick=startLevel;abtn.hidden=false}
  stats()}
 function win(){state='a';stopT();setBest(50);$('qzo').textContent='';$('qzq').textContent='';mood('dance',6000);play('lvl50');$('qzin').textContent=ar()?'🏆 كسبت كل الـ 50 مستوى بـ '+score+' نقطة! أنت فعلاً خبير في تاريخ مصر!':'🏆 You cleared all 50 levels with '+score+' points! You really know Egyptian history!';var g=$('qzgo');g.hidden=false;g.textContent=ar()?'ارجع للبداية':'Back to start';g.onclick=function(){intro()};abtn.hidden=false;stats()}
+window.QZREFRESH=function(){try{if(!pn.hidden&&state==='idle')intro()}catch(e){}};
 function mig(){try{var s=st();if(s.m50||!window.PROFILE)return;var p=PR();if(p&&p.level>1)window.PROFILE.forceLevel(Math.min(50,Math.ceil(p.level/2)));s.m50=1;sv(s)}catch(e){}}
 function open(){mig();document.body.classList.remove('drawer');avatar();pn.hidden=false;intro()}
 function close(){pn.hidden=true;stopT();stopA();state='idle'}
