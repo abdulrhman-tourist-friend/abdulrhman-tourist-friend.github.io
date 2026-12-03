@@ -982,3 +982,581 @@ QAadd([{"id":"p44-christ","kind":"card","card":1,"hq":{"ar":"امتى دخلت �
 QAkw({"p43-islam":["مين فتح مصر","مين اللي فتح مصر","الفتح الاسلامي لمصر","عمرو بن العاص","اول مسجد في مصر","اقدم مسجد في مصر","مسجد عمرو بن العاص","الدولة الفاطمية","الفاطميين","الطولونيين","الاخشيديين","الايوبيين","صلاح الدين","المماليك","العثمانيين","محمد علي","تاريخ الاسلام","الاسلام في مصر","دخل الاسلام مصر","امتى دخل الاسلام مصر","who conquered egypt","first mosque in egypt","oldest mosque in egypt","fatimid","fatimids","tulunid","ayyubid","mamluk","ottoman egypt","islam in egypt","history of islam in egypt","amr ibn al-as"]});
 QAkw({"p44-christ":["تاريخ المسيحية في مصر","المسيحية في مصر","الاقباط","الأقباط","القبطي","الكنيسة القبطية","مار مرقس","القديس مرقس","الكنائس في مصر","الكنيسة المعلقة","دير سانت كاترين","وادي النطرون","القديس انطونيوس","البابا تواضروس","كام نسبة المسيحيين في مصر","المسيحيين في مصر","اضطهاد دقلديانوس","copts","coptic church","coptic orthodox","christianity in egypt","history of christianity in egypt","saint mark egypt","st mark egypt","churches in egypt","hanging church","wadi el natrun","pope tawadros"]});
 QAkw({"p44-christ":["مارمرقس","مين هو مارمرقس","مين مارمرقس","مين هو مار مرقس","مين هو القديس مرقس","كاتب انجيل مرقس","مين اسس الكنيسة القبطية","who was saint mark","who is saint mark","who is st mark"]});
+
+/* hidden Q&A batch 45: governorate guide place cards (live governorates) */
+QAadd([
+{
+ "id": "p45-cairo",
+ "kind": "card",
+ "card": 1,
+ "hq": {
+  "ar": "أروح فين في القاهرة؟",
+  "en": "Where should I go in Cairo?"
+ },
+ "a": {
+  "ar": "بص يا صاحبي، القاهرة لوحدها محتاجة أسبوع، وده اللي بيستاهل وقتك:\n• المتحف المصري في ميدان التحرير: ابدأ بيه الصبح، هو أساس أي زيارة أولى.\n• قلعة صلاح الدين على المقطم: الجامع والمناظر على المدينة كلها.\n• شارع المعز لدين الله: مشي فاطمي من باب الفتوح لباب زويلة، وفي آخره خان الخليلي.\n• مسجد السلطان حسن والرفاعي: في ميدان صلاح الدين تحت القلعة، الاتنين في وقفة واحدة.\n• الجامع الأزهر وحديقة الأزهر: دين وتاريخ، وبعدها قعدة في الحديقة قبل الغروب.\n• مصر القديمة القبطية: الكنيسة المعلقة وأبو سرجة والمتحف القبطي في مساحة واحدة.\n• مسجد ابن طولون ومقياس النيل وقصر المانيل: يوم السيدة زينب والروضة.\n• برج القاهرة: منظر المدينة من فوق، وروح قبل الغروب بنص ساعة.\nخطة يومين: يوم إسلامي (المعز والخليلي والأزهر والقلعة)، ويوم متاحف وقبطي. التفاصيل والمواعيد في تاب الأماكن جوه التطبيق.",
+  "en": "Cairo alone needs a week. Here is what deserves your time:\n• The Egyptian Museum on Tahrir Square: start here in the morning, it is the base for a first visit.\n• Saladin Citadel on the Muqattam: mosques and the widest view over the city.\n• Al-Muizz Street: a Fatimid walk from Bab al-Futuh to Bab Zuweila, ending at Khan el-Khalili.\n• Sultan Hassan and Al-Rifai mosques: both in Saladin Square below the citadel, one stop covers them.\n• Al-Azhar Mosque and Al-Azhar Park: religion and history, then a sit in the park before sunset.\n• Coptic Cairo: the Hanging Church, Abu Serga and the Coptic Museum all in one small area.\n• Ibn Tulun Mosque, the Nilometer and Manial Palace: a Sayyida Zeinab and Roda day.\n• Cairo Tower: the city from above, half an hour before sunset.\nA two-day plan: one Islamic day (Muizz, Khalili, Azhar, Citadel) and one museums and Coptic day. Details and hours are in the places tab inside the app."
+ },
+ "k": [
+  "اروح فين في القاهرة",
+  "احسن اماكن في القاهرة",
+  "اماكن الفسح في القاهرة",
+  "ايه اللي يستاهل في القاهرة",
+  "اجمل اماكن القاهرة القديمة",
+  "where should i go in cairo",
+  "best places to visit in cairo",
+  "cairo attractions list",
+  "two days in cairo plan"
+ ],
+ "src": {
+  "label": "Wikipedia: Cairo Governorate",
+  "href": "https://en.wikipedia.org/wiki/Cairo_Governorate"
+ },
+ "_qa": 1,
+ "_ex": [],
+ "_kt": [
+  [
+   "اروح",
+   "فين",
+   "قاهره"
+  ],
+  [
+   "احسن",
+   "اماكن",
+   "قاهره"
+  ],
+  [
+   "اماكن",
+   "فسح",
+   "قاهره"
+  ],
+  [
+   "اماكن",
+   "سياحيه",
+   "قاهره"
+  ],
+  [
+   "اللي",
+   "يستاهل",
+   "قاهره"
+  ],
+  [
+   "خطه",
+   "يومين",
+   "قاهره"
+  ],
+  [
+   "اجمل",
+   "اماكن",
+   "قاهره",
+   "قديمه"
+  ],
+  [
+   "go",
+   "cairo"
+  ],
+  [
+   "best",
+   "place",
+   "visit",
+   "cairo"
+  ],
+  [
+   "see",
+   "cairo"
+  ],
+  [
+   "cairo",
+   "attraction",
+   "list"
+  ],
+  [
+   "two",
+   "day",
+   "cairo",
+   "plan"
+  ]
+ ]
+},
+{
+ "id": "p45-alex",
+ "kind": "card",
+ "card": 1,
+ "hq": {
+  "ar": "أحسن أماكن في الإسكندرية إيه؟",
+  "en": "What are the best places in Alexandria?"
+ },
+ "a": {
+  "ar": "إسكندرية بحر وتاريخ، وده الترتيب اللي بيمشي:\n• قلعة قايتباي في رأس التين: آخر الكورنيش الشرقي، والبحر حوالين القلعة من كل ناحية.\n• مكتبة الإسكندرية في الشاطبي: مبنى يستاهل الزيارة لوحده، ومتحفها جوه.\n• مقابر كوم الشقافة وعمود السواري في كرموز: أهم أثر روماني في المدينة، الاتنين جنب بعض.\n• المسرح الروماني بكوم الدكة: في وسط البلد جنب محطة مصر، خده في ساعة.\n• المتحف اليوناني الروماني والمتحف القومي في شارع الحرية: الاتنين في نفس الشارع.\n• متحف المجوهرات الملكية في زيزينيا: حلو لو بتحب التفاصيل الفخمة.\n• قصر وجناين المنتزه شرق المدينة: قعدة بحر وشجر، أحلى وقت قبل الغروب.\n• مسجد أبو العباس المرسي في الأنفوشي: روح بحرية وقصاد القلعة تقريباً.\nيوم كامل يكفي للنواة دي، ولو معاك يوم زيادة خد المنتزه والمتاحف. التفاصيل في تاب الأماكن جوه التطبيق.",
+  "en": "Alexandria is sea and history. This is the order that works:\n• Citadel of Qaitbay at Ras el-Tin: the end of the eastern corniche, sea on every side.\n• Bibliotheca Alexandrina in Shatby: worth the visit for the building alone, with its museum inside.\n• Catacombs of Kom el Shoqafa and Pompey's Pillar in Karmouz: the city's key Roman site, both together.\n• Kom el-Deka Roman Theatre: downtown next to Misr Station, an hour covers it.\n• Graeco-Roman Museum and the National Museum on Horreya Street: same street, both in one go.\n• Royal Jewelry Museum in Zizinia: for lovers of ornate detail.\n• Montaza Palace and gardens in the east: sea and trees, best before sunset.\n• Abu al-Abbas al-Mursi Mosque in Anfushi: sea-side atmosphere, roughly opposite the citadel.\nA full day covers the core; with an extra day add Montaza and the museums. Details are in the places tab inside the app."
+ },
+ "k": [
+  "احسن اماكن في الاسكندرية",
+  "اماكن الفسح في الاسكندرية",
+  "ايه اللي يستاهل في اسكندرية",
+  "اجمل اماكن اسكندرية",
+  "اسكندرية تاكل فين وتتمشى فين",
+  "best places in alexandria",
+  "one day in alexandria plan"
+ ],
+ "src": {
+  "label": "Wikipedia: Alexandria Governorate",
+  "href": "https://en.wikipedia.org/wiki/Alexandria_Governorate"
+ },
+ "_qa": 1,
+ "_ex": [],
+ "_kt": [
+  [
+   "احسن",
+   "اماكن",
+   "اسكندريه"
+  ],
+  [
+   "اماكن",
+   "فسح",
+   "اسكندريه"
+  ],
+  [
+   "اماكن",
+   "سياحيه",
+   "اسكندريه"
+  ],
+  [
+   "اللي",
+   "يستاهل",
+   "اسكندريه"
+  ],
+  [
+   "خطه",
+   "يوم",
+   "اسكندريه"
+  ],
+  [
+   "اجمل",
+   "اماكن",
+   "اسكندريه"
+  ],
+  [
+   "اسكندريه",
+   "تاكل",
+   "فين",
+   "وتتمشي",
+   "فين"
+  ],
+  [
+   "best",
+   "place",
+   "alexandria"
+  ],
+  [
+   "see",
+   "alexandria"
+  ],
+  [
+   "alexandria",
+   "attraction"
+  ],
+  [
+   "one",
+   "day",
+   "alexandria",
+   "plan"
+  ]
+ ]
+},
+{
+ "id": "p45-luxor",
+ "kind": "card",
+ "card": 1,
+ "hq": {
+  "ar": "أحسن أماكن في الأقصر؟",
+  "en": "What are the best places in Luxor?"
+ },
+ "a": {
+  "ar": "الأقصر مدينة متحف، والبر الشرقي والغربي هما نصين للحكاية:\n• معبد الكرنك على البر الشرقي: أكبر مجمع معابد في مصر، خدله 3 ساعات على الأقل.\n• معبد الأقصر على الكورنيش: أحلى ما فيه إنه في وسط المدينة، وزيارة بالليل ليها طعم تاني.\n• وادي الملوك على البر الغربي: المقابر الملكية، وكل مقبرة ليها تذكرة، فاختار اللي يهمك.\n• معبد حتشبسوت في الدير البحري: مبني في وش الجبل، والطريق ليه جزء من المتعة.\n• معبد مدينة هابو: أضخم معبد جنائزي في المنطقة، ونقوشه محفوظة كويس.\n• وادي الملكات ودير المدينة: لو عايز تشوف حياة العمال ومقابرهم.\n• الرمسيوم وتمثالي ممنون: وقفات سريعة على طريق البر الغربي.\n• متحف الأقصر: صغير ومرتب، حلو قبل ما تنام.\nخطة يومين: يوم شرقي (الكرنك والأقصر والمتحف) ويوم غربي كامل. التفاصيل في تاب الأماكن جوه التطبيق.",
+  "en": "Luxor is a city-museum, and the east and west banks are the two halves of the story:\n• Karnak Temple on the east bank: Egypt's largest temple complex, give it at least 3 hours.\n• Luxor Temple on the corniche: right in the city centre, and an evening visit has its own mood.\n• Valley of the Kings on the west bank: royal tombs, each with its own ticket, so pick what interests you.\n• Hatshepsut's temple at Deir el-Bahari: built into the cliff face, and the approach is part of it.\n• Medinet Habu: the largest mortuary temple here, with well-preserved reliefs.\n• Valley of the Queens and Deir el-Medina: for the workmen's town and their tombs.\n• The Ramesseum and the Colossi of Memnon: quick stops on the west bank road.\n• Luxor Museum: small and tidy, good before you turn in.\nA two-day plan: one east bank day (Karnak, Luxor Temple, museum) and one full west bank day. Details are in the places tab inside the app."
+ },
+ "k": [
+  "احسن اماكن في الاقصر",
+  "اماكن سياحية في الاقصر",
+  "ايه اللي يستاهل في الاقصر",
+  "البر الشرقي والغربي في الاقصر",
+  "اجمل اماكن الاقصر",
+  "مقابر وادي الملوك والمعابد في الاقصر",
+  "best places in luxor",
+  "luxor attractions list",
+  "two days in luxor plan",
+  "east bank vs west bank luxor"
+ ],
+ "src": {
+  "label": "Wikipedia: Luxor Governorate",
+  "href": "https://en.wikipedia.org/wiki/Luxor_Governorate"
+ },
+ "_qa": 1,
+ "_ex": [],
+ "_kt": [
+  [
+   "احسن",
+   "اماكن",
+   "اقصر"
+  ],
+  [
+   "اماكن",
+   "سياحيه",
+   "اقصر"
+  ],
+  [
+   "اللي",
+   "يستاهل",
+   "اقصر"
+  ],
+  [
+   "خطه",
+   "يومين",
+   "اقصر"
+  ],
+  [
+   "البر",
+   "شرقي",
+   "غربي",
+   "اقصر"
+  ],
+  [
+   "اجمل",
+   "اماكن",
+   "اقصر"
+  ],
+  [
+   "مقابر",
+   "وادي",
+   "ملوك",
+   "معابد",
+   "اقصر"
+  ],
+  [
+   "best",
+   "place",
+   "luxor"
+  ],
+  [
+   "see",
+   "luxor"
+  ],
+  [
+   "luxor",
+   "attraction",
+   "list"
+  ],
+  [
+   "two",
+   "day",
+   "luxor",
+   "plan"
+  ],
+  [
+   "east",
+   "bank",
+   "vs",
+   "west",
+   "bank",
+   "luxor"
+  ]
+ ]
+},
+{
+ "id": "p45-aswan",
+ "kind": "card",
+ "card": 1,
+ "hq": {
+  "ar": "أحسن أماكن في أسوان؟",
+  "en": "What are the best places in Aswan?"
+ },
+ "a": {
+  "ar": "أسوان أهدى من الأقصر، والمية هي نص الجمال:\n• معبد فيلة على جزيرة أجيلكا: تروحله بمركب، وأحلى وقت له بداية اليوم أو آخره.\n• أبو سمبل 280 كيلو جنوب أسوان: رحلة لوحدها، تحتاج يوم كامل وبداية فجراً.\n• المتحف النوبي: لازم تشوفه قبل أي حاجة نوبية تانية، يفهمك البلد.\n• المسلة الناقصة في المحاجر الشمالية: بتوريك إزاي كانوا بيقطعوا الحجر.\n• السد العالي: مشهد هندسي ضخم، ونص ساعة كفاية.\n• جزيرة الفنتين: تعدية بالمركب من الكورنيش، وفيها قرى نوبية.\n• مقابر النبلاء وقبة الهوا: على البر الغربي فوق التل، والمنظر على النيل أحلى من المقابر نفسها.\n• دير أنبا سمعان ورا المقابر: مشي أو جمل، اختار اللي يريحك.\n• الجزيرة النباتية: جنينة وسط النيل، وحلوة للقعدة.\n• ضريح الآغا خان على التل الغربي: وقفة قصيرة بمنظر مفتوح.\nالتفاصيل والمواعيد في تاب الأماكن جوه التطبيق.",
+  "en": "Aswan is calmer than Luxor, and the water is half the beauty:\n• Philae Temple on Agilkia Island: reach it by boat, best early or late in the day.\n• Abu Simbel, 280 km south: a trip of its own, a full day with a dawn start.\n• Nubian Museum: see it before anything else Nubian, it explains the place.\n• The Unfinished Obelisk in the northern quarries: shows how stone was cut.\n• Aswan High Dam: a huge piece of engineering, half an hour is enough.\n• Elephantine Island: a short boat hop from the corniche, with Nubian villages.\n• Tombs of the Nobles and Qubbet el-Hawa on the west bank: the view over the Nile beats the tombs themselves.\n• Saint Simeon's Monastery behind the tombs: on foot or by camel, your pick.\n• The Botanical Garden: a garden mid-river, good for sitting still.\n• Aga Khan Mausoleum on the western hill: a short stop with an open view.\nDetails and hours are in the places tab inside the app."
+ },
+ "k": [
+  "احسن اماكن في اسوان",
+  "اماكن سياحية في اسوان",
+  "ايه اللي يستاهل في اسوان",
+  "اماكن الفسح في اسوان",
+  "اجمل اماكن اسوان",
+  "فيلة وابو سمبل والمتحف النوبي",
+  "best places in aswan",
+  "aswan attractions list",
+  "two days in aswan plan",
+  "abu simbel and philae"
+ ],
+ "src": {
+  "label": "Wikipedia: Aswan Governorate",
+  "href": "https://en.wikipedia.org/wiki/Aswan_Governorate"
+ },
+ "_qa": 1,
+ "_ex": [],
+ "_kt": [
+  [
+   "احسن",
+   "اماكن",
+   "اسوان"
+  ],
+  [
+   "اماكن",
+   "سياحيه",
+   "اسوان"
+  ],
+  [
+   "اللي",
+   "يستاهل",
+   "اسوان"
+  ],
+  [
+   "خطه",
+   "يومين",
+   "اسوان"
+  ],
+  [
+   "اماكن",
+   "فسح",
+   "اسوان"
+  ],
+  [
+   "اجمل",
+   "اماكن",
+   "اسوان"
+  ],
+  [
+   "فيله",
+   "وابو",
+   "سمبل",
+   "متحف",
+   "نوبي"
+  ],
+  [
+   "best",
+   "place",
+   "aswan"
+  ],
+  [
+   "see",
+   "aswan"
+  ],
+  [
+   "aswan",
+   "attraction",
+   "list"
+  ],
+  [
+   "two",
+   "day",
+   "aswan",
+   "plan"
+  ],
+  [
+   "abu",
+   "simbel",
+   "philae"
+  ]
+ ]
+},
+{
+ "id": "p45-redsea",
+ "kind": "card",
+ "card": 1,
+ "hq": {
+  "ar": "أروح فين في البحر الأحمر؟",
+  "en": "Where should I go in the Red Sea?"
+ },
+ "a": {
+  "ar": "البحر الأحمر بحر وغوص ورمال، والاختيار على حسب مزاجك:\n• جزر الجفتون قصاد الغردقة: رحلة يوم بالقارب، وشعاب وشواطئ رملية.\n• الغوص والسنوركلينج على ساحل الغردقة: أهم حاجة في المدينة، واختار مركز مرخص.\n• مارينا الغردقة والدهار: مارينا حديثة ومطاعم، والدهار هي البلد القديمة بسوقها.\n• شواطئ الغردقة العامة: لو مش عايز رحلة، جنب المارينا وشمالها.\n• الجونة 20 كيلو شمال الغردقة: مدينة منتجعات هادية بشواطئ وبحيرات.\n• سهل حشيش 18 كيلو جنوب المطار: هدوء ومنتجعات ورمال طويلة.\n• سفاري الصحراء الشرقية: رحلة جبال ورمل ورجوع على الغروب.\n• دير الأنبا أنطونيوس ودير الأنبا بولا: أقدم أديرة العالم، وزيارتهم رحلة جبلية.\nلو معاك 3 أيام: يوم بحر وجزر، يوم غوص، ويوم سفاري أو دير. التفاصيل في تاب الأماكن جوه التطبيق.",
+  "en": "The Red Sea is sea, diving and sand, and the pick depends on your mood:\n• Giftun Islands off Hurghada: a boat day with reefs and sandy beaches.\n• Diving and snorkelling along the Hurghada coast: the main event here, and pick a licensed centre.\n• Hurghada Marina and El Dahar: a modern marina with restaurants, and El Dahar is the old town with its market.\n• Hurghada public beaches: if you skip the boat, they sit by and north of the marina.\n• El Gouna, 20 km north of Hurghada: a quiet resort town with beaches and lagoons.\n• Sahl Hasheesh, 18 km south of the airport: calm, resorts and long sand.\n• Eastern Desert safari: mountains and sand, back by sunset.\n• Saint Anthony's and Saint Paul's monasteries: among the oldest in the world, reached by a mountain road.\nWith 3 days: a sea and islands day, a diving day, and a safari or monastery day. Details are in the places tab inside the app."
+ },
+ "k": [
+  "اروح فين في البحر الاحمر",
+  "احسن اماكن في البحر الاحمر",
+  "اماكن سياحية في الغردقة",
+  "ايه اللي يستاهل في البحر الاحمر",
+  "اجمل اماكن البحر الاحمر",
+  "الغردقة والجونة وسهل حشيش",
+  "where to go in the red sea",
+  "hurghada attractions",
+  "best places in hurghada",
+  "red sea egypt what to do",
+  "three days in hurghada"
+ ],
+ "src": {
+  "label": "Wikipedia: Red Sea Governorate",
+  "href": "https://en.wikipedia.org/wiki/Red_Sea_Governorate"
+ },
+ "_qa": 1,
+ "_ex": [],
+ "_kt": [
+  [
+   "اروح",
+   "فين",
+   "بحر",
+   "احمر"
+  ],
+  [
+   "احسن",
+   "اماكن",
+   "بحر",
+   "احمر"
+  ],
+  [
+   "اماكن",
+   "سياحيه",
+   "غردقه"
+  ],
+  [
+   "اللي",
+   "يستاهل",
+   "بحر",
+   "احمر"
+  ],
+  [
+   "خطه",
+   "3",
+   "ايام",
+   "غردقه"
+  ],
+  [
+   "اجمل",
+   "اماكن",
+   "بحر",
+   "احمر"
+  ],
+  [
+   "غردقه",
+   "جونه",
+   "وسهل",
+   "حشيش"
+  ],
+  [
+   "go",
+   "red",
+   "sea"
+  ],
+  [
+   "hurghada",
+   "attraction"
+  ],
+  [
+   "best",
+   "place",
+   "hurghada"
+  ],
+  [
+   "red",
+   "sea",
+   "egypt"
+  ],
+  [
+   "three",
+   "day",
+   "hurghada"
+  ]
+ ]
+},
+{
+ "id": "p45-ssinai",
+ "kind": "card",
+ "card": 1,
+ "hq": {
+  "ar": "أروح فين في جنوب سيناء؟",
+  "en": "Where should I go in South Sinai?"
+ },
+ "a": {
+  "ar": "جنوب سيناء بحر وجبل، والفرق بين شرم ودهب كبير:\\n• محمية رأس محمد 20 كيلو من شرم: شعاب وشعاب مرجانية، من أحلى الغوص في البحر الأحمر.\\n• خليج نعمة وسط شرم: المطاعم والمشي على البحر، وأسهل مكان تبدأ منه.\\n• السوق القديم ومسجد الصحابة في شرم القديمة: سوق شعبي وجامع كبير.\\n• رحلة جزيرة تيران: يوم بالقارب من شرم على مضيق تيران.\\n• جبل موسى ودير سانت كاترين: طلعة ليلية للقمة، وبعدها الدير، وده يوم كامل.\\n• البلو هول 7 كيلو شمال دهب: أشهر نقطة غوص في المنطقة، وللمحترفين أكتر.\\n• ممشى دهب وشعابه: بحر هادي وقهاوي، ودهب أرخص وأهدى من شرم.\\n• محمية أبو جالوم 15 كيلو شمال دهب: رمل ومية وشعاب، تروحلها بالجمل أو بالعربية.\\n• الكانيون الملون وعين خضرا: يوم صحراوي بين دهب ونويبع.\\n• جزيرة فرعون وقلعة صلاح الدين قصاد طابا: قلعة على جزيرة، والمنظر حوالين.\\n• نويبع وطربين: هدوء وخيام على الخليج.\\nالتفاصيل في تاب الأماكن جوه التطبيق.",
+  "en": "South Sinai is sea and mountain, and Sharm and Dahab are very different:\\n• Ras Mohammed National Park, 20 km from Sharm: reefs and coral walls, some of the best diving in the Red Sea.\\n• Naama Bay in central Sharm: restaurants and a sea walk, the easiest place to start.\\n• The Old Market and Al Sahaba Mosque in old Sharm: a local bazaar and a large mosque.\\n• Tiran Island boat trip: a day on the water at the Strait of Tiran.\\n• Mount Sinai and Saint Catherine's Monastery: a night climb to the summit, then the monastery, a full day.\\n• The Blue Hole, 7 km north of Dahab: the area's famous dive site, better suited to experienced divers.\\n• The Dahab waterfront and its house reefs: calm water and cafes; Dahab is cheaper and quieter than Sharm.\\n• Abu Galoum Protectorate, 15 km north of Dahab: sand, water and reef, reached by camel or car.\\n• The Coloured Canyon and Ain Khudra: a desert day between Dahab and Nuweiba.\\n• Pharaoh's Island and Saladin's Castle opposite Taba: a castle on an island with sea all around.\\n• Nuweiba and Tarabin: quiet camps on the gulf.\\nDetails are in the places tab inside the app."
+ },
+ "k": [
+  "اروح فين في جنوب سيناء",
+  "احسن اماكن في جنوب سيناء",
+  "اماكن سياحية في شرم الشيخ",
+  "ايه اللي يستاهل في دهب",
+  "خطة اسبوع في جنوب سيناء",
+  "اجمل اماكن سيناء",
+  "شرم ودهب وسانت كاترين",
+  "where to go in south sinai",
+  "sharm el sheikh attractions",
+  "dahab and saint catherine",
+  "best places in south sinai",
+  "sinai travel plan"
+ ],
+ "src": {
+  "label": "Wikipedia: South Sinai Governorate",
+  "href": "https://en.wikipedia.org/wiki/South_Sinai_Governorate"
+ },
+ "_qa": 1,
+ "_ex": [],
+ "_kt": [
+  [
+   "اروح",
+   "فين",
+   "جنوب",
+   "سيناء"
+  ],
+  [
+   "احسن",
+   "اماكن",
+   "جنوب",
+   "سيناء"
+  ],
+  [
+   "اماكن",
+   "سياحيه",
+   "شرم",
+   "شيخ"
+  ],
+  [
+   "اللي",
+   "يستاهل",
+   "دهب"
+  ],
+  [
+   "خطه",
+   "اسبوع",
+   "جنوب",
+   "سيناء"
+  ],
+  [
+   "اجمل",
+   "اماكن",
+   "سيناء"
+  ],
+  [
+   "شرم",
+   "ودهب",
+   "وسانت",
+   "كاترين"
+  ],
+  [
+   "go",
+   "south",
+   "sinai"
+  ],
+  [
+   "sharm",
+   "el",
+   "sheikh",
+   "attraction"
+  ],
+  [
+   "dahab",
+   "saint",
+   "catherine"
+  ],
+  [
+   "best",
+   "place",
+   "south",
+   "sinai"
+  ],
+  [
+   "sinai",
+   "travel",
+   "plan"
+  ]
+ ]
+}
+]);
