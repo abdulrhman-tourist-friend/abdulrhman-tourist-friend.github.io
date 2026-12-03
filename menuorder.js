@@ -46,10 +46,17 @@ var used=[];G.forEach(function(g){g[1].forEach(function(b){if(b)used.push(b)})})
 var oldtg=[].slice.call(t.querySelectorAll('.tg'));
 var stc=B('stc');
 var heads=[];
-G.forEach(function(g){var h=document.createElement('div');h.className='tg';h.setAttribute('data-ar',g[0][0]);h.setAttribute('data-en',g[0][1]);h.textContent=(typeof L!=='undefined'&&L==='ar')?g[0][0]:g[0][1];heads.push(h);t.appendChild(h);g[1].forEach(function(b){if(b)t.appendChild(b)})});
-oldtg.forEach(function(d){d.style.display='none';t.appendChild(d)});
-/* anything not placed yet goes to the end of the list, before the stats line */
-[].slice.call(t.children).forEach(function(c){if(c.tagName==='BUTTON'&&used.indexOf(c)<0){t.appendChild(c)}});
-if(stc)t.appendChild(stc);
-var _rm=render;render=function(){_rm.apply(this,arguments);var a=typeof L!=='undefined'&&L==='ar';heads.forEach(function(h,i){h.textContent=G[i][0][a?0:1]})};
+G.forEach(function(g){var h=document.createElement('div');h.className='tg';h.setAttribute('data-ar',g[0][0]);h.setAttribute('data-en',g[0][1]);heads.push(h)});
+function seq(){var o=[];G.forEach(function(g,i){o.push(heads[i]);g[1].forEach(function(b){if(b)o.push(b)})});
+ [].slice.call(t.children).forEach(function(c){if(o.indexOf(c)<0&&c!==stc)o.push(c)});if(stc)o.push(stc);return o}
+function ok(){var o=seq(),c=[].slice.call(t.children);if(o.length!==c.length)return false;for(var i=0;i<o.length;i++)if(o[i]!==c[i])return false;return true}
+var busy=false;
+function place(){if(busy||ok())return;busy=true;var a=typeof L!=='undefined'&&L==='ar';
+ heads.forEach(function(h,i){h.textContent=G[i][0][a?0:1]});
+ oldtg.forEach(function(d){d.style.display='none'});
+ seq().forEach(function(c){t.appendChild(c)});busy=false}
+place();
+var _rm=render;render=function(){_rm.apply(this,arguments);var a=typeof L!=='undefined'&&L==='ar';heads.forEach(function(h,i){h.textContent=G[i][0][a?0:1]});place();setTimeout(place,0)};
+new MutationObserver(function(){place()}).observe(t,{childList:true});
+setTimeout(place,1500);
 }catch(e){}})();
