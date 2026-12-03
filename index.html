@@ -290,6 +290,7 @@ html.dk img,html.dk svg,html.dk video,html.dk #map,html.dk .leaflet-container{fi
 #ncb{position:fixed;top:10px;inset-inline-end:100px;min-height:36px;padding:0 12px;border:1px solid #c9b27a;border-radius:18px;background:#fff;color:#14213d;font:inherit;font-size:14px;cursor:pointer;z-index:5}
 .hnew{display:block;width:100%;min-height:44px;margin:8px 0;border:0;border-radius:22px;background:#14213d;color:#ffe08a;font:inherit;font-size:16px;cursor:pointer}
 .hsrch{display:block;width:100%;min-height:44px;margin:8px 0;padding:0 14px;border:1px solid #c9b27a;border-radius:22px;font:inherit;color:#14213d;background:#fff}
+#emc{display:flex;align-items:center;gap:8px;margin:8px 12px 0;padding:9px 12px;border-radius:14px;background:#fff0f0;border:1px solid #e5b8b3;font-size:.85rem;flex-wrap:wrap}body.dark #emc{background:#2a1518;border-color:#5c2c28}#emct{color:#a93226;font-weight:800}#emc a{color:#a93226;font-weight:800;text-decoration:none;border:1.5px solid #d98880;border-radius:999px;padding:3px 10px;background:#fff}body.dark #emc a{background:#1e1012}#emcm{margin-inline-start:auto;border:0;background:transparent;color:#a93226;font-weight:700;text-decoration:underline;cursor:pointer;font-size:.8rem}
 </style></head><body>
 <div id="splash" role="dialog" aria-label="Welcome">
 <div id="sun"></div>
@@ -343,6 +344,7 @@ html.dk img,html.dk svg,html.dk video,html.dk #map,html.dk .leaflet-container{fi
 <main>
 <header id="hd"><img class="logo" id="hlogo" alt="">
 <h1 id="title"></h1><button id="qb" type="button" aria-expanded="false"></button></header>
+<div id="emc" role="note"><span id="emct"></span><a id="emc1" href="tel:123" dir="ltr"></a><a id="emc2" href="tel:126" dir="ltr"></a><button id="emcm" type="button"></button></div>
 <div id="app"><div id="cu" hidden role="dialog"><div id="cutop"><strong id="cut"></strong><button id="cux" type="button" aria-label="close">✕</button></div><div id="cubody"></div></div>
 <div id="td" hidden role="dialog"><div id="tdtop"><strong id="tdt"></strong><button id="tdx" type="button" aria-label="close">✕</button></div><div id="tdbody"></div></div>
 <div id="at" hidden role="dialog"><div id="attop"><strong id="att"></strong><button id="atx" type="button" aria-label="close">✕</button></div><div id="atbody"></div></div>
@@ -548,6 +550,7 @@ function buildPl(){const ar=L==='ar',b=$('plbody');b.innerHTML='';$('plt').textC
  const nt=document.createElement('p');nt.className='plnote';nt.textContent=ar?'ملحوظة: الأوقات دي تقدير مني يا صاحبي مش معلومة رسمية، وبتختلف حسب الزحمة والمواصلات. اتأكد من مواعيد وتذاكر كل مكان قبل ما تتحرك، وخد بالك إن بعض الأماكن ممكن تبعد عن بعضها ساعات بالطريق فاسأل عن المسافات الأول. والأماكن دي أشهر حاجات المحافظة من قايمة الخريطة عندنا.':'Note: these times are my rough estimate, my friend, not official info. They change with crowds and transport. Check opening hours and tickets for each place before you go, and keep in mind some places can be hours apart by road, so check distances first. The places are the best-known of this governorate from our map list.';box.appendChild(nt);
  b.appendChild(box)}
 const _r5=render;render=function(){_r5.apply(this,arguments);const ar=L==='ar';$('plb').textContent='🗓️ '+(ar?'خطط يومك':'Plan your day');if(!$('pl').hidden)buildPl()};
+const _r6=render;render=function(){_r6();const ar=L==='ar';$('emct').textContent=ar?'\u{1F6A8} \u0637\u0648\u0627\u0631\u0626:':'\u{1F6A8} Emergency:';$('emc1').textContent=ar?'\u0625\u0633\u0639\u0627\u0641 123':'Ambulance 123';$('emc2').textContent=ar?'\u0634\u0631\u0637\u0629 \u0633\u064A\u0627\u062D\u0629 126':'Tourist Police 126';const m=$('emcm');m.textContent=ar?'\u0643\u0644 \u0627\u0644\u0623\u0631\u0642\u0627\u0645':'All numbers';m.onclick=()=>{document.body.classList.remove('drawer');buildEm();$('em').hidden=false};};
 
 const PHC=[['all','الكل','All'],['greet','تحيات','Greetings'],['polite','مجاملات','Polite'],['basic','أساسيات','Basics'],['shop','تسوق ومساومة','Shopping'],['taxi','تاكسي واتجاهات','Taxi & directions'],['food','أكل وشرب','Food & drink'],['slang','سلانج','Slang']];
 const PH=[
