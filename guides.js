@@ -546,6 +546,100 @@ window.EVENTS=[
 "updated": "2026-12"
 }
 ];
+/* SHOP: from Wikivoyage, Lonely Planet and UK government advice. No prices. Check before you go. */
+window.SHOP=[
+{
+"item_ar": "تذكارات متنوعة",
+"item_en": "General souvenirs",
+"where_ar": "خان الخليلي، القاهرة",
+"where_en": "Khan el-Khalili, Cairo",
+"tip_ar": "ويكي سفر بيقول إن تقريباً أي تذكار تلاقيه هنا، وإنه أكتر سوق سياحي زيارة في مصر. ولو خرجت برة الجزء السياحي هتلاقي تجارة محلية حقيقية.",
+"tip_en": "Wikivoyage says almost any souvenir can be bought here and it is the most visited tourist market in Egypt. Step outside the tourist part and you find real local trade.",
+"watch_ar": "قارن الأسعار في محلات قريبة عشان تعرف لو بتتزود عليك.",
+"watch_en": "Compare prices in nearby shops to tell if you are being overcharged.",
+"src": "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo and https://www.lonelyplanet.com/articles/things-to-know-before-traveling-to-egypt",
+"sure": true,
+"updated": "2026-12"
+},
+{
+"item_ar": "سوق الخيمة",
+"item_en": "The Tent Market",
+"where_ar": "شارع المعز، جنوب درب الأحمر، القاهرة",
+"where_en": "Al-Muizz St, south of Darb al-Ahmar, Cairo",
+"tip_ar": "ويكي سفر بيقول إنه آخر سوق مسقوف في القاهرة وبيرجع للقرن 17، والبضاعة فيه أكتر بكتير من الخيم.",
+"tip_en": "Wikivoyage says it is Cairo's last remaining covered market, dating to the 17th century, with wares well beyond tents.",
+"watch_ar": "راجع مواعيد السوق قبل ما تروح.",
+"watch_en": "Check opening hours before you go.",
+"src": "https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo",
+"sure": false,
+"updated": "2026-12"
+},
+{
+"item_ar": "حرف نوبية",
+"item_en": "Nubian handicrafts",
+"where_ar": "شارع السوق، أسوان",
+"where_en": "Sharia as-Souq, Aswan",
+"tip_ar": "ويكي سفر بيقول إن الحاجات النوبية في أسوان أحسن جودة وقيمة. السوق أقل ضغط على الشراء من مدن تانية، وفيه سلال وحنة وتوابل وعطور.",
+"tip_en": "Wikivoyage says Nubian handicrafts are of higher quality and better value in Aswan. The souq has less pressure to buy than other cities, with baskets, henna powder, spices and perfume.",
+"watch_ar": "باقي البضاعة في أسوان أغلى من القاهرة بسبب الشحن حسب ويكي سفر.",
+"watch_en": "Other goods in Aswan cost more than in Cairo because of shipping, per Wikivoyage.",
+"src": "https://en.wikivoyage.org/wiki/Aswan",
+"sure": true,
+"updated": "2026-12"
+},
+{
+"item_ar": "أسواق الأقصر",
+"item_en": "Luxor souqs",
+"where_ar": "قرب معبد الأقصر",
+"where_en": "Near Luxor Temple",
+"tip_ar": "ويكي سفر بيقول لف على كذا محل قبل ما تشتري، لأن محلات كتير بتبيع نفس الحاجات. الفصال بيبقى أحسن بعد ما تدور. ولو لقيت تاجر مريح، ممكن تقعد وتشرب شاي وتفاصل.",
+"tip_en": "Wikivoyage says shop around, since many stores sell the same items, and you often bargain better after visiting several. Once you find a merchant you like, you can sit down for tea and bargain.",
+"watch_ar": "ويكي سفر بيحذر إن الزن في السوق الرئيسي بيبقى قوي، ولو كملت لقدام هتلاقي السوق الحقيقي اللي الناس بتشتري منه.",
+"watch_en": "Wikivoyage warns that touting in the main souq can be intense; continue on and you reach the real souq where locals shop.",
+"src": "https://en.wikivoyage.org/wiki/Luxor",
+"sure": false,
+"updated": "2026-12"
+},
+{
+"item_ar": "بلح سيوة",
+"item_en": "Siwa dates",
+"where_ar": "سيوة ومطروح",
+"where_en": "Siwa and Marsa Matruh",
+"tip_ar": "ويكي سفر بيقول إن بلح سيوة من أحسن أنواع البلح في مصر، وبيتباع كمان محشي باللوز والشوكولاتة.",
+"tip_en": "Wikivoyage says Siwa dates are the best in Egypt, and are also sold stuffed with almonds and chocolate.",
+"watch_ar": "ده رأي ويكي سفر، مش حقيقة مثبتة.",
+"watch_en": "That is Wikivoyage's opinion, not a proven fact.",
+"src": "https://en.wikivoyage.org/wiki/Marsa_Matruh",
+"sure": false,
+"updated": "2026-12"
+},
+{
+"item_ar": "تذكارات من المحلات الكبيرة والأسواق",
+"item_en": "Fixed prices vs souqs",
+"where_ar": "المحلات الكبيرة وأماكن سياحية",
+"where_en": "Big shops and tourist sites",
+"tip_ar": "لونلي بلانت بتقول الفصال جزء من التجربة في الأسواق ومحلات التذكارات، مش في المحلات الكبيرة. ولو في سعر رسمي مكتوب عادة ما بيتفاصلش عليه.",
+"tip_en": "Lonely Planet says haggling is part of the experience at souqs and souvenir spots, not in bigger shops. If an official price is posted, it is usually not negotiable.",
+"watch_ar": "دور على أسعار حاجات شبه بعض في محلات قريبة.",
+"watch_en": "Check prices of similar items in nearby stores.",
+"src": "https://www.lonelyplanet.com/articles/things-to-know-before-traveling-to-egypt",
+"sure": true,
+"updated": "2026-12"
+},
+{
+"item_ar": "اللي هتخده معاك في السفر",
+"item_en": "Taking purchases home",
+"where_ar": "المطار والجمارك",
+"where_en": "Airport and customs",
+"tip_ar": "موقع الخارجية البريطانية بيقول إن فيه قواعد صارمة على البضائع اللي بتدخل أو تخرج من مصر، وإنك لازم تصرح عن أي حاجة ممنوعة أو عليها ضريبة.",
+"tip_en": "The UK government says there are strict rules on goods taken into or out of Egypt and you must declare anything that may be prohibited or subject to tax or duty.",
+"watch_ar": "اتأكد من قواعد الجمارك قبل ما تشتري حاجة تحس إنها قديمة أو أثرية.",
+"watch_en": "Check the customs rules before buying anything that looks old or antique.",
+"src": "https://www.gov.uk/foreign-travel-advice/egypt/entry-requirements",
+"sure": true,
+"updated": "2026-12"
+}
+];
 /* ===== generic guide panels: SIM, tips and scams, diving ===== */
 (function(){
 function ar(){return L==='ar'}
@@ -593,6 +687,9 @@ if(window.EVENTS){window.FUN.events={o:3,label:['🎪 مهرجانات','🎪 Fe
  window.EVENTS.slice().sort(function(x,y){return (typeof x.month==='number'?x.month:99)-(typeof y.month==='number'?y.month:99)}).forEach(function(e){var d=mk('div','gpc');d.appendChild(mk('div','nm',a?e.name_ar:e.name_en));
   var m=typeof e.month==='number'?(a?MN[e.month-1][0]:MN[e.month-1][1]):(a?'بيتغير كل سنة':'Changes every year');d.appendChild(mk('span','bdg',m));if(e.moves)d.appendChild(mk('span','bdg mid',a?'تاريخه بيتحرك':'Date moves'));
   P(d,(a?'فين: ':'Where: ')+(a?e.where_ar:e.where_en));P(d,a?e.what_ar:e.what_en);if(e.sure===false)d.appendChild(mk('span','bdg mid',a?'مش مؤكد':'Not sure'));link(d,url(e.src),a?'المصدر':'Source');b.appendChild(d)})}}}
+if(window.SHOP){window.FUN.shop={o:4,label:['🎁 هدايا وتسوق','🎁 Gifts & shopping'],render:function(b,a){
+ b.appendChild(mk('div','gpn',a?'نصايح تسوق من مصادر سفر مفتوحة، من غير أسعار ولا أسماء محلات. المساومة جزء من اللعبة في الأسواق، بس اتأكد دايماً من الأصلي قبل ما تدفع.':'Shopping tips from open travel sources, with no prices or shop names. Bargaining is part of the game in souqs, but always check what is genuine before you pay.'));
+ window.SHOP.forEach(function(r){var d=mk('div','gpc');d.appendChild(mk('div','nm',a?r.item_ar:r.item_en));if(r.where_ar)P(d,(a?'فين: ':'Where: ')+(a?r.where_ar:r.where_en));P(d,a?r.tip_ar:r.tip_en);if(r.watch_ar)P(d,'⚠️ '+(a?r.watch_ar:r.watch_en),0,'wr');if(r.sure===false)d.appendChild(mk('span','bdg mid',a?'مش مؤكد':'Not sure'));link(d,url(r.src),a?'المصدر':'Source');b.appendChild(d)})}}}
 (function(){
  var tab=null;
  var pn=mk('div','gp');pn.id='gpfun';pn.hidden=true;pn.setAttribute('role','dialog');
@@ -618,3 +715,5 @@ QAadd([{"id":"p39-tips","kind":"card","card":1,"hq":{"ar":"البقشيش في �
 QAadd([{"id":"p40-dive","kind":"card","card":1,"hq":{"ar":"فين أغطس أو أعمل سنوركلينج وسفاري في مصر؟","en":"Where can I go diving, snorkelling or on a safari in Egypt, and what safety points matter?"},"a":{"ar":"بص يا صاحبي،\n• دهب: مراكز غطس وفري دايف كتير، واتأكد إن المركز مرخص من وزارة السياحة. البلو هول مشهور وخطر، فادخله مع مدرب معتمد بس.\n• شرم الشيخ: شعاب تيران ورأس محمد من أشهر مواقع الغطس بمركب. حطام ثيستلجورم غطسة متقدمة بتيارات قوية. وفيه سنوركلينج ورحلات صحرا بالكانيون والكواد.\n• الغردقة: مواقع حوالين جزر الجفتون وأبو رمادة وفنادير، وحطام زي المينا وروزالي مولر.\n• مرسى علم: شعاب فيها دلافين وسلاحف وأطوم، والشعاب لسه سليمة غالباً.\n• في كل مكان: ماتلمسش المرجان، وراجع الظروف والمنظم قبل ما تحجز.","en":"Here's the deal:\n• Dahab: many diving and freediving centres; make sure a centre is licensed by the Ministry of Tourism. The Blue Hole is famous and dangerous, so go only with a certified guide.\n• Sharm El Sheikh: the Tiran and Ras Mohammed reefs are well-known boat dive spots. The Thistlegorm wreck is an advanced dive with strong currents. There is also snorkelling and desert trips to canyons with quad bikes.\n• Hurghada: dive sites around the Giftun Islands, Abu Ramada and Fanadir, plus wrecks such as the El Mina and Rosalie Moller.\n• Marsa Alam: reefs with dolphins, turtles and dugongs, with coral still largely intact.\n• Everywhere: do not touch the coral, and check conditions and the operator before you book."},"k":["فين اغطس في مصر","فين اعمل سنوركلينج في مصر","غطس دهب شرم الغردقة مرسى علم","البلو هول دهب خطر","حطام ثيستلجورم شرم الشيخ","سفاري غطس في مصر","where can i go snorkelling in egypt","dahab sharm hurghada marsa alam diving","dive and snorkel safety points in egypt"],"src":{"label":"en.wikivoyage.org","href":"https://en.wikivoyage.org/wiki/Sharm_el-Sheikh"}}]);
 /* hidden Q&A batch 35 */
 QAadd([{"id":"p41-events","kind":"card","card":1,"hq":{"ar":"إيه المهرجانات والمناسبات اللي ممكن أحضرها في مصر؟","en":"Which festivals and events can I catch in Egypt, and which dates move each year?"},"a":{"ar":"بص يا صاحبي،\n• رمضان وعيد الفطر وعيد الأضحى والمولد النبوي: تواريخهم بتتحرك كل سنة مع التقويم القمري. المحلات والمواعيد بتتغير.\n• شم النسيم: بييجي يوم الاتنين بعد عيد القيامة الأرثوذكسي، فتاريخه بيتغير كل سنة.\n• معرض القاهرة الدولي للكتاب: في آخر أسبوع من يناير.\n• مهرجان الجونة السينمائي: في أكتوبر.\n• مهرجان القاهرة السينمائي الدولي: بيتعمل في نوفمبر حسب آخر دورة مذكورة.\n• الشمس في أبو سمبل: مرتين في السنة، حوالي فبراير وأكتوبر.\n• في سيوة فيه مهرجان خاص بيتبع القمر.\n• راجع التواريخ قبل ما تسافر.","en":"Here's the deal:\n• Ramadan, Eid al-Fitr, Eid al-Adha and Mawlid an-Nabi follow the lunar calendar, so their dates move every year and hours change.\n• Sham Ennessim falls on the Monday after Orthodox Easter, so it also changes yearly.\n• Cairo International Book Fair: last week of January.\n• El Gouna Film Festival: October.\n• Cairo International Film Festival: November in the latest listed edition.\n• Sun at Abu Simbel: twice a year, around February and October.\n• Siwa has its own festival that follows the moon.\n• Check dates before you travel."},"k":["ايه المهرجانات والمناسبات في مصر","مواعيد المهرجانات في مصر للسياح","امتى معرض القاهرة للكتاب","امتى مهرجان الجونة السينمائي","امتى شم النسيم وعيد الفطر في مصر","festivals and events in egypt for tourists","which egyptian holidays move each year","when is the cairo international book fair","when is the el gouna film festival","when does the sun reach the inner sanctum at abu simbel","when is sham ennessim in egypt"],"src":{"label":"Wikipedia: Sham el-Nessim","href":"https://en.wikipedia.org/wiki/Sham_el-Nessim"}}]);
+/* hidden Q&A batch 35 */
+QAadd([{"id":"p42-shop","kind":"card","card":1,"hq":{"ar":"فين أشتري هدايا وتذكارات في مصر وازاي أفاصل؟","en":"Which markets suit souvenir shopping in Cairo, Aswan and Luxor, and what bargaining rules apply?"},"a":{"ar":"بص يا صاحبي،\n• خان الخليلي في القاهرة: تقريباً أي تذكار، وهو أكتر سوق سياحي زيارة في مصر. اخرج برة الجزء السياحي لو عايز تجارة محلية حقيقية.\n• أسوان: الحرف النوبية أحسن جودة وقيمة حسب ويكي سفر، والسوق أقل ضغط على الشراء.\n• الأقصر: لف على كذا محل قبل ما تشتري، والفصال بيبقى أحسن بعد ما تقارن. والزن في السوق الرئيسي ممكن يبقى قوي.\n• الفصال عادي في الأسواق ومحلات التذكارات، لكن مش في المحلات الكبيرة، والسعر الرسمي المكتوب عادة ثابت.\n• قارن الأسعار في محلات قريبة، وراجع قواعد الجمارك قبل ما تاخد حاجة معاك.","en":"Here's the deal:\n• Khan el-Khalili in Cairo: almost any souvenir, and the most visited tourist market in Egypt. Step outside the tourist part for real local trade.\n• Aswan: Nubian handicrafts are of higher quality and value per Wikivoyage, with less pressure to buy.\n• Luxor: shop around before buying, and you often bargain better after comparing. Touting in the main souq can be intense.\n• Haggling is normal at souqs and souvenir spots, not in bigger shops, and an official posted price is usually fixed.\n• Compare prices in nearby shops, and read the customs rules before taking items home."},"k":["فين اشتري هدايا وتذكارات في مصر","خان الخليلي تذكارات","سوق اسوان الحرف النوبية","سوق الاقصر الفصال","هل اقدر افاصل في المحلات الكبيرة في مصر","how to bargain in egyptian souqs","aswan souq nubian handicrafts","luxor souq bargaining tips"],"src":{"label":"en.wikivoyage.org","href":"https://en.wikivoyage.org/wiki/Cairo/Islamic_Cairo"}}]);
