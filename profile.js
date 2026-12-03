@@ -63,7 +63,8 @@ function sync(){if(!P||!API||!P.token)return Promise.resolve();
 /* Album API for the quiz agent. Cards are string ids, xp is an integer. */
 window.PROFILE={get:function(){return P},addXp:function(n){if(!P)return;P.xp=(P.xp||0)+n;save();render();sync().catch(function(){})},
  addCard:function(id){if(!P||P.cards.indexOf(id)>-1)return;P.cards.push(id);save();sync().catch(function(){})},
- setLevel:function(n){if(!P)return;n=Math.max(1,Math.min(100,Math.floor(n)));if(n>(P.level||1)){P.level=n;save();render();sync().catch(function(){})}},
+ forceLevel:function(n){if(!P)return;n=Math.max(1,Math.min(50,Math.floor(n)));P.level=n;save();render()},
+ setLevel:function(n){if(!P)return;n=Math.max(1,Math.min(50,Math.floor(n)));if(n>(P.level||1)){P.level=n;save();render();sync().catch(function(){})}},
  removeCard:function(id){if(!P)return;P.cards=P.cards.filter(function(x){return x!==id});save();sync().catch(function(){})},sync:sync,open:open,onLang:render};
 /* AI fallback for questions with no stored match. cb(text) on success, cb(null) on failure so the caller keeps its stored answer. */
 window.AIFB={ask:function(q,cb){if(!API||!navigator.onLine){cb(null);return}api('/ai',{q:q,lang:lang()}).then(function(j){cb(j.a||null)},function(){cb(null)})}};
