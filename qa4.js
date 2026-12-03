@@ -8,8 +8,8 @@ QAadd([
 "en": "Which vaccines are recommended before travelling?"
 },
 "a": {
-"ar": "حسب مركز CDC الأمريكي: تأكد إن تطعيماتك الروتينية محدثة (زي الحصبة MMR والتيتانوس)، ويوصي بالتهاب الكبد A لغير المطعمين، والتيفود لمعظم المسافرين، والتهاب الكبد B لغير المطعمين تحت ٦٠ سنة. روح لدكتورك قبل السفر بشهر على الأقل، والإرشاد البريطاني بيقول ٨ أسابيع. القرار النهائي لدكتورك.",
-"en": "Per the US CDC: make sure routine vaccines are up to date (such as MMR and tetanus), and it recommends hepatitis A for unvaccinated travellers, typhoid for most travellers, and hepatitis B for unvaccinated travellers under 60. See your doctor at least a month before the trip (UK advice says 8 weeks). Your doctor makes the final call."
+"ar": "بص يا صاحبي، حسب مركز CDC الأمريكي: تأكد إن تطعيماتك الروتينية محدثة (زي الحصبة MMR والتيتانوس)، ويوصي بالتهاب الكبد A لغير المطعمين، والتيفود لمعظم المسافرين، والتهاب الكبد B لغير المطعمين تحت ٦٠ سنة. روح لدكتورك قبل السفر بشهر على الأقل، والإرشاد البريطاني بيقول ٨ أسابيع. القرار النهائي لدكتورك.",
+"en": "Here's the deal: Per the US CDC: make sure routine vaccines are up to date (such as MMR and tetanus), and it recommends hepatitis A for unvaccinated travellers, typhoid for most travellers, and hepatitis B for unvaccinated travellers under 60. See your doctor at least a month before the trip (UK advice says 8 weeks). Your doctor makes the final call."
 },
 "k": [
 "تطعيمات مطلوبه",
@@ -40,8 +40,8 @@ QAadd([
 "en": "Is a yellow fever certificate required?"
 },
 "a": {
-"ar": "حسب CDC: لو جاي مباشرة من أمريكا مش مطلوبة. ومطلوبة لو جاي من دولة فيها خطر انتقال الحمى الصفراء، لأي مسافر عمره ٩ شهور أو أكتر، وده يشمل الترانزيت لأكتر من ١٢ ساعة في مطار في بلد من دول الخطر. CDC نفسه مش بيوصي بالتطعيم لزيارة مصر.",
-"en": "Per the CDC: not required if you travel directly from the United States. It is required for travellers aged 9 months or older arriving from countries with a risk of yellow fever transmission, including layovers over 12 hours in airports in such countries. The CDC itself does not recommend the vaccine for visiting Egypt."
+"ar": "اسمع مني، حسب CDC: لو جاي مباشرة من أمريكا مش مطلوبة. ومطلوبة لو جاي من دولة فيها خطر انتقال الحمى الصفراء، لأي مسافر عمره ٩ شهور أو أكتر، وده يشمل الترانزيت لأكتر من ١٢ ساعة في مطار في بلد من دول الخطر. CDC نفسه مش بيوصي بالتطعيم لزيارة مصر.",
+"en": "Quick tip: Per the CDC: not required if you travel directly from the United States. It is required for travellers aged 9 months or older arriving from countries with a risk of yellow fever transmission, including layovers over 12 hours in airports in such countries. The CDC itself does not recommend the vaccine for visiting Egypt."
 },
 "k": [
 "شهاده الحمى الصفراء",
@@ -67,8 +67,8 @@ QAadd([
 "en": "What about stray dogs and rabies?"
 },
 "a": {
-"ar": "الـ CDC بيقول إن الكلاب المصابة بالسعار بتتلاقي بشكل شائع في مصر. لو اتعرضت لعضة أو خربشة، لقاح السعار ممكن ما يبقاش متوفر غير في المستشفيات الكبيرة في المدن، فاروح فوراً. وأسأل دكتورك قبل السفر لو هتعمل نشاط بيعرضك للحيوانات أو بعيد عن الخدمات الطبية.",
-"en": "The CDC says dogs infected with rabies are commonly found in Egypt. If you are bitten or scratched, rabies vaccines may only be available in larger urban medical facilities, so go straight away. Check with your doctor before you travel if you will be around animals or far from medical care."
+"ar": "بسيطة، الـ CDC بيقول إن الكلاب المصابة بالسعار بتتلاقي بشكل شائع في مصر. لو اتعرضت لعضة أو خربشة، لقاح السعار ممكن ما يبقاش متوفر غير في المستشفيات الكبيرة في المدن، فاروح فوراً. وأسأل دكتورك قبل السفر لو هتعمل نشاط بيعرضك للحيوانات أو بعيد عن الخدمات الطبية.",
+"en": "Good to know: The CDC says dogs infected with rabies are commonly found in Egypt. If you are bitten or scratched, rabies vaccines may only be available in larger urban medical facilities, so go straight away. Check with your doctor before you travel if you will be around animals or far from medical care."
 },
 "k": [
 "كلب عضني",
@@ -100,8 +100,8 @@ QAadd([
 "en": "What about mosquito and tick diseases?"
 },
 "a": {
-"ar": "الإرشاد البريطاني بيذكر الضنك والأمراض اللي بيسببها القراد (زي حمى القرم والكونغو النزفية). وCDC بيذكر حمى لدغة القراد الأفريقية. الحل العملي: تجنب لدغات الحشرات بالمبيد والبس ملابس طويلة وقت الغروب.",
-"en": "UK advice lists dengue and tick-borne diseases such as Crimean-Congo haemorrhagic fever, and the CDC lists African tick-bite fever. Avoid bites with insect repellent and long sleeves around dusk."
+"ar": "خد بالك، الإرشاد البريطاني بيذكر الضنك والأمراض اللي بيسببها القراد (زي حمى القرم والكونغو النزفية). وCDC بيذكر حمى لدغة القراد الأفريقية. الحل العملي: تجنب لدغات الحشرات بالمبيد والبس ملابس طويلة وقت الغروب.",
+"en": "So basically: UK advice lists dengue and tick-borne diseases such as Crimean-Congo haemorrhagic fever, and the CDC lists African tick-bite fever. Avoid bites with insect repellent and long sleeves around dusk."
 },
 "k": [
 "بعوض",
@@ -128,8 +128,8 @@ QAadd([
 "en": "Can I bring my medication?"
 },
 "a": {
-"ar": "بعض الأدوية (بوصفة أو من غير) ممكن تكون مواد خاضعة للرقابة في مصر، وممكن تحتاج إذن من وزارة الصحة المصرية قبل ما توصل. من غير إذن أو الورق المطلوب مش هيسمحولك تدخل بيه وممكن تتحاسب. لو معاك أدوية بوصفة، شيل خطاب من دكتورك فيه الحالة والكمية وإنها للاستخدام الشخصي. حسب الإرشاد البريطاني.",
-"en": "Some prescription and over-the-counter medicines may be controlled substances in Egypt, and you may need permission from Egypt's Ministry of Health before you arrive. Without permission or documents you will not be allowed to bring them in and may be prosecuted. Carry a letter from your doctor stating the condition, the amount, and that it is for personal use. Per UK government advice."
+"ar": "على فكرة، بعض الأدوية (بوصفة أو من غير) ممكن تكون مواد خاضعة للرقابة في مصر، وممكن تحتاج إذن من وزارة الصحة المصرية قبل ما توصل. من غير إذن أو الورق المطلوب مش هيسمحولك تدخل بيه وممكن تتحاسب. لو معاك أدوية بوصفة، شيل خطاب من دكتورك فيه الحالة والكمية وإنها للاستخدام الشخصي. حسب الإرشاد البريطاني.",
+"en": "By the way: Some prescription and over-the-counter medicines may be controlled substances in Egypt, and you may need permission from Egypt's Ministry of Health before you arrive. Without permission or documents you will not be allowed to bring them in and may be prosecuted. Carry a letter from your doctor stating the condition, the amount, and that it is for personal use. Per UK government advice."
 },
 "k": [
 "ادويه معايا",
@@ -156,8 +156,8 @@ QAadd([
 "en": "Should I use the hotel doctor?"
 },
 "a": {
-"ar": "حسب الإرشاد البريطاني: بعض أطباء الفنادق بالغوا في أسعار العلاج والأدوية، والصيدليات برا الفندق غالباً بتبيع نفس الأدوية بأسعار أقل. ولو الحالة مش طارئة، اتأكد من السعر الأول، وكلم شركة التأمين بسرعة لو اتحولت لمستشفى.",
-"en": "Per UK advice: some hotel doctors have overcharged for treatment and medicines, and pharmacies outside hotels will often supply medication at lower prices. If it is not an emergency, check the price first, and contact your insurer quickly if you are referred to a hospital."
+"ar": "تعالى أقولك، حسب الإرشاد البريطاني: بعض أطباء الفنادق بالغوا في أسعار العلاج والأدوية، والصيدليات برا الفندق غالباً بتبيع نفس الأدوية بأسعار أقل. ولو الحالة مش طارئة، اتأكد من السعر الأول، وكلم شركة التأمين بسرعة لو اتحولت لمستشفى.",
+"en": "Let me tell you: Per UK advice: some hotel doctors have overcharged for treatment and medicines, and pharmacies outside hotels will often supply medication at lower prices. If it is not an emergency, check the price first, and contact your insurer quickly if you are referred to a hospital."
 },
 "k": [
 "دكتور الفندق",
@@ -185,8 +185,8 @@ QAadd([
 "en": "What if I need mental health care?"
 },
 "a": {
-"ar": "الإرشاد البريطاني بيقول إن الرعاية المتخصصة للأمراض النفسية محدودة وممكن ما تكونش متاحة برا المدن الكبيرة. لو عندك حالة، شوف التأمين وجهز نفسك قبل السفر.",
-"en": "UK advice says access to specialised psychiatric treatment is limited and may not be available outside major cities. If you have a condition, check your insurance and plan before you travel."
+"ar": "بص يا صاحبي، الإرشاد البريطاني بيقول إن الرعاية المتخصصة للأمراض النفسية محدودة وممكن ما تكونش متاحة برا المدن الكبيرة. لو عندك حالة، شوف التأمين وجهز نفسك قبل السفر.",
+"en": "Here's the deal: UK advice says access to specialised psychiatric treatment is limited and may not be available outside major cities. If you have a condition, check your insurance and plan before you travel."
 },
 "k": [
 "دكتور نفسي",
@@ -209,8 +209,8 @@ QAadd([
 "en": "Can I visit Sharm without a visa?"
 },
 "a": {
-"ar": "حسب الإرشاد البريطاني (لحاملي الجواز البريطاني): لو وصلت بالطيارة لمطار شرم الشيخ وقعدت أقل من ١٥ يوم في منتجعات شرم ودهب ونويبع وطابا، مش محتاج تأشيرة وبتاخد ختم دخول مجاني. لو هتخرج برا المنتجعات أو تقعد أكتر من ١٥ يوم لازم تأشيرة، تقدر تجيبها من مطار شرم أو أونلاين. اتأكد من قاعدة جنسيتك.",
-"en": "Per UK advice (for British passport holders): if you arrive by air at Sharm El-Sheikh and stay under 15 days at resorts in Sharm El-Sheikh, Dahab, Nuweiba or Taba, you do not need a visa and get a free entry permission stamp. If you leave the resorts or stay more than 15 days you need a visa, available at Sharm airport or online. Check the rule for your own nationality."
+"ar": "اسمع مني، حسب الإرشاد البريطاني (لحاملي الجواز البريطاني): لو وصلت بالطيارة لمطار شرم الشيخ وقعدت أقل من ١٥ يوم في منتجعات شرم ودهب ونويبع وطابا، مش محتاج تأشيرة وبتاخد ختم دخول مجاني. لو هتخرج برا المنتجعات أو تقعد أكتر من ١٥ يوم لازم تأشيرة، تقدر تجيبها من مطار شرم أو أونلاين. اتأكد من قاعدة جنسيتك.",
+"en": "Quick tip: Per UK advice (for British passport holders): if you arrive by air at Sharm El-Sheikh and stay under 15 days at resorts in Sharm El-Sheikh, Dahab, Nuweiba or Taba, you do not need a visa and get a free entry permission stamp. If you leave the resorts or stay more than 15 days you need a visa, available at Sharm airport or online. Check the rule for your own nationality."
 },
 "k": [
 "شرم من غير فيزا",
@@ -237,8 +237,8 @@ QAadd([
 "en": "How long is the e-visa valid for?"
 },
 "a": {
-"ar": "حسب الإرشاد البريطاني: التأشيرة السياحية الإلكترونية صالحة لحد ٣ شهور (يعني الفترة اللي تدخل فيها)، وده غير مدة الإقامة، واللي ذكرها الموقع الرسمي ٣٠ يوم في كل دخول. وتأشيرة المطار الورقية صالحة لحد ٣٠ يوم.",
-"en": "Per UK advice, tourist e-visas are valid for up to 3 months (the window in which you can enter), which is separate from the length of stay, given by the official site as 30 days per entry. A paper visa on arrival is valid for up to 30 days."
+"ar": "بسيطة، حسب الإرشاد البريطاني: التأشيرة السياحية الإلكترونية صالحة لحد ٣ شهور (يعني الفترة اللي تدخل فيها)، وده غير مدة الإقامة، واللي ذكرها الموقع الرسمي ٣٠ يوم في كل دخول. وتأشيرة المطار الورقية صالحة لحد ٣٠ يوم.",
+"en": "Good to know: Per UK advice, tourist e-visas are valid for up to 3 months (the window in which you can enter), which is separate from the length of stay, given by the official site as 30 days per entry. A paper visa on arrival is valid for up to 30 days."
 },
 "k": [
 "صلاحيه التاشيره الالكترونيه",
@@ -262,8 +262,8 @@ QAadd([
 "en": "Do I pay the airport visa in cash or by card?"
 },
 "a": {
-"ar": "حسب الإرشاد البريطاني: الكشك الورقي في مطارات معتمدة بـ ٣٠ دولار كاش بس. ومن ١ أغسطس ٢٠٢٦ في مطار القاهرة فيه تأشيرة رقمية بالكارت فقط عن طريق ماكينات الخدمة الذاتية أو بوابة التأشيرة بـ ٣٦ دولار (منهم ٦ دولار رسوم خدمة رقمية).",
-"en": "Per UK advice: the paper visa kiosks at approved airports take USD 30 in cash only. From 1 August 2026 at Cairo airport, a digital visa on arrival is available by card only through self-service machines or the Visa on Arrival portal for USD 36, including a USD 6 digital service fee."
+"ar": "خد بالك، حسب الإرشاد البريطاني: الكشك الورقي في مطارات معتمدة بـ ٣٠ دولار كاش بس. ومن ١ أغسطس ٢٠٢٦ في مطار القاهرة فيه تأشيرة رقمية بالكارت فقط عن طريق ماكينات الخدمة الذاتية أو بوابة التأشيرة بـ ٣٦ دولار (منهم ٦ دولار رسوم خدمة رقمية).",
+"en": "So basically: Per UK advice: the paper visa kiosks at approved airports take USD 30 in cash only. From 1 August 2026 at Cairo airport, a digital visa on arrival is available by card only through self-service machines or the Visa on Arrival portal for USD 36, including a USD 6 digital service fee."
 },
 "k": [
 "تاشيره المطار كاش",
@@ -288,8 +288,8 @@ QAadd([
 "en": "How do I enter from Israel at Taba?"
 },
 "a": {
-"ar": "حسب الإرشاد البريطاني: الرسوم بتتغير فجأة ولازم كاش دولار، ويفضل معاك ١٧٠ دولار على الأقل للفرد. لو هتقعد في طابا بس: ضريبة حدود ٢٠ دولار وختم لحد ١٥ يوم. لو هتروح لشرم أو جنوب سيناء: ١٢٠ دولار لحد ١٥ يوم. لو هتخرج برا سيناء: ١٢٠ دولار ضريبة وتأشيرة ٣٠ دولار وخطاب ضمان بحوالي ٢٠ دولار. ماكينات الصرف هناك مش مضمونة. والحدود ممكن تتقفل فجأة.",
-"en": "Per UK advice: charges can rise at short notice and must be paid in US dollar cash, and you should bring at least USD 170 per person. Staying in Taba only: USD 20 border tax, entry stamp up to 15 days. Going on to Sharm El-Sheikh or elsewhere in Sinai: USD 120, up to 15 days. Going beyond Sinai: USD 120 tax plus a USD 30 visa plus a \"letter of guarantee\" of about USD 20. ATMs there are unreliable, and the border can close at short notice."
+"ar": "على فكرة، حسب الإرشاد البريطاني: الرسوم بتتغير فجأة ولازم كاش دولار، ويفضل معاك ١٧٠ دولار على الأقل للفرد. لو هتقعد في طابا بس: ضريبة حدود ٢٠ دولار وختم لحد ١٥ يوم. لو هتروح لشرم أو جنوب سيناء: ١٢٠ دولار لحد ١٥ يوم. لو هتخرج برا سيناء: ١٢٠ دولار ضريبة وتأشيرة ٣٠ دولار وخطاب ضمان بحوالي ٢٠ دولار. ماكينات الصرف هناك مش مضمونة. والحدود ممكن تتقفل فجأة.",
+"en": "By the way: Per UK advice: charges can rise at short notice and must be paid in US dollar cash, and you should bring at least USD 170 per person. Staying in Taba only: USD 20 border tax, entry stamp up to 15 days. Going on to Sharm El-Sheikh or elsewhere in Sinai: USD 120, up to 15 days. Going beyond Sinai: USD 120 tax plus a USD 30 visa plus a \"letter of guarantee\" of about USD 20. ATMs there are unreliable, and the border can close at short notice."
 },
 "k": [
 "طابا",
@@ -315,8 +315,8 @@ QAadd([
 "en": "Can I enter Egypt by ferry from Jordan?"
 },
 "a": {
-"ar": "أيوه حسب الإرشاد البريطاني: فيه عبارات بين العقبة وطابا هايتس ونويبع، اتواصل مع شركات العبارات للجداول. لو هتقعد في سيناء أكتر من ١٥ يوم أو هتخرج منها، لازم تأشيرة: ٣٥ دولار في طابا هايتس و٣٠ دولار في نويبع، من محطة الميناء، والدفع غالباً كاش بالدولار.",
-"en": "Yes, per UK advice: ferries run between Aqaba and Taba Heights and Nuweiba; contact the operators for schedules. If you will stay in Sinai more than 15 days or go beyond it you need a visa: USD 35 at Taba Heights and USD 30 at Nuweiba, bought at the port terminals, often in US dollar cash."
+"ar": "تعالى أقولك، أيوه حسب الإرشاد البريطاني: فيه عبارات بين العقبة وطابا هايتس ونويبع، اتواصل مع شركات العبارات للجداول. لو هتقعد في سيناء أكتر من ١٥ يوم أو هتخرج منها، لازم تأشيرة: ٣٥ دولار في طابا هايتس و٣٠ دولار في نويبع، من محطة الميناء، والدفع غالباً كاش بالدولار.",
+"en": "Let me tell you: Yes, per UK advice: ferries run between Aqaba and Taba Heights and Nuweiba; contact the operators for schedules. If you will stay in Sinai more than 15 days or go beyond it you need a visa: USD 35 at Taba Heights and USD 30 at Nuweiba, bought at the port terminals, often in US dollar cash."
 },
 "k": [
 "من الاردن",
@@ -343,8 +343,8 @@ QAadd([
 "en": "What do Egyptian banknotes and coins look like?"
 },
 "a": {
-"ar": "الجنيه فيه ١٠٠ قرش. الورق الأكتر استخداماً: ١ و٥ و١٠ و٢٠ و٥٠ و١٠٠ و٢٠٠ جنيه، والعملات المعدنية ٢٥ قرش و٥٠ قرش وجنيه. ومن ٦ يوليو ٢٠٢٢ بقت فئتا ١٠ و٢٠ جنيه من بلاستيك بوليمر.",
-"en": "One pound has 100 piastres. Frequently used banknotes are E£1, 5, 10, 20, 50, 100 and 200, and coins are 25 piastres, 50 piastres and E£1. Since 6 July 2022 the 10 and 20 pound notes are made of polymer."
+"ar": "بص يا صاحبي، الجنيه فيه ١٠٠ قرش. الورق الأكتر استخداماً: ١ و٥ و١٠ و٢٠ و٥٠ و١٠٠ و٢٠٠ جنيه، والعملات المعدنية ٢٥ قرش و٥٠ قرش وجنيه. ومن ٦ يوليو ٢٠٢٢ بقت فئتا ١٠ و٢٠ جنيه من بلاستيك بوليمر.",
+"en": "Here's the deal: One pound has 100 piastres. Frequently used banknotes are E£1, 5, 10, 20, 50, 100 and 200, and coins are 25 piastres, 50 piastres and E£1. Since 6 July 2022 the 10 and 20 pound notes are made of polymer."
 },
 "k": [
 "فئات الفلوس",
@@ -370,8 +370,8 @@ QAadd([
 "en": "Can I bring a drone?"
 },
 "a": {
-"ar": "لا تجيبه من غير إذن. حسب الإرشاد البريطاني: استيراد أو استخدام الدرون من غير إذن مسبق من وزارة الدفاع المصرية ممكن يوصل للسجن لحد ٧ سنين أو غرامة من ٥٠٠٠ لـ ٥٠٠٠٠ جنيه. وكمان استخدام الهليكوبتر أو الدرون للتصوير قرب مناطق حساسة ممنوع.",
-"en": "Not without permission. Per UK advice, importing or using a drone without prior permission from the Egyptian Ministry of Defence can mean up to 7 years in prison or a fine of EGP 5,000 to 50,000. Using drones or radio-controlled helicopters to take photos near sensitive sites is also illegal."
+"ar": "اسمع مني، لا تجيبه من غير إذن. حسب الإرشاد البريطاني: استيراد أو استخدام الدرون من غير إذن مسبق من وزارة الدفاع المصرية ممكن يوصل للسجن لحد ٧ سنين أو غرامة من ٥٠٠٠ لـ ٥٠٠٠٠ جنيه. وكمان استخدام الهليكوبتر أو الدرون للتصوير قرب مناطق حساسة ممنوع.",
+"en": "Quick tip: Not without permission. Per UK advice, importing or using a drone without prior permission from the Egyptian Ministry of Defence can mean up to 7 years in prison or a fine of EGP 5,000 to 50,000. Using drones or radio-controlled helicopters to take photos near sensitive sites is also illegal."
 },
 "k": [
 "درون",
@@ -395,8 +395,8 @@ QAadd([
 "en": "Can I bring professional filming equipment?"
 },
 "a": {
-"ar": "لازم تصريح لدخول مصر بمعدات تصوير أو أفلام احترافية، وده يشمل مظلات التصوير وإضاءة خارجية وأي معدات بتسد الطريق العام. التصوير في المناطق العسكرية (وقناة السويس) ممنوع. حسب الإرشاد البريطاني.",
-"en": "You must get a permit to enter Egypt with professional photography or film equipment, including photography umbrellas, artificial outdoor lighting and any equipment that blocks public roads. Photographing military property, including the Suez Canal, is illegal. Per UK advice."
+"ar": "بسيطة، لازم تصريح لدخول مصر بمعدات تصوير أو أفلام احترافية، وده يشمل مظلات التصوير وإضاءة خارجية وأي معدات بتسد الطريق العام. التصوير في المناطق العسكرية (وقناة السويس) ممنوع. حسب الإرشاد البريطاني.",
+"en": "Good to know: You must get a permit to enter Egypt with professional photography or film equipment, including photography umbrellas, artificial outdoor lighting and any equipment that blocks public roads. Photographing military property, including the Suez Canal, is illegal. Per UK advice."
 },
 "k": [
 "كاميرا احترافيه",
@@ -422,8 +422,8 @@ QAadd([
 "en": "Can I photograph people?"
 },
 "a": {
-"ar": "حسب الإرشاد البريطاني ولوائح وزارة السياحة: لازم إذن كتابي من المصري قبل ما تصوره، وتصوير الأطفال ممنوع، وماتصورش المسؤولين من غير موافقتهم. وكمان حساسية في تصوير السفارات والمباني الحكومية والمباني الدينية. لو في شك، اطلب إذن.",
-"en": "Per UK advice on Ministry of Tourism regulations: you need an Egyptian citizen's written permission before photographing them, photographing children is prohibited, and officials must not be photographed without consent. Embassies, government buildings and religious buildings are also sensitive. If in doubt, get permission first."
+"ar": "خد بالك، حسب الإرشاد البريطاني ولوائح وزارة السياحة: لازم إذن كتابي من المصري قبل ما تصوره، وتصوير الأطفال ممنوع، وماتصورش المسؤولين من غير موافقتهم. وكمان حساسية في تصوير السفارات والمباني الحكومية والمباني الدينية. لو في شك، اطلب إذن.",
+"en": "So basically: Per UK advice on Ministry of Tourism regulations: you need an Egyptian citizen's written permission before photographing them, photographing children is prohibited, and officials must not be photographed without consent. Embassies, government buildings and religious buildings are also sensitive. If in doubt, get permission first."
 },
 "k": [
 "اصور الناس",
