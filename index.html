@@ -569,7 +569,7 @@ const PH=[
 ];
 
 let phCat='all',phQ='',phLoaded=false;
-function phVoice(){if(phLoaded)return;phLoaded=true;const s=document.createElement('script');s.src='voices.js';s.onerror=()=>{};document.head.appendChild(s)}
+function phVoice(){if(phLoaded)return;phLoaded=true;['voices1.js','voices2.js','voices3.js'].forEach(u=>{const s=document.createElement('script');s.src=u;s.onerror=()=>{};document.head.appendChild(s)})}
 function phMsg(t){const m=$('phmsg');m.textContent=t;m.classList.add('show');clearTimeout(phMsg.t);phMsg.t=setTimeout(()=>m.classList.remove('show'),4000)}
 let AU=null;
 function getVoicesAsync(){return new Promise(r=>{if(!('speechSynthesis' in window))return r([]);const v=speechSynthesis.getVoices();if(v.length)return r(v);let d=0;const f=()=>{if(d)return;d=1;r(speechSynthesis.getVoices())};speechSynthesis.addEventListener('voiceschanged',f,{once:true});setTimeout(f,900)})}
