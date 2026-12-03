@@ -1,0 +1,96 @@
+name: Send push notice
+
+# Sends one push notification through OneSignal.
+# Runs only when push-notice.json changes, or when started by hand (Actions tab, Run workflow = test message).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'push-notice.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: push-notice
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Wait for the site to publish
+        if: github.event_name == 'push'
+        run: sleep 90
+
+      - name: Send notification
+        env:
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+          ONESIGNAL_APP_ID: 8d91dac6-1b81-437d-b1e8-782a7ec1e6d8
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          if [ -z "$ONESIGNAL_API_KEY" ]; then
+            echo "::error::The secret ONESIGNAL_API_KEY is missing. Add it in the repo: Settings > Secrets and variables > Actions > New repository secret."
+            exit 1
+          fi
+          python3 - <<'PY'
+          import json, os, sys, uuid, urllib.request, urllib.error
+
+          CR_AR = "تحديث من المطور عبد الرحمن هاني"
+          CR_EN = "Update from developer Abdelrahman Hani"
+          SITE = "https://abdulrhman-tourist-friend.github.io/"
+
+          if os.environ["EVENT_NAME"] == "workflow_dispatch":
+              n = {
+                  "body_ar": "ده إشعار تجريبي. لو وصلك يبقى الإشعارات شغالة تمام يا صاحبي 🎉",
+                  "body_en": "This is a test notification. If you can see it, notifications work 🎉",
+              }
+              key = str(uuid.uuid4())
+          else:
+              n = json.load(open("push-notice.json", encoding="utf-8"))
+              rid = str(n.get("id", "")).strip()
+              if not rid or not n.get("body_ar") or not n.get("body_en"):
+                  print("::error::push-notice.json needs id, body_ar and body_en.")
+                  sys.exit(1)
+              key = str(uuid.uuid5(uuid.NAMESPACE_URL, "my-egyptian-friend-push:" + rid))
+
+          def cap(s, k):
+              return str(s)[:k]
+
+          body_ar = cap(n["body_ar"], 200)
+          body_en = cap(n["body_en"], 200)
+          if n.get("title_ar"):
+              body_ar = cap(n["title_ar"], 60) + ": " + body_ar
+          if n.get("title_en"):
+              body_en = cap(n["title_en"], 60) + ": " + body_en
+
+          payload = {
+              "app_id": os.environ["ONESIGNAL_APP_ID"],
+              "target_channel": "push",
+              "included_segments": ["Subscribed Users"],
+              "headings": {"en": CR_EN, "ar": CR_AR},
+              "contents": {"en": body_en, "ar": body_ar},
+              "url": n.get("url") or SITE,
+              "idempotency_key": key,
+          }
+          req = urllib.request.Request(
+              "https://api.onesignal.com/notifications",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={
+                  "Content-Type": "application/json; charset=utf-8",
+                  "Authorization": "Key " + os.environ["ONESIGNAL_API_KEY"],
+              },
+              method="POST",
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  print("OneSignal answered", r.status, r.read().decode("utf-8")[:500])
+          except urllib.error.HTTPError as e:
+              print("::error::OneSignal refused the request:", e.code, e.read().decode("utf-8")[:500])
+              sys.exit(1)
+          PY
