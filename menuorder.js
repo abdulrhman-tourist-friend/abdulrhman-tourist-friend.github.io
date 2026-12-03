@@ -112,4 +112,4 @@ lab();
 }catch(e){}})();
 
 /* food panel loader */
-(function(){try{var q=document.createElement('script');q.src='foodpanel.js';var q2=document.createElement('script');q2.src='qafood.js';document.head.appendChild(q2);q.onload=function(){try{if(typeof render==='function')render()}catch(e){}};document.head.appendChild(q)}catch(e){}})();
+(function(){try{var q=document.createElement('script');q.src='foodpanel.js';var q3=document.createElement('script');q3.src='micfix.js';document.head.appendChild(q3);var q4=document.createElement('script');q4.src='speechfix.js';document.head.appendChild(q4);var q2=document.createElement('script');q2.src='qafood.js';document.head.appendChild(q2);q.onload=function(){try{if(typeof render==='function')render()}catch(e){}};document.head.appendChild(q)}catch(e){}})();
