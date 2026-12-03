@@ -37,12 +37,13 @@ function B(id){return document.getElementById(id)}
 var G=[
  [['🚨 أساسيات','🚨 Essentials'],['emb','phb','cub','hib','shb']],
  [['🕌 الديانات في مصر','🕌 Religions in Egypt'],['prb']],
- [['🛂 قبل ما تسافر','🛂 Before you travel'],['vsb','g0','g1','apb','sfb']],
+ [['🛂 قبل ما تسافر','🛂 Before you travel'],['apb']],
  [['🗺 خطط وزور','🗺 Plan and explore'],['itb','plb','atb','gvb','g2','mapb']],
  [['🚕 تنقل','🚕 Getting around'],['tpb','tvb']],
  [['🍽 أكل وشرب','🍽 Food and drink'],['fnb','fdb','drb']],
  [['🏛️ ثقافة وتاريخ','🏛️ Culture and history'],['trb','hxb','hgb']],
- [['🎲 تسلية','🎲 Fun'],['qzb','rfb','gfb']]];
+ [['🎲 تسلية','🎲 Fun'],['qzb','rfb']],
+ [['ℹ️ المعلومات المهمة','ℹ️ Important info'],['vsb','g0','g1','sfb','gfb']]];
 function R(k){if(!k)return null;var m=/^g(\d)$/.exec(k);return m?t.querySelectorAll('.gbtn')[+m[1]]||null:B(k)}
 var oldtg=[].slice.call(t.querySelectorAll('.tg'));
 var stc=B('stc');
@@ -113,3 +114,6 @@ lab();
 
 /* food panel loader */
 (function(){try{var q=document.createElement('script');q.src='foodpanel.js';var q3=document.createElement('script');q3.src='micfix.js';document.head.appendChild(q3);var q4=document.createElement('script');q4.src='speechfix.js';document.head.appendChild(q4);var q2=document.createElement('script');q2.src='qafood.js';document.head.appendChild(q2);q.onload=function(){try{if(typeof render==='function')render()}catch(e){}};document.head.appendChild(q)}catch(e){}})();
+
+/* pill style for the two buttons that rendered plain */
+(function(){try{var c=document.createElement('style');c.textContent='#tools #plb,#tools #gvb{min-height:44px;padding:0 16px;border:0;border-radius:22px;color:#fff;font:inherit;font-size:16px;cursor:pointer}#tools #plb{background:#2f6f6b}#tools #gvb{background:#6b4e16}';document.head.appendChild(c)}catch(e){}})();
