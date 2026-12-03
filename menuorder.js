@@ -44,7 +44,7 @@ var G=[
  [['🏛️ ثقافة وتاريخ','🏛️ Culture and history'],['trb','hxb','hgb']],
  [['🎲 تسلية','🎲 Fun'],['qzb','rfb']],
  [['ℹ️ المعلومات المهمة','ℹ️ Important info'],['vsb','g0','g1','sfb','gfb']]];
-function R(k){if(!k)return null;var m=/^g(\d)$/.exec(k);return m?t.querySelectorAll('.gbtn')[+m[1]]||null:B(k)}
+function R(k){if(!k)return null;var m=/^g(\d)$/.exec(k);return m?gb[+m[1]]||null:B(k)}
 var oldtg=[].slice.call(t.querySelectorAll('.tg'));
 var stc=B('stc');
 var heads=[];
