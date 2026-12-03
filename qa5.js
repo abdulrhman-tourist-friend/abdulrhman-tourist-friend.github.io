@@ -8,8 +8,8 @@ QAadd([
 "en": "What is the capital of Egypt?"
 },
 "a": {
-"ar": "عاصمة مصر القاهرة، وهي كمان أكبر مدينة في البلد (أكتر من ٩٫٨ مليون نسمة في المدينة نفسها، وحوالي ٢٢ مليون في القاهرة الكبرى حسب ويكيبيديا). وفيه كمان العاصمة الإدارية الجديدة اللي بتتبني من ٢٠١٥ وبتتنقل ليها مؤسسات حكومية.",
-"en": "The capital of Egypt is Cairo, and it is also the largest city (over 9.8 million people in the city itself and about 22 million in Greater Cairo, per Wikipedia). There is also the New Administrative Capital, announced in 2015, where government bodies are moving."
+"ar": "بص يا صاحبي، عاصمة مصر القاهرة، وهي كمان أكبر مدينة في البلد (أكتر من ٩٫٨ مليون نسمة في المدينة نفسها، وحوالي ٢٢ مليون في القاهرة الكبرى حسب ويكيبيديا). وفيه كمان العاصمة الإدارية الجديدة اللي بتتبني من ٢٠١٥ وبتتنقل ليها مؤسسات حكومية.",
+"en": "Here's the deal: The capital of Egypt is Cairo, and it is also the largest city (over 9.8 million people in the city itself and about 22 million in Greater Cairo, per Wikipedia). There is also the New Administrative Capital, announced in 2015, where government bodies are moving."
 },
 "k": [
 "عاصمه مصر",
@@ -66,8 +66,8 @@ QAadd([
 "en": "What are Egypt's borders and neighbours?"
 },
 "a": {
-"ar": "البحر المتوسط شمالاً، والبحر الأحمر شرقاً، وليبيا غرباً، والسودان جنوباً، وغزة وإسرائيل في الشمال الشرقي (من ناحية سيناء). وخليج العقبة بيفصل مصر عن الأردن والسعودية. حالة المعابر البرية بتتغير، فراجع إرشادات السفر الرسمية قبل أي رحلة قريبة من الحدود.",
-"en": "The Mediterranean Sea lies to the north, the Red Sea to the east, Libya to the west, Sudan to the south, and Gaza and Israel to the northeast (by Sinai). The Gulf of Aqaba separates Egypt from Jordan and Saudi Arabia. Land crossings change, so check official travel advice before any trip near a border."
+"ar": "اسمع مني، البحر المتوسط شمالاً، والبحر الأحمر شرقاً، وليبيا غرباً، والسودان جنوباً، وغزة وإسرائيل في الشمال الشرقي (من ناحية سيناء). وخليج العقبة بيفصل مصر عن الأردن والسعودية. حالة المعابر البرية بتتغير، فراجع إرشادات السفر الرسمية قبل أي رحلة قريبة من الحدود.",
+"en": "Quick tip: The Mediterranean Sea lies to the north, the Red Sea to the east, Libya to the west, Sudan to the south, and Gaza and Israel to the northeast (by Sinai). The Gulf of Aqaba separates Egypt from Jordan and Saudi Arabia. Land crossings change, so check official travel advice before any trip near a border."
 },
 "k": [
 "حدود مصر",
@@ -97,8 +97,8 @@ QAadd([
 "en": "How big is Egypt (area)?"
 },
 "a": {
-"ar": "مساحة مصر حوالي مليون كم² (ويكيبيديا بتذكر ١٬٠٠١٬٤٥٠ في قسم الجغرافيا و١٬٠١٠٬٤٠٨ في الجدول، حسب المصدر)، وترتيبها ٢٩ في العالم. سيناء حوالي ٦٪ من المساحة. ومع ذلك تقريباً كل السكان عايشين على شريط النيل والدلتا اللي هو جزء صغير من الأرض.",
-"en": "Egypt covers about one million km² (Wikipedia lists 1,001,450 in the geography section and 1,010,408 in the infobox, depending on the source), ranking 29th in the world. Sinai is about 6 percent of it. Almost everyone lives on the narrow Nile Valley and Delta, a small share of the land."
+"ar": "بسيطة، مساحة مصر حوالي مليون كم² (ويكيبيديا بتذكر ١٬٠٠١٬٤٥٠ في قسم الجغرافيا و١٬٠١٠٬٤٠٨ في الجدول، حسب المصدر)، وترتيبها ٢٩ في العالم. سيناء حوالي ٦٪ من المساحة. ومع ذلك تقريباً كل السكان عايشين على شريط النيل والدلتا اللي هو جزء صغير من الأرض.",
+"en": "Good to know: Egypt covers about one million km² (Wikipedia lists 1,001,450 in the geography section and 1,010,408 in the infobox, depending on the source), ranking 29th in the world. Sinai is about 6 percent of it. Almost everyone lives on the narrow Nile Valley and Delta, a small share of the land."
 },
 "k": [
 "مساحه مصر",
@@ -124,8 +124,8 @@ QAadd([
 "en": "What does the Egyptian flag mean?"
 },
 "a": {
-"ar": "علم مصر ٣ ألوان أفقية: الأحمر والأبيض والأسود، وفي النص نسر صلاح الدين. بعد ثورة ١٩٥٢ اتحددت المعاني: الأحمر دم المصريين في الحرب ضد الاستعمار، والأبيض نقاء القلوب، والأسود التغلب على الظلام.",
-"en": "The flag has three horizontal bands, red, white and black, with the Eagle of Saladin in the centre. After the 1952 revolution the meanings were set: red for the blood of Egyptians in the fight against colonisation, white for the purity of hearts, and black for overcoming darkness."
+"ar": "خد بالك، علم مصر ٣ ألوان أفقية: الأحمر والأبيض والأسود، وفي النص نسر صلاح الدين. بعد ثورة ١٩٥٢ اتحددت المعاني: الأحمر دم المصريين في الحرب ضد الاستعمار، والأبيض نقاء القلوب، والأسود التغلب على الظلام.",
+"en": "So basically: The flag has three horizontal bands, red, white and black, with the Eagle of Saladin in the centre. After the 1952 revolution the meanings were set: red for the blood of Egyptians in the fight against colonisation, white for the purity of hearts, and black for overcoming darkness."
 },
 "k": [
 "علم مصر",
@@ -154,8 +154,8 @@ QAadd([
 "en": "When is Egypt's National Day?"
 },
 "a": {
-"ar": "العيد القومي لمصر هو ٢٣ يوليو، ذكرى ثورة ١٩٥٢. وهو إجازة رسمية. إجازات الأعياد الدينية بتتحدد بالتقويم الهجري فبتتغير كل سنة، فراجع التواريخ قبل سفرك.",
-"en": "Egypt's National Day is 23 July, marking the 1952 revolution, and it is a public holiday. Religious holidays follow the Islamic calendar and move each year, so check the dates before you travel."
+"ar": "على فكرة، العيد القومي لمصر هو ٢٣ يوليو، ذكرى ثورة ١٩٥٢. وهو إجازة رسمية. إجازات الأعياد الدينية بتتحدد بالتقويم الهجري فبتتغير كل سنة، فراجع التواريخ قبل سفرك.",
+"en": "By the way: Egypt's National Day is 23 July, marking the 1952 revolution, and it is a public holiday. Religious holidays follow the Islamic calendar and move each year, so check the dates before you travel."
 },
 "k": [
 "العيد القومي",
@@ -182,8 +182,8 @@ QAadd([
 "en": "What is Egypt famous for?"
 },
 "a": {
-"ar": "مصر أرض حضارة من أقدم حضارات العالم: الأهرامات وأبو الهول في الجيزة، ومعابد الأقصر وأسوان ووادي الملوك، ونهر النيل، والغوص والبحر الأحمر. والمصريين بيتميزوا بالضيافة وبالأكل زي الكشري والفول.",
-"en": "Egypt is home to one of the world's oldest civilisations: the Pyramids and Sphinx at Giza, the temples of Luxor and Aswan, the Valley of the Kings, the Nile, and Red Sea diving. Egyptians are known for hospitality and food such as koshary and ful."
+"ar": "تعالى أقولك، مصر أرض حضارة من أقدم حضارات العالم: الأهرامات وأبو الهول في الجيزة، ومعابد الأقصر وأسوان ووادي الملوك، ونهر النيل، والغوص والبحر الأحمر. والمصريين بيتميزوا بالضيافة وبالأكل زي الكشري والفول.",
+"en": "Let me tell you: Egypt is home to one of the world's oldest civilisations: the Pyramids and Sphinx at Giza, the temples of Luxor and Aswan, the Valley of the Kings, the Nile, and Red Sea diving. Egyptians are known for hospitality and food such as koshary and ful."
 },
 "k": [
 "مشهوره بايه",
@@ -212,8 +212,8 @@ QAadd([
 "en": "How many days do I need in Egypt?"
 },
 "a": {
-"ar": "دليل Rough Guides بيقول إن أسبوع كفاية للأساسيات (القاهرة والأهرامات والأقصر)، و١٠ أيام تضيف أسوان ومناطق صحراوية، وأسبوعين بتضيف وقت على البحر للغوص والاسترخاء. ده اقتراح عام، والأحسن تظبطه حسب اهتمامك.",
-"en": "Rough Guides says a week covers the essentials (Cairo, the Pyramids and Luxor), 10 days adds Aswan and desert trips, and two weeks adds time on the coast for diving and relaxing. That is general guidance, so adjust it to your interests."
+"ar": "بص يا صاحبي، دليل Rough Guides بيقول إن أسبوع كفاية للأساسيات (القاهرة والأهرامات والأقصر)، و١٠ أيام تضيف أسوان ومناطق صحراوية، وأسبوعين بتضيف وقت على البحر للغوص والاسترخاء. ده اقتراح عام، والأحسن تظبطه حسب اهتمامك.",
+"en": "Here's the deal: Rough Guides says a week covers the essentials (Cairo, the Pyramids and Luxor), 10 days adds Aswan and desert trips, and two weeks adds time on the coast for diving and relaxing. That is general guidance, so adjust it to your interests."
 },
 "k": [
 "كام يوم كفايه",
@@ -242,8 +242,8 @@ QAadd([
 "en": "What is the weather like in Egypt?"
 },
 "a": {
-"ar": "معظم مطر مصر بيقع في شهور الشتا، وجنوب القاهرة المطر نادر جداً (مجرد ٢ لـ ٥ مم في السنة تقريباً). على الساحل الشمالي أكتر شوية بين أكتوبر ومارس. وفيه تلج نادر على جبال سيناء. للتفاصيل وأحسن وقت للزيارة شوف أسئلة الصيف والشتا.",
-"en": "Most of Egypt's rain falls in the winter months, and south of Cairo rain is very rare (about 2 to 5 mm a year). The northern coast gets more, mostly between October and March. Snow is rare and falls on Sinai's mountains. For summer, winter and the best time to visit, see the seasonal questions."
+"ar": "اسمع مني، معظم مطر مصر بيقع في شهور الشتا، وجنوب القاهرة المطر نادر جداً (مجرد ٢ لـ ٥ مم في السنة تقريباً). على الساحل الشمالي أكتر شوية بين أكتوبر ومارس. وفيه تلج نادر على جبال سيناء. للتفاصيل وأحسن وقت للزيارة شوف أسئلة الصيف والشتا.",
+"en": "Quick tip: Most of Egypt's rain falls in the winter months, and south of Cairo rain is very rare (about 2 to 5 mm a year). The northern coast gets more, mostly between October and March. Snow is rare and falls on Sinai's mountains. For summer, winter and the best time to visit, see the seasonal questions."
 },
 "k": [
 "الجو في مصر",
@@ -276,8 +276,8 @@ QAadd([
 "en": "What are working and opening hours in Egypt?"
 },
 "a": {
-"ar": "الإجازة الأسبوعية الجمعة والسبت. مواعيد المزارات والمتاحف والمحلات بتختلف من مكان للتاني وبتتغير في رمضان والأعياد، فراجع الموقع الرسمي للمكان أو خرائط جوجل قبل ما تروح. وخطط تروح الأماكن الأثرية بدري.",
-"en": "The weekend is Friday and Saturday. Opening hours of sites, museums and shops differ and change during Ramadan and holidays, so check the place's official page or Google Maps before you go. Plan to visit archaeological sites early."
+"ar": "بسيطة، الإجازة الأسبوعية الجمعة والسبت. مواعيد المزارات والمتاحف والمحلات بتختلف من مكان للتاني وبتتغير في رمضان والأعياد، فراجع الموقع الرسمي للمكان أو خرائط جوجل قبل ما تروح. وخطط تروح الأماكن الأثرية بدري.",
+"en": "Good to know: The weekend is Friday and Saturday. Opening hours of sites, museums and shops differ and change during Ramadan and holidays, so check the place's official page or Google Maps before you go. Plan to visit archaeological sites early."
 },
 "k": [
 "مواعيد العمل",
@@ -303,8 +303,8 @@ QAadd([
 "en": "What language do Egyptians speak?"
 },
 "a": {
-"ar": "اللغة الرسمية العربية الفصحى، لكن الناس بتتكلم بالعامية المصرية (المصري) اللي هي أشهر لهجة عربية في الأفلام والمسلسلات. القبطية لغة القداس في الكنيسة القبطية. الإنجليزي منتشر في المزارات والفنادق.",
-"en": "The official language is Modern Standard Arabic, but people speak Egyptian Arabic (Masri) in daily life. Coptic is the liturgical language of the Coptic Church. English is common at tourist sites and hotels."
+"ar": "خد بالك، اللغة الرسمية العربية الفصحى، لكن الناس بتتكلم بالعامية المصرية (المصري) اللي هي أشهر لهجة عربية في الأفلام والمسلسلات. القبطية لغة القداس في الكنيسة القبطية. الإنجليزي منتشر في المزارات والفنادق.",
+"en": "So basically: The official language is Modern Standard Arabic, but people speak Egyptian Arabic (Masri) in daily life. Coptic is the liturgical language of the Coptic Church. English is common at tourist sites and hotels."
 },
 "k": [
 "بيتكلموا ايه",
@@ -334,8 +334,8 @@ QAadd([
 "en": "What is the main religion in Egypt?"
 },
 "a": {
-"ar": "دين الدولة الإسلام، والأغلبية مسلمين سنة (تقدير ٨٥ لـ ٩٥٪)، والأقباط الأرثوذكس أكبر أقلية (تقديرات ٥ لـ ١٥٪). مفيش إحصاء رسمي للديانة منذ تعداد ٢٠٠٦، فالأرقام تقديرية. وشايف جامع جنب كنيسة في أماكن كتير.",
-"en": "Islam is the state religion and most Egyptians are Sunni Muslims (estimated 85 to 95 percent), with Coptic Orthodox Christians the largest minority (estimates 5 to 15 percent). There are no official religion statistics since the 2006 census, so figures are estimates."
+"ar": "على فكرة، دين الدولة الإسلام، والأغلبية مسلمين سنة (تقدير ٨٥ لـ ٩٥٪)، والأقباط الأرثوذكس أكبر أقلية (تقديرات ٥ لـ ١٥٪). مفيش إحصاء رسمي للديانة منذ تعداد ٢٠٠٦، فالأرقام تقديرية. وشايف جامع جنب كنيسة في أماكن كتير.",
+"en": "By the way: Islam is the state religion and most Egyptians are Sunni Muslims (estimated 85 to 95 percent), with Coptic Orthodox Christians the largest minority (estimates 5 to 15 percent). There are no official religion statistics since the 2006 census, so figures are estimates."
 },
 "k": [
 "دين مصر",
@@ -3714,8 +3714,8 @@ QAadd([
 "en": "What are the basics of Egyptian food?"
 },
 "a": {
-"ar": "حسب ويكيبيديا: الأكل المصري بيعتمد على الخضار والبقوليات والفراخ والحمام. الأطباق المعروفة: الفول المدمس، والكشري (عدس ومكرونة)، والملوخية، والمحشي، والعيش البلدي اللي هو أساس الأكلة. الشاي هو المشروب الوطني، والكركديه مشروب تقليدي شهير. وجزء كبير من الأكل نباتي. الإسكندرية والسويس وبورسعيد مشهورين بالسمك والمأكولات البحرية.",
-"en": "Per Wikipedia: Egyptian food relies on vegetables, legumes and poultry. Well-known dishes include ful medames, koshary (lentils and pasta), molokhiyya and stuffed vegetables, with eish baladi bread as a staple. Tea is the national drink and karkadeh is a popular traditional drink. A large share of the food is vegetarian. Alexandria, Suez and Port Said are known for seafood."
+"ar": "تعالى أقولك، حسب ويكيبيديا: الأكل المصري بيعتمد على الخضار والبقوليات والفراخ والحمام. الأطباق المعروفة: الفول المدمس، والكشري (عدس ومكرونة)، والملوخية، والمحشي، والعيش البلدي اللي هو أساس الأكلة. الشاي هو المشروب الوطني، والكركديه مشروب تقليدي شهير. وجزء كبير من الأكل نباتي. الإسكندرية والسويس وبورسعيد مشهورين بالسمك والمأكولات البحرية.",
+"en": "Let me tell you: Per Wikipedia: Egyptian food relies on vegetables, legumes and poultry. Well-known dishes include ful medames, koshary (lentils and pasta), molokhiyya and stuffed vegetables, with eish baladi bread as a staple. Tea is the national drink and karkadeh is a popular traditional drink. A large share of the food is vegetarian. Alexandria, Suez and Port Said are known for seafood."
 },
 "k": [
 "اكلات مصريه",
