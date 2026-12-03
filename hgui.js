@@ -23,5 +23,5 @@ function buildHg(){const ar=L==='ar',b=$('hgbody');b.innerHTML='';$('hgt').textC
  b.appendChild(mk('p','fnote',ar?'خط العلامات: Noto Sans Egyptian Hieroglyphs (رخصة SIL Open Font).':'Sign font: Noto Sans Egyptian Hieroglyphs (SIL Open Font Licence).'))}
 $('hgb').onclick=()=>{document.body.classList.remove('drawer');buildHg();$('hg').hidden=false;$('hgbody').scrollTop=0;loadHg(()=>{if(!$('hg').hidden)buildHg()})};
 $('hgx').onclick=()=>{$('hg').hidden=true};
-const _r5=render;render=function(){_r5.apply(this,arguments);const ar=L==='ar';$('hgb').textContent='𓂀 '+(ar?'اللغة المصرية القديمة':'Ancient Egyptian');if(!$('hg').hidden)buildHg()};
+const _rh=render;render=function(){_rh.apply(this,arguments);const ar=L==='ar';$('hgb').textContent='𓂀 '+(ar?'اللغة المصرية القديمة':'Ancient Egyptian');if(!$('hg').hidden)buildHg()};
 $('hgb').textContent='𓂀 '+(L==='ar'?'اللغة المصرية القديمة':'Ancient Egyptian');
