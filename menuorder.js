@@ -66,7 +66,7 @@ setTimeout(place,1500);setTimeout(place,4000);
 (function(){try{
 var t=document.getElementById('tools');if(!t)return;
 /* [slug, Arabic name, English name]. Data file: places-<slug>.js sets window.PLACES_<SLUG> (upper case, - becomes _). */
-var GOV=[['cairo','القاهرة','Cairo']];
+var GOV=[['cairo','القاهرة','Cairo'],['alex','الإسكندرية','Alexandria'],['luxor','الأقصر','Luxor'],['aswan','أسوان','Aswan'],['redsea','البحر الأحمر','Red Sea'],['ssinai','جنوب سيناء','South Sinai']];
 function ar(){return typeof L!=='undefined'&&L==='ar'}
 function mk(tg,c,x){var e=document.createElement(tg);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 var css=document.createElement('style');
