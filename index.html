@@ -35,11 +35,11 @@ footer{color:#4a5568;font-size:14px;margin-top:24px;text-align:center}
 #splash.out{opacity:0;pointer-events:none}
 #splash.hidden{display:none}
 html.ns #splash{display:none}
-#bye{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,#fff3d6 0%,#fffaf0 100%)}
+#bye{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,#fff3d6 0%,#fffaf0 100%)}
 #bye.on{display:flex}
 #byechar svg{width:min(50vw,200px);height:auto}
 #byet{font-size:20px;font-weight:700;color:#14213d;margin:0}
-#upd{position:fixed;bottom:64px;inset-inline:16px;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#14213d;color:#fffaf0;border-radius:14px;padding:10px 14px;font-size:14px;box-shadow:0 6px 20px rgba(20,33,61,.3)}
+#upd{position:fixed;bottom:64px;inset-inline:16px;z-index:45;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#14213d;color:#fffaf0;border-radius:14px;padding:10px 14px;font-size:14px;box-shadow:0 6px 20px rgba(20,33,61,.3)}
 #upd[hidden]{display:none}
 #updb{background:#e0a526;color:#14213d;border:0;border-radius:10px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
 #sun{width:86px;height:86px;border-radius:50%;background:radial-gradient(circle,#ffe08a 0,#e0a526 60%,rgba(224,165,38,0) 72%);position:absolute;top:12%;opacity:0;animation:fade 1.4s .2s forwards}
@@ -965,7 +965,7 @@ window.addEventListener('popstate',()=>{
  stack.pop();ignore=0;$(OV[top]).click()});
 })();
 
-window.APPV='sayyah-v29';
+window.APPV='sayyah-v30';
 function byeShow(){try{const b=$('bye'),c=$('byechar');if(c&&!c.firstChild){const v=mk();v.removeAttribute('width');c.appendChild(v)}$('byet').textContent=(UI[L]&&UI[L].bye)||'';b.classList.add('on')}catch(e){}}
 function updCheck(){try{fetch('version.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==window.APPV){const u=UI[L];$('updt').textContent=u.upd||'Update ready';$('updb').textContent=u.updb||'Update';$('upd').hidden=false}}).catch(()=>{})}catch(e){}}
 window.addEventListener('load',()=>{updCheck();if('serviceWorker' in navigator&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>{if(r)r.update()}).catch(()=>{})});
