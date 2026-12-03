@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<html lang="ar" dir="rtl"><head><script>try{if(localStorage.getItem('lang'))document.documentElement.classList.add('ns')}catch(e){}</script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1a3a">
 <title>My Egyptian Friend</title>
@@ -34,6 +34,14 @@ footer{color:#4a5568;font-size:14px;margin-top:24px;text-align:center}
 #splash{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:#fffaf0;background:linear-gradient(180deg,#0b1a3a 0%,#14305f 55%,#c9962b 130%);overflow:hidden;transition:opacity .5s}
 #splash.out{opacity:0;pointer-events:none}
 #splash.hidden{display:none}
+html.ns #splash{display:none}
+#bye{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,#fff3d6 0%,#fffaf0 100%)}
+#bye.on{display:flex}
+#byechar svg{width:min(50vw,200px);height:auto}
+#byet{font-size:20px;font-weight:700;color:#14213d;margin:0}
+#upd{position:fixed;bottom:64px;inset-inline:16px;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#14213d;color:#fffaf0;border-radius:14px;padding:10px 14px;font-size:14px;box-shadow:0 6px 20px rgba(20,33,61,.3)}
+#upd[hidden]{display:none}
+#updb{background:#e0a526;color:#14213d;border:0;border-radius:10px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
 #sun{width:86px;height:86px;border-radius:50%;background:radial-gradient(circle,#ffe08a 0,#e0a526 60%,rgba(224,165,38,0) 72%);position:absolute;top:12%;opacity:0;animation:fade 1.4s .2s forwards}
 #pyr{width:min(78vw,340px);margin-top:8vh}
 #pyr polygon{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
@@ -275,6 +283,8 @@ html.dk img,html.dk svg,html.dk video,html.dk #map,html.dk .leaflet-container{fi
 <p id="t2" class="t">Welcome, my friend, to Egypt</p>
 <div id="pick"><button type="button" data-l="ar">العربية</button><button type="button" data-l="en">English</button></div>
 </div>
+<div id="bye" aria-hidden="true"><div id="byechar"></div><p id="byet"></p></div>
+<div id="upd" hidden><span id="updt"></span><button id="updb" type="button"></button></div>
 <div id="guide" role="dialog" aria-label="Guide">
 <svg id="gchar" viewBox="0 0 200 260" aria-hidden="true">
 <g id="gbody">
@@ -336,8 +346,8 @@ function stl(a){setTimeout(()=>{if(a&&a.classList)a.classList.add('still')},3500
 </script>
 <script>
 const UI={
-ar:{emg:{em:'🚨 طوارئ',et:'أرقام الطوارئ في مصر',h1:'اتصل فوراً',h2:'خطوط رسمية تانية',h3:'إسعافات أولية: الأولويات',h4:'المصادر',dis:'ده إرشاد عام مش بديل عن الطبيب أو الإسعاف. في الحالات الخطيرة اتصل بـ 123 فوراً.',tap:'اضغط على الرقم للاتصال'},map:'🗺 الخريطة',mt:'خريطة مصر',mtap:'اضغط على أي محافظة وهقولك أشهر الأماكن فيها',mp:'أشهر الأماكن:',mn:'معلومات عامة مني، اتأكد قبل ما تروح.',cr:'حدود المحافظات: Natural Earth (ملك عام)',qs:'الأسئلة',sh:'اختار سؤال',hi:'تحب تعرف إيه عن مصر يا صاحبي؟',g1:'أهلاً بيك يا صديقي في مصر!',g2:'أنا هنا عشان أساعدك في أي وقت.',gt:'أهلاً بيك يا صديقي في مصر! أنا هنا عشان أساعدك في أي وقت.',go:'ابدأ',dir:'rtl',title:'صاحبي المصري',ph:'اكتب سؤالك هنا',send:'إرسال',foot:'صاحبي المصري - تم إنشاء هذا البرنامج باسم عبد الرحمن',sw:'English',srcl:'المصدر: ',tip:'ده كلام عام مني، مش من مصدر رسمي.',fb:'معلش يا صديقي، الإجابة دي لسه مش عندي. أقدر أساعدك في الأهرامات، المتحف المصري الكبير، أحسن وقت للزيارة، الملابس، الأقصر وأسوان، والإسكندرية. جرب واحد منهم!',fbs:'معلش يا صديقي، دي لسه مش عندي بالظبط، بس قريب منها عندي: '},
-en:{emg:{em:'🚨 Emergency',et:'Emergency numbers in Egypt',h1:'Call right away',h2:'Other official lines',h3:'First aid: what to do first',h4:'Sources',dis:'This is general guidance, not medical advice and not a replacement for a doctor or the ambulance. In a serious case, call 123 right away.',tap:'Tap a number to call'},map:'🗺 Map',mt:'Map of Egypt',mtap:'Tap any governorate and I will tell you its best-known places',mp:'Best-known places:',mn:'General info from me, check before you go.',cr:'Governorate borders: Natural Earth (public domain)',qs:'Questions',sh:'Pick a question',hi:'What would you like to know about Egypt, my friend?',g1:"Welcome, my friend, to Egypt!",g2:"I'm here to help you, any time.",gt:"Welcome, my friend, to Egypt! I'm here to help you, any time.",go:'Start',dir:'ltr',title:'My Egyptian Friend',ph:'Type your question here',send:'Send',foot:'My Egyptian Friend - Created by Abdulrhman',sw:'العربية',srcl:'Source: ',tip:'Just a friendly general tip, not from an official source.',fb:'Sorry my friend, I don\'t have that answer yet. I can help with the Pyramids, the Grand Egyptian Museum, the best time to visit, what to wear, Luxor and Aswan, and Alexandria. Try one of those!',fbs:"Sorry my friend, I don't have that exact one yet, but I have something close: "}};
+ar:{emg:{em:'🚨 طوارئ',et:'أرقام الطوارئ في مصر',h1:'اتصل فوراً',h2:'خطوط رسمية تانية',h3:'إسعافات أولية: الأولويات',h4:'المصادر',dis:'ده إرشاد عام مش بديل عن الطبيب أو الإسعاف. في الحالات الخطيرة اتصل بـ 123 فوراً.',tap:'اضغط على الرقم للاتصال'},map:'🗺 الخريطة',mt:'خريطة مصر',mtap:'اضغط على أي محافظة وهقولك أشهر الأماكن فيها',mp:'أشهر الأماكن:',mn:'معلومات عامة مني، اتأكد قبل ما تروح.',cr:'حدود المحافظات: Natural Earth (ملك عام)',qs:'الأسئلة',sh:'اختار سؤال',hi:'تحب تعرف إيه عن مصر يا صاحبي؟',g1:'أهلا بك يا صديقي في مصر',g2:'أنا صديقك هنا لمساعدتك',gt:'أهلا بك يا صديقي في مصر. أنا صديقك هنا لمساعدتك',upd:'فيه نسخة جديدة من التطبيق جاهزة 🎉',updb:'حدّث دلوقتي',bye:'يلا نتقابل تاني يا صاحبي 👋',go:'ابدأ',dir:'rtl',title:'صاحبي المصري',ph:'اكتب سؤالك هنا',send:'إرسال',foot:'صاحبي المصري - تم إنشاء هذا البرنامج باسم عبد الرحمن',sw:'English',srcl:'المصدر: ',tip:'ده كلام عام مني، مش من مصدر رسمي.',fb:'معلش يا صديقي، الإجابة دي لسه مش عندي. أقدر أساعدك في الأهرامات، المتحف المصري الكبير، أحسن وقت للزيارة، الملابس، الأقصر وأسوان، والإسكندرية. جرب واحد منهم!',fbs:'معلش يا صديقي، دي لسه مش عندي بالظبط، بس قريب منها عندي: '},
+en:{emg:{em:'🚨 Emergency',et:'Emergency numbers in Egypt',h1:'Call right away',h2:'Other official lines',h3:'First aid: what to do first',h4:'Sources',dis:'This is general guidance, not medical advice and not a replacement for a doctor or the ambulance. In a serious case, call 123 right away.',tap:'Tap a number to call'},map:'🗺 Map',mt:'Map of Egypt',mtap:'Tap any governorate and I will tell you its best-known places',mp:'Best-known places:',mn:'General info from me, check before you go.',cr:'Governorate borders: Natural Earth (public domain)',qs:'Questions',sh:'Pick a question',hi:'What would you like to know about Egypt, my friend?',g1:"Welcome, my friend, to Egypt!",g2:"I'm here to help you, any time.",gt:"Welcome, my friend, to Egypt! I'm here to help you, any time.",upd:'A new version of the app is ready 🎉',updb:'Update now',bye:'See you in a second, my friend 👋',go:'Start',dir:'ltr',title:'My Egyptian Friend',ph:'Type your question here',send:'Send',foot:'My Egyptian Friend - Created by Abdulrhman',sw:'العربية',srcl:'Source: ',tip:'Just a friendly general tip, not from an official source.',fb:'Sorry my friend, I don\'t have that answer yet. I can help with the Pyramids, the Grand Egyptian Museum, the best time to visit, what to wear, Luxor and Aswan, and Alexandria. Try one of those!',fbs:"Sorry my friend, I don't have that exact one yet, but I have something close: "}};
 const T=[
 {id:'giza',kind:'price',
  q:{ar:'تذكرة الأهرامات بكام؟',en:'How much is the Pyramids ticket?'},
@@ -955,6 +965,12 @@ window.addEventListener('popstate',()=>{
  stack.pop();ignore=0;$(OV[top]).click()});
 })();
 
+window.APPV='sayyah-v28';
+function byeShow(){try{const b=$('bye'),c=$('byechar');if(c&&!c.firstChild){const v=mk();v.removeAttribute('width');c.appendChild(v)}$('byet').textContent=(UI[L]&&UI[L].bye)||'';b.classList.add('on')}catch(e){}}
+function updCheck(){try{fetch('version.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==window.APPV){const u=UI[L];$('updt').textContent=u.upd||'Update ready';$('updb').textContent=u.updb||'Update';$('upd').hidden=false}}).catch(()=>{})}catch(e){}}
+window.addEventListener('load',()=>{updCheck();if('serviceWorker' in navigator&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>{if(r)r.update()}).catch(()=>{})});
+$('updb').onclick=()=>{$('upd').hidden=true;byeShow();setTimeout(()=>location.reload(),900)};
+window.addEventListener('beforeunload',()=>{byeShow()});
 if(L!=='ar'&&L!=='en'){L='ar';render()}else{render();$('splash').classList.add('hidden')}
 </script>
 <script src="qa-core.js"></script>
