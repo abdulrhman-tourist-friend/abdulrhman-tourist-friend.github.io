@@ -35,8 +35,8 @@ QAadd([
 "en": "How much is the Egypt visa and how long does it last?"
 },
 "a": {
-"ar": "حسب الموقع الرسمي للتأشيرة الإلكترونية: تأشيرة السياحة لمرة واحدة ٣٠ دولار، والمتعددة ٦٥ دولار، وبتسمح بإقامة لحد ٣٠ يوم في كل دخول. وتأشيرة المطار الورقية ٣٠ دولار كاش، ومن ١ أغسطس ٢٠٢٦ في مطار القاهرة فيه تأشيرة رقمية عند الوصول بالكارت بـ ٣٦ دولار حسب الحكومة البريطانية. الأسعار بتتغير، فراجع الموقع الرسمي قبل السفر.",
-"en": "Per the official e-visa site: a single-entry tourist visa is USD 30 and a multiple-entry one is USD 65, with stays of up to 30 days per entry. A paper visa on arrival is USD 30 cash, and from 1 August 2026 at Cairo airport a digital visa on arrival (card only) costs USD 36, according to UK government advice. Fees change, so check the official site before you fly."
+"ar": "بص يا صاحبي، حسب الموقع الرسمي للتأشيرة الإلكترونية: تأشيرة السياحة لمرة واحدة ٣٠ دولار، والمتعددة ٦٥ دولار، وبتسمح بإقامة لحد ٣٠ يوم في كل دخول. وتأشيرة المطار الورقية ٣٠ دولار كاش، ومن ١ أغسطس ٢٠٢٦ في مطار القاهرة فيه تأشيرة رقمية عند الوصول بالكارت بـ ٣٦ دولار حسب الحكومة البريطانية. الأسعار بتتغير، فراجع الموقع الرسمي قبل السفر.",
+"en": "Here's the deal: Per the official e-visa site: a single-entry tourist visa is USD 30 and a multiple-entry one is USD 65, with stays of up to 30 days per entry. A paper visa on arrival is USD 30 cash, and from 1 August 2026 at Cairo airport a digital visa on arrival (card only) costs USD 36, according to UK government advice. Fees change, so check the official site before you fly."
 },
 "k": [
 "تاشيره بكام",
@@ -66,8 +66,8 @@ QAadd([
 "en": "Should I get the visa online or at the airport?"
 },
 "a": {
-"ar": "الأونلاين أفضل: بتخلصها قبل السفر من البيت وبتتجنب الطابور في المطار. تأشيرة المطار موجودة لجنسيات كتير، بس نصيحتي تجهز الإلكترونية قبل ما تسافر، ومعاك الباسبور وكارت للدفع. وحسب إرشاد الحكومة البريطانية، لو هتوصل شرم الشيخ بالطيران وتقعد أقل من ١٥ يوم في منتجعات شرم ودهب ونويبع وطابا بس، بتاخد ختم دخول مجاني من غير تأشيرة.",
-"en": "Online is the easier choice: you sort it out at home and skip the airport queue. Visa on arrival exists for many nationalities, but I would get the e-visa before flying, with your passport and a payment card ready. Also, per UK government advice, if you fly into Sharm El Sheikh and stay under 15 days only in the Sharm, Dahab, Nuweiba and Taba resorts, you get a free entry stamp with no visa."
+"ar": "اسمع مني، الأونلاين أفضل: بتخلصها قبل السفر من البيت وبتتجنب الطابور في المطار. تأشيرة المطار موجودة لجنسيات كتير، بس نصيحتي تجهز الإلكترونية قبل ما تسافر، ومعاك الباسبور وكارت للدفع. وحسب إرشاد الحكومة البريطانية، لو هتوصل شرم الشيخ بالطيران وتقعد أقل من ١٥ يوم في منتجعات شرم ودهب ونويبع وطابا بس، بتاخد ختم دخول مجاني من غير تأشيرة.",
+"en": "Quick tip: Online is the easier choice: you sort it out at home and skip the airport queue. Visa on arrival exists for many nationalities, but I would get the e-visa before flying, with your passport and a payment card ready. Also, per UK government advice, if you fly into Sharm El Sheikh and stay under 15 days only in the Sharm, Dahab, Nuweiba and Taba resorts, you get a free entry stamp with no visa."
 },
 "k": [
 "ازاي اطلع فيزا",
@@ -96,8 +96,8 @@ QAadd([
 "en": "How long must my passport be valid for Egypt?"
 },
 "a": {
-"ar": "لازم الباسبور يكون صالح ٦ شهور على الأقل من يوم دخولك مصر، وفيه صفحة فاضية واحدة على الأقل (حسب الإرشاد الرسمي البريطاني والموقع الرسمي للتأشيرة). اتأكد من القاعدة قبل ما تسافر.",
-"en": "Your passport must be valid for at least six months from the day you arrive in Egypt, with at least one blank page (per UK government advice and the official visa site). Double-check before you fly."
+"ar": "بسيطة، لازم الباسبور يكون صالح ٦ شهور على الأقل من يوم دخولك مصر، وفيه صفحة فاضية واحدة على الأقل (حسب الإرشاد الرسمي البريطاني والموقع الرسمي للتأشيرة). اتأكد من القاعدة قبل ما تسافر.",
+"en": "Good to know: Your passport must be valid for at least six months from the day you arrive in Egypt, with at least one blank page (per UK government advice and the official visa site). Double-check before you fly."
 },
 "k": [
 "صلاحيه الباسبور",
@@ -120,8 +120,8 @@ QAadd([
 "en": "What is the currency in Egypt?"
 },
 "a": {
-"ar": "العملة هي الجنيه المصري (EGP)، والجنيه فيه ١٠٠ قرش. سعر الصرف بيتغير، فشوف سعر النهارده قبل ما تغير فلوس.",
-"en": "The currency is the Egyptian pound (EGP), and one pound has 100 piastres. The exchange rate changes, so check today's rate before you change money."
+"ar": "خد بالك، العملة هي الجنيه المصري (EGP)، والجنيه فيه ١٠٠ قرش. سعر الصرف بيتغير، فشوف سعر النهارده قبل ما تغير فلوس.",
+"en": "So basically: The currency is the Egyptian pound (EGP), and one pound has 100 piastres. The exchange rate changes, so check today's rate before you change money."
 },
 "k": [
 "العمله في مصر",
@@ -147,8 +147,8 @@ QAadd([
 "en": "Where should I exchange money?"
 },
 "a": {
-"ar": "الأحسن البنوك ومكاتب الصرافة المرخصة، والمطار كمان فيه بنوك. تجنب أي حد يعرض عليك سعر في الشارع. احتفظ بإيصال الصرف، وخلي معاك فكة من فئات صغيرة للبقشيش والتاكسي.",
-"en": "Use banks and licensed exchange offices, and the airport has bank counters too. Avoid anyone offering rates on the street. Keep the receipt, and carry small notes for tips and taxis."
+"ar": "على فكرة، الأحسن البنوك ومكاتب الصرافة المرخصة، والمطار كمان فيه بنوك. تجنب أي حد يعرض عليك سعر في الشارع. احتفظ بإيصال الصرف، وخلي معاك فكة من فئات صغيرة للبقشيش والتاكسي.",
+"en": "By the way: Use banks and licensed exchange offices, and the airport has bank counters too. Avoid anyone offering rates on the street. Keep the receipt, and carry small notes for tips and taxis."
 },
 "k": [
 "اغير فلوس",
@@ -171,8 +171,8 @@ QAadd([
 "en": "Can I use cards and ATMs in Egypt?"
 },
 "a": {
-"ar": "أيوه، ماكينات الـ ATM كتير في المدن والفنادق والمولات، والكارت مقبول في الفنادق والمطاعم الكبيرة. بس الأماكن الصغيرة والتاكسي والأسواق غالباً كاش، فخلي معاك جنيه كاش. وبلغ بنكك قبل السفر عشان الكارت ما يتوقفش.",
-"en": "Yes. ATMs are common in cities, hotels and malls, and cards work in hotels and bigger restaurants. Small shops, taxis and markets are mostly cash, so carry some pounds. Tell your bank you are travelling so your card is not blocked."
+"ar": "تعالى أقولك، أيوه، ماكينات الـ ATM كتير في المدن والفنادق والمولات، والكارت مقبول في الفنادق والمطاعم الكبيرة. بس الأماكن الصغيرة والتاكسي والأسواق غالباً كاش، فخلي معاك جنيه كاش. وبلغ بنكك قبل السفر عشان الكارت ما يتوقفش.",
+"en": "Let me tell you: Yes. ATMs are common in cities, hotels and malls, and cards work in hotels and bigger restaurants. Small shops, taxis and markets are mostly cash, so carry some pounds. Tell your bank you are travelling so your card is not blocked."
 },
 "k": [
 "atm",
@@ -199,8 +199,8 @@ QAadd([
 "en": "How does tipping work in Egypt?"
 },
 "a": {
-"ar": "البقشيش عادة طبيعية في مصر. في المطاعم بص على الفاتورة: لو مفيهاش رسوم خدمة اعطي حوالي ١٠ لـ ١٥٪، ولو فيها رسوم خدمة (غالباً ١٠ لـ ١٤٪ وممكن ما توصلش للعاملين) اعطي ٥ لـ ١٠٪ كاش إضافي لو الخدمة حلوة. والخدمات الصغيرة (شنطة، سواق، مرشد) بيتحسب لها مبلغ صغير بالجنيه حسب المجهود. خلي معاك فكة.",
-"en": "Tipping (baksheesh) is a normal habit in Egypt. In restaurants, check the bill: with no service charge, about 10 to 15 percent is typical, and if a service charge (often 10 to 14 percent, which may not reach the staff) is already added, an extra 5 to 10 percent in cash is common for good service. For small services (bags, drivers, guides) a small amount in pounds is expected. Keep small change handy."
+"ar": "بص يا صاحبي، البقشيش عادة طبيعية في مصر. في المطاعم بص على الفاتورة: لو مفيهاش رسوم خدمة اعطي حوالي ١٠ لـ ١٥٪، ولو فيها رسوم خدمة (غالباً ١٠ لـ ١٤٪ وممكن ما توصلش للعاملين) اعطي ٥ لـ ١٠٪ كاش إضافي لو الخدمة حلوة. والخدمات الصغيرة (شنطة، سواق، مرشد) بيتحسب لها مبلغ صغير بالجنيه حسب المجهود. خلي معاك فكة.",
+"en": "Here's the deal: Tipping (baksheesh) is a normal habit in Egypt. In restaurants, check the bill: with no service charge, about 10 to 15 percent is typical, and if a service charge (often 10 to 14 percent, which may not reach the staff) is already added, an extra 5 to 10 percent in cash is common for good service. For small services (bags, drivers, guides) a small amount in pounds is expected. Keep small change handy."
 },
 "k": [
 "اكراميه",
@@ -226,8 +226,8 @@ QAadd([
 "en": "Should I bargain in the markets?"
 },
 "a": {
-"ar": "أيوه، الفصال طبيعي في الأسواق والبازارات زي خان الخليلي. ابدأ بنص السعر تقريباً وخليك مبتسم، وكون مستعد تمشي لو السعر مش مناسب. أما المحلات اللي عليها أسعار ثابتة والمولات فمفيش فصال.",
-"en": "Yes, bargaining is normal in bazaars like Khan el-Khalili. Start around half of the first price, stay friendly, and be ready to walk away. Fixed-price shops and malls do not bargain."
+"ar": "اسمع مني، أيوه، الفصال طبيعي في الأسواق والبازارات زي خان الخليلي. ابدأ بنص السعر تقريباً وخليك مبتسم، وكون مستعد تمشي لو السعر مش مناسب. أما المحلات اللي عليها أسعار ثابتة والمولات فمفيش فصال.",
+"en": "Quick tip: Yes, bargaining is normal in bazaars like Khan el-Khalili. Start around half of the first price, stay friendly, and be ready to walk away. Fixed-price shops and malls do not bargain."
 },
 "k": [
 "افاصل",
@@ -249,8 +249,8 @@ QAadd([
 "en": "How do I get a SIM card in Egypt?"
 },
 "a": {
-"ar": "فيه ٤ شركات: فودافون وأورانج واتصالات (e&) وWE. تقدر تشتري شريحة من فروعها أو من المطار، وبتحتاج الباسبور لتسجيلها. أو شريحة eSIM تشتريها قبل السفر.",
-"en": "There are four operators: Vodafone, Orange, Etisalat (e&) and WE. You can buy a SIM at their stores or at the airport, and you need your passport to register it. An eSIM bought before you travel also works."
+"ar": "بسيطة، فيه ٤ شركات: فودافون وأورانج واتصالات (e&) وWE. تقدر تشتري شريحة من فروعها أو من المطار، وبتحتاج الباسبور لتسجيلها. أو شريحة eSIM تشتريها قبل السفر.",
+"en": "Good to know: There are four operators: Vodafone, Orange, Etisalat (e&) and WE. You can buy a SIM at their stores or at the airport, and you need your passport to register it. An eSIM bought before you travel also works."
 },
 "k": [
 "شريحه",
@@ -276,8 +276,8 @@ QAadd([
 "en": "Is internet and Wi-Fi easy to find?"
 },
 "a": {
-"ar": "الواي فاي موجود في أغلب الفنادق والكافيهات، لكن سرعته بتفرق من مكان للتاني. للتنقل الأحسن تاخد باقة إنترنت على شريحتك. وسط الصحرا والمواقع الأثرية البعيدة الشبكة ممكن تضعف.",
-"en": "Wi-Fi is available in most hotels and cafes, but speed varies. For getting around, a mobile data plan is better. In the desert and remote sites the signal can be weak."
+"ar": "خد بالك، الواي فاي موجود في أغلب الفنادق والكافيهات، لكن سرعته بتفرق من مكان للتاني. للتنقل الأحسن تاخد باقة إنترنت على شريحتك. وسط الصحرا والمواقع الأثرية البعيدة الشبكة ممكن تضعف.",
+"en": "So basically: Wi-Fi is available in most hotels and cafes, but speed varies. For getting around, a mobile data plan is better. In the desert and remote sites the signal can be weak."
 },
 "k": [
 "واي فاي",
@@ -298,8 +298,8 @@ QAadd([
 "en": "What voltage and plugs does Egypt use?"
 },
 "a": {
-"ar": "الكهربا ٢٢٠ فولت و٥٠ هرتز، والفيشة المستخدمة هي النوع C و F (الفيشة الأوروبية ذات الدبوسين الدايرين). لو جهازك بريطاني أو أمريكي هتحتاج محول.",
-"en": "Egypt uses 220 V at 50 Hz, with type C and F plugs (the European round two-pin). UK and US devices need an adapter."
+"ar": "على فكرة، الكهربا ٢٢٠ فولت و٥٠ هرتز، والفيشة المستخدمة هي النوع C و F (الفيشة الأوروبية ذات الدبوسين الدايرين). لو جهازك بريطاني أو أمريكي هتحتاج محول.",
+"en": "By the way: Egypt uses 220 V at 50 Hz, with type C and F plugs (the European round two-pin). UK and US devices need an adapter."
 },
 "k": [
 "فيشه",
@@ -377,8 +377,8 @@ QAadd([
 "en": "What are the emergency numbers in Egypt?"
 },
 "a": {
-"ar": "الشرطة ١٢٢، الإسعاف ١٢٣، المطافي ١٨٠، وشرطة السياحة ١٢٦. لو في خطر اتصل فوراً.",
-"en": "Police 122, ambulance 123, fire 180 and the tourist police 126. If it is serious, call right away."
+"ar": "تعالى أقولك، الشرطة ١٢٢، الإسعاف ١٢٣، المطافي ١٨٠، وشرطة السياحة ١٢٦. لو في خطر اتصل فوراً.",
+"en": "Let me tell you: Police 122, ambulance 123, fire 180 and the tourist police 126. If it is serious, call right away."
 },
 "k": [
 "طوارئ",
@@ -404,8 +404,8 @@ QAadd([
 "en": "What does the tourist police do?"
 },
 "a": {
-"ar": "شرطة السياحة بتتواجد في المواقع الأثرية والفنادق والأماكن السياحية، وبتساعد الزوار في الشكاوى والنصب والمشاكل. رقمها ١٢٦. لو حد ضايقك أو نصب عليك، روح لأقرب ضابط منهم.",
-"en": "The tourist police work at archaeological sites, hotels and tourist areas and help visitors with complaints, scams and problems. Their number is 126. If someone bothers or cheats you, go to the nearest officer."
+"ar": "بص يا صاحبي، شرطة السياحة بتتواجد في المواقع الأثرية والفنادق والأماكن السياحية، وبتساعد الزوار في الشكاوى والنصب والمشاكل. رقمها ١٢٦. لو حد ضايقك أو نصب عليك، روح لأقرب ضابط منهم.",
+"en": "Here's the deal: The tourist police work at archaeological sites, hotels and tourist areas and help visitors with complaints, scams and problems. Their number is 126. If someone bothers or cheats you, go to the nearest officer."
 },
 "k": [
 "شرطه السياحه",
@@ -427,8 +427,8 @@ QAadd([
 "en": "Is Egypt safe for tourists?"
 },
 "a": {
-"ar": "الأماكن السياحية الأساسية زي القاهرة والأقصر وأسوان والغردقة وشرم الشيخ فيها تواجد أمني كبير وملايين السياح بيزوروها. زي أي بلد: خلي بالك من حاجتك واتجنب المناطق اللي حكومتك بتحذر منها. شوف تحذيرات السفر الرسمية الحديثة قبل الرحلة.",
-"en": "The main tourist areas like Cairo, Luxor, Aswan, Hurghada and Sharm El Sheikh have strong security and millions of visitors. As anywhere, watch your belongings and avoid areas your own government warns about. Check the latest official travel advice before you go."
+"ar": "اسمع مني، الأماكن السياحية الأساسية زي القاهرة والأقصر وأسوان والغردقة وشرم الشيخ فيها تواجد أمني كبير وملايين السياح بيزوروها. زي أي بلد: خلي بالك من حاجتك واتجنب المناطق اللي حكومتك بتحذر منها. شوف تحذيرات السفر الرسمية الحديثة قبل الرحلة.",
+"en": "Quick tip: The main tourist areas like Cairo, Luxor, Aswan, Hurghada and Sharm El Sheikh have strong security and millions of visitors. As anywhere, watch your belongings and avoid areas your own government warns about. Check the latest official travel advice before you go."
 },
 "k": [
 "مصر امنه",
@@ -453,8 +453,8 @@ QAadd([
 "en": "Is it OK for a woman to travel alone in Egypt?"
 },
 "a": {
-"ar": "ناس كتير بيسافروا لوحدهم وبيستمتعوا، بس ممكن تتعرضي لمضايقات. الإرشاد الرسمي البريطاني بينصح بالحذر لما تكوني لوحدك خصوصاً بالليل وفي التاكسي: البسي محتشم، شاركي تفاصيل الرحلة ومكانك مع صديق، واستخدمي عربات السيدات في المترو.",
-"en": "Many solo women travel there happily, but harassment can happen. Official UK advice is to take care when alone, especially at night and in taxis: dress modestly, share your trip details and live location with a friend, and use the women-only metro cars."
+"ar": "بسيطة، ناس كتير بيسافروا لوحدهم وبيستمتعوا، بس ممكن تتعرضي لمضايقات. الإرشاد الرسمي البريطاني بينصح بالحذر لما تكوني لوحدك خصوصاً بالليل وفي التاكسي: البسي محتشم، شاركي تفاصيل الرحلة ومكانك مع صديق، واستخدمي عربات السيدات في المترو.",
+"en": "Good to know: Many solo women travel there happily, but harassment can happen. Official UK advice is to take care when alone, especially at night and in taxis: dress modestly, share your trip details and live location with a friend, and use the women-only metro cars."
 },
 "k": [
 "بنت لوحدها",
@@ -480,8 +480,8 @@ QAadd([
 "en": "What are the common scams to watch out for?"
 },
 "a": {
-"ar": "أشهرها: حد يقولك المكان \"مقفول\" ويوديك محل تاني، وسواقين يقولوا العداد عطلان، وبياعين بيدوك حاجة هدية وبعدين يطلبوا فلوس، وبردي مضروب. اتفق على السعر قبل ما تركب أو تاكل، واستخدم أوبر أو كريم.",
-"en": "Common ones: someone says the place is \"closed\" and takes you to another shop, drivers say the meter is broken, sellers hand you something \"free\" then demand money, and fake papyrus. Agree on a price first, or use Uber or Careem."
+"ar": "خد بالك، أشهرها: حد يقولك المكان \"مقفول\" ويوديك محل تاني، وسواقين يقولوا العداد عطلان، وبياعين بيدوك حاجة هدية وبعدين يطلبوا فلوس، وبردي مضروب. اتفق على السعر قبل ما تركب أو تاكل، واستخدم أوبر أو كريم.",
+"en": "So basically: Common ones: someone says the place is \"closed\" and takes you to another shop, drivers say the meter is broken, sellers hand you something \"free\" then demand money, and fake papyrus. Agree on a price first, or use Uber or Careem."
 },
 "k": [
 "نصب",
@@ -506,8 +506,8 @@ QAadd([
 "en": "How do I handle pushy sellers?"
 },
 "a": {
-"ar": "قول \"لا شكراً\" بابتسامة وكمل مشي، وما تمسكش حاجة في إيدك لو مش ناوي تشتري. وفي المواقع الأثرية استخدم مرشد معتمد.",
-"en": "Say \"no thanks\" with a smile and keep walking, and do not pick up anything you do not intend to buy. At sites, use a licensed guide."
+"ar": "على فكرة، قول \"لا شكراً\" بابتسامة وكمل مشي، وما تمسكش حاجة في إيدك لو مش ناوي تشتري. وفي المواقع الأثرية استخدم مرشد معتمد.",
+"en": "By the way: Say \"no thanks\" with a smile and keep walking, and do not pick up anything you do not intend to buy. At sites, use a licensed guide."
 },
 "k": [
 "بياعين",
@@ -533,8 +533,8 @@ QAadd([
 "en": "Do I need vaccinations for Egypt?"
 },
 "a": {
-"ar": "مفيش تطعيمات إجبارية للقادمين من أغلب الدول، لكن شهادة الحمى الصفراء مطلوبة لو جاي من بلد فيها المرض. راجع طبيبك أو موقع الصحة للسفر الرسمي في بلدك.",
-"en": "There are no routine mandatory vaccines for most travellers, but proof of yellow fever vaccination is needed if you arrive from a country where it occurs. Check with your doctor or your national travel-health site."
+"ar": "تعالى أقولك، مفيش تطعيمات إجبارية للقادمين من أغلب الدول، لكن شهادة الحمى الصفراء مطلوبة لو جاي من بلد فيها المرض. راجع طبيبك أو موقع الصحة للسفر الرسمي في بلدك.",
+"en": "Let me tell you: There are no routine mandatory vaccines for most travellers, but proof of yellow fever vaccination is needed if you arrive from a country where it occurs. Check with your doctor or your national travel-health site."
 },
 "k": [
 "تطعيم",
@@ -558,8 +558,8 @@ QAadd([
 "en": "What if I get an upset stomach?"
 },
 "a": {
-"ar": "اشرب سوائل كتير واستشر الصيدلية في أملاح معالجة الجفاف، وكل خفيف. الصيدليات في كل مكان وبتديك مشورة. لو فيه حرارة أو الحالة ما تحسنتش بعد يوم أو اتنين روح لدكتور، واتأكد من التأمين الصحي بتاعك.",
-"en": "Drink lots of fluids and consult a pharmacy about oral rehydration salts, and eat light. Pharmacies are everywhere and give advice. If you have a fever or it does not improve in a day or two, see a doctor and check your travel insurance."
+"ar": "بص يا صاحبي، اشرب سوائل كتير واستشر الصيدلية في أملاح معالجة الجفاف، وكل خفيف. الصيدليات في كل مكان وبتديك مشورة. لو فيه حرارة أو الحالة ما تحسنتش بعد يوم أو اتنين روح لدكتور، واتأكد من التأمين الصحي بتاعك.",
+"en": "Here's the deal: Drink lots of fluids and consult a pharmacy about oral rehydration salts, and eat light. Pharmacies are everywhere and give advice. If you have a fever or it does not improve in a day or two, see a doctor and check your travel insurance."
 },
 "k": [
 "مغص",
@@ -584,8 +584,8 @@ QAadd([
 "en": "How do I protect myself from the sun?"
 },
 "a": {
-"ar": "الشمس قوية جداً أغلب السنة. استخدم واقي شمس عالي، نظارة وقبعة، واشرب مية كتير. زور المواقع الأثرية بدري الصبح أو قبل الغروب.",
-"en": "The sun is strong most of the year. Use high-SPF sunscreen, sunglasses and a hat, and drink plenty of water. Visit outdoor sites early morning or late afternoon."
+"ar": "اسمع مني، الشمس قوية جداً أغلب السنة. استخدم واقي شمس عالي، نظارة وقبعة، واشرب مية كتير. زور المواقع الأثرية بدري الصبح أو قبل الغروب.",
+"en": "Quick tip: The sun is strong most of the year. Use high-SPF sunscreen, sunglasses and a hat, and drink plenty of water. Visit outdoor sites early morning or late afternoon."
 },
 "k": [
 "واقي شمس",
@@ -606,8 +606,8 @@ QAadd([
 "en": "What time zone is Egypt in, and is there daylight saving?"
 },
 "a": {
-"ar": "مصر على توقيت UTC+2 في الشتا. ومن ٢٠٢٣ رجعت تطبق التوقيت الصيفي (ساعة قدام) من آخر جمعة في أبريل لحد آخر خميس في أكتوبر، وفي ٢٠٢٦ بدأ يوم ٢٤ أبريل. مواعيد التغيير بتتعلن رسمياً كل سنة.",
-"en": "Egypt is on UTC+2 in winter. Since 2023 it has used summer time (one hour ahead), and in 2026 it began on 24 April. The dates are announced officially each year, so check before you travel in spring or autumn."
+"ar": "بسيطة، مصر على توقيت UTC+2 في الشتا. ومن ٢٠٢٣ رجعت تطبق التوقيت الصيفي (ساعة قدام) من آخر جمعة في أبريل لحد آخر خميس في أكتوبر، وفي ٢٠٢٦ بدأ يوم ٢٤ أبريل. مواعيد التغيير بتتعلن رسمياً كل سنة.",
+"en": "Good to know: Egypt is on UTC+2 in winter. Since 2023 it has used summer time (one hour ahead), and in 2026 it began on 24 April. The dates are announced officially each year, so check before you travel in spring or autumn."
 },
 "k": [
 "توقيت",
@@ -633,8 +633,8 @@ QAadd([
 "en": "What are the weekend and opening days in Egypt?"
 },
 "a": {
-"ar": "الإجازة الأسبوعية الجمعة والسبت. الجمعة هو يوم الصلاة فبعض المحلات بتفتح متأخر. الأماكن السياحية والمزارات عادة بتفتح كل يوم.",
-"en": "The weekend is Friday and Saturday. Friday is the prayer day, so some shops open late. Tourist sites are usually open every day."
+"ar": "خد بالك، الإجازة الأسبوعية الجمعة والسبت. الجمعة هو يوم الصلاة فبعض المحلات بتفتح متأخر. الأماكن السياحية والمزارات عادة بتفتح كل يوم.",
+"en": "So basically: The weekend is Friday and Saturday. Friday is the prayer day, so some shops open late. Tourist sites are usually open every day."
 },
 "k": [
 "ايام الاجازه",
@@ -661,8 +661,8 @@ QAadd([
 "en": "Do people speak English in Egypt?"
 },
 "a": {
-"ar": "اللغة الرسمية العربية، واللهجة المصرية هي اللي بيتكلموها. في الأماكن السياحية والفنادق وعند المرشدين الإنجليزي منتشر، وفي الأسواق والتاكسي ممكن تحتاج كلمتين عربي أو مترجم على الموبايل.",
-"en": "The official language is Arabic, and people speak the Egyptian dialect. English is common at tourist sites, hotels and with guides. In markets and taxis you may want a few Arabic words or a translation app."
+"ar": "على فكرة، اللغة الرسمية العربية، واللهجة المصرية هي اللي بيتكلموها. في الأماكن السياحية والفنادق وعند المرشدين الإنجليزي منتشر، وفي الأسواق والتاكسي ممكن تحتاج كلمتين عربي أو مترجم على الموبايل.",
+"en": "By the way: The official language is Arabic, and people speak the Egyptian dialect. English is common at tourist sites, hotels and with guides. In markets and taxis you may want a few Arabic words or a translation app."
 },
 "k": [
 "بيتكلموا انجليزي",
@@ -682,8 +682,8 @@ QAadd([
 "en": "What are some basic Egyptian Arabic words?"
 },
 "a": {
-"ar": "أهلاً = مرحباً، شكراً = شكراً، لو سمحت = من فضلك، بكام؟ = كام السعر؟، لا شكراً = لأ متشكر، ماشي = تمام، يلا = يلا بينا. كلمتين زي دول بيفرحوا الناس جداً.",
-"en": "Ahlan = hello, shukran = thank you, law samaht = please/excuse me, bikam? = how much?, la shukran = no thanks, mashi = OK, yalla = let's go. A few words like these make people smile."
+"ar": "تعالى أقولك، أهلاً = مرحباً، شكراً = شكراً، لو سمحت = من فضلك، بكام؟ = كام السعر؟، لا شكراً = لأ متشكر، ماشي = تمام، يلا = يلا بينا. كلمتين زي دول بيفرحوا الناس جداً.",
+"en": "Let me tell you: Ahlan = hello, shukran = thank you, law samaht = please/excuse me, bikam? = how much?, la shukran = no thanks, mashi = OK, yalla = let's go. A few words like these make people smile."
 },
 "k": [
 "كلمات مصريه",
@@ -705,8 +705,8 @@ QAadd([
 "en": "How should I behave when visiting a mosque?"
 },
 "a": {
-"ar": "اخلع الجزمة قبل الدخول، والبس محتشم، والستات عادة بيغطوا شعرهم، وكلم بصوت واطي. تجنب أوقات الصلاة وخاصة ظهر الجمعة، واتأكد من الإذن قبل التصوير.",
-"en": "Take your shoes off, dress modestly, and women usually cover their hair. Speak quietly, avoid prayer times (especially Friday noon), and check permission before taking photos."
+"ar": "بص يا صاحبي، اخلع الجزمة قبل الدخول، والبس محتشم، والستات عادة بيغطوا شعرهم، وكلم بصوت واطي. تجنب أوقات الصلاة وخاصة ظهر الجمعة، واتأكد من الإذن قبل التصوير.",
+"en": "Here's the deal: Take your shoes off, dress modestly, and women usually cover their hair. Speak quietly, avoid prayer times (especially Friday noon), and check permission before taking photos."
 },
 "k": [
 "ادخل جامع",
@@ -728,8 +728,8 @@ QAadd([
 "en": "Is it OK to visit Egypt during Ramadan?"
 },
 "a": {
-"ar": "أكيد، وأجواؤه جميلة: فوانيس وإفطار جماعي وسهر. الفرق إن بعض المطاعم بتفتح متأخر والناس صايمة بالنهار، فاحترم ده وما تاكلش وتشرب علناً في الشارع. ومواعيد بعض الأماكن بتتغير، فاتأكد قبل ما تروح.",
-"en": "Absolutely, and the atmosphere is lovely: lanterns, shared iftar meals and late nights. The difference is that some restaurants open later and many people fast during the day, so avoid eating or drinking openly in the street. Opening hours may change, so check."
+"ar": "اسمع مني، أكيد، وأجواؤه جميلة: فوانيس وإفطار جماعي وسهر. الفرق إن بعض المطاعم بتفتح متأخر والناس صايمة بالنهار، فاحترم ده وما تاكلش وتشرب علناً في الشارع. ومواعيد بعض الأماكن بتتغير، فاتأكد قبل ما تروح.",
+"en": "Quick tip: Absolutely, and the atmosphere is lovely: lanterns, shared iftar meals and late nights. The difference is that some restaurants open later and many people fast during the day, so avoid eating or drinking openly in the street. Opening hours may change, so check."
 },
 "k": [
 "رمضان",
@@ -753,8 +753,8 @@ QAadd([
 "en": "Is alcohol available in Egypt?"
 },
 "a": {
-"ar": "متاح بشكل محدود: في الفنادق والمنتجعات والبارات والمطاعم المرخصة، وفي بعض المحلات المرخصة. مش بيتقدم في أغلب المطاعم المحلية. اشرب بحدود وما تشربش في الشارع.",
-"en": "Available in a limited way: in hotels, resorts, licensed bars and restaurants, and some licensed shops. Most local restaurants do not serve it. Drink in moderation and never in public streets."
+"ar": "بسيطة، متاح بشكل محدود: في الفنادق والمنتجعات والبارات والمطاعم المرخصة، وفي بعض المحلات المرخصة. مش بيتقدم في أغلب المطاعم المحلية. اشرب بحدود وما تشربش في الشارع.",
+"en": "Good to know: Available in a limited way: in hotels, resorts, licensed bars and restaurants, and some licensed shops. Most local restaurants do not serve it. Drink in moderation and never in public streets."
 },
 "k": [
 "خمور",
@@ -778,8 +778,8 @@ QAadd([
 "en": "Where can I take photos, and where not?"
 },
 "a": {
-"ar": "حسب إرشاد الحكومة البريطانية: ممنوع تصوير أو قرب أي منشأة عسكرية، ومنها قناة السويس، وممنوع تصوير الأطفال، ولازم إذن مكتوب من أي مصري قبل ما تصوره، وما تصورش مسؤولين من غير موافقتهم. والدرون ممنوع تستورده أو تستخدمه من غير موافقة مسبقة من وزارة الدفاع، والعقوبة ممكن توصل لسجن لحد ٧ سنين. لو في شك اتأكد من الإذن قبل ما تصور.",
-"en": "Per UK government advice: do not photograph military property or anything near it, including the Suez Canal. Taking pictures of children is prohibited, you need an Egyptian citizen's written permission before photographing them, and you should not photograph officials without consent. Do not import or use a drone without prior permission from the Ministry of Defence; penalties can reach up to 7 years in prison. If in doubt, check permission first."
+"ar": "خد بالك، حسب إرشاد الحكومة البريطانية: ممنوع تصوير أو قرب أي منشأة عسكرية، ومنها قناة السويس، وممنوع تصوير الأطفال، ولازم إذن مكتوب من أي مصري قبل ما تصوره، وما تصورش مسؤولين من غير موافقتهم. والدرون ممنوع تستورده أو تستخدمه من غير موافقة مسبقة من وزارة الدفاع، والعقوبة ممكن توصل لسجن لحد ٧ سنين. لو في شك اتأكد من الإذن قبل ما تصور.",
+"en": "So basically: Per UK government advice: do not photograph military property or anything near it, including the Suez Canal. Taking pictures of children is prohibited, you need an Egyptian citizen's written permission before photographing them, and you should not photograph officials without consent. Do not import or use a drone without prior permission from the Ministry of Defence; penalties can reach up to 7 years in prison. If in doubt, check permission first."
 },
 "k": [
 "ممنوع التصوير",
@@ -810,8 +810,8 @@ QAadd([
 "en": "How hot is it in summer?"
 },
 "a": {
-"ar": "في القاهرة متوسط الحرارة العظمى في يوليو حوالي ٣٧ درجة، وفي الأقصر وأسوان متوسط العظمى ممكن يعدي ٤١. لو زورت في الصيف: ابدأ الجولات من ٦ الصبح، واستريح وقت الظهر، واشرب مية كتير.",
-"en": "In Cairo the average July high is about 37°C, while in Luxor and Aswan average highs can exceed 41°C. If you go in summer, start tours at 6 am, rest at noon and drink plenty of water."
+"ar": "على فكرة، في القاهرة متوسط الحرارة العظمى في يوليو حوالي ٣٧ درجة، وفي الأقصر وأسوان متوسط العظمى ممكن يعدي ٤١. لو زورت في الصيف: ابدأ الجولات من ٦ الصبح، واستريح وقت الظهر، واشرب مية كتير.",
+"en": "By the way: In Cairo the average July high is about 37°C, while in Luxor and Aswan average highs can exceed 41°C. If you go in summer, start tours at 6 am, rest at noon and drink plenty of water."
 },
 "k": [
 "حر الصيف",
@@ -836,8 +836,8 @@ QAadd([
 "en": "Is it cold in winter?"
 },
 "a": {
-"ar": "في القاهرة والإسكندرية الشتا معتدل وساعات بارد بالليل، وبتيجي أمطار خفيفة خصوصاً في الإسكندرية. في الجنوب الجو ألطف بالنهار. خد جاكيت خفيف وطبقات، وفي الصحرا الليل ممكن يبقى بارد جداً.",
-"en": "In Cairo and Alexandria winter is mild with cool nights, and light rain, mostly in Alexandria. The south is pleasant in the day. Bring a light jacket and layers; desert nights can get very cold."
+"ar": "تعالى أقولك، في القاهرة والإسكندرية الشتا معتدل وساعات بارد بالليل، وبتيجي أمطار خفيفة خصوصاً في الإسكندرية. في الجنوب الجو ألطف بالنهار. خد جاكيت خفيف وطبقات، وفي الصحرا الليل ممكن يبقى بارد جداً.",
+"en": "Let me tell you: In Cairo and Alexandria winter is mild with cool nights, and light rain, mostly in Alexandria. The south is pleasant in the day. Bring a light jacket and layers; desert nights can get very cold."
 },
 "k": [
 "الشتا بارد",
@@ -861,8 +861,8 @@ QAadd([
 "en": "Does it rain in Egypt?"
 },
 "a": {
-"ar": "المطر قليل جداً، خصوصاً في الجنوب. أكتر في شمال البلد زي الإسكندرية في الشتا. ساعات بتحصل سيول في مناطق معينة، فشوف الأرصاد قبل رحلات الصحرا.",
-"en": "Rain is rare, especially in the south. It is more likely in the north, such as Alexandria, in winter. Occasional flash floods happen in some areas, so check the forecast before desert trips."
+"ar": "بص يا صاحبي، المطر قليل جداً، خصوصاً في الجنوب. أكتر في شمال البلد زي الإسكندرية في الشتا. ساعات بتحصل سيول في مناطق معينة، فشوف الأرصاد قبل رحلات الصحرا.",
+"en": "Here's the deal: Rain is rare, especially in the south. It is more likely in the north, such as Alexandria, in winter. Occasional flash floods happen in some areas, so check the forecast before desert trips."
 },
 "k": [
 "بتمطر",
@@ -886,8 +886,8 @@ QAadd([
 "en": "When is the Red Sea warm enough to swim?"
 },
 "a": {
-"ar": "البحر الأحمر دافي نسبياً معظم السنة وبيبقى أدفأ في الصيف والخريف، وفي الشتا بيبرد شوية بس ناس كتير بتغطس. لو بتعمل سنوركلينج في الشتا خد بدلة غوص خفيفة.",
-"en": "The Red Sea is warm most of the year, warmest in summer and autumn, and a bit cooler in winter though many people still dive. If you snorkel in winter, consider a thin wetsuit."
+"ar": "اسمع مني، البحر الأحمر دافي نسبياً معظم السنة وبيبقى أدفأ في الصيف والخريف، وفي الشتا بيبرد شوية بس ناس كتير بتغطس. لو بتعمل سنوركلينج في الشتا خد بدلة غوص خفيفة.",
+"en": "Quick tip: The Red Sea is warm most of the year, warmest in summer and autumn, and a bit cooler in winter though many people still dive. If you snorkel in winter, consider a thin wetsuit."
 },
 "k": [
 "حراره البحر",
@@ -908,8 +908,8 @@ QAadd([
 "en": "What is the khamasin wind?"
 },
 "a": {
-"ar": "الخماسين رياح حارة محملة بالرمال بتهب بشكل متقطع في الربيع، واسمها جاي من \"خمسين\" يوم بعد بداية الربيع، وبتخلي الجو أسخن وفيه أتربة. وقتها قلل خروجك، واشرب مية، ولو عندك حساسية صدر خد احتياطاتك.",
-"en": "The khamasin is a hot, dusty wind that blows sporadically in spring (the name means \"fifty\", for the days after spring begins), making it hotter and sandy. Stay in when it is bad, drink water, and take care if you have a chest allergy."
+"ar": "بسيطة، الخماسين رياح حارة محملة بالرمال بتهب بشكل متقطع في الربيع، واسمها جاي من \"خمسين\" يوم بعد بداية الربيع، وبتخلي الجو أسخن وفيه أتربة. وقتها قلل خروجك، واشرب مية، ولو عندك حساسية صدر خد احتياطاتك.",
+"en": "Good to know: The khamasin is a hot, dusty wind that blows sporadically in spring (the name means \"fifty\", for the days after spring begins), making it hotter and sandy. Stay in when it is bad, drink water, and take care if you have a chest allergy."
 },
 "k": [
 "خماسين",
@@ -933,8 +933,8 @@ QAadd([
 "en": "How do I get from Cairo airport to downtown?"
 },
 "a": {
-"ar": "أسهل حاجة تاكسي أو أوبر/كريم من المطار، والمسافة حوالي ٢٠ كم والمشوار عادة بياخد من نص ساعة لساعة، وأكتر في وقت الذروة. الأحسن تحدد السعر قبل الركوب أو تستخدم تطبيق. وفيه كمان أتوبيسات عامة، بس التاكسي أسهل.",
-"en": "Easiest is a taxi or Uber/Careem from the airport. It is about 20 km and the ride usually takes half an hour to an hour, more at rush hour. Agree the price first or use an app. There are public buses too, but a taxi is simpler."
+"ar": "خد بالك، أسهل حاجة تاكسي أو أوبر/كريم من المطار، والمسافة حوالي ٢٠ كم والمشوار عادة بياخد من نص ساعة لساعة، وأكتر في وقت الذروة. الأحسن تحدد السعر قبل الركوب أو تستخدم تطبيق. وفيه كمان أتوبيسات عامة، بس التاكسي أسهل.",
+"en": "So basically: Easiest is a taxi or Uber/Careem from the airport. It is about 20 km and the ride usually takes half an hour to an hour, more at rush hour. Agree the price first or use an app. There are public buses too, but a taxi is simpler."
 },
 "k": [
 "مطار القاهره",
@@ -958,8 +958,8 @@ QAadd([
 "en": "Do Uber and Careem work in Egypt?"
 },
 "a": {
-"ar": "أيوه، شغالين في القاهرة والجيزة والإسكندرية ومدن كبيرة تانية، وبيوفروا عليك الفصال وبتشوف السعر قبل ما تركب. وفيه تطبيقات تانية زي إندرايف. الدفع كاش أو كارت.",
-"en": "Yes, they work in Cairo, Giza, Alexandria and other big cities, and show the price before you ride, so no haggling. Other apps like inDrive exist too. You can pay cash or card."
+"ar": "على فكرة، أيوه، شغالين في القاهرة والجيزة والإسكندرية ومدن كبيرة تانية، وبيوفروا عليك الفصال وبتشوف السعر قبل ما تركب. وفيه تطبيقات تانية زي إندرايف. الدفع كاش أو كارت.",
+"en": "By the way: Yes, they work in Cairo, Giza, Alexandria and other big cities, and show the price before you ride, so no haggling. Other apps like inDrive exist too. You can pay cash or card."
 },
 "k": [
 "اوبر",
@@ -985,8 +985,8 @@ QAadd([
 "en": "How do white taxis and meters work?"
 },
 "a": {
-"ar": "التاكسي الأبيض فيه عداد لكن ساعات السواق يقول إنه عطلان. حدد السعر قبل الركوب، أو استخدم تطبيق. خلي معاك فكة لأن السواق ممكن ما يكونش معاه باقي.",
-"en": "White taxis have meters but drivers sometimes say they are broken. Agree on the price before you ride or use an app. Carry small change because drivers may not have any."
+"ar": "تعالى أقولك، التاكسي الأبيض فيه عداد لكن ساعات السواق يقول إنه عطلان. حدد السعر قبل الركوب، أو استخدم تطبيق. خلي معاك فكة لأن السواق ممكن ما يكونش معاه باقي.",
+"en": "Let me tell you: White taxis have meters but drivers sometimes say they are broken. Agree on the price before you ride or use an app. Carry small change because drivers may not have any."
 },
 "k": [
 "تاكسي ابيض",
@@ -1007,8 +1007,8 @@ QAadd([
 "en": "How do I use the Cairo Metro?"
 },
 "a": {
-"ar": "المترو سريع ورخيص وبيتفادى الزحمة، وفيه ٣ خطوط رئيسية بتغطي أماكن كتير. سعر التذكرة بيتحدد بعدد المحطات والأسعار بتتغير، فشوف السعر على الشباك. بلاش تركب وقت الذروة لو معاك شنط.",
-"en": "The metro is fast, cheap and avoids traffic, with three main lines covering many areas. The ticket price depends on the number of stations and fares change, so check at the counter. Avoid rush hour with luggage."
+"ar": "بص يا صاحبي، المترو سريع ورخيص وبيتفادى الزحمة، وفيه ٣ خطوط رئيسية بتغطي أماكن كتير. سعر التذكرة بيتحدد بعدد المحطات والأسعار بتتغير، فشوف السعر على الشباك. بلاش تركب وقت الذروة لو معاك شنط.",
+"en": "Here's the deal: The metro is fast, cheap and avoids traffic, with three main lines covering many areas. The ticket price depends on the number of stations and fares change, so check at the counter. Avoid rush hour with luggage."
 },
 "k": [
 "مترو",
@@ -1029,8 +1029,8 @@ QAadd([
 "en": "Does the metro have women-only cars?"
 },
 "a": {
-"ar": "أيوه، العربتين الرابعة والخامسة في كل قطار مخصصة للسيدات (والخامسة بتبقى للجميع بعد ٩ بالليل). والسيدات يقدروا يركبوا أي عربة تانية كمان.",
-"en": "Yes, the 4th and 5th cars of each train are reserved for women (the 5th becomes mixed after 9 pm). Women may also ride in any other car."
+"ar": "اسمع مني، أيوه، العربتين الرابعة والخامسة في كل قطار مخصصة للسيدات (والخامسة بتبقى للجميع بعد ٩ بالليل). والسيدات يقدروا يركبوا أي عربة تانية كمان.",
+"en": "Quick tip: Yes, the 4th and 5th cars of each train are reserved for women (the 5th becomes mixed after 9 pm). Women may also ride in any other car."
 },
 "k": [
 "عربه السيدات",
@@ -1055,8 +1055,8 @@ QAadd([
 "en": "How do I get from Cairo to Alexandria?"
 },
 "a": {
-"ar": "المسافة بالقطر حوالي ٢٠٨ كم. القطر السريع (تالجو) مريح وبياخد حوالي ساعتين ونص، وفيه أتوبيسات سياحية، وسيارة أجرة أو أوبر لو معاك شنط كتير.",
-"en": "It is about 208 km by rail. The fast Talgo train is comfortable and takes around two and a half hours, there are coaches, and a private car or taxi works if you have luggage."
+"ar": "بسيطة، المسافة بالقطر حوالي ٢٠٨ كم. القطر السريع (تالجو) مريح وبياخد حوالي ساعتين ونص، وفيه أتوبيسات سياحية، وسيارة أجرة أو أوبر لو معاك شنط كتير.",
+"en": "Good to know: It is about 208 km by rail. The fast Talgo train is comfortable and takes around two and a half hours, there are coaches, and a private car or taxi works if you have luggage."
 },
 "k": [
 "القاهره للاسكندريه",
@@ -1080,8 +1080,8 @@ QAadd([
 "en": "What about the sleeper train to Luxor and Aswan?"
 },
 "a": {
-"ar": "فيه قطر نوم (شركة وطنية، واسمه المعروف أبيلا) بيوصل القاهرة بالأقصر وأسوان، بيمشي بالليل ويوفر عليك ليلة فندق، والرحلة طويلة. احجز بدري. الطيران أسرع بكتير.",
-"en": "A sleeper train (run by Watania, often still called Abela) links Cairo with Luxor and Aswan overnight and saves a hotel night, but it is long. Book early. Flights are much faster."
+"ar": "خد بالك، فيه قطر نوم (شركة وطنية، واسمه المعروف أبيلا) بيوصل القاهرة بالأقصر وأسوان، بيمشي بالليل ويوفر عليك ليلة فندق، والرحلة طويلة. احجز بدري. الطيران أسرع بكتير.",
+"en": "So basically: A sleeper train (run by Watania, often still called Abela) links Cairo with Luxor and Aswan overnight and saves a hotel night, but it is long. Book early. Flights are much faster."
 },
 "k": [
 "قطر النوم",
@@ -1105,8 +1105,8 @@ QAadd([
 "en": "Are domestic flights an option?"
 },
 "a": {
-"ar": "أيوه، فيه رحلات داخلية للأقصر وأسوان وأبو سمبل والغردقة وشرم الشيخ ومرسى علم. بتوفر وقت كتير في المسافات الطويلة، وأسعارها معقولة لو حجزت بدري.",
-"en": "Yes, there are domestic flights to Luxor, Aswan, Abu Simbel, Hurghada, Sharm El Sheikh and Marsa Alam. They save a lot of time on long distances, and are reasonable if you book early."
+"ar": "على فكرة، أيوه، فيه رحلات داخلية للأقصر وأسوان وأبو سمبل والغردقة وشرم الشيخ ومرسى علم. بتوفر وقت كتير في المسافات الطويلة، وأسعارها معقولة لو حجزت بدري.",
+"en": "By the way: Yes, there are domestic flights to Luxor, Aswan, Abu Simbel, Hurghada, Sharm El Sheikh and Marsa Alam. They save a lot of time on long distances, and are reasonable if you book early."
 },
 "k": [
 "طيران داخلي",
@@ -1127,8 +1127,8 @@ QAadd([
 "en": "Is a Nile cruise between Luxor and Aswan worth it?"
 },
 "a": {
-"ar": "بتعدي على معابد إدفو وكوم أمبو وبتوفر لك تنقل ومبيت، وغالباً ٣ لـ ٥ ليالي. تجربة هادية وجميلة لو بتحب الراحة، بس لو وقتك ضيق ممكن تزور نفس المواقع بالبر.",
-"en": "It passes Edfu and Kom Ombo and covers transport and lodging, usually three to five nights. It is calm and beautiful if you like to relax, but if you are short on time you can see the same sites by road."
+"ar": "تعالى أقولك، بتعدي على معابد إدفو وكوم أمبو وبتوفر لك تنقل ومبيت، وغالباً ٣ لـ ٥ ليالي. تجربة هادية وجميلة لو بتحب الراحة، بس لو وقتك ضيق ممكن تزور نفس المواقع بالبر.",
+"en": "Let me tell you: It passes Edfu and Kom Ombo and covers transport and lodging, usually three to five nights. It is calm and beautiful if you like to relax, but if you are short on time you can see the same sites by road."
 },
 "k": [
 "رحله نيليه",
@@ -1153,8 +1153,8 @@ QAadd([
 "en": "What is a felucca ride?"
 },
 "a": {
-"ar": "الفلوكة مركب شراعي تقليدي على النيل، وركوبها في أسوان أو الأقصر وقت الغروب تجربة حلوة. اتفق على السعر والمدة قبل ما تركب، والسعر للمركب كله مش لكل فرد.",
-"en": "A felucca is a traditional sailing boat on the Nile, and a sunset ride in Aswan or Luxor is lovely. Agree on price and duration first; the price is for the whole boat, not per person."
+"ar": "بص يا صاحبي، الفلوكة مركب شراعي تقليدي على النيل، وركوبها في أسوان أو الأقصر وقت الغروب تجربة حلوة. اتفق على السعر والمدة قبل ما تركب، والسعر للمركب كله مش لكل فرد.",
+"en": "Here's the deal: A felucca is a traditional sailing boat on the Nile, and a sunset ride in Aswan or Luxor is lovely. Agree on price and duration first; the price is for the whole boat, not per person."
 },
 "k": [
 "فلوكه",
@@ -1173,8 +1173,8 @@ QAadd([
 "en": "Should I rent a car and drive myself?"
 },
 "a": {
-"ar": "السواقة في القاهرة صعبة: زحمة وقواعد مش دايماً محترمة. الأحسن تستخدم أوبر أو سواق خاص في المدن، والتأجير ممكن يكون معقول للساحل والطرق الطويلة. جهز رخصة دولية.",
-"en": "Driving in Cairo is hard: heavy traffic and loose rules. Use Uber or a private driver in cities. A rental can make sense on the coast and long roads. Bring an international licence."
+"ar": "اسمع مني، السواقة في القاهرة صعبة: زحمة وقواعد مش دايماً محترمة. الأحسن تستخدم أوبر أو سواق خاص في المدن، والتأجير ممكن يكون معقول للساحل والطرق الطويلة. جهز رخصة دولية.",
+"en": "Quick tip: Driving in Cairo is hard: heavy traffic and loose rules. Use Uber or a private driver in cities. A rental can make sense on the coast and long roads. Bring an international licence."
 },
 "k": [
 "اسوق عربيه",
@@ -1196,8 +1196,8 @@ QAadd([
 "en": "Are there intercity buses?"
 },
 "a": {
-"ar": "أيوه، شركات زي Go Bus وBlue Bus بتربط القاهرة بالإسكندرية والغردقة وشرم الشيخ والأقصر ومرسى علم وغيرها، وعرباتها مكيفة ومريحة. احجز مقعدك أونلاين أو من المحطة.",
-"en": "Yes, companies like Go Bus and Blue Bus link Cairo with Alexandria, Hurghada, Sharm El Sheikh and more, with comfortable air-conditioned coaches. Book online or at the station."
+"ar": "بسيطة، أيوه، شركات زي Go Bus وBlue Bus بتربط القاهرة بالإسكندرية والغردقة وشرم الشيخ والأقصر ومرسى علم وغيرها، وعرباتها مكيفة ومريحة. احجز مقعدك أونلاين أو من المحطة.",
+"en": "Good to know: Yes, companies like Go Bus and Blue Bus link Cairo with Alexandria, Hurghada, Sharm El Sheikh and more, with comfortable air-conditioned coaches. Book online or at the station."
 },
 "k": [
 "اتوبيس بين المدن",
@@ -1221,8 +1221,8 @@ QAadd([
 "en": "When is the best time of day to visit the Pyramids?"
 },
 "a": {
-"ar": "أول ما تفتح (الصبح) أو آخر ساعة قبل الغروب. بتتجنب الحر والزحمة وبتاخد صور أحلى. وافتكر تلبس جزمة مريحة للرمل.",
-"en": "As soon as it opens in the morning, or the last hour before sunset. You avoid heat and crowds and get better photos. Wear comfortable shoes for sand."
+"ar": "خد بالك، أول ما تفتح (الصبح) أو آخر ساعة قبل الغروب. بتتجنب الحر والزحمة وبتاخد صور أحلى. وافتكر تلبس جزمة مريحة للرمل.",
+"en": "So basically: As soon as it opens in the morning, or the last hour before sunset. You avoid heat and crowds and get better photos. Wear comfortable shoes for sand."
 },
 "k": [
 "وقت الاهرامات",
@@ -1243,8 +1243,8 @@ QAadd([
 "en": "Can I go inside the pyramids?"
 },
 "a": {
-"ar": "أيوه، بتذكرة منفصلة لجوه الهرم الأكبر أو هرم خفرع. الممرات ضيقة ومنخفضة والجو حار ورطب، فمش مناسب لو بتخاف من الأماكن المقفولة أو عندك مشاكل في التنفس.",
-"en": "Yes, with a separate ticket for the Great Pyramid or Khafre's pyramid. The passages are narrow and low, hot and humid, so it is not ideal if you dislike enclosed spaces or have breathing problems."
+"ar": "على فكرة، أيوه، بتذكرة منفصلة لجوه الهرم الأكبر أو هرم خفرع. الممرات ضيقة ومنخفضة والجو حار ورطب، فمش مناسب لو بتخاف من الأماكن المقفولة أو عندك مشاكل في التنفس.",
+"en": "By the way: Yes, with a separate ticket for the Great Pyramid or Khafre's pyramid. The passages are narrow and low, hot and humid, so it is not ideal if you dislike enclosed spaces or have breathing problems."
 },
 "k": [
 "ادخل الهرم",
@@ -1268,8 +1268,8 @@ QAadd([
 "en": "Who built the Pyramids, and when?"
 },
 "a": {
-"ar": "الهرم الأكبر بُني للملك خوفو حوالي ٢٦٠٠ ق.م في الأسرة الرابعة. وبناه عمال مصريين منظمين، مش عبيد، حسب الاكتشافات الأثرية. وهرم خفرع وهرم منكاورع جنبه.",
-"en": "The Great Pyramid was built for King Khufu around 2600 BC in the Fourth Dynasty. Organised Egyptian workers built it, not slaves, according to archaeological findings. Khafre's and Menkaure's pyramids stand beside it."
+"ar": "تعالى أقولك، الهرم الأكبر بُني للملك خوفو حوالي ٢٦٠٠ ق.م في الأسرة الرابعة. وبناه عمال مصريين منظمين، مش عبيد، حسب الاكتشافات الأثرية. وهرم خفرع وهرم منكاورع جنبه.",
+"en": "Let me tell you: The Great Pyramid was built for King Khufu around 2600 BC in the Fourth Dynasty. Organised Egyptian workers built it, not slaves, according to archaeological findings. Khafre's and Menkaure's pyramids stand beside it."
 },
 "k": [
 "مين بنى الاهرامات",
@@ -1295,8 +1295,8 @@ QAadd([
 "en": "How tall is the Great Pyramid?"
 },
 "a": {
-"ar": "كان ارتفاعه الأصلي حوالي ١٤٦ متر، وبعد عوامل الزمن بقى حوالي ١٣٨ متر تقريباً. وفضل أطول مبنى في العالم لأكتر من ٣٧٠٠ سنة.",
-"en": "Its original height was about 146 m, and it is about 138 m today after centuries of weathering. It was the tallest man-made structure in the world for more than 3,700 years."
+"ar": "بص يا صاحبي، كان ارتفاعه الأصلي حوالي ١٤٦ متر، وبعد عوامل الزمن بقى حوالي ١٣٨ متر تقريباً. وفضل أطول مبنى في العالم لأكتر من ٣٧٠٠ سنة.",
+"en": "Here's the deal: Its original height was about 146 m, and it is about 138 m today after centuries of weathering. It was the tallest man-made structure in the world for more than 3,700 years."
 },
 "k": [
 "ارتفاعه الهرم",
@@ -1321,8 +1321,8 @@ QAadd([
 "en": "What about camel and horse rides at the Pyramids?"
 },
 "a": {
-"ar": "ممكن، بس اتفق على السعر والمدة كاملين قبل ما تركب، وتأكد إن اللي بتتعامل معاه رسمي. ما تدفعش مبلغ إضافي في نص الجولة، وخلي بالك إن الحيوان بيتعامل معاه كويس.",
-"en": "You can, but agree the price and duration before you get on, and make sure the person is official. Do not pay extra mid-ride, and avoid operators who treat animals badly."
+"ar": "اسمع مني، ممكن، بس اتفق على السعر والمدة كاملين قبل ما تركب، وتأكد إن اللي بتتعامل معاه رسمي. ما تدفعش مبلغ إضافي في نص الجولة، وخلي بالك إن الحيوان بيتعامل معاه كويس.",
+"en": "Quick tip: You can, but agree the price and duration before you get on, and make sure the person is official. Do not pay extra mid-ride, and avoid operators who treat animals badly."
 },
 "k": [
 "ركوب جمل",
@@ -1343,8 +1343,8 @@ QAadd([
 "en": "What is the story of the Sphinx?"
 },
 "a": {
-"ar": "تمثال ضخم بجسم أسد ورأس إنسان، طوله حوالي ٧٣ متر وارتفاعه ٢٠ متر. الأغلب إنه للملك خفرع حوالي ٢٥٠٠ ق.م. ومنحوت في الصخر مباشرة.",
-"en": "A huge statue with a lion's body and a human head, about 73 m long and 20 m high. Most scholars link it to King Khafre around 2500 BC. It is carved straight from the bedrock."
+"ar": "بسيطة، تمثال ضخم بجسم أسد ورأس إنسان، طوله حوالي ٧٣ متر وارتفاعه ٢٠ متر. الأغلب إنه للملك خفرع حوالي ٢٥٠٠ ق.م. ومنحوت في الصخر مباشرة.",
+"en": "Good to know: A huge statue with a lion's body and a human head, about 73 m long and 20 m high. Most scholars link it to King Khafre around 2500 BC. It is carved straight from the bedrock."
 },
 "k": [
 "ابو الهول",
@@ -1366,8 +1366,8 @@ QAadd([
 "en": "Is Saqqara worth visiting?"
 },
 "a": {
-"ar": "جداً. فيها هرم زوسر المدرج، أقدم هرم كبير في مصر، صممه إمحوتب حوالي ٢٦٧٠ ق.م. وفيها مقابر مزخرفة بنقوش مميزة وزحمتها أقل من الجيزة.",
-"en": "Very much. It has the Step Pyramid of Djoser, the earliest large pyramid in Egypt, designed by Imhotep around 2670 BC, plus decorated tombs and fewer crowds than Giza."
+"ar": "خد بالك، جداً. فيها هرم زوسر المدرج، أقدم هرم كبير في مصر، صممه إمحوتب حوالي ٢٦٧٠ ق.م. وفيها مقابر مزخرفة بنقوش مميزة وزحمتها أقل من الجيزة.",
+"en": "So basically: Very much. It has the Step Pyramid of Djoser, the earliest large pyramid in Egypt, designed by Imhotep around 2670 BC, plus decorated tombs and fewer crowds than Giza."
 },
 "k": [
 "سقاره",
@@ -1390,8 +1390,8 @@ QAadd([
 "en": "What is at Dahshur?"
 },
 "a": {
-"ar": "دهشور فيها الهرم المنحني والهرم الأحمر، والأول زاويته بتتغير بشكل واضح في النص. المكان هادي جداً وتقدر تقرب من الأهرامات من غير زحمة. وهو بعيد شوية فخد سيارة أو جولة.",
-"en": "Dahshur has the Bent Pyramid and the Red Pyramid. The Bent one visibly changes angle halfway up. It is quiet and you can get close without crowds. It is a bit far, so use a car or a tour."
+"ar": "على فكرة، دهشور فيها الهرم المنحني والهرم الأحمر، والأول زاويته بتتغير بشكل واضح في النص. المكان هادي جداً وتقدر تقرب من الأهرامات من غير زحمة. وهو بعيد شوية فخد سيارة أو جولة.",
+"en": "By the way: Dahshur has the Bent Pyramid and the Red Pyramid. The Bent one visibly changes angle halfway up. It is quiet and you can get close without crowds. It is a bit far, so use a car or a tour."
 },
 "k": [
 "دهشور",
@@ -1414,8 +1414,8 @@ QAadd([
 "en": "What can I see in the Grand Egyptian Museum?"
 },
 "a": {
-"ar": "أكبر متحف في العالم لحضارة واحدة، وفيه أكتر من ١٠٠ ألف قطعة تقريباً، منها مجموعة توت عنخ آمون الكاملة (٥٣٩٨ قطعة). جنب الأهرامات في الجيزة، وجهز له نص يوم على الأقل.",
-"en": "It is the largest museum in the world dedicated to a single civilisation, with an estimated 100,000+ artifacts, including the complete Tutankhamun collection of 5,398 pieces. It sits next to the Giza Pyramids, so plan at least half a day."
+"ar": "تعالى أقولك، أكبر متحف في العالم لحضارة واحدة، وفيه أكتر من ١٠٠ ألف قطعة تقريباً، منها مجموعة توت عنخ آمون الكاملة (٥٣٩٨ قطعة). جنب الأهرامات في الجيزة، وجهز له نص يوم على الأقل.",
+"en": "Let me tell you: It is the largest museum in the world dedicated to a single civilisation, with an estimated 100,000+ artifacts, including the complete Tutankhamun collection of 5,398 pieces. It sits next to the Giza Pyramids, so plan at least half a day."
 },
 "k": [
 "المتحف الكبير فيه ايه",
@@ -1439,8 +1439,8 @@ QAadd([
 "en": "Is the Egyptian Museum in Tahrir still worth visiting?"
 },
 "a": {
-"ar": "متحف التحرير (المتحف المصري) اتفتح سنة ١٩٠٢ وفيه آلاف القطع، منها مومياوات وتماثيل. بعد افتتاح المتحف الكبير بعض القطع اتنقلت، فشوف الأول المعروض دلوقتي.",
-"en": "The Egyptian Museum in Tahrir opened in 1902 and holds thousands of objects including mummies and statues. Some items have moved to the Grand Egyptian Museum, so check what is currently on display."
+"ar": "بص يا صاحبي، متحف التحرير (المتحف المصري) اتفتح سنة ١٩٠٢ وفيه آلاف القطع، منها مومياوات وتماثيل. بعد افتتاح المتحف الكبير بعض القطع اتنقلت، فشوف الأول المعروض دلوقتي.",
+"en": "Here's the deal: The Egyptian Museum in Tahrir opened in 1902 and holds thousands of objects including mummies and statues. Some items have moved to the Grand Egyptian Museum, so check what is currently on display."
 },
 "k": [
 "متحف التحرير",
@@ -1461,8 +1461,8 @@ QAadd([
 "en": "Is the Citadel of Saladin worth it?"
 },
 "a": {
-"ar": "أيوه، القلعة بدأها صلاح الدين حوالي ١١٧٦ وفيها مسجد محمد علي بقبابه المميزة، وإطلالة جميلة على القاهرة. خصص لها ساعتين.",
-"en": "Yes. Saladin began the Citadel around 1176, and it holds the Muhammad Ali Mosque with its distinctive domes and a great view over Cairo. Allow two hours."
+"ar": "اسمع مني، أيوه، القلعة بدأها صلاح الدين حوالي ١١٧٦ وفيها مسجد محمد علي بقبابه المميزة، وإطلالة جميلة على القاهرة. خصص لها ساعتين.",
+"en": "Quick tip: Yes. Saladin began the Citadel around 1176, and it holds the Muhammad Ali Mosque with its distinctive domes and a great view over Cairo. Allow two hours."
 },
 "k": [
 "القلعه",
@@ -1486,8 +1486,8 @@ QAadd([
 "en": "What is Al-Muizz Street?"
 },
 "a": {
-"ar": "شارع المعز فيه من أكبر تجمعات الآثار الإسلامية في القاهرة: مساجد ومدارس وأسبلة من أيام الفاطميين والمماليك. الأحلى تمشيه بالليل لما الإضاءة تتشغل.",
-"en": "Al-Muizz Street has one of the densest collections of medieval Islamic monuments in Cairo: mosques, schools and fountains from the Fatimid and Mamluk eras. It is nicest to walk in the evening when lit."
+"ar": "بسيطة، شارع المعز فيه من أكبر تجمعات الآثار الإسلامية في القاهرة: مساجد ومدارس وأسبلة من أيام الفاطميين والمماليك. الأحلى تمشيه بالليل لما الإضاءة تتشغل.",
+"en": "Good to know: Al-Muizz Street has one of the densest collections of medieval Islamic monuments in Cairo: mosques, schools and fountains from the Fatimid and Mamluk eras. It is nicest to walk in the evening when lit."
 },
 "k": [
 "شارع المعز",
@@ -1510,8 +1510,8 @@ QAadd([
 "en": "What is Khan el-Khalili?"
 },
 "a": {
-"ar": "سوق تاريخي في قلب القاهرة الإسلامية عمره من القرن الرابع عشر تقريباً، فيه فضة وبخور وتوابل وهدايا. فاصل، وجرب القهوة في أحد الكافيهات القديمة، وخلي بالك من محفظتك.",
-"en": "A historic bazaar in the heart of Islamic Cairo, dating from the 14th century, selling silver, incense, spices and souvenirs. Bargain, try a coffee at one of the old cafes, and watch your wallet."
+"ar": "خد بالك، سوق تاريخي في قلب القاهرة الإسلامية عمره من القرن الرابع عشر تقريباً، فيه فضة وبخور وتوابل وهدايا. فاصل، وجرب القهوة في أحد الكافيهات القديمة، وخلي بالك من محفظتك.",
+"en": "So basically: A historic bazaar in the heart of Islamic Cairo, dating from the 14th century, selling silver, incense, spices and souvenirs. Bargain, try a coffee at one of the old cafes, and watch your wallet."
 },
 "k": [
 "خان الخليلي",
@@ -1534,8 +1534,8 @@ QAadd([
 "en": "What is Coptic Cairo?"
 },
 "a": {
-"ar": "منطقة فيها كنايس قديمة زي الكنيسة المعلقة وكنيسة أبو سرجة، ومعبد بن عزرا اليهودي والمتحف القبطي. هادية ومناسبة لمعرفة التاريخ المسيحي في مصر.",
-"en": "An area with old churches like the Hanging Church and Abu Serga, Ben Ezra Synagogue and the Coptic Museum. It is quiet and a good way to learn Christian history in Egypt."
+"ar": "على فكرة، منطقة فيها كنايس قديمة زي الكنيسة المعلقة وكنيسة أبو سرجة، ومعبد بن عزرا اليهودي والمتحف القبطي. هادية ومناسبة لمعرفة التاريخ المسيحي في مصر.",
+"en": "By the way: An area with old churches like the Hanging Church and Abu Serga, Ben Ezra Synagogue and the Coptic Museum. It is quiet and a good way to learn Christian history in Egypt."
 },
 "k": [
 "القاهره القبطيه",
@@ -1560,8 +1560,8 @@ QAadd([
 "en": "What is Al-Azhar Mosque?"
 },
 "a": {
-"ar": "من أقدم مساجد القاهرة، اتبنى حوالي ٩٧٠ ميلادي أيام الفاطميين، وبقى بعدها جامعة عريقة. تقدر تزوره بلبس محتشم وبعد ما تخلع الجزمة.",
-"en": "One of Cairo's oldest mosques, built around 970 AD under the Fatimids, and later a major university. You can visit with modest dress and no shoes."
+"ar": "تعالى أقولك، من أقدم مساجد القاهرة، اتبنى حوالي ٩٧٠ ميلادي أيام الفاطميين، وبقى بعدها جامعة عريقة. تقدر تزوره بلبس محتشم وبعد ما تخلع الجزمة.",
+"en": "Let me tell you: One of Cairo's oldest mosques, built around 970 AD under the Fatimids, and later a major university. You can visit with modest dress and no shoes."
 },
 "k": [
 "الازهر",
@@ -1584,8 +1584,8 @@ QAadd([
 "en": "What is Ibn Tulun Mosque?"
 },
 "a": {
-"ar": "من أقدم جوامع القاهرة والأكبر مساحة، بناه أحمد بن طولون بين ٨٧٦ و٨٧٩ ميلادية. له مئذنة حلزونية مميزة وساحة واسعة هادية.",
-"en": "One of the oldest and largest mosques in Cairo, built by Ahmad ibn Tulun between 876 and 879 AD, with a famous spiral minaret and a calm, wide courtyard."
+"ar": "بص يا صاحبي، من أقدم جوامع القاهرة والأكبر مساحة، بناه أحمد بن طولون بين ٨٧٦ و٨٧٩ ميلادية. له مئذنة حلزونية مميزة وساحة واسعة هادية.",
+"en": "Here's the deal: One of the oldest and largest mosques in Cairo, built by Ahmad ibn Tulun between 876 and 879 AD, with a famous spiral minaret and a calm, wide courtyard."
 },
 "k": [
 "ابن طولون",
@@ -1607,8 +1607,8 @@ QAadd([
 "en": "What is Karnak Temple?"
 },
 "a": {
-"ar": "أكبر مجمع معابد في مصر، واتبنى وتوسع فيه على مدار قرون طويلة. أشهر حاجة فيه قاعة الأعمدة الكبرى. الأحسن تزوره الصبح بدري وتخصص ٢ لـ ٣ ساعات.",
-"en": "The largest temple complex in Egypt, built and expanded over many centuries. Its most famous part is the Great Hypostyle Hall. Go early in the morning and allow two to three hours."
+"ar": "اسمع مني، أكبر مجمع معابد في مصر، واتبنى وتوسع فيه على مدار قرون طويلة. أشهر حاجة فيه قاعة الأعمدة الكبرى. الأحسن تزوره الصبح بدري وتخصص ٢ لـ ٣ ساعات.",
+"en": "Quick tip: The largest temple complex in Egypt, built and expanded over many centuries. Its most famous part is the Great Hypostyle Hall. Go early in the morning and allow two to three hours."
 },
 "k": [
 "الكرنك",
@@ -1631,8 +1631,8 @@ QAadd([
 "en": "What is Luxor Temple?"
 },
 "a": {
-"ar": "معبد على كورنيش النيل، حلو جداً بالليل لما يتضوي. بناه أمنحتب التالت ورمسيس التاني ضاف عليه. مناسب لزيارة مسائية خفيفة بعد جولة اليوم.",
-"en": "A temple on the Nile bank, beautiful at night when lit. Amenhotep III built it and Ramesses II added to it. A good light evening visit after a day of touring."
+"ar": "بسيطة، معبد على كورنيش النيل، حلو جداً بالليل لما يتضوي. بناه أمنحتب التالت ورمسيس التاني ضاف عليه. مناسب لزيارة مسائية خفيفة بعد جولة اليوم.",
+"en": "Good to know: A temple on the Nile bank, beautiful at night when lit. Amenhotep III built it and Ramesses II added to it. A good light evening visit after a day of touring."
 },
 "k": [
 "معبد الاقصر",
@@ -1653,8 +1653,8 @@ QAadd([
 "en": "What is the Valley of the Kings?"
 },
 "a": {
-"ar": "مقابر ملوك الأسرات الـ ١٨ لـ ٢٠ في الأقصر، وفيها ٦٥ مقبرة وحجرة معروفة، ومقبرة توت عنخ آمون رقم KV62 اكتشفها هوارد كارتر سنة ١٩٢٢. التذكرة العادية بتخليك تختار ٣ مقابر من المفتوحة النهارده، ومقابر زي توت عنخ آمون (KV62) ورمسيس الخامس والسادس وسيتي الأول وآي بتحتاج تذكرة إضافية.",
-"en": "The royal tombs of 18th to 20th Dynasty kings near Luxor, with 65 known tombs and chambers, including Tutankhamun's KV62, found by Howard Carter in 1922. The standard ticket lets you pick three of the tombs open that day, and some, like Tutankhamun's (KV62), Ramesses V and VI, Seti I and Ay, need an extra ticket."
+"ar": "خد بالك، مقابر ملوك الأسرات الـ ١٨ لـ ٢٠ في الأقصر، وفيها ٦٥ مقبرة وحجرة معروفة، ومقبرة توت عنخ آمون رقم KV62 اكتشفها هوارد كارتر سنة ١٩٢٢. التذكرة العادية بتخليك تختار ٣ مقابر من المفتوحة النهارده، ومقابر زي توت عنخ آمون (KV62) ورمسيس الخامس والسادس وسيتي الأول وآي بتحتاج تذكرة إضافية.",
+"en": "So basically: The royal tombs of 18th to 20th Dynasty kings near Luxor, with 65 known tombs and chambers, including Tutankhamun's KV62, found by Howard Carter in 1922. The standard ticket lets you pick three of the tombs open that day, and some, like Tutankhamun's (KV62), Ramesses V and VI, Seti I and Ay, need an extra ticket."
 },
 "k": [
 "وادي الملوك",
@@ -1678,8 +1678,8 @@ QAadd([
 "en": "What is Hatshepsut Temple?"
 },
 "a": {
-"ar": "معبد الملكة حتشبسوت في الدير البحري، متدرج على شكل مدرجات عند سفح الجبل، بنتها في القرن الخامس عشر ق.م. من أجمل المعابد في مصر وبيتزار غالباً مع وادي الملوك.",
-"en": "Queen Hatshepsut's temple at Deir el-Bahari rises in terraces against the cliffs, built in the 15th century BC. It is one of Egypt's loveliest temples and is often visited with the Valley of the Kings."
+"ar": "على فكرة، معبد الملكة حتشبسوت في الدير البحري، متدرج على شكل مدرجات عند سفح الجبل، بنتها في القرن الخامس عشر ق.م. من أجمل المعابد في مصر وبيتزار غالباً مع وادي الملوك.",
+"en": "By the way: Queen Hatshepsut's temple at Deir el-Bahari rises in terraces against the cliffs, built in the 15th century BC. It is one of Egypt's loveliest temples and is often visited with the Valley of the Kings."
 },
 "k": [
 "حتشبسوت",
@@ -1702,8 +1702,8 @@ QAadd([
 "en": "What are the Colossi of Memnon?"
 },
 "a": {
-"ar": "تمثالين ضخمين للملك أمنحتب التالت على الضفة الغربية بالأقصر، والحافلات بتقف عندهم للتصوير. ممكن تشوفهم في دقايق من غير تذكرة.",
-"en": "Two giant statues of Amenhotep III on the west bank at Luxor. Tour buses stop for photos, and you can see them in minutes. They are normally a quick roadside stop."
+"ar": "تعالى أقولك، تمثالين ضخمين للملك أمنحتب التالت على الضفة الغربية بالأقصر، والحافلات بتقف عندهم للتصوير. ممكن تشوفهم في دقايق من غير تذكرة.",
+"en": "Let me tell you: Two giant statues of Amenhotep III on the west bank at Luxor. Tour buses stop for photos, and you can see them in minutes. They are normally a quick roadside stop."
 },
 "k": [
 "ممنون",
@@ -1725,8 +1725,8 @@ QAadd([
 "en": "Are hot air balloons in Luxor worth it?"
 },
 "a": {
-"ar": "تجربة مشهورة وقت الشروق فوق وادي الملوك والنيل. الرحلة بتتأجل لو الجو مش مناسب، فالحجز المرن أحسن. اختار شركة معروفة وليها سجل أمان كويس.",
-"en": "A famous sunrise experience over the Nile and the west bank. Flights are cancelled when the weather is bad, so flexible booking helps. Choose a well-known operator with a good safety record."
+"ar": "بص يا صاحبي، تجربة مشهورة وقت الشروق فوق وادي الملوك والنيل. الرحلة بتتأجل لو الجو مش مناسب، فالحجز المرن أحسن. اختار شركة معروفة وليها سجل أمان كويس.",
+"en": "Here's the deal: A famous sunrise experience over the Nile and the west bank. Flights are cancelled when the weather is bad, so flexible booking helps. Choose a well-known operator with a good safety record."
 },
 "k": [
 "بالون",
@@ -1746,8 +1746,8 @@ QAadd([
 "en": "What are Edfu and Kom Ombo?"
 },
 "a": {
-"ar": "معبد حورس في إدفو من أحسن المعابد حفظاً في مصر، ومعبد كوم أمبو مزدوج للإله سوبك (التمساح) وحورس. بيتزاروا في رحلة النيل أو بالسيارة بين الأقصر وأسوان.",
-"en": "The Temple of Horus at Edfu is one of Egypt's best preserved, and Kom Ombo is a double temple to the crocodile god Sobek and Horus. Visit them on a Nile cruise or by car between Luxor and Aswan."
+"ar": "اسمع مني، معبد حورس في إدفو من أحسن المعابد حفظاً في مصر، ومعبد كوم أمبو مزدوج للإله سوبك (التمساح) وحورس. بيتزاروا في رحلة النيل أو بالسيارة بين الأقصر وأسوان.",
+"en": "Quick tip: The Temple of Horus at Edfu is one of Egypt's best preserved, and Kom Ombo is a double temple to the crocodile god Sobek and Horus. Visit them on a Nile cruise or by car between Luxor and Aswan."
 },
 "k": [
 "ادفو",
@@ -1771,8 +1771,8 @@ QAadd([
 "en": "What is Philae Temple?"
 },
 "a": {
-"ar": "معبد للإلهة إيزيس اتنقل لجزيرة أجيليكيا عشان ما يغرقش بعد بناء السد العالي. بتروحه بمركب صغير من أسوان.",
-"en": "A temple of the goddess Isis moved to Agilkia Island so it would not be flooded by the High Dam. You reach it by small boat from Aswan."
+"ar": "بسيطة، معبد للإلهة إيزيس اتنقل لجزيرة أجيليكيا عشان ما يغرقش بعد بناء السد العالي. بتروحه بمركب صغير من أسوان.",
+"en": "Good to know: A temple of the goddess Isis moved to Agilkia Island so it would not be flooded by the High Dam. You reach it by small boat from Aswan."
 },
 "k": [
 "فيله",
@@ -1795,8 +1795,8 @@ QAadd([
 "en": "What is the Aswan High Dam?"
 },
 "a": {
-"ar": "سد ضخم على النيل في أسوان اكتمل في ١٩٧٠، بيحمي مصر من الفيضانات وبيولد كهربا وكوّن بحيرة ناصر. ممكن تزوره في جولة قصيرة.",
-"en": "A huge dam on the Nile at Aswan, completed in 1970, that controls floods, produces electricity and created Lake Nasser. It makes a short visit on a tour."
+"ar": "خد بالك، سد ضخم على النيل في أسوان اكتمل في ١٩٧٠، بيحمي مصر من الفيضانات وبيولد كهربا وكوّن بحيرة ناصر. ممكن تزوره في جولة قصيرة.",
+"en": "So basically: A huge dam on the Nile at Aswan, completed in 1970, that controls floods, produces electricity and created Lake Nasser. It makes a short visit on a tour."
 },
 "k": [
 "السد العالي",
@@ -1818,8 +1818,8 @@ QAadd([
 "en": "How do I get to Abu Simbel?"
 },
 "a": {
-"ar": "المعبدين نحتهم رمسيس التاني في الصخر حوالي ١٢٦٤ ق.م، واتنقلوا بالكامل سنة ١٩٦٨ بسبب بحيرة ناصر. بتروح بسيارة أو قافلة من أسوان (حوالي ٣ ساعات في كل اتجاه) أو بطيارة قصيرة. والمعبد متوجه بحيث إن الشمس الطالعة بتدخل قدس الأقداس مرتين في السنة.",
-"en": "The two temples were carved into rock by Ramesses II from around 1264 BC and were moved in 1968 because of Lake Nasser. You reach them from Aswan by road (about three hours each way) or a short flight. The temple is aligned so the rising sun reaches the innermost sanctuary twice a year."
+"ar": "على فكرة، المعبدين نحتهم رمسيس التاني في الصخر حوالي ١٢٦٤ ق.م، واتنقلوا بالكامل سنة ١٩٦٨ بسبب بحيرة ناصر. بتروح بسيارة أو قافلة من أسوان (حوالي ٣ ساعات في كل اتجاه) أو بطيارة قصيرة. والمعبد متوجه بحيث إن الشمس الطالعة بتدخل قدس الأقداس مرتين في السنة.",
+"en": "By the way: The two temples were carved into rock by Ramesses II from around 1264 BC and were moved in 1968 because of Lake Nasser. You reach them from Aswan by road (about three hours each way) or a short flight. The temple is aligned so the rising sun reaches the innermost sanctuary twice a year."
 },
 "k": [
 "ابو سمبل",
@@ -1841,8 +1841,8 @@ QAadd([
 "en": "What are the Nubian villages in Aswan?"
 },
 "a": {
-"ar": "قرى ملونة على النيل فيها بيوت زاهية وثقافة نوبية، بتزورها بمركب من أسوان. ممكن تجرب أكل نوبي وتشوف الحنة وتتعرف على الناس. اتفق على الأسعار قبل ما تبدأ.",
-"en": "Colourful villages on the Nile with bright houses and Nubian culture, reached by boat from Aswan. You can try Nubian food, henna and meet locals. Agree prices in advance."
+"ar": "تعالى أقولك، قرى ملونة على النيل فيها بيوت زاهية وثقافة نوبية، بتزورها بمركب من أسوان. ممكن تجرب أكل نوبي وتشوف الحنة وتتعرف على الناس. اتفق على الأسعار قبل ما تبدأ.",
+"en": "Let me tell you: Colourful villages on the Nile with bright houses and Nubian culture, reached by boat from Aswan. You can try Nubian food, henna and meet locals. Agree prices in advance."
 },
 "k": [
 "نوبه",
@@ -1865,8 +1865,8 @@ QAadd([
 "en": "What is Qaitbay Citadel?"
 },
 "a": {
-"ar": "قلعة بحرية بناها السلطان قايتباي سنة ١٤٧٧ تقريباً على موقع فنار الإسكندرية القديم. على البحر ومطلة على الميناء ومناسبة للصور.",
-"en": "A seaside fortress built by Sultan Qaitbay around 1477 on the site of the ancient Pharos lighthouse. It sits on the water and looks over the harbour, great for photos."
+"ar": "بص يا صاحبي، قلعة بحرية بناها السلطان قايتباي سنة ١٤٧٧ تقريباً على موقع فنار الإسكندرية القديم. على البحر ومطلة على الميناء ومناسبة للصور.",
+"en": "Here's the deal: A seaside fortress built by Sultan Qaitbay around 1477 on the site of the ancient Pharos lighthouse. It sits on the water and looks over the harbour, great for photos."
 },
 "k": [
 "قايتباي",
@@ -1889,8 +1889,8 @@ QAadd([
 "en": "What is the Bibliotheca Alexandrina?"
 },
 "a": {
-"ar": "مكتبة حديثة افتتحت ٢٠٠٢ لتحيي ذكرى مكتبة الإسكندرية القديمة، وفيها قاعة قراءة ضخمة ومتاحف وقاعات عرض. شكلها المعماري مميز وبتطل على البحر.",
-"en": "A modern library opened in 2002 to recall the ancient Library of Alexandria, with a huge reading room, museums and galleries. Its architecture is striking and faces the sea."
+"ar": "اسمع مني، مكتبة حديثة افتتحت ٢٠٠٢ لتحيي ذكرى مكتبة الإسكندرية القديمة، وفيها قاعة قراءة ضخمة ومتاحف وقاعات عرض. شكلها المعماري مميز وبتطل على البحر.",
+"en": "Quick tip: A modern library opened in 2002 to recall the ancient Library of Alexandria, with a huge reading room, museums and galleries. Its architecture is striking and faces the sea."
 },
 "k": [
 "مكتبه الاسكندريه",
@@ -1912,8 +1912,8 @@ QAadd([
 "en": "What was the Lighthouse of Alexandria?"
 },
 "a": {
-"ar": "فنار فاروس كان من عجائب الدنيا السبع القديمة، اتبنى في القرن الثالث ق.م، واتدمر بعد زلازل في العصور الوسطى. قلعة قايتباي اتبنت على موقعه.",
-"en": "The Pharos was one of the Seven Wonders of the Ancient World, built in the 3rd century BC, and destroyed by earthquakes in the Middle Ages. Qaitbay Citadel was built on its site."
+"ar": "بسيطة، فنار فاروس كان من عجائب الدنيا السبع القديمة، اتبنى في القرن الثالث ق.م، واتدمر بعد زلازل في العصور الوسطى. قلعة قايتباي اتبنت على موقعه.",
+"en": "Good to know: The Pharos was one of the Seven Wonders of the Ancient World, built in the 3rd century BC, and destroyed by earthquakes in the Middle Ages. Qaitbay Citadel was built on its site."
 },
 "k": [
 "فنار",
@@ -1936,8 +1936,8 @@ QAadd([
 "en": "Who founded Alexandria?"
 },
 "a": {
-"ar": "الإسكندر الأكبر أسسها حوالي ٣٣١-٣٣٢ ق.م (المصادر بتختلف)، وبعد كده بقت عاصمة البطالمة وكانت مركز علم وتجارة كبير.",
-"en": "Alexander the Great founded it around 331-332 BC (sources differ), and it later became the Ptolemaic capital and a major centre of learning and trade."
+"ar": "خد بالك، الإسكندر الأكبر أسسها حوالي ٣٣١-٣٣٢ ق.م (المصادر بتختلف)، وبعد كده بقت عاصمة البطالمة وكانت مركز علم وتجارة كبير.",
+"en": "So basically: Alexander the Great founded it around 331-332 BC (sources differ), and it later became the Ptolemaic capital and a major centre of learning and trade."
 },
 "k": [
 "مين اسس الاسكندريه",
@@ -1960,8 +1960,8 @@ QAadd([
 "en": "What is Siwa Oasis like?"
 },
 "a": {
-"ar": "واحة قريبة من حدود ليبيا فيها عيون مياه وبحيرات ملح ونخيل ومعبد عرافة آمون اللي زاره الإسكندر الأكبر. وبتبعد حوالي ٥٦٠ كم عن القاهرة، فالمشوار طويل، فخصص لها يومين على الأقل.",
-"en": "An oasis near the Libyan border with springs, salt lakes, palm groves and the Temple of the Oracle of Amun that Alexander the Great visited. It is about 560 km from Cairo, so it is a long trip, so allow at least two days."
+"ar": "على فكرة، واحة قريبة من حدود ليبيا فيها عيون مياه وبحيرات ملح ونخيل ومعبد عرافة آمون اللي زاره الإسكندر الأكبر. وبتبعد حوالي ٥٦٠ كم عن القاهرة، فالمشوار طويل، فخصص لها يومين على الأقل.",
+"en": "By the way: An oasis near the Libyan border with springs, salt lakes, palm groves and the Temple of the Oracle of Amun that Alexander the Great visited. It is about 560 km from Cairo, so it is a long trip, so allow at least two days."
 },
 "k": [
 "سيوه",
@@ -1983,8 +1983,8 @@ QAadd([
 "en": "What is the White Desert?"
 },
 "a": {
-"ar": "منطقة طباشيرية نحتتها الرياح فبقت تكوينات بيضا غريبة، قريبة من واحة الفرافرة. ناس كتير بتخيم فيها بالليل تحت النجوم. روح مع رحلة منظمة ومعاك مية وزاد.",
-"en": "A chalk area shaped by wind into strange white formations near Farafra Oasis. Many camp there under the stars. Go with an organised trip and carry water and supplies."
+"ar": "تعالى أقولك، منطقة طباشيرية نحتتها الرياح فبقت تكوينات بيضا غريبة، قريبة من واحة الفرافرة. ناس كتير بتخيم فيها بالليل تحت النجوم. روح مع رحلة منظمة ومعاك مية وزاد.",
+"en": "Let me tell you: A chalk area shaped by wind into strange white formations near Farafra Oasis. Many camp there under the stars. Go with an organised trip and carry water and supplies."
 },
 "k": [
 "الصحرا البيضا",
@@ -2007,8 +2007,8 @@ QAadd([
 "en": "What about Bahariya and the Black Desert?"
 },
 "a": {
-"ar": "الواحات البحرية على بعد حوالي ٣٧٠ كم من القاهرة بالطريق، وفيها عيون ساخنة وجبال، وقريب منها الصحرا السودا بجبالها البركانية الغامقة. مناسبة لرحلة ٢ لـ ٣ أيام.",
-"en": "Bahariya Oasis lies roughly 370 km by road from Cairo with hot springs and hills, and the Black Desert with its dark volcanic hills is close. A two to three day trip works well."
+"ar": "بص يا صاحبي، الواحات البحرية على بعد حوالي ٣٧٠ كم من القاهرة بالطريق، وفيها عيون ساخنة وجبال، وقريب منها الصحرا السودا بجبالها البركانية الغامقة. مناسبة لرحلة ٢ لـ ٣ أيام.",
+"en": "Here's the deal: Bahariya Oasis lies roughly 370 km by road from Cairo with hot springs and hills, and the Black Desert with its dark volcanic hills is close. A two to three day trip works well."
 },
 "k": [
 "واحات بحريه",
@@ -2031,8 +2031,8 @@ QAadd([
 "en": "Is Fayoum good for a day trip?"
 },
 "a": {
-"ar": "أيوه، قريبة من القاهرة وفيها بحيرة قارون ووادي الريان بشلالاته ووادي الحيتان. بتناسب رحلة يوم كامل.",
-"en": "Yes. It is close to Cairo and has Lake Qarun, Wadi El Rayan with its waterfalls, and Wadi El Hitan. It fits a full-day trip."
+"ar": "اسمع مني، أيوه، قريبة من القاهرة وفيها بحيرة قارون ووادي الريان بشلالاته ووادي الحيتان. بتناسب رحلة يوم كامل.",
+"en": "Quick tip: Yes. It is close to Cairo and has Lake Qarun, Wadi El Rayan with its waterfalls, and Wadi El Hitan. It fits a full-day trip."
 },
 "k": [
 "الفيوم",
@@ -2055,8 +2055,8 @@ QAadd([
 "en": "What about climbing Mount Sinai?"
 },
 "a": {
-"ar": "ارتفاعه حوالي ٢٢٨٥ متر وأغلب الناس بتطلعه بالليل عشان الشروق، مع مرشد، وبملابس تقيلة لأن القمة باردة. الطلعة ٢ لـ ٣ ساعات ومناسبة للياقة عادية.",
-"en": "It is about 2,285 m and most people climb at night for sunrise, with a guide and warm clothes since the summit is cold. The climb takes two to three hours and suits average fitness."
+"ar": "بسيطة، ارتفاعه حوالي ٢٢٨٥ متر وأغلب الناس بتطلعه بالليل عشان الشروق، مع مرشد، وبملابس تقيلة لأن القمة باردة. الطلعة ٢ لـ ٣ ساعات ومناسبة للياقة عادية.",
+"en": "Good to know: It is about 2,285 m and most people climb at night for sunrise, with a guide and warm clothes since the summit is cold. The climb takes two to three hours and suits average fitness."
 },
 "k": [
 "جبل موسى",
@@ -2081,8 +2081,8 @@ QAadd([
 "en": "What is Saint Catherine's Monastery?"
 },
 "a": {
-"ar": "دير بيزنطي من القرن السادس عند سفح جبل سيناء، وبيوصفوه بأقدم دير مسيحي مأهول باستمرار في العالم، ومدرج في اليونسكو. فيه مكتبة بمخطوطات نادرة. مواعيد الزيارة محدودة فاتأكد قبل ما تروح.",
-"en": "A Byzantine monastery from the 6th century at the foot of Mount Sinai, described as the world's oldest continuously inhabited Christian monastery, and a UNESCO site. It holds a library of rare manuscripts. Visiting hours are limited, so check first."
+"ar": "خد بالك، دير بيزنطي من القرن السادس عند سفح جبل سيناء، وبيوصفوه بأقدم دير مسيحي مأهول باستمرار في العالم، ومدرج في اليونسكو. فيه مكتبة بمخطوطات نادرة. مواعيد الزيارة محدودة فاتأكد قبل ما تروح.",
+"en": "So basically: A Byzantine monastery from the 6th century at the foot of Mount Sinai, described as the world's oldest continuously inhabited Christian monastery, and a UNESCO site. It holds a library of rare manuscripts. Visiting hours are limited, so check first."
 },
 "k": [
 "سانت كاترين",
@@ -2105,8 +2105,8 @@ QAadd([
 "en": "What is Dahab like?"
 },
 "a": {
-"ar": "مدينة هادية على خليج العقبة، مشهورة بالغوص والسنوركلينج وركوب الأمواج بالرياح. والـ Blue Hole موقع غوص مشهور وخطر على الغطاسين غير المحترفين. جو بسيط ومناسب للمسافرين المستقلين.",
-"en": "A laid-back town on the Gulf of Aqaba, known for diving, snorkelling and windsurfing. The Blue Hole is a famous but risky dive site for inexperienced divers. Relaxed vibe, popular with independent travellers."
+"ar": "على فكرة، مدينة هادية على خليج العقبة، مشهورة بالغوص والسنوركلينج وركوب الأمواج بالرياح. والـ Blue Hole موقع غوص مشهور وخطر على الغطاسين غير المحترفين. جو بسيط ومناسب للمسافرين المستقلين.",
+"en": "By the way: A laid-back town on the Gulf of Aqaba, known for diving, snorkelling and windsurfing. The Blue Hole is a famous but risky dive site for inexperienced divers. Relaxed vibe, popular with independent travellers."
 },
 "k": [
 "دهب",
@@ -2129,8 +2129,8 @@ QAadd([
 "en": "What is Ras Mohammed?"
 },
 "a": {
-"ar": "محمية طبيعية بحرية عند طرف سيناء الجنوبي، مشهورة بالغوص والسنوركلينج والشعاب المرجانية. أغلب الناس بتزورها في جولة من شرم الشيخ، فاتأكد من الرسوم وقت الحجز.",
-"en": "A marine national park at the southern tip of Sinai, known for snorkelling, diving and coral reefs. Most people visit on a tour from Sharm El Sheikh, so check the fees when you book."
+"ar": "تعالى أقولك، محمية طبيعية بحرية عند طرف سيناء الجنوبي، مشهورة بالغوص والسنوركلينج والشعاب المرجانية. أغلب الناس بتزورها في جولة من شرم الشيخ، فاتأكد من الرسوم وقت الحجز.",
+"en": "Let me tell you: A marine national park at the southern tip of Sinai, known for snorkelling, diving and coral reefs. Most people visit on a tour from Sharm El Sheikh, so check the fees when you book."
 },
 "k": [
 "راس محمد",
@@ -2153,8 +2153,8 @@ QAadd([
 "en": "Sharm El Sheikh or Hurghada?"
 },
 "a": {
-"ar": "الاتنين على البحر الأحمر: شرم فيها غوص مميز ومنتجعات كتير ومناظر جبال، والغردقة أكبر وأسهل في الوصول وبأسعار متنوعة وجزر قريبة. الاختيار حسب مزاجك وميزانيتك.",
-"en": "Both are on the Red Sea: Sharm has superb diving, many resorts and mountain views, while Hurghada is larger with wider price ranges and nearby islands. Choose by mood and budget."
+"ar": "بص يا صاحبي، الاتنين على البحر الأحمر: شرم فيها غوص مميز ومنتجعات كتير ومناظر جبال، والغردقة أكبر وأسهل في الوصول وبأسعار متنوعة وجزر قريبة. الاختيار حسب مزاجك وميزانيتك.",
+"en": "Here's the deal: Both are on the Red Sea: Sharm has superb diving, many resorts and mountain views, while Hurghada is larger with wider price ranges and nearby islands. Choose by mood and budget."
 },
 "k": [
 "شرم ولا الغردقه",
@@ -2177,8 +2177,8 @@ QAadd([
 "en": "What are the Giftun Islands?"
 },
 "a": {
-"ar": "جزر قريبة من الغردقة بشواطئ بيضا ومية صافية، بتروحها برحلة بحرية يوم كامل. السنوركل والغوص فيها حلو. اتأكد مع منظم الرحلة إذا كانت الرسوم داخلة في السعر.",
-"en": "Islands near Hurghada with white beaches and clear water, visited on a full-day boat trip. Snorkelling and diving there are great. Check with the tour operator whether fees are included in the price."
+"ar": "اسمع مني، جزر قريبة من الغردقة بشواطئ بيضا ومية صافية، بتروحها برحلة بحرية يوم كامل. السنوركل والغوص فيها حلو. اتأكد مع منظم الرحلة إذا كانت الرسوم داخلة في السعر.",
+"en": "Quick tip: Islands near Hurghada with white beaches and clear water, visited on a full-day boat trip. Snorkelling and diving there are great. Check with the tour operator whether fees are included in the price."
 },
 "k": [
 "جفتون",
@@ -2202,8 +2202,8 @@ QAadd([
 "en": "What is Marsa Alam known for?"
 },
 "a": {
-"ar": "منطقة أهدى على البحر الأحمر مشهورة بالشعاب المرجانية الجميلة، وفيها فرصة تشوف السلاحف وأبقار البحر (الأطوم). ناس بتروحها للغوص والاسترخاء.",
-"en": "A quieter stretch of the Red Sea known for beautiful reefs, where you may spot sea turtles and dugongs. People go for diving and relaxing."
+"ar": "بسيطة، منطقة أهدى على البحر الأحمر مشهورة بالشعاب المرجانية الجميلة، وفيها فرصة تشوف السلاحف وأبقار البحر (الأطوم). ناس بتروحها للغوص والاسترخاء.",
+"en": "Good to know: A quieter stretch of the Red Sea known for beautiful reefs, where you may spot sea turtles and dugongs. People go for diving and relaxing."
 },
 "k": [
 "مرسى علم",
@@ -2227,8 +2227,8 @@ QAadd([
 "en": "What is El Alamein?"
 },
 "a": {
-"ar": "مدينة على الساحل الشمالي مشهورة بشواطئها البيضا ومية فيروزية، وبمتاحف ومقابر الحرب العالمية التانية ومعارك العلمين سنة ١٩٤٢. موسم الصيف هو الأنشط.",
-"en": "A town on the north coast famous for white beaches and turquoise water, and for World War II museums and cemeteries from the 1942 battles. Summer is the busy season."
+"ar": "خد بالك، مدينة على الساحل الشمالي مشهورة بشواطئها البيضا ومية فيروزية، وبمتاحف ومقابر الحرب العالمية التانية ومعارك العلمين سنة ١٩٤٢. موسم الصيف هو الأنشط.",
+"en": "So basically: A town on the north coast famous for white beaches and turquoise water, and for World War II museums and cemeteries from the 1942 battles. Summer is the busy season."
 },
 "k": [
 "العلمين",
@@ -2251,8 +2251,8 @@ QAadd([
 "en": "What is koshary and where can I try it?"
 },
 "a": {
-"ar": "كشري هو الأكل الشعبي رقم ١: رز وعدس ومكرونة وحمص وصلصة طماطم ودقة وتقلية بصل. وجبة مشبعة ورخيصة، وبتلاقيه في محلات الكشري الشعبية في كل مدينة.",
-"en": "Koshary is the national comfort dish: rice, lentils, pasta, chickpeas, tomato sauce, garlic vinegar and crispy fried onions. Filling and cheap, found at koshary shops in every city."
+"ar": "على فكرة، كشري هو الأكل الشعبي رقم ١: رز وعدس ومكرونة وحمص وصلصة طماطم ودقة وتقلية بصل. وجبة مشبعة ورخيصة، وبتلاقيه في محلات الكشري الشعبية في كل مدينة.",
+"en": "By the way: Koshary is the national comfort dish: rice, lentils, pasta, chickpeas, tomato sauce, garlic vinegar and crispy fried onions. Filling and cheap, found at koshary shops in every city."
 },
 "k": [
 "كشري",
@@ -2274,8 +2274,8 @@ QAadd([
 "en": "What are ful and ta'ameya?"
 },
 "a": {
-"ar": "فول مدمس هو الفطار الشعبي المعتاد، وبيتاكل بالعيش البلدي. والطعمية (الفلافل المصرية) غالباً بتتعمل من الفول بدل الحمص. الاتنين رخاص ومشهورين.",
-"en": "Ful medames is the classic breakfast of slow-cooked fava beans, eaten with baladi bread. Ta'ameya, Egyptian falafel, is usually made from fava beans rather than chickpeas. Both are cheap and famous."
+"ar": "تعالى أقولك، فول مدمس هو الفطار الشعبي المعتاد، وبيتاكل بالعيش البلدي. والطعمية (الفلافل المصرية) غالباً بتتعمل من الفول بدل الحمص. الاتنين رخاص ومشهورين.",
+"en": "Let me tell you: Ful medames is the classic breakfast of slow-cooked fava beans, eaten with baladi bread. Ta'ameya, Egyptian falafel, is usually made from fava beans rather than chickpeas. Both are cheap and famous."
 },
 "k": [
 "فول",
@@ -2300,8 +2300,8 @@ QAadd([
 "en": "What is molokhia?"
 },
 "a": {
-"ar": "شوربة خضرا مصنوعة من ورق الملوخية المفروم بتتاكل بالرز مع فراخ أو لحمة. طعمها مميز ومحبوبة في البيوت، ولو شفت قوام لزج ما تتصدمش.",
-"en": "A green soup made of finely chopped jute leaves, served with rice and chicken or meat. It has a distinctive taste and is loved at home. Do not be surprised by its slippery texture."
+"ar": "بص يا صاحبي، شوربة خضرا مصنوعة من ورق الملوخية المفروم بتتاكل بالرز مع فراخ أو لحمة. طعمها مميز ومحبوبة في البيوت، ولو شفت قوام لزج ما تتصدمش.",
+"en": "Here's the deal: A green soup made of finely chopped jute leaves, served with rice and chicken or meat. It has a distinctive taste and is loved at home. Do not be surprised by its slippery texture."
 },
 "k": [
 "ملوخيه",
@@ -2323,8 +2323,8 @@ QAadd([
 "en": "What is mahshi?"
 },
 "a": {
-"ar": "خضار محشية برز وأعشاب زي ورق عنب وكوسة وباذنجان وفلفل. بتتاكل في الغدا، وهي أكلة عيلة ومناسبات.",
-"en": "Vegetables stuffed with rice and herbs, such as vine leaves, zucchini, eggplant and peppers. A lunch and family favourite."
+"ar": "اسمع مني، خضار محشية برز وأعشاب زي ورق عنب وكوسة وباذنجان وفلفل. بتتاكل في الغدا، وهي أكلة عيلة ومناسبات.",
+"en": "Quick tip: Vegetables stuffed with rice and herbs, such as vine leaves, zucchini, eggplant and peppers. A lunch and family favourite."
 },
 "k": [
 "محشي",
@@ -2346,8 +2346,8 @@ QAadd([
 "en": "What is fatta?"
 },
 "a": {
-"ar": "طبق بيتعمل من رز وعيش محمص وصلصة طماطم وتوم وبيتقدم عادة بلحمة، وبيتعمل في مناسبات زي الأعياد.",
-"en": "A dish of rice, toasted bread, tomato-garlic sauce and usually meat, often served at festive occasions like Eid."
+"ar": "بسيطة، طبق بيتعمل من رز وعيش محمص وصلصة طماطم وتوم وبيتقدم عادة بلحمة، وبيتعمل في مناسبات زي الأعياد.",
+"en": "Good to know: A dish of rice, toasted bread, tomato-garlic sauce and usually meat, often served at festive occasions like Eid."
 },
 "k": [
 "فته",
@@ -2368,8 +2368,8 @@ QAadd([
 "en": "What is hawawshi?"
 },
 "a": {
-"ar": "عيش بلدي محشي لحمة مفرومة متبلة وبيتخبز لحد ما يتقرمش. سندوتش شهير جداً في الشارع وبياخد دقايق يتعمل.",
-"en": "Baladi bread stuffed with seasoned minced meat and baked until crisp. A very popular street sandwich that takes a few minutes to cook."
+"ar": "خد بالك، عيش بلدي محشي لحمة مفرومة متبلة وبيتخبز لحد ما يتقرمش. سندوتش شهير جداً في الشارع وبياخد دقايق يتعمل.",
+"en": "So basically: Baladi bread stuffed with seasoned minced meat and baked until crisp. A very popular street sandwich that takes a few minutes to cook."
 },
 "k": [
 "حواوشي",
@@ -2390,8 +2390,8 @@ QAadd([
 "en": "What is feteer meshaltet?"
 },
 "a": {
-"ar": "عجينة رقيقة بتتطبق طبقات وبتتخبز وبتتاكل حلو أو مالح: بعسل وسكر أو جبنة ولحمة. بتتاكل في أي وقت، ومحلات الفطير في كل حتة.",
-"en": "Flaky layered pastry, eaten sweet (honey, sugar) or savoury (cheese, meat). Eaten any time, with feteer shops everywhere."
+"ar": "على فكرة، عجينة رقيقة بتتطبق طبقات وبتتخبز وبتتاكل حلو أو مالح: بعسل وسكر أو جبنة ولحمة. بتتاكل في أي وقت، ومحلات الفطير في كل حتة.",
+"en": "By the way: Flaky layered pastry, eaten sweet (honey, sugar) or savoury (cheese, meat). Eaten any time, with feteer shops everywhere."
 },
 "k": [
 "فطير",
@@ -2414,8 +2414,8 @@ QAadd([
 "en": "Which desserts should I try?"
 },
 "a": {
-"ar": "أم علي (حلوى ساخنة بالعيش واللبن والمكسرات)، كنافة، بسبوسة، بقلاوة، وأرز باللبن. وفي الأسواق فيه عصاير حلوة وشربات.",
-"en": "Om Ali (a warm bread-and-milk pudding with nuts), kunafa, basbousa, baklava and rice pudding. Markets also sell sweet drinks."
+"ar": "تعالى أقولك، أم علي (حلوى ساخنة بالعيش واللبن والمكسرات)، كنافة، بسبوسة، بقلاوة، وأرز باللبن. وفي الأسواق فيه عصاير حلوة وشربات.",
+"en": "Let me tell you: Om Ali (a warm bread-and-milk pudding with nuts), kunafa, basbousa, baklava and rice pudding. Markets also sell sweet drinks."
 },
 "k": [
 "حلويات",
@@ -2441,8 +2441,8 @@ QAadd([
 "en": "What drinks should I try?"
 },
 "a": {
-"ar": "كركديه (مشروب أحمر من الكركديه) بارد أو سخن، عصير قصب، تمر هندي، سوبيا، سحلب في الشتا، والشاي بالنعناع. كلها حلوة بس اتأكد إن التلج والمية نضاف.",
-"en": "Karkade (hibiscus tea) hot or cold, sugarcane juice, tamarind, sobia, sahlab in winter, and mint tea. All delicious, but check that ice and water are clean."
+"ar": "بص يا صاحبي، كركديه (مشروب أحمر من الكركديه) بارد أو سخن، عصير قصب، تمر هندي، سوبيا، سحلب في الشتا، والشاي بالنعناع. كلها حلوة بس اتأكد إن التلج والمية نضاف.",
+"en": "Here's the deal: Karkade (hibiscus tea) hot or cold, sugarcane juice, tamarind, sobia, sahlab in winter, and mint tea. All delicious, but check that ice and water are clean."
 },
 "k": [
 "اشرب ايه",
@@ -2469,8 +2469,8 @@ QAadd([
 "en": "Is street food safe?"
 },
 "a": {
-"ar": "ممكن، بس اختار محلات زحمتها كتير وأكلها بيتطبخ قدامك سخن. تجنب السلطات والعصاير بالتلج لو معدتك حساسة. اغسل إيدك أو خد معاك مطهر.",
-"en": "It can be, but pick busy stalls where food is cooked hot in front of you. Be careful with salads and iced drinks if your stomach is sensitive, and wash your hands or carry sanitiser."
+"ar": "اسمع مني، ممكن، بس اختار محلات زحمتها كتير وأكلها بيتطبخ قدامك سخن. تجنب السلطات والعصاير بالتلج لو معدتك حساسة. اغسل إيدك أو خد معاك مطهر.",
+"en": "Quick tip: It can be, but pick busy stalls where food is cooked hot in front of you. Be careful with salads and iced drinks if your stomach is sensitive, and wash your hands or carry sanitiser."
 },
 "k": [
 "اكل الشارع",
@@ -2492,8 +2492,8 @@ QAadd([
 "en": "Can I eat vegetarian in Egypt?"
 },
 "a": {
-"ar": "أيوه، الأكل المصري فيه خيارات نباتية كتير: كشري، فول، طعمية، ملوخية من غير لحمة، شوربة عدس، ومحاشي. قول \"من غير لحمة\" وخلي بالك إن بعض الأطباق بتتطبخ بسمنة أو مرق لحمة.",
-"en": "Yes, Egyptian food has many vegetarian options: koshary, ful, ta'ameya, molokhia without meat, lentil soup and mahshi. Say \"no meat\" and note that some dishes are cooked with ghee or meat stock."
+"ar": "بسيطة، أيوه، الأكل المصري فيه خيارات نباتية كتير: كشري، فول، طعمية، ملوخية من غير لحمة، شوربة عدس، ومحاشي. قول \"من غير لحمة\" وخلي بالك إن بعض الأطباق بتتطبخ بسمنة أو مرق لحمة.",
+"en": "Good to know: Yes, Egyptian food has many vegetarian options: koshary, ful, ta'ameya, molokhia without meat, lentil soup and mahshi. Say \"no meat\" and note that some dishes are cooked with ghee or meat stock."
 },
 "k": [
 "نباتي",
@@ -2516,8 +2516,8 @@ QAadd([
 "en": "Is food halal? Is there pork?"
 },
 "a": {
-"ar": "أغلب الأكل حلال ولحم الخنزير قليل جداً ومش بيتقدم في المطاعم العادية، وبعض الأماكن بتقدمه لغير المسلمين. لو بتتجنبه، اتأكد من الجرسون وقت الطلب.",
-"en": "Most food is halal and pork is rare and not served in ordinary restaurants. Some places serve it for non-Muslims. If you avoid it, check with the staff when ordering."
+"ar": "خد بالك، أغلب الأكل حلال ولحم الخنزير قليل جداً ومش بيتقدم في المطاعم العادية، وبعض الأماكن بتقدمه لغير المسلمين. لو بتتجنبه، اتأكد من الجرسون وقت الطلب.",
+"en": "So basically: Most food is halal and pork is rare and not served in ordinary restaurants. Some places serve it for non-Muslims. If you avoid it, check with the staff when ordering."
 },
 "k": [
 "حلال",
@@ -2540,8 +2540,8 @@ QAadd([
 "en": "Is there local beer?"
 },
 "a": {
-"ar": "أشهر بيرة محلية اسمها \"ستيلا\"، وبتتباع في الفنادق والبارات المرخصة وبعض المحلات.",
-"en": "The best-known local beer is called Stella, sold in hotels, licensed bars and some shops."
+"ar": "على فكرة، أشهر بيرة محلية اسمها \"ستيلا\"، وبتتباع في الفنادق والبارات المرخصة وبعض المحلات.",
+"en": "By the way: The best-known local beer is called Stella, sold in hotels, licensed bars and some shops."
 },
 "k": [
 "ستيلا",
@@ -2563,8 +2563,8 @@ QAadd([
 "en": "Who was Tutankhamun?"
 },
 "a": {
-"ar": "ملك من الأسرة الـ ١٨ حكم وهو طفل ومات وعمره حوالي ١٨ سنة. اشتهر بعد اكتشاف مقبرته شبه سليمة سنة ١٩٢٢ على إيد هوارد كارتر بكنوزها وقناعها الذهبي.",
-"en": "A king of the 18th Dynasty who ruled as a boy and died at around 18. He became famous after Howard Carter found his nearly intact tomb in 1922, with its treasures and golden mask."
+"ar": "تعالى أقولك، ملك من الأسرة الـ ١٨ حكم وهو طفل ومات وعمره حوالي ١٨ سنة. اشتهر بعد اكتشاف مقبرته شبه سليمة سنة ١٩٢٢ على إيد هوارد كارتر بكنوزها وقناعها الذهبي.",
+"en": "Let me tell you: A king of the 18th Dynasty who ruled as a boy and died at around 18. He became famous after Howard Carter found his nearly intact tomb in 1922, with its treasures and golden mask."
 },
 "k": [
 "توت عنخ امون",
@@ -2587,8 +2587,8 @@ QAadd([
 "en": "Who was Cleopatra?"
 },
 "a": {
-"ar": "كليوباترا السابعة آخر ملكة فعلية لمصر البطلمية، حكمت من ٥١ لـ ٣٠ ق.م وماتت سنة ٣٠ ق.م. كانت يونانية الأصل (من أسرة البطالمة) وبيقال إنها اتعلمت المصرية، وتحالفت مع يوليوس قيصر ومارك أنطونيو.",
-"en": "Cleopatra VII was the last active ruler of Ptolemaic Egypt, reigning from 51 to 30 BC. She was of Greek descent, reportedly spoke Egyptian, and allied with Julius Caesar and Mark Antony."
+"ar": "بص يا صاحبي، كليوباترا السابعة آخر ملكة فعلية لمصر البطلمية، حكمت من ٥١ لـ ٣٠ ق.م وماتت سنة ٣٠ ق.م. كانت يونانية الأصل (من أسرة البطالمة) وبيقال إنها اتعلمت المصرية، وتحالفت مع يوليوس قيصر ومارك أنطونيو.",
+"en": "Here's the deal: Cleopatra VII was the last active ruler of Ptolemaic Egypt, reigning from 51 to 30 BC. She was of Greek descent, reportedly spoke Egyptian, and allied with Julius Caesar and Mark Antony."
 },
 "k": [
 "كليوباترا",
@@ -2608,8 +2608,8 @@ QAadd([
 "en": "Who was Ramesses II?"
 },
 "a": {
-"ar": "من أشهر ملوك مصر، حكم حوالي ٦٦ سنة (١٢٧٩ لـ ١٢١٣ ق.م تقريباً) وبنى معابد ضخمة منها أبو سمبل. وبيتقال له \"رمسيس الأكبر\".",
-"en": "One of the most famous pharaohs, who ruled about 66 years (roughly 1279 to 1213 BC) and built great temples including Abu Simbel. Known as \"Ramesses the Great\"."
+"ar": "اسمع مني، من أشهر ملوك مصر، حكم حوالي ٦٦ سنة (١٢٧٩ لـ ١٢١٣ ق.م تقريباً) وبنى معابد ضخمة منها أبو سمبل. وبيتقال له \"رمسيس الأكبر\".",
+"en": "Quick tip: One of the most famous pharaohs, who ruled about 66 years (roughly 1279 to 1213 BC) and built great temples including Abu Simbel. Known as \"Ramesses the Great\"."
 },
 "k": [
 "رمسيس التاني",
@@ -2631,8 +2631,8 @@ QAadd([
 "en": "What is the Rosetta Stone?"
 },
 "a": {
-"ar": "حجر اتلقى سنة ١٧٩٩ قرب رشيد وعليه نص مكتوب بالهيروغليفية والديموطيقية واليونانية. شامبليون استخدمه لفك رموز الهيروغليفية سنة ١٨٢٢. موجود في المتحف البريطاني في لندن.",
-"en": "A stone found in 1799 near Rashid (Rosetta) carrying the same text in hieroglyphs, Demotic and Greek. Champollion used it to decipher hieroglyphs in 1822. It is in the British Museum in London."
+"ar": "بسيطة، حجر اتلقى سنة ١٧٩٩ قرب رشيد وعليه نص مكتوب بالهيروغليفية والديموطيقية واليونانية. شامبليون استخدمه لفك رموز الهيروغليفية سنة ١٨٢٢. موجود في المتحف البريطاني في لندن.",
+"en": "Good to know: A stone found in 1799 near Rashid (Rosetta) carrying the same text in hieroglyphs, Demotic and Greek. Champollion used it to decipher hieroglyphs in 1822. It is in the British Museum in London."
 },
 "k": [
 "حجر رشيد",
@@ -2655,8 +2655,8 @@ QAadd([
 "en": "What are hieroglyphs?"
 },
 "a": {
-"ar": "نظام الكتابة المصري القديم، بيستخدم رموز للأصوات وللمعاني. بدأ حوالي ٣٢٠٠ ق.م. وتقدر تكتب اسمك بحروف تشبه صوته، وبيبيعوا خراطيش بالأسماء في الأسواق.",
-"en": "The ancient Egyptian writing system, using signs for sounds and ideas, which began around 3200 BC. You can have your name written in sound-signs, and bazaars sell name cartouches."
+"ar": "خد بالك، نظام الكتابة المصري القديم، بيستخدم رموز للأصوات وللمعاني. بدأ حوالي ٣٢٠٠ ق.م. وتقدر تكتب اسمك بحروف تشبه صوته، وبيبيعوا خراطيش بالأسماء في الأسواق.",
+"en": "So basically: The ancient Egyptian writing system, using signs for sounds and ideas, which began around 3200 BC. You can have your name written in sound-signs, and bazaars sell name cartouches."
 },
 "k": [
 "هيروغليفيه",
@@ -2679,8 +2679,8 @@ QAadd([
 "en": "Tell me about the Nile."
 },
 "a": {
-"ar": "النيل من أطول أنهار العالم (حوالي ٧٠٠٠ كم (الرقم بيختلف حسب طريقة القياس)) وبيجري في مصر من الجنوب للشمال لحد البحر المتوسط. أغلب المصريين بيعيشوا على شريطه الأخضر.",
-"en": "The Nile is one of the longest rivers in the world (about 7,000 km (figures vary by how it is measured)), flowing north through Egypt to the Mediterranean. Most Egyptians live along its green strip."
+"ar": "على فكرة، النيل من أطول أنهار العالم (حوالي ٧٠٠٠ كم (الرقم بيختلف حسب طريقة القياس)) وبيجري في مصر من الجنوب للشمال لحد البحر المتوسط. أغلب المصريين بيعيشوا على شريطه الأخضر.",
+"en": "By the way: The Nile is one of the longest rivers in the world (about 7,000 km (figures vary by how it is measured)), flowing north through Egypt to the Mediterranean. Most Egyptians live along its green strip."
 },
 "k": [
 "نهر النيل",
@@ -2703,8 +2703,8 @@ QAadd([
 "en": "What is the Suez Canal?"
 },
 "a": {
-"ar": "قناة بتربط البحر المتوسط بالبحر الأحمر، اتفتحت سنة ١٨٦٩ وطولها حوالي ١٩٣ كم. من أهم ممرات التجارة في العالم، وممكن تشوف السفن من بورسعيد أو الإسماعيلية.",
-"en": "A canal linking the Mediterranean and the Red Sea, opened in 1869 and about 193 km long. It is one of the world's most important trade routes, and you can watch ships from Port Said or Ismailia."
+"ar": "تعالى أقولك، قناة بتربط البحر المتوسط بالبحر الأحمر، اتفتحت سنة ١٨٦٩ وطولها حوالي ١٩٣ كم. من أهم ممرات التجارة في العالم، وممكن تشوف السفن من بورسعيد أو الإسماعيلية.",
+"en": "Let me tell you: A canal linking the Mediterranean and the Red Sea, opened in 1869 and about 193 km long. It is one of the world's most important trade routes, and you can watch ships from Port Said or Ismailia."
 },
 "k": [
 "قناه السويس",
@@ -2725,8 +2725,8 @@ QAadd([
 "en": "What is Egypt's population and capital?"
 },
 "a": {
-"ar": "العاصمة القاهرة، وعدد سكان مصر حوالي ١٢٠ مليون نسمة (تقدير ٢٠٢٦ على ويكيبيديا، وتعداد ٢٠١٧ كان ٩٤٫٨ مليون). الغالبية الساحقة عايشة على النيل والدلتا. الأرقام تقديرية وبتتغير.",
-"en": "The capital is Cairo, and Egypt has about 120 million people (Wikipedia's 2026 estimate; the 2017 census counted 94.8 million). The vast majority live along the Nile and Delta. Figures are estimates and keep changing."
+"ar": "بص يا صاحبي، العاصمة القاهرة، وعدد سكان مصر حوالي ١٢٠ مليون نسمة (تقدير ٢٠٢٦ على ويكيبيديا، وتعداد ٢٠١٧ كان ٩٤٫٨ مليون). الغالبية الساحقة عايشة على النيل والدلتا. الأرقام تقديرية وبتتغير.",
+"en": "Here's the deal: The capital is Cairo, and Egypt has about 120 million people (Wikipedia's 2026 estimate; the 2017 census counted 94.8 million). The vast majority live along the Nile and Delta. Figures are estimates and keep changing."
 },
 "k": [
 "عدد سكان مصر",
@@ -2755,8 +2755,8 @@ QAadd([
 "en": "What religions and customs should I know?"
 },
 "a": {
-"ar": "أغلب المصريين مسلمين وفيه أقلية مسيحية كبيرة (الأقباط). الأذان بيتسمع ٥ مرات في اليوم. المصريين كرماء وبيحبوا يرحبوا بالضيف، فكن محترم وهتتعامل بلطف.",
-"en": "Most Egyptians are Muslim, with a significant Christian (Coptic) minority. The call to prayer is heard five times a day. Egyptians are hospitable and welcome guests, so be respectful and you will be treated kindly."
+"ar": "اسمع مني، أغلب المصريين مسلمين وفيه أقلية مسيحية كبيرة (الأقباط). الأذان بيتسمع ٥ مرات في اليوم. المصريين كرماء وبيحبوا يرحبوا بالضيف، فكن محترم وهتتعامل بلطف.",
+"en": "Quick tip: Most Egyptians are Muslim, with a significant Christian (Coptic) minority. The call to prayer is heard five times a day. Egyptians are hospitable and welcome guests, so be respectful and you will be treated kindly."
 },
 "k": [
 "اديان",
@@ -2782,8 +2782,8 @@ QAadd([
 "en": "What are the main holidays in Egypt?"
 },
 "a": {
-"ar": "عيد الفطر وعيد الأضحى (متغيرين حسب الهلال)، رمضان، عيد الميلاد القبطي ٧ يناير، شم النسيم في الربيع، وعيد تحرير سيناء ٢٥ أبريل، و٦ أكتوبر. في الأعياد الأماكن بتزحم وبعضها بتقفل.",
-"en": "Eid al-Fitr and Eid al-Adha (moon-dependent), Ramadan, Coptic Christmas on 7 January, Sham El Nessim in spring, Sinai Liberation Day on 25 April and 6 October. Places get busy on holidays and some close."
+"ar": "بسيطة، عيد الفطر وعيد الأضحى (متغيرين حسب الهلال)، رمضان، عيد الميلاد القبطي ٧ يناير، شم النسيم في الربيع، وعيد تحرير سيناء ٢٥ أبريل، و٦ أكتوبر. في الأعياد الأماكن بتزحم وبعضها بتقفل.",
+"en": "Good to know: Eid al-Fitr and Eid al-Adha (moon-dependent), Ramadan, Coptic Christmas on 7 January, Sham El Nessim in spring, Sinai Liberation Day on 25 April and 6 October. Places get busy on holidays and some close."
 },
 "k": [
 "اعياد",
