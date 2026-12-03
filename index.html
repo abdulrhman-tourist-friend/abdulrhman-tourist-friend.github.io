@@ -111,7 +111,7 @@ main{padding-top:54px}
 .av #rarm{animation:none}.av.talking #rarm{animation:wave .7s ease-in-out infinite}
 .av.still #ghead,.av.still #gbody,.av.still .eye{animation:none}
 @keyframes pop{from{transform:scale(.2) translateY(14px);opacity:0}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.av,.av #rarm,.av.talking #rarm{animation:none!important}}
+@media (prefers-reduced-motion:reduce){}
 
 #tools{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}#tools button{width:100%;text-align:start}#tools .tg{font-size:12px;font-weight:700;color:#7a6a3a;margin:8px 4px 0;letter-spacing:.2px}#mapb{min-height:44px;padding:0 16px;border:1px solid #c9962b;border-radius:22px;background:#14213d;color:#ffe08a;font:inherit;cursor:pointer}
 #map{position:fixed;inset:0;z-index:30;background:#fffaf0;display:flex;flex-direction:column}
@@ -294,6 +294,7 @@ html.dk img,html.dk svg,html.dk video,html.dk #map,html.dk .leaflet-container{fi
 #tost{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#14213d;color:#fffaf0;padding:10px 18px;border-radius:999px;font-size:.88rem;z-index:70;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:88vw;text-align:center}
 #shb{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#0e7490;color:#fff;font:inherit;cursor:pointer}
 #stc{font-size:.78rem;color:#5b5240;padding:10px 14px 4px;line-height:1.8}body.dark #stc{color:#b7ac97}
+.av{transition:opacity .5s,width .5s,margin-inline-end .5s}.av.gone{opacity:0;width:0;margin-inline-end:0}
 </style></head><body>
 <div id="splash" role="dialog" aria-label="Welcome">
 <div id="sun"></div>
@@ -363,7 +364,7 @@ html.dk img,html.dk svg,html.dk video,html.dk #map,html.dk .leaflet-container{fi
 </main>
 <script>
 window.CID='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-function stl(a){setTimeout(()=>{if(a&&a.classList)a.classList.add('still')},3500)}
+function stl(a){setTimeout(()=>{if(!a||!a.classList)return;a.classList.add('still');a.classList.add('gone');setTimeout(()=>{try{a.remove()}catch(e){}},600)},3500)}
 (function(){try{if(localStorage.getItem('dk')==='1')document.documentElement.classList.add('dk')}catch(e){}})();
 </script>
 <script>
@@ -1008,7 +1009,7 @@ window.addEventListener('popstate',()=>{
  stack.pop();ignore=0;$(OV[top]).click()});
 })();
 
-window.APPV='sayyah-v36';
+window.APPV='sayyah-v37';
 function byeShow(){try{const b=$('bye'),c=$('byechar');if(c&&!c.firstChild){const v=mk();v.removeAttribute('width');c.appendChild(v)}$('byet').textContent=(UI[L]&&UI[L].bye)||'';b.classList.add('on')}catch(e){}}
 function updCheck(){try{fetch('version.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==window.APPV){const u=UI[L];$('updt').textContent=u.upd||'Update ready';$('updb').textContent=u.updb||'Update';$('upd').hidden=false}}).catch(()=>{})}catch(e){}}
 window.addEventListener('load',()=>{updCheck();if('serviceWorker' in navigator&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>{if(r)r.update()}).catch(()=>{})});
