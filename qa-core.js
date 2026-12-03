@@ -11,7 +11,7 @@ function stem(w){
 function toks(s){var a=norm(s).replace(/(^| )ام (علي|على|عل[يى])( |$)/g,' امعلي ').replace(/['\u2019]s\b/g,'').replace(/[^a-z0-9\u0600-\u06FF ]/g,' ').split(' ').filter(Boolean);var r=a.filter(function(w){return !SW[w]});if(!r.length)r=a;return r.map(stem)}
 window.QAtoks=toks;
 var MG={};'egypt egyptian cairo giza مصر القاهره القاهرة الجيزه الجيزة مصري'.split(' ').forEach(function(w){MG[stem(w)]=1});
-function prep(e){var seen={},ks=[];var ex=e.loc?[]:[e.hq.ar,e.hq.en];(e.k||[]).concat(ex).forEach(function(k,ki){var t=toks(k);if(!t.length)return;if(t.length===1&&t[0].length<3)return;if(t.length===1&&ki>=(e.k||[]).length&&MG[t[0]])return;var key=t.join(' ');if(seen[key])return;seen[key]=1;ks.push(t)});e._kt=ks}
+function prep(e){var seen={},ks=[];e._ex=[];(e.k||[]).forEach(function(k){if(k.charAt(0)==='='){var x=norm(k.slice(1));if(x)e._ex.push(x)}});var ex=e.loc?[]:[e.hq.ar,e.hq.en];(e.k||[]).concat(ex).forEach(function(k,ki){if(k.charAt(0)==='=')return;var t=toks(k);if(!t.length)return;if(t.length===1&&t[0].length<3)return;if(t.length===1&&ki>=(e.k||[]).length&&MG[t[0]])return;var key=t.join(' ');if(seen[key])return;seen[key]=1;ks.push(t)});e._kt=ks}
 function qaScore(e,qs){var sc=0;for(var i=0;i<e._kt.length;i++){var t=e._kt[i],ok=true,len=0;for(var j=0;j<t.length;j++){if(qs[t[j]]){len+=t[j].length}else{ok=false;break}}if(ok)sc+=len+(t.length>1?2*t.length:0)}return sc}
 var oldFind=find;
 function oldScore(x){var n=' '+norm(x)+' ',bs=0;for(var i=0;i<T.length;i++){var t=T[i];if(t._qa)continue;var s=0;for(var j=0;j<t.k.length;j++){var nk=norm(t.k[j]);if(/^[a-z ]+$/.test(nk)?n.indexOf(' '+nk+' ')>-1||(nk.length>3&&n.indexOf(nk)>-1):n.indexOf(nk)>-1)s+=nk.length}if(s>bs)bs=s}return bs}
@@ -24,6 +24,7 @@ function locBonus(e,qt,qs){var cov={};for(var i=0;i<e._kt.length;i++){var t=e._k
 window.find=function(q){
   var qt=toks(q),qs={};qt.forEach(function(w){qs[w]=1});
   var nq=' '+norm(q)+' ',intent=/ (فين|وين|مكان|موقع|موجود|موجوده|where|location|located|situated|محافظه|انهي) /.test(nq);
+  var nx=norm(q);for(var xi=0;xi<QAX.length;xi++){var ex=QAX[xi]._ex;if(ex&&ex.indexOf(nx)>-1)return QAX[xi]}
   var o=oldPick(q);var best=null,bs=0,lb=null,ls=0;for(var i=0;i<QAX.length;i++){var e=QAX[i],s=qaScore(e,qs);if(s>0&&e.card)s+=2;if(s>0&&e.loc){if(intent&&locBonus(e,qt,qs))s=s*2+20;else{if(s>ls&&locBonus(e,qt,qs)){lb=e;ls=s}continue}}if(s>bs){best=e;bs=s}}
   if(!best&&o.s===0&&lb&&ls>=3){best=lb;bs=ls}
   if(best&&bs>=3&&bs*1.5>=o.s)return best;
