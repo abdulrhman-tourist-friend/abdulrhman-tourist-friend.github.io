@@ -1560,3 +1560,1534 @@ QAadd([
  ]
 }
 ]);
+
+/* hidden Q&A batch 45: governorate guide place cards (live governorates) */
+QAadd([
+{
+ "id": "p46-giza",
+ "kind": "card",
+ "card": 1,
+ "hq": {
+  "ar": "أروح فين في الجيزة؟",
+  "en": "Where should I go in Giza?"
+ },
+ "a": {
+  "ar": "الجيزة هي أرض الأهرامات، والترتيب بيبدأ من هنا:\n• أهرامات الجيزة وأبو الهول على الهضبة: خوفو وخفرع ومنقرع وأبو الهول، وأقرب أثر عالمي لأي حد ساكن في القاهرة.\n• المتحف المصري الكبير في الهرم: أكبر متحف في العالم مخصوص لحضارة واحدة، واتفتح رسمياً 1 نوفمبر 2025.\n• سقارة وهرم زوسر المدرج، 30 كيلو جنوب القاهرة: أقدم مبنى حجري كامل في التاريخ، والجبانة كلها تستاهل نص يوم.\n• دهشور: الهرم المنحني والأحمر، وهنا سنفرو اتعلم بناء الأهرامات.\n• منف وميت رهينة: عاصمة مصر القديمة، ومنها جت كلمة مصر نفسها.\n• أبو صير بين الجيزة وسقارة: جبانة ملوك الأسرة الخامسة.\nخطة يومين: يوم للأهرامات والمتحف الكبير، ويوم لسقارة ودهشور ومنف وأبو صير. التفاصيل في تاب الأماكن جوه التطبيق.",
+  "en": "Giza is pyramid country, and the order starts here:\n• The Giza pyramids and the Sphinx on the plateau: Khufu, Khafre, Menkaure and the Sphinx, the closest world monument to anyone living in Cairo.\n• The Grand Egyptian Museum at the pyramids: the largest museum in the world for a single civilisation, officially opened on 1 November 2025.\n• Saqqara and Djoser's Step Pyramid, 30 km south of Cairo: the oldest complete stone building in history, and the whole necropolis deserves half a day.\n• Dahshur: the Bent and Red pyramids, where Sneferu learned pyramid building.\n• Memphis and Mit Rahina: the ancient capital, and the origin of the word Egypt.\n• Abusir between Giza and Saqqara: the necropolis of the 5th dynasty kings.\nA two-day plan: pyramids and the Grand Museum one day, Saqqara, Dahshur, Memphis and Abusir the next. Details are in the places tab inside the app."
+ },
+ "k": [
+  "اروح فين في الجيزة",
+  "احسن اماكن في الجيزة",
+  "اماكن الفسح في الجيزة",
+  "ايه اللي يستاهل في الجيزة",
+  "سقارة ودهشور ومنف",
+  "where to go in giza",
+  "giza attractions",
+  "pyramids and grand egyptian museum",
+  "saqqara and dahshur day trip"
+ ],
+ "src": {
+  "label": "Wikipedia: Giza Governorate",
+  "href": "https://en.wikipedia.org/wiki/Giza_Governorate"
+ },
+ "_qa": 1,
+ "_ex": [],
+ "_kt": [
+  [
+   "اروح",
+   "فين",
+   "جيزه"
+  ],
+  [
+   "احسن",
+   "اماكن",
+   "جيزه"
+  ],
+  [
+   "اماكن",
+   "فسح",
+   "جيزه"
+  ],
+  [
+   "اللي",
+   "يستاهل",
+   "جيزه"
+  ],
+  [
+   "خطه",
+   "يومين",
+   "جيزه"
+  ],
+  [
+   "اهرامات",
+   "متحف",
+   "مصري",
+   "كبير"
+  ],
+  [
+   "سقاره",
+   "ودهشور",
+   "ومنف"
+  ],
+  [
+   "go",
+   "giza"
+  ],
+  [
+   "giza",
+   "attraction"
+  ],
+  [
+   "pyramid",
+   "grand",
+   "egyptian",
+   "museum"
+  ],
+  [
+   "saqqara",
+   "dahshur",
+   "day",
+   "trip"
+  ]
+ ]
+},
+{
+ "id": "p46-fayoum",
+ "kind": "card",
+ "card": 1,
+ "hq": {
+  "ar": "أروح فين في الفيوم؟",
+  "en": "Where should I go in Fayoum?"
+ },
+ "a": {
+  "ar": "الفيوم محافظة على البحر والصحرة في نفس الوقت، وده اللي فيها:\n• وادي الحيتان، 150 كيلو جنوب غرب القاهرة: موقع حفريات على قايمة اليونسكو من 2005، وفيه مئات هياكل حيتان قديمة.\n• محمية وادي الريان: مساحة كبيرة وفيها شلالات بين البحيرات، أحلى حاجة فيها الجو والهدوء.\n• بحيرة قارون شمال الفيوم: الباقي من بحيرة موريس القديمة، وقعدة الغروب عليها حكاية.\n• قرية تونس على شط قارون: بيوت طينية وورش خزف، وحلوة للمبيت ليلة.\n• هرم هوارة وهرم ميدوم: أمنمحات التالت وسنفرو، وجولة تاريخية في نفس اليوم.\n• كارانيس وكوم أوشيم ومعبد قصر قارون: آثار بطلمية ورومانية لو بتحب المواقع الخام.\nخطة: يوم للبحيرة وتونس، ويوم للصحرا (وادي الحيتان والريان) وبيحتاج ترتيب مسبق وعربية مناسبة. التفاصيل في تاب الأماكن جوه التطبيق.",
+  "en": "Fayoum gives you a lake and a desert in one governorate:\n• Wadi El Hitan, 150 km southwest of Cairo: a UNESCO fossil site since 2005 with hundreds of ancient whale skeletons.\n• Wadi El Rayan protectorate: a big area with waterfalls between the lakes, best for the air and the quiet.\n• Lake Qarun in the north: what is left of ancient Lake Moeris, and sunset there is the whole point.\n• Tunis village on the lake shore: mud-brick houses and pottery workshops, good for a night's stay.\n• Hawara and Meidum pyramids: Amenemhat III and Sneferu, a history loop in one day.\n• Karanis, Kom Oshim and Qasr Qarun: Ptolemaic and Roman remains if you like raw sites.\nPlan: lake and Tunis one day, the desert (Wadi El Hitan and Rayan) another, which needs advance arrangement and the right vehicle. Details are in the places tab inside the app."
+ },
+ "k": [
+  "اروح فين في الفيوم",
+  "احسن اماكن في الفيوم",
+  "اماكن الفسح في الفيوم",
+  "ايه اللي يستاهل في الفيوم",
+  "وادي الحيتان ووادي الريان",
+  "بحيرة قارون وقرية تونس",
+  "خطة يومين في الفيوم",
+  "where to go in fayoum",
+  "fayoum attractions",
+  "wadi el hitan and wadi el rayan",
+  "lake qarun and tunis village"
+ ],
+ "src": {
+  "label": "Wikipedia: Faiyum Governorate",
+  "href": "https://en.wikipedia.org/wiki/Faiyum_Governorate"
+ },
+ "_qa": 1,
+ "_ex": [],
+ "_kt": [
+  [
+   "اروح",
+   "فين",
+   "فيوم"
+  ],
+  [
+   "احسن",
+   "اماكن",
+   "فيوم"
+  ],
+  [
+   "اماكن",
+   "فسح",
+   "فيوم"
+  ],
+  [
+   "اللي",
+   "يستاهل",
+   "فيوم"
+  ],
+  [
+   "وادي",
+   "حيتان",
+   "ووادي",
+   "ريان"
+  ],
+  [
+   "بحيره",
+   "قارون",
+   "وقريه",
+   "تونس"
+  ],
+  [
+   "خطه",
+   "يومين",
+   "فيوم"
+  ],
+  [
+   "go",
+   "fayoum"
+  ],
+  [
+   "fayoum",
+   "attraction"
+  ],
+  [
+   "wadi",
+   "el",
+   "hitan",
+   "wadi",
+   "el",
+   "rayan"
+  ],
+  [
+   "lake",
+   "qarun",
+   "tuni",
+   "village"
+  ]
+ ]
+},
+{
+ "id": "p46-matrouh",
+ "kind": "card",
+ "card": 1,
+ "hq": {
+  "ar": "أروح فين في مطروح؟",
+  "en": "Where should I go in Matrouh?"
+ },
+ "a": {
+  "ar": "مطروح نصين: سيوة في الصحرا والبحر على الساحل، والاتنين مختلفين خالص:\n• معبد الوحي في سيوة: معبد آمون اللي خرجت منه أشهر نبوءة في التاريخ، والاسكندر راحلها بنفسه.\n• معبد أم عبيدة، 400 متر جنوبه: معبد آمون من عهد نكتانبو.\n• قلعة شالي وسط سيوة: مدينة سيوة الأصلية اللي اتأسست أول القرن الـ13، ووقفة على السطح بتوريك الواحة كلها.\n• جبل الموتى: جبانة سيوة المحفورة في الجبل.\n• حمام كليوباترا وجزيرة فطناس: عين كبريتية وبستان نخيل على البحيرة، أحلى وقت قبل الغروب.\n• بحر الرمال العظيم غرب سيوة: كثبان على مد البصر، ورحلة بتبدأ بدري.\n• العلمين على الساحل: أرض معارك الحرب العالمية التانية ومقابرها.\n• شواطئ مرسى مطروح: أبرد مدينة صيفاً في مصر، وخليجها محمي.\nخطة: 3 أيام على الأقل، يومين لسيوة ويوم للساحل. التفاصيل في تاب الأماكن جوه التطبيق.",
+  "en": "Matrouh is two places: Siwa in the desert and the coast, and they feel nothing alike:\n• The Oracle Temple at Siwa: the temple of Amun behind history's most famous prophecy, where Alexander went in person.\n• Umm Ubeida, 400 m south of it: a temple of Amun from Nectanebo's reign.\n• Shali fortress in central Siwa: the original oasis town founded in the early 13th century; the rooftop view covers the whole oasis.\n• Gebel el-Mawta: Siwa's necropolis cut into the mountain.\n• Cleopatra's Bath and Fatnas Island: a sulphur spring and a palm garden on the lake, best before sunset.\n• The Great Sand Sea west of Siwa: dunes to the horizon, on a trip that starts early.\n• El Alamein on the coast: the Second World War battlefields and cemeteries.\n• Marsa Matrouh beaches: the coolest Egyptian city in summer, with a sheltered bay.\nPlan: at least 3 days, two for Siwa and one for the coast. Details are in the places tab inside the app."
+ },
+ "k": [
+  "اروح فين في مطروح",
+  "احسن اماكن في مطروح",
+  "اماكن الفسح في مطروح",
+  "ايه اللي يستاهل في سيوة",
+  "معبد الوحي وقلعة شالي",
+  "شواطئ مرسى مطروح والعلمين",
+  "خطة 3 ايام في سيوة",
+  "where to go in matrouh",
+  "siwa oasis attractions",
+  "marsa matrouh beaches",
+  "siwa oracle temple and shali"
+ ],
+ "src": {
+  "label": "Wikipedia: Matrouh Governorate",
+  "href": "https://en.wikipedia.org/wiki/Matrouh_Governorate"
+ },
+ "_qa": 1,
+ "_ex": [],
+ "_kt": [
+  [
+   "اروح",
+   "فين",
+   "مطروح"
+  ],
+  [
+   "احسن",
+   "اماكن",
+   "مطروح"
+  ],
+  [
+   "اماكن",
+   "فسح",
+   "مطروح"
+  ],
+  [
+   "اللي",
+   "يستاهل",
+   "سيوه"
+  ],
+  [
+   "معبد",
+   "وحي",
+   "وقلعه",
+   "شالي"
+  ],
+  [
+   "شواطئ",
+   "مرسي",
+   "مطروح",
+   "علمين"
+  ],
+  [
+   "خطه",
+   "3",
+   "ايام",
+   "سيوه"
+  ],
+  [
+   "go",
+   "matrouh"
+  ],
+  [
+   "siwa",
+   "oasi",
+   "attraction"
+  ],
+  [
+   "marsa",
+   "matrouh",
+   "beache"
+  ],
+  [
+   "siwa",
+   "oracle",
+   "temple",
+   "shali"
+  ]
+ ]
+},
+{
+ "id": "p46-suez",
+ "kind": "card",
+ "card": 1,
+ "hq": {
+  "ar": "أروح فين في السويس؟",
+  "en": "Where should I go in Suez?"
+ },
+ "a": {
+  "ar": "السويس محافظة صغيرة على القناة، وأماكنها محدودة بس كلها ليها معنى:\n• متحف السويس القومي على شارع 23 يوليو: بيحكي 7000 سنة من تاريخ المدينة على تلات أدوار، وأحسن بداية للزيارة.\n• بور توفيق عند مدخل القناة: عمارة من العصر الاستعماري لسه واقفة، والميناء قدامك.\n• قناة السويس نفسها: 193.3 كيلو بين البحر المتوسط والبحر الأحمر، ومشاهدة السفن وهي بتعدي تجربة لوحدها.\n• العين السخنة، 55 كيلو جنوب السويس: أقرب شط للمصريين من القاهرة، ومية وعين كبريتية.\nالمحافظة مش غنية بالمواقع، فخدها رحلة يوم أو يومين مع البحر. التفاصيل في تاب الأماكن جوه التطبيق.",
+  "en": "Suez is a small canal governorate with few sites, and each one carries weight:\n• The Suez National Museum on 23 July Street: 7,000 years of the city's history over three floors, the best place to start.\n• Port Tawfiq at the canal entrance: colonial-era buildings still standing, with the harbour in front of you.\n• The Suez Canal itself: 193.3 km between the Mediterranean and the Red Sea, and watching the ships pass is an experience on its own.\n• Ain Sokhna, 55 km south of Suez: the closest beach to Cairo for most Egyptians, with a sulphur spring.\nThe governorate is thin on sites, so treat it as a one or two day sea trip. Details are in the places tab inside the app."
+ },
+ "k": [
+  "اروح فين في السويس",
+  "احسن اماكن في السويس",
+  "اماكن الفسح في السويس",
+  "ايه اللي يستاهل في السويس",
+  "العين السخنة وبور توفيق",
+  "متحف السويس القومي",
+  "where to go in suez",
+  "suez attractions",
+  "ain sokhna and port tawfiq"
+ ],
+ "src": {
+  "label": "Wikipedia: Suez Governorate",
+  "href": "https://en.wikipedia.org/wiki/Suez_Governorate"
+ },
+ "_qa": 1,
+ "_ex": [],
+ "_kt": [
+  [
+   "اروح",
+   "فين",
+   "سويس"
+  ],
+  [
+   "احسن",
+   "اماكن",
+   "سويس"
+  ],
+  [
+   "اماكن",
+   "فسح",
+   "سويس"
+  ],
+  [
+   "اللي",
+   "يستاهل",
+   "سويس"
+  ],
+  [
+   "عين",
+   "سخنه",
+   "وبور",
+   "توفيق"
+  ],
+  [
+   "متحف",
+   "سويس",
+   "قومي"
+  ],
+  [
+   "go",
+   "suez"
+  ],
+  [
+   "suez",
+   "attraction"
+  ],
+  [
+   "ain",
+   "sokhna",
+   "port",
+   "tawfiq"
+  ]
+ ]
+},
+{
+ "id": "p46-ismailia",
+ "kind": "card",
+ "card": 1,
+ "hq": {
+  "ar": "أروح فين في الإسماعيلية؟",
+  "en": "Where should I go in Ismailia?"
+ },
+ "a": {
+  "ar": "الإسماعيلية مدينة القناة، وحكايتها كلها مية وتاريخ حديث:\n• متحف الإسماعيلية وسط المدينة: اتبنى سنة 1932، وفيه قطع من مواقع المحافظة زي تل المسخوطة.\n• المعرض التاريخي لهيئة قناة السويس على الكورنيش: قصة الحفر من 1859 للافتتاح 1869 بالصور والوثائق.\n• بيت دي لسبس في شارع محمد علي: بيت ومكتب فرديناند دي لسبس اللي قاد المشروع، اترمم وبقى مزار.\n• بحيرة التمساح وسط المدينة: المدينة مبنية على شطها الشمالي، وأحلى قعدة فيها قبل الغروب.\n• متحف الدبابات بأبو عطوة: متحف مفتوح لدبابات ومدرعات حرب أكتوبر 1973 في مكان المعارك.\nيوم واحد يكفي، والمشي على الكورنيش جزء من المتعة. التفاصيل في تاب الأماكن جوه التطبيق.",
+  "en": "Ismailia is the canal city, and its story is water and modern history:\n• The Ismailia Museum downtown: built in 1932, with pieces from the governorate's eastern Delta sites.\n• The Suez Canal Authority historical exhibition on the corniche: the digging story from 1859 to the 1869 opening, in photos and documents.\n• De Lesseps' house on Mohamed Ali Street: Ferdinand de Lesseps' home and office, restored and open.\n• Lake Timsah in the middle of the city: the town is built on its northern shore, and the best sit is before sunset.\n• The tank museum at Abu Atwa: an open-air museum of October 1973 tanks and armour at the battle site.\nOne day covers it, and walking the corniche is half the pleasure. Details are in the places tab inside the app."
+ },
+ "k": [
+  "اروح فين في الاسماعيلية",
+  "احسن اماكن في الاسماعيلية",
+  "اماكن الفسح في الاسماعيلية",
+  "ايه اللي يستاهل في الاسماعيلية",
+  "متحف الاسماعيلية وبيت دي لسبس",
+  "بحيرة التمساح",
+  "where to go in ismailia",
+  "ismailia attractions",
+  "suez canal authority museum"
+ ],
+ "src": {
+  "label": "Wikipedia: Ismailia Governorate",
+  "href": "https://en.wikipedia.org/wiki/Ismailia_Governorate"
+ },
+ "_qa": 1,
+ "_ex": [],
+ "_kt": [
+  [
+   "اروح",
+   "فين",
+   "اسماعيليه"
+  ],
+  [
+   "احسن",
+   "اماكن",
+   "اسماعيليه"
+  ],
+  [
+   "اماكن",
+   "فسح",
+   "اسماعيليه"
+  ],
+  [
+   "اللي",
+   "يستاهل",
+   "اسماعيليه"
+  ],
+  [
+   "متحف",
+   "اسماعيليه",
+   "وبيت",
+   "لسبس"
+  ],
+  [
+   "بحيره",
+   "تمساح"
+  ],
+  [
+   "go",
+   "ismailia"
+  ],
+  [
+   "ismailia",
+   "attraction"
+  ],
+  [
+   "suez",
+   "canal",
+   "authority",
+   "museum"
+  ]
+ ]
+},
+{
+ "id": "p46-portsaid",
+ "kind": "card",
+ "card": 1,
+ "hq": {
+  "ar": "أروح فين في بورسعيد؟",
+  "en": "Where should I go in Port Said?"
+ },
+ "a": {
+  "ar": "بورسعيد مدينة بحر وقناة، وأماكنها كلها قريبة من بعض:\n• فنار بورسعيد على شارع فلسطين: اتبنى سنة 1869 على إيد فرانسوا كوانيه، وأول مبنى في العالم بالخرسانة المسلحة.\n• معدية بور فؤاد: تعدية ببلاش بين بورسعيد وبور فؤاد على الضفة الشرقية، وده أحلى مشوار في المدينة.\n• رصيف دي لسبس عند مدخل القناة: رصيف من 1899 في آخره قاعدة تمثال فرديناند دي لسبس.\n• متحف بورسعيد القومي على شارع فلسطين: حوالي 9000 قطعة مرتبة زمنياً من عصور ما قبل التاريخ.\n• المتحف العسكري: اتفتح 1964، وقاعاته عن معارك الجيش وأهل بورسعيد.\n• مسجد العباسي في شارع محمد علي: اتبنى 1904، وكان تاني مسجد في المدينة.\nيوم واحد ماشي على الرجلين، وخد ساندوتش سمك على البحر. التفاصيل في تاب الأماكن جوه التطبيق.",
+  "en": "Port Said is a sea and canal city where everything sits close together:\n• The Port Said lighthouse on Palestine Street: built in 1869 by Francois Coignet, the world's first reinforced concrete building.\n• The Port Fouad ferry: a free crossing to Port Fouad on the east bank, and the best ride in town.\n• De Lesseps quay at the canal entrance: a quay from 1899 ending at the base of Ferdinand de Lesseps' statue.\n• Port Said National Museum on Palestine Street: about 9,000 pieces arranged chronologically from prehistory on.\n• The military museum: opened in 1964, with halls on the army's battles and the people of Port Said.\n• Al-Abbasi Mosque on Mohamed Ali Street: built in 1904, the city's second mosque.\nOne day on foot covers it, with a fish sandwich by the sea. Details are in the places tab inside the app."
+ },
+ "k": [
+  "اروح فين في بورسعيد",
+  "احسن اماكن في بورسعيد",
+  "اماكن الفسح في بورسعيد",
+  "ايه اللي يستاهل في بورسعيد",
+  "فنار بورسعيد ومعدية بور فؤاد",
+  "متحف بورسعيد القومي",
+  "where to go in port said",
+  "port said attractions",
+  "port said lighthouse"
+ ],
+ "src": {
+  "label": "Wikipedia: Port Said Governorate",
+  "href": "https://en.wikipedia.org/wiki/Port_Said_Governorate"
+ },
+ "_qa": 1,
+ "_ex": [],
+ "_kt": [
+  [
+   "اروح",
+   "فين",
+   "بورسعيد"
+  ],
+  [
+   "احسن",
+   "اماكن",
+   "بورسعيد"
+  ],
+  [
+   "اماكن",
+   "فسح",
+   "بورسعيد"
+  ],
+  [
+   "اللي",
+   "يستاهل",
+   "بورسعيد"
+  ],
+  [
+   "فنار",
+   "بورسعيد",
+   "ومعديه",
+   "بور",
+   "فؤاد"
+  ],
+  [
+   "متحف",
+   "بورسعيد",
+   "قومي"
+  ],
+  [
+   "go",
+   "port",
+   "said"
+  ],
+  [
+   "port",
+   "said",
+   "attraction"
+  ],
+  [
+   "port",
+   "said",
+   "lighthouse"
+  ]
+ ]
+},
+{
+ "id": "p46-qena",
+ "kind": "card",
+ "card": 1,
+ "hq": {
+  "ar": "أروح فين في قنا؟",
+  "en": "Where should I go in Qena?"
+ },
+ "a": {
+  "ar": "قنا شهرتها كلها في دندرة، والزيارة كلها يوم:\n• معبد دندرة (حتحور): أشهر معبد بطلمي في الصعيد، وسقفه اللي فيه السماء المرسومة والنقوش الزودياك هو اللي بيسحر الناس.\n• مجمع دندرة: المعبد والمباني اللي حواليه، والجولة كلها في مكان واحد.\n• جبانة دندرة: مقابر الكهنة والموظفين، للناس اللي بتحب الآثار الخام.\nوصل دندرة سهل من قنا بالعربية، والمدينة نفسها محطة سكة حديد على خط الصعيد. التفاصيل في تاب الأماكن جوه التطبيق.",
+  "en": "Qena's fame is all in Dendera, and the visit is one day:\n• Dendera Temple of Hathor: the best known Ptolemaic temple in Upper Egypt, with the painted sky ceiling and the famous zodiac relief.\n• The Dendera complex around it: temple and outbuildings in one place.\n• The Dendera necropolis: tombs of priests and officials, for lovers of raw archaeology.\nDendera is an easy drive from Qena, and the city is a rail stop on the Upper Egypt line. Details are in the places tab inside the app."
+ },
+ "k": [
+  "اروح فين في قنا",
+  "احسن اماكن في قنا",
+  "اماكن الفسح في قنا",
+  "ايه اللي يستاهل في قنا",
+  "معبد دندرة حتحور",
+  "where to go in qena",
+  "qena attractions"
+ ],
+ "src": {
+  "label": "Wikipedia: Qena Governorate",
+  "href": "https://en.wikipedia.org/wiki/Qena_Governorate"
+ },
+ "_qa": 1,
+ "_ex": [],
+ "_kt": [
+  [
+   "اروح",
+   "فين",
+   "قنا"
+  ],
+  [
+   "احسن",
+   "اماكن",
+   "قنا"
+  ],
+  [
+   "اماكن",
+   "فسح",
+   "قنا"
+  ],
+  [
+   "اللي",
+   "يستاهل",
+   "قنا"
+  ],
+  [
+   "معبد",
+   "دندره",
+   "حتحور"
+  ],
+  [
+   "go",
+   "qena"
+  ],
+  [
+   "dendera",
+   "temple",
+   "hathor"
+  ],
+  [
+   "qena",
+   "attraction"
+  ]
+ ]
+},
+{
+ "id": "p46-sohag",
+ "kind": "card",
+ "card": 1,
+ "hq": {
+  "ar": "أروح فين في سوهاج؟",
+  "en": "Where should I go in Sohag?"
+ },
+ "a": {
+  "ar": "سوهاج محافظة آثار وأديرة، والترتيب كده:\n• معبد سيتي الأول في أبيدوس: من أحسن المعابد المحفوظة في مصر، ونقوشه لسه بألوانها.\n• الأوزيريون جنبه: مبنى غريب تحت الأرض من الحجر الضخم، والناس بتختلف في وظيفته لحد النهارده.\n• الدير الأبيض: أسسه بيجول سنة 442، ووصل فيه عدد الرهبان والراهبات لأرقام ضخمة في عهد شنودة.\n• الدير الأحمر: من القرن الرابع، والبازيليكا من نص القرن الخامس، وبيترمم من 2003 بمشروع أمريكي.\n• مدينة سوهاج نفسها: محطة وقاعدة للانطلاق، وفيها كورنيش على النيل.\nأبيدوس لوحدها تستاهل يوم، وخد الأديرة في يوم تاني. التفاصيل في تاب الأماكن جوه التطبيق.",
+  "en": "Sohag is temples and monasteries, in this order:\n• Seti I's temple at Abydos: one of the best preserved temples in Egypt, with colour still in the reliefs.\n• The Osireion beside it: a strange underground structure of giant stone whose purpose is still argued.\n• The White Monastery: founded by Pigol in 442, and under Shenoute it held huge numbers of monks and nuns.\n• The Red Monastery: 4th century, with a basilica from the second half of the 5th, under restoration since 2003.\n• Sohag city itself: a base with a Nile corniche.\nAbydos alone is a day, and take the monasteries on another. Details are in the places tab inside the app."
+ },
+ "k": [
+  "اروح فين في سوهاج",
+  "احسن اماكن في سوهاج",
+  "اماكن الفسح في سوهاج",
+  "ايه اللي يستاهل في سوهاج",
+  "معبد سيتي الاول في ابيدوس",
+  "الدير الابيض والاحمر",
+  "where to go in sohag",
+  "abydos temple seti",
+  "white monastery and red monastery"
+ ],
+ "src": {
+  "label": "Wikipedia: Sohag Governorate",
+  "href": "https://en.wikipedia.org/wiki/Sohag_Governorate"
+ },
+ "_qa": 1,
+ "_ex": [],
+ "_kt": [
+  [
+   "اروح",
+   "فين",
+   "سوهاج"
+  ],
+  [
+   "احسن",
+   "اماكن",
+   "سوهاج"
+  ],
+  [
+   "اماكن",
+   "فسح",
+   "سوهاج"
+  ],
+  [
+   "اللي",
+   "يستاهل",
+   "سوهاج"
+  ],
+  [
+   "معبد",
+   "سيتي",
+   "اول",
+   "ابيدوس"
+  ],
+  [
+   "دير",
+   "ابيض",
+   "احمر"
+  ],
+  [
+   "go",
+   "sohag"
+  ],
+  [
+   "abydo",
+   "temple",
+   "seti"
+  ],
+  [
+   "white",
+   "monastery",
+   "red",
+   "monastery"
+  ]
+ ]
+},
+{
+ "id": "p46-minya",
+ "kind": "card",
+ "card": 1,
+ "hq": {
+  "ar": "أروح فين في المنيا؟",
+  "en": "Where should I go in Minya?"
+ },
+ "a": {
+  "ar": "المنيا محافظة الآثار المخفية، وده اللي فيها:\n• بني حسن: 39 مقبرة محفورة في الجبل، منهم 12 بنقوش ورسوم ملونة بتوريك حياة مصر الوسطى.\n• تل العمارنة: عاصمة إخناتون اللي اتبنت 1346 ق.م واتسابت 1332، ومكانها في الصحرا لسه بيفضحها.\n• متحف إخناتون: بيجمع قطع العمارنة في مكان واحد، ومنه تفهم الفترة.\n• تونة الجبل: جبانة مصرية بنقوش ومقابر، ومنطقة آثار واسعة.\n• سبيوس أرتيميدوس: معبد محفور في الصخر لفرع من المعبودة حتحور.\n• مقابر فريزر: مقابر صخرية قديمة، للناس اللي بتحب الأماكن المهجورة.\nالعمارنة وبني حسن محتاجين عربية وسواق يعرف الطرق الصحراوية. التفاصيل في تاب الأماكن جوه التطبيق.",
+  "en": "Minya is where the quiet archaeology is:\n• Beni Hasan: 39 rock-cut tombs, 12 of them with painted scenes of Middle Kingdom life.\n• Amarna (Tell el-Amarna): Akhenaten's capital, built in 1346 BC and abandoned in 1332, still exposed in the desert.\n• The Akhenaten Museum: gathers Amarna pieces in one place and makes the period readable.\n• Tuna el-Gebel: a large archaeological area with decorated tombs.\n• Speos Artemidos: a temple cut into the rock for a form of Hathor.\n• The Fraser Tombs: old rock-cut tombs for lovers of abandoned places.\nAmarna and Beni Hasan need a car and a driver who knows the desert roads. Details are in the places tab inside the app."
+ },
+ "k": [
+  "اروح فين في المنيا",
+  "احسن اماكن في المنيا",
+  "اماكن الفسح في المنيا",
+  "ايه اللي يستاهل في المنيا",
+  "بني حسن وتل العمارنة",
+  "متحف اخناتون وتونة الجبل",
+  "where to go in minya",
+  "beni hasan tombs",
+  "amarna and akhenaten museum"
+ ],
+ "src": {
+  "label": "Wikipedia: Minya Governorate",
+  "href": "https://en.wikipedia.org/wiki/Minya_Governorate"
+ },
+ "_qa": 1,
+ "_ex": [],
+ "_kt": [
+  [
+   "اروح",
+   "فين",
+   "منيا"
+  ],
+  [
+   "احسن",
+   "اماكن",
+   "منيا"
+  ],
+  [
+   "اماكن",
+   "فسح",
+   "منيا"
+  ],
+  [
+   "اللي",
+   "يستاهل",
+   "منيا"
+  ],
+  [
+   "بني",
+   "حسن",
+   "وتل",
+   "عمارنه"
+  ],
+  [
+   "متحف",
+   "اخناتون",
+   "وتونه",
+   "جبل"
+  ],
+  [
+   "go",
+   "minya"
+  ],
+  [
+   "beni",
+   "hasan",
+   "tomb"
+  ],
+  [
+   "amarna",
+   "akhenaten",
+   "museum"
+  ]
+ ]
+},
+{
+ "id": "p46-newvalley",
+ "kind": "card",
+ "card": 1,
+ "hq": {
+  "ar": "أروح فين في الوادي الجديد؟",
+  "en": "Where should I go in New Valley?"
+ },
+ "a": {
+  "ar": "الوادي الجديد هو الواحات والصحرا البيضا، ورحلة من نوع تاني خالص:\n• الصحراء البيضاء: محمية من 2002، تكوينات طباشيرية بيضا على أشكال غريبة، وتراك 1 بيلف 65 كيلو، ومحتاج دفع رباعي وسواق من الفرافرة.\n• الصحراء السوداء: تلال على شكل براكين بقمم بازلتية على طول حوالي 30 كيلو.\n• الواحة البحرية: الباويطي والقصر، ووادي المومياوات الذهبية اللي اتكشف 1995.\n• الفرافرة: أصغر الواحات سكاناً، وفيها متحف الفنان بدري وعين بير ستة الكبريتية.\n• قصر الداخلة: مدينة أيوبية من القرن الـ12 على حصن روماني، وبيوتها الطينية 4 أدوار.\n• دير الحجر: معبد رملي من عهد نيرون، مخصص لثالوث طيبة وست.\n• معبد هيبس وجبانة البجوات في الخارجة: معبد من حوالي 500 ق.م وجبانة مسيحية من القرن التالت للسابع.\nالرحلة محتاجة 4 لـ5 أيام وعربية مناسبة، والمسافات بين الواحات طويلة. التفاصيل في تاب الأماكن جوه التطبيق.",
+  "en": "New Valley is oases and white desert, a trip of a different kind:\n• The White Desert: protected since 2002, white chalk formations in strange shapes; Track 1 loops 65 km and you need a 4x4 with a Farafra driver.\n• The Black Desert: volcano-shaped mounds capped with basalt along about 30 km.\n• Bahariya Oasis: El Bawiti and El Qasr, and the Valley of the Golden Mummies found in 1995.\n• Farafra: the least populated oasis, with the Badr museum and the Bir Sitta sulphur spring.\n• Al-Qasr in Dakhla: a 12th century Ayyubid town on a Roman fort, mud-brick houses up to four storeys.\n• Deir el-Hagar: a Roman sandstone temple from Nero's reign, dedicated to the Theban triad and Seth.\n• Hibis temple and El Bagawat cemetery at Kharga: a temple from about 500 BC and a Christian cemetery from the 3rd to 7th century.\nThe trip needs 4 to 5 days and a suitable vehicle; distances between oases are long. Details are in the places tab inside the app."
+ },
+ "k": [
+  "اروح فين في الوادي الجديد",
+  "احسن اماكن في الوادي الجديد",
+  "اماكن الفسح في الواحات",
+  "ايه اللي يستاهل في الوادي الجديد",
+  "الصحراء البيضاء والسوداء",
+  "واحة سيوة لا البحرية والداخلة والخارجة",
+  "where to go in new valley",
+  "white desert and black desert",
+  "bahariya and dakhla and kharga"
+ ],
+ "src": {
+  "label": "Wikipedia: New Valley Governorate",
+  "href": "https://en.wikipedia.org/wiki/New_Valley_Governorate"
+ },
+ "_qa": 1,
+ "_ex": [],
+ "_kt": [
+  [
+   "اروح",
+   "فين",
+   "وادي",
+   "جديد"
+  ],
+  [
+   "احسن",
+   "اماكن",
+   "وادي",
+   "جديد"
+  ],
+  [
+   "اماكن",
+   "فسح",
+   "واحات"
+  ],
+  [
+   "اللي",
+   "يستاهل",
+   "وادي",
+   "جديد"
+  ],
+  [
+   "صحراء",
+   "بيضاء",
+   "سوداء"
+  ],
+  [
+   "واحه",
+   "سيوه",
+   "لا",
+   "بحريه",
+   "داخله",
+   "خارجه"
+  ],
+  [
+   "go",
+   "new",
+   "valley"
+  ],
+  [
+   "white",
+   "desert",
+   "black",
+   "desert"
+  ],
+  [
+   "bahariya",
+   "dakhla",
+   "kharga"
+  ]
+ ]
+},
+{
+ "id": "p46-asyut",
+ "kind": "card",
+ "card": 1,
+ "hq": {
+  "ar": "أروح فين في أسيوط؟",
+  "en": "Where should I go in Asyut?"
+ },
+ "a": {
+  "ar": "أسيوط محافظة الصعيد الوسطاني، وآثارها قريبة من بعض:\n• جبانة أسيوط على الضفة الغربية: مقابر الأسرات 9 و10 و12 ومقابر رعمسيسية، والمنظر من فوق حلو.\n• مقابر مير، شمال أسيوط: جبانة الدولة القديمة والوسطى بنقوش حياة يومية نادرة.\n• قاو الكبير: مقابر صخرية محفوظة كويس، منها مقبرة حاكم من الدولة الحديثة.\n• الدير المحرق في القوصية: دير قبطي من القرن الرابع، والتقليد بيقول إن العيلة المقدسة قعدت فيه.\n• درنكة على الضفة الغربية: بلدة ليها نفس الحكاية المقدسة.\n• مدينة أسيوط: جامعة كبيرة وكورنيش، وهي القاعدة اللي تتحرك منها.\nالجو هنا قاري، الصيف بيعدي 42 والشتا بينزل تحت الصفر بالليل. التفاصيل في تاب الأماكن جوه التطبيق.",
+  "en": "Asyut is Middle Egypt, and its sites sit close together:\n• The Asyut necropolis on the west bank: tombs of dynasties 9, 10 and 12 plus Ramessid tombs, with a fine view from above.\n• Meir, north of Asyut: an Old and Middle Kingdom cemetery with rare daily-life reliefs.\n• Qaw el-Kebir: well-preserved rock-cut tombs, including a New Kingdom governor's.\n• Deir el-Muharraq at El-Qusiya: a Coptic monastery from the 4th century, where tradition places the Holy Family's stay.\n• Durunka on the west bank: a town with the same sacred tradition.\n• Asyut city: a big university and a corniche, and your base for all of it.\nThe climate is continental: summer passes 42 and winter nights drop below zero. Details are in the places tab inside the app."
+ },
+ "k": [
+  "اروح فين في اسيوط",
+  "احسن اماكن في اسيوط",
+  "اماكن الفسح في اسيوط",
+  "ايه اللي يستاهل في اسيوط",
+  "جبانة اسيوط ومقابر مير",
+  "الدير المحرق في القوصية",
+  "where to go in asyut",
+  "asyut necropolis",
+  "deir el muharraq"
+ ],
+ "src": {
+  "label": "Wikipedia: Asyut Governorate",
+  "href": "https://en.wikipedia.org/wiki/Asyut_Governorate"
+ },
+ "_qa": 1,
+ "_ex": [],
+ "_kt": [
+  [
+   "اروح",
+   "فين",
+   "اسيوط"
+  ],
+  [
+   "احسن",
+   "اماكن",
+   "اسيوط"
+  ],
+  [
+   "اماكن",
+   "فسح",
+   "اسيوط"
+  ],
+  [
+   "اللي",
+   "يستاهل",
+   "اسيوط"
+  ],
+  [
+   "جبانه",
+   "اسيوط",
+   "ومقابر",
+   "مير"
+  ],
+  [
+   "دير",
+   "محرق",
+   "قوصيه"
+  ],
+  [
+   "go",
+   "asyut"
+  ],
+  [
+   "asyut",
+   "necropoli"
+  ],
+  [
+   "deir",
+   "el",
+   "muharraq"
+  ]
+ ]
+},
+{
+ "id": "p46-benisuef",
+ "kind": "card",
+ "card": 1,
+ "hq": {
+  "ar": "أروح فين في بني سويف؟",
+  "en": "Where should I go in Beni Suef?"
+ },
+ "a": {
+  "ar": "بني سويف محافظة صغيرة، وأهم حاجة فيها تاريخ قديم وطبيعة:\n• إهناسيا المدينة (هيراكليوبوليس): عاصمة الإقليم الـ20، وقمتها في عصر الاضمحلال الأول، ومعبد الإله حريشف.\n• محمية كهف وادي سنور: كهف على شكل هلال طوله حوالي 700 متر بتكوينات كالسيت، ونادر جداً في مصر، ومحتاج تصريح لأن تصنيفه محمية صارمة.\n• مدينة بني سويف: عاصمة المحافظة، واشتهرت بالكتان من العصور الوسطى، والصناعة عايشة في السجاد وغزل القطن.\nالمحافظة مش غنية بالمواقع، فخدها محطة في طريق الصعيد مع وقفة للكهف لو رتبت مسبقاً. التفاصيل في تاب الأماكن جوه التطبيق.",
+  "en": "Beni Suef is a small governorate with ancient history and one natural site:\n• Ihnasya el-Medina (Heracleopolis Magna): capital of the 20th nome, at its peak in the First Intermediate Period, with the temple of Heryshef.\n• Wadi Sannur Cave reserve: a crescent cave about 700 m long with calcite formations, very rare in Egypt, and it needs a permit since it is a strict nature reserve.\n• Beni Suef city: the capital, known for linen in the Middle Ages, a trade still alive in carpets and cotton spinning.\nThe governorate is thin on sites, so treat it as a stop on the Upper Egypt road with the cave if you arrange it ahead. Details are in the places tab inside the app."
+ },
+ "k": [
+  "اروح فين في بني سويف",
+  "احسن اماكن في بني سويف",
+  "ايه اللي يستاهل في بني سويف",
+  "اهناسيا المدينة وكهف وادي سنور",
+  "where to go in beni suef",
+  "wadi sannur cave",
+  "ihnasya herakleopolis"
+ ],
+ "src": {
+  "label": "Wikipedia: Beni Suef Governorate",
+  "href": "https://en.wikipedia.org/wiki/Beni_Suef_Governorate"
+ },
+ "_qa": 1,
+ "_ex": [],
+ "_kt": [
+  [
+   "اروح",
+   "فين",
+   "بني",
+   "سويف"
+  ],
+  [
+   "احسن",
+   "اماكن",
+   "بني",
+   "سويف"
+  ],
+  [
+   "اللي",
+   "يستاهل",
+   "بني",
+   "سويف"
+  ],
+  [
+   "اهناسيا",
+   "مدينه",
+   "وكهف",
+   "وادي",
+   "سنور"
+  ],
+  [
+   "go",
+   "beni",
+   "suef"
+  ],
+  [
+   "wadi",
+   "sannur",
+   "cave"
+  ],
+  [
+   "ihnasya",
+   "herakleopoli"
+  ]
+ ]
+},
+{
+ "id": "p46-nsinai",
+ "kind": "card",
+ "card": 1,
+ "hq": {
+  "ar": "أروح فين في شمال سيناء؟",
+  "en": "Where should I go in North Sinai?"
+ },
+ "a": {
+  "ar": "شمال سيناء محافظة ساحلية، وأماكنها الموثقة قليلة بس ليها وزن:\n• العريش: عاصمة المحافظة وأكبر مدينة في سيناء، كورنيش ونخيل وقلعة عثمانية من 1560.\n• تل الفرما (بيلوزيوم) 30 كيلو جنوب شرق بورسعيد: مدينة قديمة كانت مفتاح مصر من ناحية الشام، وفيها مسرح روماني وكنيسة بيزنطية.\n• بحيرة البردويل ومحمية الزرانيق: بحيرة مالحة جداً ومحطة مهمة للطيور المهاجرة، وفيها سلاحف ودلافين.\nالوضع الأمني في شمال سيناء بيتغير، فراجع حالة المنطقة قبل الحجز وامشي مع تنظيم محلي. التفاصيل في تاب الأماكن جوه التطبيق.",
+  "en": "North Sinai is a coastal governorate with few documented sites, each with weight:\n• Arish: the capital and the largest city in Sinai, a corniche, palms and an Ottoman fort from 1560.\n• Tell el-Farama (Pelusium), 30 km southeast of Port Said: the ancient key to Egypt from Syria, with a Roman theatre and a Byzantine basilica.\n• Lake Bardawil and the Zaranik protectorate: a very saline lagoon and a major stopover for migrating birds, with turtles and dolphins.\nThe security situation in North Sinai shifts, so review the area's status before booking and travel with a local organiser. Details are in the places tab inside the app."
+ },
+ "k": [
+  "اروح فين في شمال سيناء",
+  "احسن اماكن في شمال سيناء",
+  "ايه اللي يستاهل في العريش",
+  "تل الفرما وبحيرة البردويل",
+  "where to go in north sinai",
+  "arish and pelusium",
+  "lake bardawil"
+ ],
+ "src": {
+  "label": "Wikipedia: North Sinai Governorate",
+  "href": "https://en.wikipedia.org/wiki/North_Sinai_Governorate"
+ },
+ "_qa": 1,
+ "_ex": [],
+ "_kt": [
+  [
+   "اروح",
+   "فين",
+   "شمال",
+   "سيناء"
+  ],
+  [
+   "احسن",
+   "اماكن",
+   "شمال",
+   "سيناء"
+  ],
+  [
+   "اللي",
+   "يستاهل",
+   "عريش"
+  ],
+  [
+   "تل",
+   "فرما",
+   "وبحيره",
+   "بردويل"
+  ],
+  [
+   "go",
+   "north",
+   "sinai"
+  ],
+  [
+   "arish",
+   "pelusium"
+  ],
+  [
+   "lake",
+   "bardawil"
+  ]
+ ]
+},
+{
+ "id": "p46-sharqia",
+ "kind": "card",
+ "card": 1,
+ "hq": {
+  "ar": "أروح فين في الشرقية؟",
+  "en": "Where should I go in Sharqia?"
+ },
+ "a": {
+  "ar": "الشرقية محافظة آثار عاصمة، وده الترتيب:\n• صان الحجر (تانيس): عاصمة الأسرتين 21 و22، ومعبد آمون بأوبليسات واقعة، وجبانة ملكية فيها المقابر الملكية الوحيدة اللي وصلت سليمة.\n• تل بسطة (بوباسطة) جنب الزقازيق: مركز عبادة القطة باستت، ومعبد وسّعه رعمسيس التاني.\n• الزقازيق: عاصمة المحافظة ومتحف تل بسطة للآثار، أحسن بداية.\n• تل الضبعة (أفاريس): عاصمة الهكسوس، ومينا قديم بيخدم أكتر من 300 سفينة في الموسم.\n• قنتير (بر رعمسيس): عاصمة رعمسيس التاني الجديدة، 30 كيلو جنوب تانيس.\n• تل المقدام (لينتوبوليس): مدينة الأسود، وكانت مركز قوة الأسرة 23.\nيوم واحد يكفي لتانيس وبوباسطة، والمواقع التانية على طرق زراعية. التفاصيل في تاب الأماكن جوه التطبيق.",
+  "en": "Sharqia is a governorate of capital cities, in this order:\n• San el-Hagar (Tanis): capital of the 21st and 22nd dynasties, the Amun temple with fallen obelisks, and the only intact royal pharaonic burials.\n• Tell Basta (Bubastis) by Zagazig: cult centre of the cat goddess Bastet, with a temple expanded by Ramesses II.\n• Zagazig: the capital and the Tal Basta Antiquities Museum, the best place to start.\n• Tell el-Dab'a (Avaris): the Hyksos capital, with a harbour that served over 300 ships a season.\n• Qantir (Pi-Ramesses): Ramesses II's new capital, 30 km south of Tanis.\n• Tell el-Muqdam (Leontopolis): the City of Lions, a 23rd dynasty power centre.\nOne day covers Tanis and Bubastis; the rest sit on farm roads. Details are in the places tab inside the app."
+ },
+ "k": [
+  "اروح فين في الشرقية",
+  "احسن اماكن في الشرقية",
+  "ايه اللي يستاهل في الشرقية",
+  "صان الحجر وتل بسطة",
+  "where to go in sharqia",
+  "tanis and bubastis",
+  "zagazig museum"
+ ],
+ "src": {
+  "label": "Wikipedia: Sharqia Governorate",
+  "href": "https://en.wikipedia.org/wiki/Sharqia_Governorate"
+ },
+ "_qa": 1,
+ "_ex": [],
+ "_kt": [
+  [
+   "اروح",
+   "فين",
+   "شرقيه"
+  ],
+  [
+   "احسن",
+   "اماكن",
+   "شرقيه"
+  ],
+  [
+   "اللي",
+   "يستاهل",
+   "شرقيه"
+  ],
+  [
+   "صان",
+   "حجر",
+   "وتل",
+   "بسطه"
+  ],
+  [
+   "go",
+   "sharqia"
+  ],
+  [
+   "tani",
+   "bubasti"
+  ],
+  [
+   "zagazig",
+   "museum"
+  ]
+ ]
+},
+{
+ "id": "p46-gharbia",
+ "kind": "card",
+ "card": 1,
+ "hq": {
+  "ar": "أروح فين في الغربية؟",
+  "en": "Where should I go in Gharbia?"
+ },
+ "a": {
+  "ar": "الغربية محافظة الدلتا الوسطاني، وحكايتها مدن قديمة ومولد:\n• طنطا: عاصمة المحافظة، والشيخ أحمد البدوي نزل فيها حوالي 1236، ومولده السنوي بيجيب زوار بالآلاف.\n• صا الحجر (سايس): مركز سلطة الأسرة 26 الصاوية، وإلهتها نيث، وفيها حكاية أوزوريس عند هيرودوت.\n• سمنود (سبنيتوس): عاصمة الإقليم الـ12 ومقر الأسرة 30، ومنها مانيتون ونختنبو التاني.\n• المحلة الكبرى: أكبر مدينة في الدلتا، ومدينة الغزل والنسيج.\nالمحافظة مش فيها مزارات ضخمة، فخدها يوم ثقافي في مدن الدلتا. التفاصيل في تاب الأماكن جوه التطبيق.",
+  "en": "Gharbia is central Delta, a governorate of old cities and one big moulid:\n• Tanta: the capital, where Ahmad al-Badawi settled around 1236, and his annual moulid draws crowds in the thousands.\n• Sa el-Hagar (Sais): the seat of power of the Saite 26th dynasty, goddess Neith, and Herodotus' Osiris story.\n• Samannud (Sebennytos): capital of the 12th nome and seat of the 30th dynasty, home of Manetho and Nectanebo II.\n• El-Mahalla El-Kubra: the largest city in the Delta and a textile town.\nThere are no big monuments here, so treat it as a cultural day across Delta towns. Details are in the places tab inside the app."
+ },
+ "k": [
+  "اروح فين في الغربية",
+  "احسن اماكن في الغربية",
+  "ايه اللي يستاهل في طنطا",
+  "صا الحجر وسمنود والمحلة",
+  "where to go in gharbia",
+  "tanta moulid",
+  "sais and samannud"
+ ],
+ "src": {
+  "label": "Wikipedia: Gharbia Governorate",
+  "href": "https://en.wikipedia.org/wiki/Gharbia_Governorate"
+ },
+ "_qa": 1,
+ "_ex": [],
+ "_kt": [
+  [
+   "اروح",
+   "فين",
+   "غربيه"
+  ],
+  [
+   "احسن",
+   "اماكن",
+   "غربيه"
+  ],
+  [
+   "اللي",
+   "يستاهل",
+   "طنطا"
+  ],
+  [
+   "صا",
+   "حجر",
+   "وسمنود",
+   "محله"
+  ],
+  [
+   "go",
+   "gharbia"
+  ],
+  [
+   "tanta",
+   "moulid"
+  ],
+  [
+   "sai",
+   "samannud"
+  ]
+ ]
+},
+{
+ "id": "p46-menoufia",
+ "kind": "card",
+ "card": 1,
+ "hq": {
+  "ar": "أروح فين في المنوفية؟",
+  "en": "Where should I go in Menoufia?"
+ },
+ "a": {
+  "ar": "المنوفية محافظة دلتا زراعية، وأماكنها مدن مش مزارات:\n• شبين الكوم: العاصمة، ومقر جامعة المنوفية والمصالح الحكومية.\n• منوف: مدينة قديمة عايشة من العصر الفرعوني، وكانت عاصمة المحافظة لحد 1826.\nزيارة المنوفية بتبقى في الأكل والسوق والمشي، مش في الآثار، والمحافظة مش فيها مواقع مسجلة تتحط في خطة سياحية. التفاصيل في تاب الأماكن جوه التطبيق.",
+  "en": "Menoufia is an agricultural Delta governorate of towns rather than sights:\n• Shibin El Kom: the capital, with Menoufia University and the government offices.\n• Menouf: a city inhabited since ancient Egypt that served as the governorate capital until 1826.\nA Menoufia visit is about food, markets and walking rather than antiquities, and the governorate has no recorded sites worth building a tourist plan around. Details are in the places tab inside the app."
+ },
+ "k": [
+  "اروح فين في المنوفية",
+  "احسن اماكن في المنوفية",
+  "ايه اللي يستاهل في المنوفية",
+  "شبين الكوم ومنوف",
+  "where to go in menoufia",
+  "shibin el kom",
+  "menouf city"
+ ],
+ "src": {
+  "label": "Wikipedia: Monufia Governorate",
+  "href": "https://en.wikipedia.org/wiki/Monufia_Governorate"
+ },
+ "_qa": 1,
+ "_ex": [],
+ "_kt": [
+  [
+   "اروح",
+   "فين",
+   "منوفيه"
+  ],
+  [
+   "احسن",
+   "اماكن",
+   "منوفيه"
+  ],
+  [
+   "اللي",
+   "يستاهل",
+   "منوفيه"
+  ],
+  [
+   "شبين",
+   "كوم",
+   "ومنوف"
+  ],
+  [
+   "go",
+   "menoufia"
+  ],
+  [
+   "shibin",
+   "el",
+   "kom"
+  ],
+  [
+   "menouf",
+   "city"
+  ]
+ ]
+},
+{
+ "id": "p46-qalyubia",
+ "kind": "card",
+ "card": 1,
+ "hq": {
+  "ar": "أروح فين في القليوبية؟",
+  "en": "Where should I go in Qalyubia?"
+ },
+ "a": {
+  "ar": "القليوبية قريبة من القاهرة، وأهم حاجة فيها أثر قديم وبوابة دلتا:\n• بنها: العاصمة، ومحطة تقاطع لكل خطوط الدلتا، واشتهرت زمان بعطر الورد.\n• أتريب (تل أتريب) شمال شرق بنها: عاصمة الإقليم الـ10، ومركز عبادة الثور الأسود، وفيها بقايا من الأسرات 18 لـ26 وجبانة يونانية رومانية.\nالمحافظة صغيرة سياحياً، وأتريب موقع خام مش منظم للزيارة، فخدها لو أنت متابع آثار. التفاصيل في تاب الأماكن جوه التطبيق.",
+  "en": "Qalyubia sits next to Cairo, with one ancient site and a Delta gateway:\n• Banha: the capital, a rail junction for every Delta line, once known for attar of roses.\n• Athribis (Tell Atrib) northeast of Banha: capital of the 10th nome, cult centre of the black bull, with remains from dynasties 18 to 26 and a Graeco-Roman cemetery.\nThe governorate is thin for tourism and Athribis is a raw site with no visitor setup, so it suits archaeology followers. Details are in the places tab inside the app."
+ },
+ "k": [
+  "اروح فين في القليوبية",
+  "احسن اماكن في القليوبية",
+  "ايه اللي يستاهل في القليوبية",
+  "بنها واتريب",
+  "where to go in qalyubia",
+  "banha and athribis"
+ ],
+ "src": {
+  "label": "Wikipedia: Qalyubia Governorate",
+  "href": "https://en.wikipedia.org/wiki/Qalyubia_Governorate"
+ },
+ "_qa": 1,
+ "_ex": [],
+ "_kt": [
+  [
+   "اروح",
+   "فين",
+   "قليوبيه"
+  ],
+  [
+   "احسن",
+   "اماكن",
+   "قليوبيه"
+  ],
+  [
+   "اللي",
+   "يستاهل",
+   "قليوبيه"
+  ],
+  [
+   "بنها",
+   "واتريب"
+  ],
+  [
+   "go",
+   "qalyubia"
+  ],
+  [
+   "banha",
+   "athribi"
+  ]
+ ]
+},
+{
+ "id": "p46-dakahlia",
+ "kind": "card",
+ "card": 1,
+ "hq": {
+  "ar": "أروح فين في الدقهلية؟",
+  "en": "Where should I go in Dakahlia?"
+ },
+ "a": {
+  "ar": "الدقهلية محافظة شمال الدلتا، والمنصورة هي القلب:\n• المنصورة: عاصمة المحافظة على فرع دمياط، اسمها من معركة 1250 اللي اتأسر فيها لويس التاسع، وفيها كورنيش وجامعة.\n• تل الربع (منديس): عاصمة الإقليم الـ16، وعاصمة مصر في الأسرة 29، على فرع نيل مطمور.\n• تل التيماي (ثمويس): ورثت منديس في العصر البطلمي، والمدينتين على بعد مئات الأمتار، ومنها فسيفساء صوفيلوس الشهيرة المعروضة في إسكندرية.\nالمنصورة حلوة للأكل والمشي، والمواقع الأثرية جولة نص يوم. التفاصيل في تاب الأماكن جوه التطبيق.",
+  "en": "Dakahlia is northern Delta, and Mansoura is its heart:\n• Mansoura: the capital on the Damietta branch, named after the 1250 battle where Louis IX was captured, with a corniche and a university.\n• Tell el-Ruba (Mendes): capital of the 16th nome and of Egypt under the 29th dynasty, on a silted Nile branch.\n• Tell et-Timai (Thmuis): succeeded Mendes in the Ptolemaic period, a few hundred metres away, and the source of the famous Sophilos mosaic now in Alexandria.\nMansoura is good for food and walking, and the ancient sites are a half day. Details are in the places tab inside the app."
+ },
+ "k": [
+  "اروح فين في الدقهلية",
+  "احسن اماكن في الدقهلية",
+  "ايه اللي يستاهل في المنصورة",
+  "منديس وتل التيماي",
+  "where to go in dakahlia",
+  "mansoura attractions",
+  "mendes and thmuis"
+ ],
+ "src": {
+  "label": "Wikipedia: Dakahlia Governorate",
+  "href": "https://en.wikipedia.org/wiki/Dakahlia_Governorate"
+ },
+ "_qa": 1,
+ "_ex": [],
+ "_kt": [
+  [
+   "اروح",
+   "فين",
+   "دقهليه"
+  ],
+  [
+   "احسن",
+   "اماكن",
+   "دقهليه"
+  ],
+  [
+   "اللي",
+   "يستاهل",
+   "منصوره"
+  ],
+  [
+   "منديس",
+   "وتل",
+   "تيماي"
+  ],
+  [
+   "go",
+   "dakahlia"
+  ],
+  [
+   "mansoura",
+   "attraction"
+  ],
+  [
+   "mende",
+   "thmui"
+  ]
+ ]
+},
+{
+ "id": "p46-kafrsh",
+ "kind": "card",
+ "card": 1,
+ "hq": {
+  "ar": "أروح فين في كفر الشيخ؟",
+  "en": "Where should I go in Kafr El Sheikh?"
+ },
+ "a": {
+  "ar": "كفر الشيخ محافظة بحر وبحيرة وآثار قديمة:\n• تل الفراعين (بوتو): مركز عبادة الكوبرا واجت، وفيها مجمع قصر محصن من عصر الأسرات الأولى عرضه 50 متر على الأقل.\n• سخا (إكسويس): بلدة قديمة على جزيرة بين فرعي النيل، ومانيتون بيحط فيها أسرة من 76 ملك قبل الهكسوس.\n• بحيرة البرلس: بحيرة مية مختلطة، بينها وبين البحر حاجز 5.5 كيلو، وفيها حوالي 50 جزيرة.\n• فوه: مدينة نيلية في العصور الوسطى، والدمشقي قارن حجمها بالقاهرة.\n• مدينة كفر الشيخ: عاصمة المحافظة، وأكبر منتج للسمك في مصر.\nأحلى حاجة هنا الأكل البحري، والمواقع الأثرية محتاجة سواق محلي. التفاصيل في تاب الأماكن جوه التطبيق.",
+  "en": "Kafr El Sheikh is sea, lake and old cities:\n• Tell el-Fara'in (Buto): cult centre of the cobra goddess Wadjet, with an Early Dynastic walled palace complex at least 50 m wide.\n• Sakha (Xois): an old town on an island between two Nile branches, where Manetho places a dynasty of 76 kings before the Hyksos.\n• Lake Burullus: a brackish lake with a 5.5 km barrier to the sea and about 50 islands.\n• Fuwwah: a medieval river town that al-Dimashqi compared in size to Cairo.\n• Kafr El Sheikh city: the capital and Egypt's biggest fish producer.\nThe seafood is the highlight, and the ancient sites need a local driver. Details are in the places tab inside the app."
+ },
+ "k": [
+  "اروح فين في كفر الشيخ",
+  "احسن اماكن في كفر الشيخ",
+  "ايه اللي يستاهل في كفر الشيخ",
+  "بوتو وبحيرة البرلس",
+  "where to go in kafr el sheikh",
+  "buto tell el faraain",
+  "lake burullus and fuwwah"
+ ],
+ "src": {
+  "label": "Wikipedia: Kafr El Sheikh Governorate",
+  "href": "https://en.wikipedia.org/wiki/Kafr_El_Sheikh_Governorate"
+ },
+ "_qa": 1,
+ "_ex": [],
+ "_kt": [
+  [
+   "اروح",
+   "فين",
+   "كفر",
+   "شيخ"
+  ],
+  [
+   "احسن",
+   "اماكن",
+   "كفر",
+   "شيخ"
+  ],
+  [
+   "اللي",
+   "يستاهل",
+   "كفر",
+   "شيخ"
+  ],
+  [
+   "بوتو",
+   "وبحيره",
+   "برلس"
+  ],
+  [
+   "go",
+   "kafr",
+   "el",
+   "sheikh"
+  ],
+  [
+   "buto",
+   "el",
+   "faraain"
+  ],
+  [
+   "lake",
+   "burullu",
+   "fuwwah"
+  ]
+ ]
+},
+{
+ "id": "p46-beheira",
+ "kind": "card",
+ "card": 1,
+ "hq": {
+  "ar": "أروح فين في البحيرة؟",
+  "en": "Where should I go in Beheira?"
+ },
+ "a": {
+  "ar": "البحيرة محافظة غرب الدلتا، وأهم حاجة فيها رشيد وتاريخها:\n• رشيد (روزيتا): مدينة ميناء على فرع النيل، ازدهرت بعد 1517، وفيها حجر رشيد اللي اتلقي في قلعة جوليان سنة 1799، وبيوت عثمانية متعددة الأدوار.\n• ناوكراتيس (كوم جعيف): أول وأهم مستوطنة يونانية دائمة في مصر، والموقع تحت قرى عايشة.\n• دمنهور: عاصمة المحافظة، اسمها اليوناني هيرموبوليس ميكرا، وكانت عاصمة الإقليم السابع.\nرشيد تستاهل يوم كامل مشي في الحارات، والباقي محطات. التفاصيل في تاب الأماكن جوه التطبيق.",
+  "en": "Beheira is western Delta, and Rosetta carries its history:\n• Rosetta (Rashid): a river port that boomed after 1517, where the Rosetta Stone was found at Fort Julien in 1799, with multi-storey Ottoman houses.\n• Naucratis (Kom Gi'eif): the first and most important permanent Greek settlement in Egypt, its site under living villages.\n• Damanhur: the capital, called Hermopolis Mikra by the Greeks, capital of the 7th nome.\nRosetta deserves a full day of walking its lanes; the rest are stops. Details are in the places tab inside the app."
+ },
+ "k": [
+  "اروح فين في البحيرة",
+  "احسن اماكن في البحيرة",
+  "ايه اللي يستاهل في رشيد",
+  "رشيد وناوكراتيس ودمنهور",
+  "where to go in beheira",
+  "rosetta rashid attractions",
+  "naucratis and damanhur"
+ ],
+ "src": {
+  "label": "Wikipedia: Beheira Governorate",
+  "href": "https://en.wikipedia.org/wiki/Beheira_Governorate"
+ },
+ "_qa": 1,
+ "_ex": [],
+ "_kt": [
+  [
+   "اروح",
+   "فين",
+   "بحيره"
+  ],
+  [
+   "احسن",
+   "اماكن",
+   "بحيره"
+  ],
+  [
+   "اللي",
+   "يستاهل",
+   "رشيد"
+  ],
+  [
+   "رشيد",
+   "وناوكراتيس",
+   "ودمنهور"
+  ],
+  [
+   "go",
+   "beheira"
+  ],
+  [
+   "rosetta",
+   "rashid",
+   "attraction"
+  ],
+  [
+   "naucrati",
+   "damanhur"
+  ]
+ ]
+},
+{
+ "id": "p46-damietta",
+ "kind": "card",
+ "card": 1,
+ "hq": {
+  "ar": "أروح فين في دمياط؟",
+  "en": "Where should I go in Damietta?"
+ },
+ "a": {
+  "ar": "دمياط محافظة صغيرة على البحر، والخطة بسيطة:\n• دمياط: عاصمة المحافظة على فرع النيل، مشهورة بالأثاث اللي بيتصدر للعالم، وبالجبنة الدمياطي، وفيها جامع عمرو بن العاص اللي بيتقال إنه تاني أقدم جامع في مصر.\n• رأس البر: مصيف عند فم الفرع، سكانه الدائمين حوالي 25 ألف، وفي الصيف بيعدي 250 ألف.\nالمحافظة يوم أو يومين، والأكل والأثاث نص المتعة. التفاصيل في تاب الأماكن جوه التطبيق.",
+  "en": "Damietta is a small coastal governorate, and the plan is simple:\n• Damietta: the capital on the Nile branch, known for furniture exported worldwide and for Domiati cheese, with the Amr ibn al-As Mosque, reported to be Egypt's second oldest.\n• Ras El Bar: a resort at the branch mouth with about 25,000 residents, passing 250,000 in summer.\nOne or two days covers it, and food and furniture are half the pleasure. Details are in the places tab inside the app."
+ },
+ "k": [
+  "اروح فين في دمياط",
+  "احسن اماكن في دمياط",
+  "ايه اللي يستاهل في دمياط",
+  "دمياط وراس البر",
+  "where to go in damietta",
+  "damietta furniture",
+  "ras el bar resort"
+ ],
+ "src": {
+  "label": "Wikipedia: Damietta Governorate",
+  "href": "https://en.wikipedia.org/wiki/Damietta_Governorate"
+ },
+ "_qa": 1,
+ "_ex": [],
+ "_kt": [
+  [
+   "اروح",
+   "فين",
+   "دمياط"
+  ],
+  [
+   "احسن",
+   "اماكن",
+   "دمياط"
+  ],
+  [
+   "اللي",
+   "يستاهل",
+   "دمياط"
+  ],
+  [
+   "دمياط",
+   "وراس",
+   "البر"
+  ],
+  [
+   "go",
+   "damietta"
+  ],
+  [
+   "damietta",
+   "furniture"
+  ],
+  [
+   "ras",
+   "el",
+   "bar",
+   "resort"
+  ]
+ ]
+}
+]);
