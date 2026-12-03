@@ -18,7 +18,7 @@ function apply(){if(applying)return;applying=true;var l=lang();banner(WT[l],WT[l
   regUpdate().then(function(r){if(r&&r.waiting)r.waiting.postMessage('skip');setTimeout(go,9000)})}else go()}
 function check(force,auto){var now=Date.now();if(!force&&now-lastCheck<60000)return;lastCheck=now;
  fetch('version.json?v='+now,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
-  if(!j||!j.v||j.v===V){var u=document.getElementById('upd');if(u&&!applying)u.hidden=true;return}
+  if(!j||!j.v||j.v===V){var u=document.getElementById('upd');if(u&&!applying&&mode!=='done')u.hidden=true;return}
   pending=j.v;show();
   var tried=null;try{tried=sessionStorage.getItem('updTry')}catch(e){}
   regUpdate();
