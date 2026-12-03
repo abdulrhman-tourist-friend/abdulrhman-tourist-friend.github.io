@@ -1,0 +1,17 @@
+{
+  "name": "My Egyptian Friend",
+  "short_name": "My Egyptian Friend",
+  "description": "My Egyptian Friend - a friendly travel companion for Egypt",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "../index.html",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#fffaf0",
+  "theme_color": "#14213d",
+  "icons": [
+    {"src": "../icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "../icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "../icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
