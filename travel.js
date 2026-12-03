@@ -9,7 +9,7 @@ pn.innerHTML='<div id="tvtop"><strong id="tvt"></strong><button id="tvx" type="b
 document.body.appendChild(pn);
 if(typeof mo!=='undefined')mo.observe(pn,{attributes:true,attributeFilter:['hidden']});
 const bt=document.createElement('button');bt.id='tvb';bt.type='button';
-document.getElementById('tools').appendChild(bt);
+document.getElementById('atb').after(bt);
 function mk(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
 function build(){
  const ar=L==='ar';const b=document.getElementById('tvbody');b.innerHTML='';
