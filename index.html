@@ -638,7 +638,7 @@ function say(items,onmsg){stopSay();let i=0;
  if(src){AU=AU||new Audio();AU.onended=next;AU.onerror=()=>tts(it);AU.src=src;const p=AU.play();if(p&&p.catch)p.catch(()=>tts(it));return}
  tts(it)};
  next()}
-function phSpeak(text,lang,id){say([{t:text,l:lang,k:id,src:'VOICE'}],r=>{if(r==='none')phMsg(L==='ar'?'الجهاز ده مفيهوش نطق صوتي.':'This device has no speech voice.');else phMsg(L==='ar'?'مفيش صوت عربي على جهازك. جرب جهاز تاني أو فعّل صوت عربي من إعدادات الجهاز.':'No Arabic voice on this device. Try another device or add an Arabic voice in your device settings.')})}
+function phSpeak(text,lang,id){say([{t:text,l:lang,k:id,src:lang==='ar'?'VOICE':''}],r=>{if(r==='none')phMsg(L==='ar'?'الجهاز ده مفيهوش نطق صوتي.':'This device has no speech voice.');else phMsg(L==='ar'?'مفيش صوت عربي على جهازك. جرب جهاز تاني أو فعّل صوت عربي من إعدادات الجهاز.':'No Arabic voice on this device. Try another device or add an Arabic voice in your device settings.')})}
 function greetSay(){const u=UI[L];say([{t:u.g1,l:L,k:'g_'+L+'_1',src:'GVOICE'},{t:u.g2,l:L,k:'g_'+L+'_2',src:'GVOICE'}])}
 (function(){const g=document.createElement('script');g.src='greet.js';g.onerror=()=>{};document.head.appendChild(g)})();
 function buildPh(){const b=$('phbody'),ar=L==='ar';b.innerHTML='';
@@ -1009,7 +1009,7 @@ window.addEventListener('popstate',()=>{
  stack.pop();ignore=0;$(OV[top]).click()});
 })();
 
-window.APPV='sayyah-v38';
+window.APPV='sayyah-v39';
 function byeShow(){try{const b=$('bye'),c=$('byechar');if(c&&!c.firstChild){const v=mk();v.removeAttribute('width');c.appendChild(v)}$('byet').textContent=(UI[L]&&UI[L].bye)||'';b.classList.add('on')}catch(e){}}
 function updCheck(){try{fetch('version.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==window.APPV){const u=UI[L];$('updt').textContent=u.upd||'Update ready';$('updb').textContent=u.updb||'Update';$('upd').hidden=false}}).catch(()=>{})}catch(e){}}
 window.addEventListener('load',()=>{updCheck();if('serviceWorker' in navigator&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>{if(r)r.update()}).catch(()=>{})});
