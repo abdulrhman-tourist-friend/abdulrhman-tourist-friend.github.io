@@ -126,4 +126,4 @@ lab();
 
 /* profile + card album game */
 (function(){try{function ld(s,cb){var e=document.createElement('script');e.src=s;if(cb)e.onload=cb;document.head.appendChild(e)}
-ld('profile.js');ld('qz4.js');ld('pushid.js');0}catch(e){}})();
+ld('profile.js');ld('qz4.js');ld('pushid.js');ld('nopick.js');0}catch(e){}})();
