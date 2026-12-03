@@ -7,8 +7,8 @@
 <meta name="description" content="My Egyptian Friend - a friendly travel companion for Egypt, made by Abdulrhman Hany">
 <meta name="theme-color" content="#14213d">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="../favicon.png">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-512.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#fffaf0;color:#1c2b4a;line-height:1.7}
@@ -35,6 +35,7 @@ h2{font-size:21px;color:#14213d;border-inline-start:5px solid #c8962b;padding-in
 .guide p{font-size:15.5px}
 .free{display:inline-block;margin-top:14px;background:#e7f3e7;color:#1e6b34;border:1.5px solid #9fce9f;font-weight:700;font-size:15px;padding:7px 18px;border-radius:24px}
 footer{background:#14213d;color:#f4c95d;text-align:center;padding:18px;font-size:16px;font-weight:700;border-top:4px solid #c8962b}
+.ios{display:none;background:#fff;color:#1c2b4a;border-radius:16px;padding:18px;text-align:start}.ios h3{font-size:19px;color:#14213d;margin-bottom:8px}.ios ol{padding-inline-start:22px;font-size:16px}.ios li{margin:8px 0}.ios p{font-size:14.5px;color:#4a5568;margin-top:10px}
 </style>
 </head>
 <body>
@@ -60,16 +61,17 @@ footer{background:#14213d;color:#f4c95d;text-align:center;padding:18px;font-size
 </div>
 </section>
 <section class="install">
-<a id="apkBtn" href="../my-egyptian-friend.apk" download>⬇ حمّل التطبيق (APK)</a>
-<div id="apkNote" class="anote">ملف تثبيت أندرويد مباشر</div>
+<div id="iosBox" class="ios"><h3 id="iosH"></h3><ol id="iosOl"></ol><p id="iosP"></p></div>
+<div id="apkBox"><a id="apkBtn" href="../my-egyptian-friend.apk" download>⬇ حمّل التطبيق (APK)</a>
+<div id="apkNote" class="anote">ملف تثبيت أندرويد مباشر</div></div>
 <span class="free" id="freeB">البرنامج مجاني بالكامل</span>
 </section>
 </main>
 <footer id="foot">تم إنشاء هذا البرنامج باسم عبد الرحمن</footer>
 <script>
 var T={
-ar:{apk:'⬇ حمّل التطبيق (APK)',apkn:'ملف تثبيت أندرويد مباشر. ممكن الموبايل يطلب السماح بالتثبيت من مصادر غير معروفة، وده طبيعي مع أي ملف APK.',btn:'English',whyH:'ليه عملنا التطبيق ده؟',whyP:'عشان السائح يعرف مصر بسهولة. كل حاجة عن مصر في مكان واحد: الأماكن والمواصلات والأكل والتقاليد والفراعنة واللغة، بالعربي والإنجليزي. تسأل أي سؤال عن مصر وتلاقي إجابة واضحة وقصيرة، من غير ما تدور في عشر مواقع. البرنامج مجاني وهيفيدك في رحلتك.',shotsH:'صور من البرنامج',freeB:'البرنامج مجاني بالكامل',foot:'تم إنشاء هذا البرنامج باسم عبد الرحمن',maker:'من صنع عبد الرحمن هاني',makerEn:'Made by Abdulrhman Hany'},
-en:{apk:'⬇ Download the app (APK)',apkn:'Direct Android install file. Your phone may ask to allow installs from unknown sources, which is normal for any APK file.',btn:'العربية',whyH:'Why we built it',whyP:'So a tourist can get to know Egypt easily. Everything about Egypt in one place: places, transport, food, traditions, the pharaohs and the language, in Arabic and English. Ask any question about Egypt and get a clear, short answer without searching ten websites. It is free, and it will help you on your trip.',shotsH:'Screenshots',freeB:'The app is completely free',foot:'This application was created by Abdulrhman',maker:'Made by Abdulrhman Hany',makerEn:'عبد الرحمن هاني'}
+ar:{iosH:'📱 على الآيفون: ضيف التطبيق للشاشة الرئيسية',iosS:['افتح الصفحة دي في متصفح سفاري (Safari).','دوس على زرار المشاركة (المربع اللي فيه سهم لفوق).','اختار «إضافة إلى الشاشة الرئيسية».','دوس «إضافة» وهتلاقي أيقونة صاحبي المصري على شاشتك.'],iosP:'التطبيق هيشتغل كأنه تطبيق عادي بأيقونة وبشاشة كاملة، ومن غير تحميل من أي متجر.',apk:'⬇ حمّل التطبيق (APK)',apkn:'ملف تثبيت أندرويد مباشر. ممكن الموبايل يطلب السماح بالتثبيت من مصادر غير معروفة، وده طبيعي مع أي ملف APK.',btn:'English',whyH:'ليه عملنا التطبيق ده؟',whyP:'عشان السائح يعرف مصر بسهولة. كل حاجة عن مصر في مكان واحد: الأماكن والمواصلات والأكل والتقاليد والفراعنة واللغة، بالعربي والإنجليزي. تسأل أي سؤال عن مصر وتلاقي إجابة واضحة وقصيرة، من غير ما تدور في عشر مواقع. البرنامج مجاني وهيفيدك في رحلتك.',shotsH:'صور من البرنامج',freeB:'البرنامج مجاني بالكامل',foot:'تم إنشاء هذا البرنامج باسم عبد الرحمن',maker:'من صنع عبد الرحمن هاني',makerEn:'Made by Abdulrhman Hany'},
+en:{iosH:'📱 On iPhone: add the app to your Home Screen',iosS:['Open this page in Safari.','Tap the Share button (the square with an arrow pointing up).','Choose "Add to Home Screen" (إضافة إلى الشاشة الرئيسية).','Tap Add, and the My Egyptian Friend icon appears on your screen.'],iosP:'The app then works like a normal app, with an icon and full screen, with no store download.',apk:'⬇ Download the app (APK)',apkn:'Direct Android install file. Your phone may ask to allow installs from unknown sources, which is normal for any APK file.',btn:'العربية',whyH:'Why we built it',whyP:'So a tourist can get to know Egypt easily. Everything about Egypt in one place: places, transport, food, traditions, the pharaohs and the language, in Arabic and English. Ask any question about Egypt and get a clear, short answer without searching ten websites. It is free, and it will help you on your trip.',shotsH:'Screenshots',freeB:'The app is completely free',foot:'This application was created by Abdulrhman',maker:'Made by Abdulrhman Hany',makerEn:'عبد الرحمن هاني'}
 };
 var L='ar';
 function $(id){return document.getElementById(id)}
@@ -80,7 +82,10 @@ document.title=(L==='ar'?'صاحبي المصري | My Egyptian Friend':'My Egyp
 $('langBtn').textContent=t.btn;$('apkBtn').textContent=t.apk;$('apkNote').textContent=t.apkn;$('whyH').textContent=t.whyH;$('whyP').textContent=t.whyP;$('shotsH').textContent=t.shotsH;
 $('freeB').textContent=t.freeB;$('foot').textContent=t.foot;
 $('maker').innerHTML=t.maker+'<small>'+t.makerEn+'</small>';
+$('iosH').textContent=t.iosH;$('iosP').textContent=t.iosP;var o=$('iosOl');o.innerHTML='';t.iosS.forEach(function(s){var li=document.createElement('li');li.textContent=s;o.appendChild(li)});
 }
+var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(IOS){$('apkBox').style.display='none';$('iosBox').style.display='block'}
 $('langBtn').onclick=function(){L=(L==='ar'?'en':'ar');render()};
 render();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js');}
