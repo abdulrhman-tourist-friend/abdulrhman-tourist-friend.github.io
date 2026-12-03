@@ -1,7 +1,11 @@
 name: Send push notice
 
 # Sends one push notification through OneSignal.
-# Runs only when push-notice.json changes, or when started by hand (Actions tab, Run workflow = test message).
+# TEST (started by hand): goes ONLY to the subscription IDs in the repo variable PUSH_TEST_SUBSCRIPTION_IDS.
+#   If that variable is empty the job stops and sends nothing. A hand run can never reach the general audience.
+# PRODUCTION (push-notice.json changed): goes to Subscribed Users, but only when the repo variable
+#   PUSH_PRODUCTION_ENABLED is exactly "true" (set it after a test message was confirmed on a real device
+#   and the release is live). Otherwise the job stops and sends nothing.
 on:
   push:
     branches: [main]
@@ -33,6 +37,8 @@ jobs:
           ONESIGNAL_APP_ID: 8d91dac6-1b81-437d-b1e8-782a7ec1e6d8
           EVENT_NAME: ${{ github.event_name }}
           RUN_ID: ${{ github.run_id }}
+          TEST_IDS: ${{ vars.PUSH_TEST_SUBSCRIPTION_IDS }}
+          PROD_ENABLED: ${{ vars.PUSH_PRODUCTION_ENABLED }}
         run: |
           if [ -z "$ONESIGNAL_API_KEY" ]; then
             echo "::error::The secret ONESIGNAL_API_KEY is missing. Add it in the repo: Settings > Secrets and variables > Actions > New repository secret."
@@ -45,7 +51,19 @@ jobs:
           CR_EN = "Update from developer Abdelrahman Hani"
           SITE = "https://abdulrhman-tourist-friend.github.io/"
 
-          if os.environ["EVENT_NAME"] == "workflow_dispatch":
+          test_mode = os.environ["EVENT_NAME"] == "workflow_dispatch"
+          test_ids = [x.strip() for x in os.environ.get("TEST_IDS", "").replace("\n", ",").split(",") if x.strip()]
+          import re
+          if test_mode:
+              bad = [x for x in test_ids if not re.fullmatch(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}", x)]
+              if not test_ids or bad or len(test_ids) > 10:
+                  print("::error::Test run stopped, nothing sent. Set the repo variable PUSH_TEST_SUBSCRIPTION_IDS to 1 to 10 valid test subscription IDs (comma separated). A test run never goes to the general audience.")
+                  sys.exit(1)
+          elif os.environ.get("PROD_ENABLED", "") != "true":
+              print("::error::Production send stopped, nothing sent. The repo variable PUSH_PRODUCTION_ENABLED is not 'true'. Set it only after a test message was confirmed on a real device and the release is live.")
+              sys.exit(1)
+
+          if test_mode:
               n = {
                   "body_ar": "ده إشعار تجريبي. لو وصلك يبقى الإشعارات شغالة تمام يا صاحبي 🎉",
                   "body_en": "This is a test notification. If you can see it, notifications work 🎉",
@@ -72,12 +90,17 @@ jobs:
           payload = {
               "app_id": os.environ["ONESIGNAL_APP_ID"],
               "target_channel": "push",
-              "included_segments": ["Subscribed Users"],
               "headings": {"en": CR_EN, "ar": CR_AR},
               "contents": {"en": body_en, "ar": body_ar},
               "url": n.get("url") or SITE,
               "idempotency_key": key,
           }
+          if test_mode:
+              payload["include_subscription_ids"] = test_ids
+          else:
+              payload["included_segments"] = ["Subscribed Users"]
+          assert ("include_subscription_ids" in payload) != ("included_segments" in payload)
+          print("Mode:", "TEST to %d subscription(s)" % len(test_ids) if test_mode else "PRODUCTION to Subscribed Users")
           req = urllib.request.Request(
               "https://api.onesignal.com/notifications",
               data=json.dumps(payload).encode("utf-8"),
@@ -89,7 +112,12 @@ jobs:
           )
           try:
               with urllib.request.urlopen(req, timeout=60) as r:
-                  print("OneSignal answered", r.status, r.read().decode("utf-8")[:500])
+                  out = r.read().decode("utf-8")
+                  print("OneSignal answered", r.status, out[:500])
+                  res = json.loads(out or "{}")
+                  if not res.get("id") or res.get("errors"):
+                      print("::error::OneSignal did not accept the message (no id or it reported errors). Check the subscription IDs and that the user is subscribed.")
+                      sys.exit(1)
           except urllib.error.HTTPError as e:
               print("::error::OneSignal refused the request:", e.code, e.read().decode("utf-8")[:500])
               sys.exit(1)
