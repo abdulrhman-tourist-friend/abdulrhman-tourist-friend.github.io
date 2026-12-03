@@ -8,7 +8,7 @@ var a=document.createElement('link');a.rel='apple-touch-icon';a.href=window.LOGO
 function splash(){
 if(document.getElementById('spl'))return;
 var d=document.createElement('div');d.id='spl';
-d.innerHTML='<img alt="" id="splimg"><div id="spln">صاحبي المصري</div><div id="spln2">My Egyptian Friend</div>';
+d.innerHTML='<img alt="" id="splimg"><div id="spln">صاحبي المصري</div>';
 document.body.appendChild(d);
 document.getElementById('splimg').src=window.LOGO;
 var done=false;
