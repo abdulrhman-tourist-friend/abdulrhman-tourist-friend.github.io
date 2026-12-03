@@ -38,7 +38,7 @@ var G=[
  [['🚨 أساسيات','🚨 Essentials'],['emb','phb','cub','hib','shb']],
  [['🕌 الديانات في مصر','🕌 Religions in Egypt'],['prb']],
  [['🛂 قبل ما تسافر','🛂 Before you travel'],['vsb','g0','g1','apb','sfb']],
- [['🗺 خطط وزور','🗺 Plan and explore'],['itb','plb','atb','g2','mapb']],
+ [['🗺 خطط وزور','🗺 Plan and explore'],['itb','plb','atb','gvb','g2','mapb']],
  [['🚕 تنقل','🚕 Getting around'],['tpb','tvb']],
  [['🍽 أكل وشرب','🍽 Food and drink'],['fdb','drb']],
  [['🏛️ ثقافة وتاريخ','🏛️ Culture and history'],['trb','hxb','hgb']],
@@ -60,4 +60,49 @@ place();
 var _rm=render;render=function(){_rm.apply(this,arguments);var a=typeof L!=='undefined'&&L==='ar';heads.forEach(function(h,i){h.textContent=G[i][0][a?0:1]});place();setTimeout(place,0)};
 new MutationObserver(function(){place()}).observe(t,{childList:true});
 setTimeout(place,1500);setTimeout(place,4000);
+}catch(e){}})();
+
+/* Governorate guide: chip per governorate, a card per place. A governorate = one data file + one line in GOV. */
+(function(){try{
+var t=document.getElementById('tools');if(!t)return;
+/* [slug, Arabic name, English name]. Data file: places-<slug>.js sets window.PLACES_<SLUG> (upper case, - becomes _). */
+var GOV=[['cairo','القاهرة','Cairo']];
+function ar(){return typeof L!=='undefined'&&L==='ar'}
+function mk(tg,c,x){var e=document.createElement(tg);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var css=document.createElement('style');
+css.textContent='#gv{position:fixed;inset:0;z-index:40;background:#fffaf0;display:flex;flex-direction:column}#gv[hidden]{display:none}#gvtop{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#14213d;color:#ffe08a;font-size:18px}#gvx{min-width:44px;min-height:44px;border:0;border-radius:22px;background:rgba(255,224,138,.15);color:#ffe08a;font-size:20px;cursor:pointer}#gvchips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px 0}#gvchips button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #c9b27a;background:#fff;color:#14213d;font:inherit;cursor:pointer}#gvchips button.on{background:#14213d;color:#ffe08a}#gvbody{flex:1;overflow:auto;padding:14px;max-width:760px;width:100%;margin:0 auto}.gvc{background:#fff;border:1px solid #e6d3a3;border-radius:14px;margin:0 0 10px;padding:12px 14px;color:#14213d}.gvc .nm{font-weight:700;font-size:17px}.gvc .ar{font-size:13px;opacity:.75;margin:2px 0 6px}.gvc p{margin:6px 0 0;font-size:15px;line-height:1.7}.gvc .bdg{display:inline-block;font-size:12px;border-radius:10px;padding:2px 8px;margin-inline-start:6px;background:#fff4e5;color:#7a4a00}.gvc a{color:#14213d;font-size:14px}.gvn{background:#fff4e5;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:14px;color:#7a4a00}';
+document.head.appendChild(css);
+var pan=mk('div');pan.id='gv';pan.hidden=true;pan.setAttribute('role','dialog');
+var top=mk('div');top.id='gvtop';var ttl=mk('strong');ttl.id='gvt';var x=mk('button','',"✕");x.id='gvx';x.type='button';x.setAttribute('aria-label','close');top.append(ttl,x);
+var chips=mk('div');chips.id='gvchips';var body=mk('div');body.id='gvbody';pan.append(top,chips,body);document.body.appendChild(pan);
+var btn=mk('button');btn.id='gvb';btn.type='button';
+/* copy the look of a sibling menu button */
+var sib=document.getElementById('atb')||document.getElementById('itb');if(sib){btn.className=sib.className;btn.style.cssText=sib.style.cssText}else btn.style.cssText='';
+btn.style.background='#6b4e16';btn.style.color='#fff';
+t.appendChild(btn);
+var cur=GOV[0]&&GOV[0][0],loading={};
+function vname(s){return 'PLACES_'+s.toUpperCase().replace(/-/g,'_')}
+function data(s){var d=window[vname(s)];return d&&d.length?d:null}
+function load(s,cb){if(data(s))return cb();if(loading[s])return;loading[s]=1;var sc=document.createElement('script');sc.src='places-'+s+'.js';sc.onload=function(){loading[s]=0;cb()};sc.onerror=function(){loading[s]=0;body.textContent='';body.appendChild(mk('div','gvn',ar()?'مش قادر أحمّل الدليل دلوقتي. جرب تاني بعد شوية.':'Could not load the guide right now. Try again in a bit.'))};document.head.appendChild(sc)}
+function row(card,ic,lab,v){if(v)card.appendChild(mk('p',null,ic+' '+lab+': '+v))}
+function draw(){var a=ar();ttl.textContent=a?'🗺️ دليل المحافظات':'🗺️ Governorate guide';chips.textContent='';
+ GOV.forEach(function(g){var b=mk('button',g[0]===cur?'on':'',a?g[1]:g[2]);b.type='button';b.onclick=function(){cur=g[0];draw()};chips.appendChild(b)});
+ body.textContent='';var d=data(cur);if(!d){body.appendChild(mk('div','gvn',a?'بحمّل الدليل...':'Loading the guide...'));load(cur,function(){if(!pan.hidden)draw()});return}
+ var g=GOV.filter(function(z){return z[0]===cur})[0];
+ body.appendChild(mk('div','gvn',a?('أماكن '+g[1]+' اللي تستاهل الزيارة. الأسعار لو مكتوبة بتاريخها، راجعها قبل ما تروح، وأي معلومة مش مؤكدة عليها علامة.'):('Places in '+g[2]+' worth a visit. Prices carry the date they were checked, so confirm before you go; anything unconfirmed is marked.')));
+ d.forEach(function(p){var c=mk('div','gvc');var nm=mk('div','nm',a?p.n.ar:p.n.en);if(p.sure===false)nm.appendChild(mk('span','bdg',a?'مش مؤكد':'Not sure'));c.appendChild(nm);
+  if(p.area)c.appendChild(mk('div','ar',a?p.area.ar:p.area.en));
+  if(p.what)c.appendChild(mk('p',null,a?p.what.ar:p.what.en));
+  if(p.time)row(c,'⏱️',a?'الوقت اللي محتاجه':'Time needed',a?p.time.ar:p.time.en);
+  if(p.best)row(c,'🌅',a?'أحسن وقت':'Best time',a?p.best.ar:p.best.en);
+  if(p.tip)row(c,'💡',a?'نصيحة':'Tip',a?p.tip.ar:p.tip.en);
+  if(p.cost)row(c,'💰',a?'التكلفة':'Cost',a?p.cost.ar:p.cost.en);
+  var m=(p.src||'').match(/https?:\/\/[^\s,]+/g)||[];if(m.length){var s=mk('p');m.forEach(function(u,i){var l=mk('a',null,(a?'المصدر ':'Source ')+(i+1));l.href=u;l.target='_blank';l.rel='noopener';s.appendChild(l);s.appendChild(document.createTextNode('  '))});c.appendChild(s)}
+  body.appendChild(c)});
+ body.scrollTop=0}
+function lab(){btn.textContent='🗺️ '+(ar()?'دليل المحافظات':'Governorate guide')}
+btn.onclick=function(){document.body.classList.remove('drawer');pan.hidden=false;draw()};
+x.onclick=function(){pan.hidden=true};
+var _rg=render;render=function(){_rg.apply(this,arguments);lab();if(!pan.hidden)draw()};
+lab();
 }catch(e){}})();
