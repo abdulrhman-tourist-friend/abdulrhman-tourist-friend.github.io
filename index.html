@@ -945,7 +945,7 @@ function onVis(id){const o=$(id),open=!o.hidden,i=stack.indexOf(id);
  if(open&&i<0){stack.push(id);if(ignore>0)pend++;else push()}
  else if(!open&&i>=0){stack.splice(i,1);ignore++;try{history.back()}catch(e){ignore--}}}
 const mo=new MutationObserver(ms=>{ms.forEach(m=>onVis(m.target.id))});
-Object.keys(OV).forEach(id=>mo.observe($(id),{attributes:true,attributeFilter:['hidden']}));
+Object.keys(OV).forEach(id=>{const e=$(id);if(e)mo.observe(e,{attributes:true,attributeFilter:['hidden']})});
 window.addEventListener('popstate',()=>{
  if(ignore>0){ignore--;if(ignore===0&&pend>0){pend--;push()}return}
  const top=stack[stack.length-1];if(!top)return;
