@@ -85,16 +85,16 @@ document.documentElement.lang=L;document.documentElement.dir=(L==='ar'?'rtl':'lt
 document.title=(L==='ar'?'صاحبي المصري | My Egyptian Friend':'My Egyptian Friend | صاحبي المصري');
 $('langBtn').textContent=t.btn;$('whyH').textContent=t.whyH;$('whyP').textContent=t.whyP;$('shotsH').textContent=t.shotsH;
 $('instBtn').textContent=t.inst;$('andrH').textContent=t.andrH;$('andrP').textContent=t.andrP;$('iosH').textContent=t.iosH;$('iosP').textContent=t.iosP;
-$('freeB').textContent=t.freeB;$('foot').textContent=t.foot;
+$('freeB').textContent=t.freeB;$('foot').textContent=t.foot;$('instNote').textContent=t[noteState];
 $('maker').innerHTML=t.maker+'<small>'+t.makerEn+'</small>';
 }
 $('langBtn').onclick=function(){L=(L==='ar'?'en':'ar');render()};
 render();
-var deferred=null;
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;$('instBtn').classList.remove('hidden');$('instNote').textContent=T[L].ready;});
+var deferred=null;var noteState='prep';
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;$('instBtn').classList.remove('hidden');noteState='ready';$('instNote').textContent=T[L].ready;});
 $('instBtn').onclick=function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(){deferred=null;});};
-window.addEventListener('appinstalled',function(){$('instBtn').classList.add('hidden');$('instNote').textContent=T[L].done;});
-setTimeout(function(){if(!deferred)$('instNote').textContent=T[L].manual;},4000);
+window.addEventListener('appinstalled',function(){$('instBtn').classList.add('hidden');noteState='done';$('instNote').textContent=T[L].done;});
+setTimeout(function(){if(!deferred){noteState='manual';$('instNote').textContent=T[L].manual;}},4000);
 if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js');}
 </script>
 </body>
