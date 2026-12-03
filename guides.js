@@ -852,7 +852,132 @@ window.ISLAM=[
 }
 ];
 
+/* CHRIST: timeline of eras, from Wikipedia pages opened. Disputed items flagged in the text. */
+window.CHRIST=[
+{
+"era_ar": "البدايات",
+"era_en": "Beginnings",
+"years": "القرن الأول",
+"years_en": "1st century",
+"title_ar": "مارمرقس وكنيسة الإسكندرية",
+"title_en": "Saint Mark and the church of Alexandria",
+"body_ar": "التقليد بيقول إن الكنيسة القبطية اتأسست على إيد مارمرقس، واحد من السبعين رسول، وهو كاتب إنجيل مرقس. بعض الروايات بتقول إنه جه الإسكندرية سنة 49م، والكنيسة القبطية الأرثوذكسية بتحط التأسيس حوالي سنة 42م. فالتاريخ بيختلف حسب الرواية. وبتقول الروايات إنه استشهد حوالي 68م.",
+"body_en": "Tradition says the Coptic Church was founded by Saint Mark, one of the seventy apostles and traditionally the author of the Gospel of Mark. One account says he came to Alexandria in AD 49, while the Coptic Orthodox Church places the founding around AD 42, so the date depends on the account. Tradition says he was martyred around 68.",
+"src": "https://en.wikipedia.org/wiki/History_of_Christianity_in_Egypt and https://en.wikipedia.org/wiki/Coptic_Orthodox_Church_of_Alexandria and https://en.wikipedia.org/wiki/Mark_the_Evangelist",
+"sure": false,
+"updated": "2026-12"
+},
+{
+"era_ar": "الاضطهاد الروماني",
+"era_en": "Roman persecution",
+"years": "من 303م",
+"years_en": "from 303",
+"title_ar": "الاضطهاد العظيم",
+"title_en": "The Great Persecution",
+"body_ar": "المسيحيين في الإمبراطورية الرومانية اتعرضوا لتمييز متقطع قبل كده. سنة 303م الأباطرة ديوكلتيانوس ومعاه آخرين أصدروا مراسيم تلغي حقوق المسيحيين القانونية وتطالبهم يمتثلوا للطقوس الوثنية، وده اللي بيتسمى الاضطهاد العظيم وهو آخر وأشد اضطهاد للمسيحيين في الإمبراطورية. الروايات القبطية بتتكلم كمان عن اضطهادات أبكر في الإسكندرية، وده تقليد مش حقيقة مثبتة.",
+"body_en": "Christians in the Roman Empire had faced intermittent local discrimination before. In 303 the emperors Diocletian and others issued edicts rescinding Christians' legal rights and demanding compliance with pagan rites, the Great Persecution, the last and most severe persecution of Christians in the empire. Coptic accounts also describe earlier persecutions in Alexandria, which is tradition rather than a proven fact.",
+"src": "https://en.wikipedia.org/wiki/Diocletianic_Persecution and https://en.wikipedia.org/wiki/History_of_Christianity_in_Egypt",
+"sure": true,
+"updated": "2026-12"
+},
+{
+"era_ar": "مجمع خلقيدونية",
+"era_en": "Council of Chalcedon",
+"years": "451م",
+"years_en": "451",
+"title_ar": "الانقسام",
+"title_en": "The split",
+"body_ar": "في مجمع خلقيدونية سنة 451م، بسبب خلاف حول طبيعة المسيح، حصل انقسام. الكنائس الشرقية الأرثوذكسية، ومنها القبطية، ما وافقتش على قرار المجمع. ومن ساعتها بقى للإسكندرية بطريركين: القبطي الأرثوذكسي، والملكاني اللي بقى اسمه بطريرك الروم الأرثوذكس.",
+"body_en": "At the Council of Chalcedon in 451, over a dispute about the nature of Christ, a split followed. The Oriental Orthodox churches, including the Coptic one, did not accept its decision. From then on Alexandria had two patriarchs: the Coptic Orthodox one and the Melkite one, now the Greek Orthodox patriarch.",
+"src": "https://en.wikipedia.org/wiki/Council_of_Chalcedon and https://en.wikipedia.org/wiki/Coptic_Orthodox_Church_of_Alexandria",
+"sure": true,
+"updated": "2026-12"
+},
+{
+"era_ar": "الرهبنة",
+"era_en": "Monasticism",
+"years": "القرن 3 و4",
+"years_en": "3rd and 4th centuries",
+"title_ar": "الأنبا أنطونيوس ووادي النطرون",
+"title_en": "Saint Anthony and Wadi El Natrun",
+"body_ar": "الأنبا أنطونيوس (حوالي 251 لـ356م) راهب مصري، وسيرته اللي كتبها أثناسيوس ساعدت في انتشار فكرة الرهبنة المسيحية. ويكيبيديا بتقول إن بيتعتبر غلط أول راهب مسيحي. ووادي النطرون كان من ثلاث مراكز رهبانية مسيحية مبكرة في صحراء شمال غرب مصر، ومعروف باسم إسقيط.",
+"body_en": "Anthony (about 251 to 356) was an Egyptian monk, and the biography by Athanasius helped spread Christian monasticism. Wikipedia says he is often erroneously considered the first Christian monk. Wadi El Natrun was one of three early Christian monastic centres in the northwestern Egyptian desert, known as Scetis.",
+"src": "https://en.wikipedia.org/wiki/Anthony_the_Great and https://en.wikipedia.org/wiki/Wadi_El_Natrun",
+"sure": true,
+"updated": "2026-12"
+},
+{
+"era_ar": "اللغة القبطية",
+"era_en": "The Coptic language",
+"years": "القرن 4 حتى العصور الوسطى",
+"years_en": "4th century to the Middle Ages",
+"title_ar": "آخر مراحل اللغة المصرية",
+"title_en": "The last stage of the Egyptian language",
+"body_ar": "القبطية هي آخر مراحل اللغة المصرية القديمة، وبتتكتب بحروف مأخوذة من الأبجدية اليونانية. ما بقاش ليها ناس بتتكلم بيها كلغة أم، لكن لسه بتتستخدم في الصلاة في الكنيسة القبطية الأرثوذكسية والقبطية الكاثوليكية. وبتتقال إن اللهجة الصعيدية ازدهرت كلغة أدب في مصر من حوالي 325 لـ800م.",
+"body_en": "Coptic is the latest phase of the Egyptian language, written with a modified Greek alphabet. It has no native speakers today, but remains the liturgical language of the Coptic Orthodox and Coptic Catholic churches. The Sahidic dialect flourished as a literary language across Egypt from about 325 to 800.",
+"src": "https://en.wikipedia.org/wiki/Coptic_language",
+"sure": true,
+"updated": "2026-12"
+},
+{
+"era_ar": "بعد الفتح العربي",
+"era_en": "After the Arab conquest",
+"years": "من 641م",
+"years_en": "from 641",
+"title_ar": "الأقباط عبر العصور",
+"title_en": "The Copts through the ages",
+"body_ar": "ويكيبيديا بتقول إن الفتح العربي كان سنة 641م (في مصادر تانية 639 لـ642). مصر فضلت أغلبها مسيحية حوالي 800 سنة، والأقباط فقدوا الأغلبية بعد القرن الـ14. المصادر بتذكر الجزية على غير المسلمين، ودخول ناس في الإسلام كان ليه أسباب منها التخفيف من الضرايب. في عهد الحاكم بأمر الله أمر سنة 1009م بهدم كنيسة القيامة في القدس، وبيوصفوا موقفه من أهل الكتاب بأنه عدائي في فترات. لكن بعض الباحثين بيشوفوا إن صورته كخليفة مجنون دعاية معادية، فالموضوع محل خلاف. وفي العصر العثماني اتصنف الأقباط ضمن الملة الأرمنية ودفعوا ضرايب خاصة.",
+"body_en": "Wikipedia dates the Arab conquest to 641 (other sources say 639 to 642). Egypt stayed mainly Christian for about 800 years, and Copts lost their majority after the 14th century. Sources mention the jizya on non-Muslims, and note that financial relief may have motivated some conversions. Under al-Hakim, in 1009 the Holy Sepulchre in Jerusalem was ordered destroyed, and his attitude to the People of the Book is described as hostile in some periods. Some scholars see his \"mad caliph\" image as hostile propaganda, so this is disputed. Under the Ottomans Copts were classed in the Armenian millet and paid special taxes.",
+"src": "https://en.wikipedia.org/wiki/Copts and https://en.wikipedia.org/wiki/Al-Hakim_bi-Amr_Allah",
+"sure": false,
+"updated": "2026-12"
+},
+{
+"era_ar": "العصر الحديث",
+"era_en": "Modern era",
+"years": "1805 حتى 1919",
+"years_en": "1805 to 1919",
+"title_ar": "الإصلاح وثورة 1919",
+"title_en": "Reform and the 1919 revolution",
+"body_ar": "ويكيبيديا بتقول إن وضع الأقباط اتحسن كتير في عهد محمد علي، وألغى الجزية وسمح للأقباط بدخول الجيش. والبابا كيرلس الرابع (1854 لـ1861) أصلح الكنيسة وشجع مشاركة الأقباط. وفي ثورة 1919 العلم كان فيه هلال وصليب للتعبير عن مشاركة المسلمين والمسيحيين ضد الاحتلال البريطاني.",
+"body_en": "Wikipedia says the position of the Copts improved dramatically under Muhammad Ali, who abolished the jizya and let Copts enroll in the army. Pope Cyril IV (1854 to 1861) reformed the church and encouraged broader Coptic participation. In the 1919 revolution the flag carried a crescent and a cross to show that both Muslims and Christians took part against British occupation.",
+"src": "https://en.wikipedia.org/wiki/Copts and https://en.wikipedia.org/wiki/Egyptian_Revolution_of_1919",
+"sure": true,
+"updated": "2026-12"
+},
+{
+"era_ar": "اليوم",
+"era_en": "Today",
+"years": "2012 حتى الآن",
+"years_en": "2012 to present",
+"title_ar": "البابا تواضروس",
+"title_en": "Pope Tawadros II",
+"body_ar": "البابا تواضروس الثاني هو البابا الـ118 للإسكندرية، وتولى المنصب في 18 نوفمبر 2012. عدد الأقباط بيتقدر تقريباً بحوالي 10 في المية، لكن مفيش تعداد ديني رسمي فالرقم تقريبي.",
+"body_en": "Pope Tawadros II is the 118th Pope of Alexandria and took office on 18 November 2012. Copts are very roughly estimated at about 10% of Egyptians; there is no religious census, so the figure is approximate.",
+"src": "https://en.wikipedia.org/wiki/Pope_Tawadros_II_of_Alexandria and https://en.wikipedia.org/wiki/Copts",
+"sure": true,
+"updated": "2026-12"
+},
+{
+"era_ar": "أماكن للزيارة",
+"era_en": "Places to visit",
+"years": "أماكن",
+"years_en": "Places",
+"title_ar": "كنائس وأديرة ممكن تزورها",
+"title_en": "Churches and monasteries to visit",
+"body_ar": "الكنيسة المعلقة في مصر القديمة سميت كده لأنها فوق بوابة حصن بابليون، وبتتطلع لها 29 سلمة. غالباً اتبنت في بطريركية إسحاق، وأقدم ذكر ليها في سيرة البابا يوسف الأول (831 لـ849م). وجنبها كنيسة أبو سرجة، من أقدم كنائس مصر، اتأسست أواخر القرن السابع، والتقليد بيقول إن العيلة المقدسة استريحت في الكهف اللي تحتها وهي في رحلتها لمصر. ودير سانت كاترين في سيناء اتبنى بأمر الإمبراطور جستنيان، ودخل قايمة التراث العالمي سنة 2002، وبتديره كنيسة سيناء التابعة للروم الأرثوذكس، وجواه جامع فاطمي. ودير الأنبا أنطونيوس في جبال البحر الأحمر اتأسس على إيد تلاميذ الأنبا أنطونيوس، من أقدم أديرة العالم، وعلى مسيرة منه الكهف اللي عاش فيه. وأديرة وادي النطرون من أقدم المراكز الرهبانية. راجع مواعيد الزيارة قبل ما تروح.",
+"body_en": "The Hanging Church in Old Cairo is named for sitting above a gatehouse of Babylon Fortress, reached by 29 steps. It was probably built during the patriarchate of Isaac, with the earliest mention in the biography of Joseph I (831 to 849). Nearby is Abu Serga Church, one of Egypt's oldest churches, founded in the late 7th century; tradition holds that the Holy Family rested in the cave beneath it during their journey into Egypt. Saint Catherine's Monastery in Sinai was built by order of Justinian I, became a World Heritage Site in 2002, and is run by the Church of Sinai under the Greek Orthodox Church; it also contains a Fatimid mosque. The Monastery of Saint Anthony in the Red Sea mountains was established by the followers of Anthony the Great and is among the oldest monasteries in the world, with his hermit cave a hike away. The Wadi El Natrun monasteries are among the earliest monastic centres. Check visiting hours before you go.",
+"src": "https://en.wikipedia.org/wiki/Hanging_Church and https://en.wikipedia.org/wiki/Saints_Sergius_and_Bacchus_Church_(Abu_Serga) and https://en.wikipedia.org/wiki/Saint_Catherine's_Monastery and https://en.wikipedia.org/wiki/Monastery_of_Saint_Anthony and https://en.wikipedia.org/wiki/Wadi_El_Natrun",
+"sure": true,
+"updated": "2026-12"
+}
+];
+
 /* hidden Q&A batch 35 */
 QAadd([{"id":"p43-islam","kind":"card","card":1,"hq":{"ar":"إيه حكاية الإسلام في مصر من الفتح لحد النهارده؟","en":"What is the history of Islam in Egypt, from the conquest to today?"},"a":{"ar":"بص يا صاحبي،\n• الفتح: بين 639 و642م بقيادة عمرو بن العاص، ومسجده اتبنى حوالي 642م في الفسطاط وهو أول مسجد في مصر.\n• الطولونيين 868 لـ905م، والإخشيديين 935 لـ969م.\n• الفاطميين 969 لـ1171م: تأسست القاهرة، والأزهر اتأسس حوالي 970 أو 972م (التاريخ بيختلف من مصدر للتاني).\n• صلاح الدين ألغى الخلافة الفاطمية سنة 1171م وحوّل الأزهر لمركز سني.\n• المماليك من حوالي 1250م، ومعركة عين جالوت يوم 3 سبتمبر 1260م.\n• العثمانيين من 1517م، ومحمد علي حكم فعلياً من 1805م.\n• ثورة 1952، والأزهر اتطور من 1961م، والإسلام دين الدولة من 1980م.","en":"Here's the deal:\n• Conquest: 639 to 642 under Amr ibn al-As; his mosque was built around 642 in Fustat, the first mosque in Egypt.\n• Tulunids 868 to 905, Ikhshidids 935 to 969.\n• Fatimids 969 to 1171: Cairo was founded and Al-Azhar around 970 or 972 (sources differ).\n• Saladin abolished the Fatimid Caliphate in 1171 and turned Al-Azhar into a Sunni centre.\n• Mamluks from about 1250, with the Battle of Ain Jalut on 3 September 1260.\n• Ottomans from 1517, and Muhammad Ali ruled de facto from 1805.\n• The 1952 revolution, Al-Azhar reforms from 1961, and Islam as state religion since 1980."},"k":["ايه حكاية الازهر الشريف في القاهرة","امتى دخل الاسلام مصر","تاريخ الاسلام في مصر من الفتح الاسلامي","مين عمرو بن العاص ومسجده في الفسطاط","امتى اتأسست القاهرة الفاطميين","صلاح الدين والازهر السني","what is the story of al azhar","history of islam in egypt timeline","amr ibn al as mosque fustat first mosque in egypt","fatimids founded cairo and al azhar","saladin and al azhar sunni"],"src":{"label":"Wikipedia: Muslim conquest of Egypt","href":"https://en.wikipedia.org/wiki/Muslim_conquest_of_Egypt"}}]);
 
+/* hidden Q&A batch 44 */
+QAadd([{"id":"p44-christ","kind":"card","card":1,"hq":{"ar":"امتى دخلت المسيحية مصر؟ وإيه حكايتها لحد النهارده؟","en":"When did Christianity come to Egypt, and what is its story up to today?"},"a":{"ar":"بص يا صاحبي،\n• البداية: التقليد بيقول إن مارمرقس أسس كنيسة الإسكندرية في القرن الأول، الكنيسة القبطية بتحدد حوالي 42م وروايات تانية بتقول 49م.\n• الاضطهاد الروماني وصل لقمته سنة 303م في عهد دقلديانوس.\n• مجمع خلقيدونية سنة 451م وانفصال الكنيسة القبطية.\n• الرهبنة بدأت من مصر: الأنبا أنطونيوس (حوالي 251 لـ356م) وأديرة وادي النطرون من أقدم المراكز الرهبانية.\n• اللغة القبطية لسه مستخدمة في القداسات لحد النهارده.\n• بعد الفتح العربي سنة 641م فضلت مصر أغلبها مسيحي لقرون.\n• العصر الحديث: البابا كيرلس الرابع (1854 لـ1861م) جدد الكنيسة، وعلم ثورة 1919 كان هلال وصليب.\n• النهارده البابا تواضروس التاني هو البابا رقم 118 من 2012، والتقديرات التقريبية بتقول حوالي 10% من المصريين أقباط، ومفيش تعداد رسمي.\n• الكنيسة المعلقة سميت كده لأنها فوق بوابة حصن بابليون وبتتطلع لها 29 سلمة، وجنبها كنيسة أبو سرجة اللي التقليد بيقول إن العيلة المقدسة استريحت في الكهف اللي تحتها. تقدر كمان تزور أديرة سانت كاترين ووادي النطرون والأنبا أنطونيوس.","en":"Here's the deal:\n• Beginnings: tradition says Saint Mark founded the church of Alexandria in the 1st century; the Coptic Church dates it around AD 42 while other accounts say AD 49.\n• Roman persecution peaked in 303 under Diocletian.\n• The Council of Chalcedon in 451 and the split of the Coptic Church.\n• Monasticism began in Egypt: Saint Anthony (about 251 to 356) and the Wadi El Natrun monasteries among the earliest monastic centres.\n• The Coptic language is still used in liturgy today.\n• After the Arab conquest in 641 Egypt stayed mostly Christian for centuries.\n• Modern era: Pope Cyril IV (1854 to 1861) renewed the church, and the 1919 revolution flag carried the crescent and the cross.\n• Today Pope Tawadros II is the 118th pope, in office since 2012; rough estimates put Copts at about 10% of Egyptians, with no official census.\n• The Hanging Church is named for sitting above a gatehouse of Babylon Fortress, reached by 29 steps; next to it is Abu Serga Church, where tradition holds the Holy Family rested in the cave beneath it. You can also visit Saint Catherine's, Wadi El Natrun and Saint Anthony's monasteries."},"k":["امتى دخلت المسيحية مصر","تاريخ المسيحية في مصر من مارمرقس","ايه حكاية الكنيسة المعلقة","مين الأنبا أنطونيوس أب الرهبنة","مجمع خلقيدونية وانفصال الكنيسة القبطية","البابا تواضروس التاني بابا الكنيسة القبطية","كنيسة أبو سرجة والعيلة المقدسة","when did christianity come to egypt","history of christianity in egypt timeline","hanging church old cairo babylon fortress story","saint anthony father of monasticism egypt","council of chalcedon coptic church split","pope tawadros ii coptic pope today"],"src":{"label":"Wikipedia: History of Christianity in Egypt","href":"https://en.wikipedia.org/wiki/History_of_Christianity_in_Egypt"}}]);
+
 QAkw({"p43-islam":["مين فتح مصر","مين اللي فتح مصر","الفتح الاسلامي لمصر","عمرو بن العاص","اول مسجد في مصر","اقدم مسجد في مصر","مسجد عمرو بن العاص","الدولة الفاطمية","الفاطميين","الطولونيين","الاخشيديين","الايوبيين","صلاح الدين","المماليك","العثمانيين","محمد علي","تاريخ الاسلام","الاسلام في مصر","دخل الاسلام مصر","امتى دخل الاسلام مصر","who conquered egypt","first mosque in egypt","oldest mosque in egypt","fatimid","fatimids","tulunid","ayyubid","mamluk","ottoman egypt","islam in egypt","history of islam in egypt","amr ibn al-as"]});
+QAkw({"p44-christ":["تاريخ المسيحية في مصر","المسيحية في مصر","الاقباط","الأقباط","القبطي","الكنيسة القبطية","مار مرقس","القديس مرقس","الكنائس في مصر","الكنيسة المعلقة","دير سانت كاترين","وادي النطرون","القديس انطونيوس","البابا تواضروس","كام نسبة المسيحيين في مصر","المسيحيين في مصر","اضطهاد دقلديانوس","copts","coptic church","coptic orthodox","christianity in egypt","history of christianity in egypt","saint mark egypt","st mark egypt","churches in egypt","hanging church","wadi el natrun","pope tawadros"]});
