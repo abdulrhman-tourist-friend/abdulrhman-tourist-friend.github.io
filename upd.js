@@ -1,0 +1,33 @@
+/* Self-updating app. Detects a new version, installs it in the background, then applies it:
+   automatically when the app is opened or comes back to the foreground, or with one tap on the banner. */
+(function(){
+var V=window.APPV,pending=null,applying=false,lastCheck=0,hiddenAt=0;
+var CR={ar:'تحديث من المطور عبد الرحمن هاني: فيه نسخة جديدة جاهزة 🎉',en:'Update from developer Abdelrahman Hani: a new version is ready 🎉'};
+var BT={ar:'حدّث دلوقتي',en:'Update now'},WT={ar:'جاري التحديث...',en:'Updating...'};
+function lang(){try{return typeof L!=='undefined'&&L==='en'?'en':'ar'}catch(e){return 'ar'}}
+function banner(txt,btn,hide){var u=document.getElementById('upd'),t=document.getElementById('updt'),b=document.getElementById('updb');if(!u||!t||!b)return;t.textContent=txt;b.textContent=btn;b.disabled=!!hide;u.hidden=false}
+function show(){var l=lang();banner(CR[l],BT[l],false);
+ try{if(window.BELL&&window.BELL.add)window.BELL.add('upd-'+pending,{ar:'تحديث جديد 🎉',en:'New update 🎉'},{ar:CR.ar,en:CR.en},null)}catch(e){}}
+function regUpdate(){if(!('serviceWorker' in navigator))return Promise.resolve(null);
+ return navigator.serviceWorker.getRegistration().then(function(r){if(!r)return null;return r.update().then(function(){return r}).catch(function(){return r})}).catch(function(){return null})}
+function apply(){if(applying)return;applying=true;var l=lang();banner(WT[l],WT[l],true);
+ try{sessionStorage.setItem('updTry',pending||'1')}catch(e){}
+ var done=false;function go(){if(done)return;done=true;
+  location.reload()}
+ if('serviceWorker' in navigator){navigator.serviceWorker.addEventListener('controllerchange',function(){setTimeout(go,150)});
+  regUpdate().then(function(r){if(r&&r.waiting)r.waiting.postMessage('skip');setTimeout(go,9000)})}else go()}
+function check(force,auto){var now=Date.now();if(!force&&now-lastCheck<60000)return;lastCheck=now;
+ fetch('version.json?v='+now,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+  if(!j||!j.v||j.v===V){var u=document.getElementById('upd');if(u&&!applying)u.hidden=true;return}
+  pending=j.v;show();
+  var tried=null;try{tried=sessionStorage.getItem('updTry')}catch(e){}
+  regUpdate();
+  if(auto&&tried!==pending)apply()}).catch(function(){})}
+document.getElementById('updb')&&(document.getElementById('updb').onclick=function(){apply()});
+if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})}catch(e){}}
+addEventListener('load',function(){setTimeout(function(){check(true,true)},1500)});
+document.addEventListener('visibilitychange',function(){if(document.hidden){hiddenAt=Date.now();return}
+ var away=hiddenAt?Date.now()-hiddenAt:0;check(true,away>10000)});
+setInterval(function(){if(!document.hidden)check(false,false)},30*60000);
+window.UPD={check:function(){check(true,false)},apply:apply};
+})();
