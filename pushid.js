@@ -10,7 +10,7 @@ function open(){
  var c=document.createElement('div');c.style.cssText='background:#fffaf0;color:#14213d;border-radius:16px;padding:18px;max-width:420px;width:100%;text-align:center;font:16px/1.7 system-ui,Segoe UI,Tahoma,Arial,sans-serif;direction:'+(a?'rtl':'ltr');
  var h=document.createElement('h3');h.style.margin='0 0 8px';h.textContent=a?'🔔 رقم الإشعارات بتاع موبايلك':'🔔 This phone\'s push ID';c.appendChild(h);
  var p=document.createElement('p');p.style.cssText='margin:0 0 10px;font-size:14.5px';
- var code=document.createElement('div');code.style.cssText='direction:ltr;word-break:break-all;background:#fff;border:1.5px solid #e6d3a3;border-radius:10px;padding:10px;font:14px/1.4 monospace;user-select:all;-webkit-user-select:all;margin-bottom:10px';
+ var code=document.createElement('div');code.className='pidsel';code.style.cssText='direction:ltr;word-break:break-all;background:#fff;border:1.5px solid #e6d3a3;border-radius:10px;padding:10px;font:14px/1.4 monospace;user-select:all;-webkit-user-select:all;margin-bottom:10px';
  var cp=document.createElement('button');cp.style.cssText='min-height:44px;padding:0 22px;border:0;border-radius:14px;background:#c8962b;color:#14213d;font:inherit;font-weight:800;cursor:pointer;margin:4px';
  var cl=document.createElement('button');cl.style.cssText='min-height:44px;padding:0 22px;border:1.5px solid #c9b98a;border-radius:14px;background:#fff;color:#14213d;font:inherit;cursor:pointer;margin:4px';cl.textContent=a?'قفل':'Close';cl.onclick=close;
  if(id){p.textContent=a?'ده الرقم اللي المطور محتاجه عشان يبعتلك إشعار تجريبي. دوس نسخ وابعته.':'The developer needs this to send you a test notification. Tap Copy and send it.';code.textContent=id;cp.textContent=a?'نسخ':'Copy';
