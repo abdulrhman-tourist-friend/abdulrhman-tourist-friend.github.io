@@ -8,8 +8,8 @@ QAadd([
 "en": "Are there areas of Egypt I should avoid?"
 },
 "a": {
-"ar": "حسب الإرشاد الرسمي البريطاني (محدث ٢ ديسمبر ٢٠٢٦): بينصح بعدم السفر لشمال سيناء ولمسافة ٢٠ كم من حدود ليبيا، وبعدم السفر إلا للضرورة لشرق قناة السويس في الإسماعيلية ولأجزاء من الصحراء الغربية. لكن الأقصر وأسوان وأبو سمبل والفيوم وسيوة والصحرا البيضا والسودا والواحات (البحرية والفرافرة والداخلة والخارجة) ضمن الأماكن المستثناه. التحذيرات بتتغير، فشوف إرشاد بلدك قبل السفر.",
-"en": "Per official UK advice (updated 2 December 2026): it advises against all travel to North Sinai and within 20 km of the Libya border, and against all but essential travel east of the Suez Canal in Ismailia and to parts of the Western Desert. Luxor, Aswan, Abu Simbel, Faiyum, Siwa, the White and Black Deserts and the oases (Bahariya, Farafra, Dakhla, Kharga) are listed as exceptions. Advice changes, so check your own government before you go."
+"ar": "بص يا صاحبي، حسب الإرشاد الرسمي البريطاني (محدث ٢ ديسمبر ٢٠٢٦): بينصح بعدم السفر لشمال سيناء ولمسافة ٢٠ كم من حدود ليبيا، وبعدم السفر إلا للضرورة لشرق قناة السويس في الإسماعيلية ولأجزاء من الصحراء الغربية. لكن الأقصر وأسوان وأبو سمبل والفيوم وسيوة والصحرا البيضا والسودا والواحات (البحرية والفرافرة والداخلة والخارجة) ضمن الأماكن المستثناه. التحذيرات بتتغير، فشوف إرشاد بلدك قبل السفر.",
+"en": "Here's the deal: Per official UK advice (updated 2 December 2026): it advises against all travel to North Sinai and within 20 km of the Libya border, and against all but essential travel east of the Suez Canal in Ismailia and to parts of the Western Desert. Luxor, Aswan, Abu Simbel, Faiyum, Siwa, the White and Black Deserts and the oases (Bahariya, Farafra, Dakhla, Kharga) are listed as exceptions. Advice changes, so check your own government before you go."
 },
 "k": [
 "مناطق ممنوعه",
@@ -37,8 +37,8 @@ QAadd([
 "en": "Do I have to carry my passport?"
 },
 "a": {
-"ar": "الشرطة بتفحص الهويات بانتظام وممكن تطلب الباسبور، وممكن تحتجزك لو معاكش هوية وتأشيرة (أو نسخة ورقية أو رقمية منهم). الأحسن تشيل نسخة، وخلي الباسبور الأصلي في الفندق لو آمن، ومعاك نسخة تانية منفصلة.",
-"en": "Police check ID regularly and will want to see your passport, and may detain you if you cannot show your ID and visa (or a digital or paper copy). Carry a copy, and keep the original somewhere safe if you can."
+"ar": "اسمع مني، الشرطة بتفحص الهويات بانتظام وممكن تطلب الباسبور، وممكن تحتجزك لو معاكش هوية وتأشيرة (أو نسخة ورقية أو رقمية منهم). الأحسن تشيل نسخة، وخلي الباسبور الأصلي في الفندق لو آمن، ومعاك نسخة تانية منفصلة.",
+"en": "Quick tip: Police check ID regularly and will want to see your passport, and may detain you if you cannot show your ID and visa (or a digital or paper copy). Carry a copy, and keep the original somewhere safe if you can."
 },
 "k": [
 "اشيل الباسبور",
@@ -64,8 +64,8 @@ QAadd([
 "en": "What if I lose my passport?"
 },
 "a": {
-"ar": "بلغ الشرطة فوراً وخد محضر، لأنك هتحتاجه لنقل ختم التأشيرة على الباسبور البديل. وفيدك تصور الباسبور والتأشيرة وتذكرة الطيران وتحتفظ بالنسخ منفصلة. وبعدها تواصل مع سفارة بلدك.",
-"en": "Tell the police immediately and get a police report, because you need it to transfer your visa stamp to a replacement passport. It helps to keep photocopies of your passport, visa and flight ticket separate from the originals. Then contact your embassy."
+"ar": "بسيطة، بلغ الشرطة فوراً وخد محضر، لأنك هتحتاجه لنقل ختم التأشيرة على الباسبور البديل. وفيدك تصور الباسبور والتأشيرة وتذكرة الطيران وتحتفظ بالنسخ منفصلة. وبعدها تواصل مع سفارة بلدك.",
+"en": "Good to know: Tell the police immediately and get a police report, because you need it to transfer your visa stamp to a replacement passport. It helps to keep photocopies of your passport, visa and flight ticket separate from the originals. Then contact your embassy."
 },
 "k": [
 "ضاع الباسبور",
@@ -89,8 +89,8 @@ QAadd([
 "en": "How do I report a crime?"
 },
 "a": {
-"ar": "اتصل بشرطة السياحة على ١٢٦. ومهم تبلغ قبل ما تسيب مصر، لأن الملاحقة بعدين بتبقى صعبة حسب الإرشاد الرسمي البريطاني. والجريمة عموماً قليلة والنشل نادر، بس خد احتياطاتك العادية.",
-"en": "Call the tourist police on 126. Report before you leave Egypt, because prosecuting later is difficult, per UK government advice. Crime is generally low and pickpocketing is rare, but take normal precautions."
+"ar": "خد بالك، اتصل بشرطة السياحة على ١٢٦. ومهم تبلغ قبل ما تسيب مصر، لأن الملاحقة بعدين بتبقى صعبة حسب الإرشاد الرسمي البريطاني. والجريمة عموماً قليلة والنشل نادر، بس خد احتياطاتك العادية.",
+"en": "So basically: Call the tourist police on 126. Report before you leave Egypt, because prosecuting later is difficult, per UK government advice. Crime is generally low and pickpocketing is rare, but take normal precautions."
 },
 "k": [
 "ابلغ عن سرقه",
@@ -116,8 +116,8 @@ QAadd([
 "en": "What are the drug laws in Egypt?"
 },
 "a": {
-"ar": "المخدرات جريمة خطيرة جداً. حيازة أو استخدام أو تهريب مخدرات حتى بكميات صغيرة ممكن توصل للسجن المؤبد أو الإعدام حسب الإرشاد الرسمي البريطاني، والقات ممنوع كمان. وفي السواقة تحت تأثير الكحول أو المخدرات عقوبتها غرامة وسجن محتمل. ابعد عنها تماماً.",
-"en": "Drug offences are very serious. Possession, use or trafficking, even of small amounts, can lead to life imprisonment or the death penalty, per UK government advice, and khat is illegal. Driving under the influence of alcohol or drugs is also a serious offence. Stay well away."
+"ar": "على فكرة، المخدرات جريمة خطيرة جداً. حيازة أو استخدام أو تهريب مخدرات حتى بكميات صغيرة ممكن توصل للسجن المؤبد أو الإعدام حسب الإرشاد الرسمي البريطاني، والقات ممنوع كمان. وفي السواقة تحت تأثير الكحول أو المخدرات عقوبتها غرامة وسجن محتمل. ابعد عنها تماماً.",
+"en": "By the way: Drug offences are very serious. Possession, use or trafficking, even of small amounts, can lead to life imprisonment or the death penalty, per UK government advice, and khat is illegal. Driving under the influence of alcohol or drugs is also a serious offence. Stay well away."
 },
 "k": [
 "مخدرات",
@@ -144,8 +144,8 @@ QAadd([
 "en": "What is acceptable behaviour in public, like affection?"
 },
 "a": {
-"ar": "التعبير عن المشاعر قدام الناس (زي التقبيل) مش مرغوب، لكن مسك الإيد عادة مقبول. والتصرفات المقبولة في المنتجعات السياحية ممكن ما تبقاش مقبولة برا. والأحسن تكون محتشم وهادي.",
-"en": "Showing physical affection in public is frowned upon, but holding hands is generally fine. Behaviour accepted in tourist resorts may not be accepted elsewhere. Keep it modest and calm."
+"ar": "تعالى أقولك، التعبير عن المشاعر قدام الناس (زي التقبيل) مش مرغوب، لكن مسك الإيد عادة مقبول. والتصرفات المقبولة في المنتجعات السياحية ممكن ما تبقاش مقبولة برا. والأحسن تكون محتشم وهادي.",
+"en": "Let me tell you: Showing physical affection in public is frowned upon, but holding hands is generally fine. Behaviour accepted in tourist resorts may not be accepted elsewhere. Keep it modest and calm."
 },
 "k": [
 "حب قدام الناس",
@@ -171,8 +171,8 @@ QAadd([
 "en": "What is the situation for LGBT+ travellers?"
 },
 "a": {
-"ar": "حسب الإرشاد الرسمي البريطاني: النشاط المثلي مش مجرم بنص صريح، لكن السلطات حاكمت ناس بقوانين \"الفجور\"، وفيه قبول مجتمعي قليل، والمثليين اللي بيظهروا مودة في الأماكن العامة بيجذبوا انتباه سلبي. كمان اتحذر من نشر محتوى جنسي على السوشيال ميديا، وفيه حالات اتقبض فيها على مسافرين. وممكن يتم رفض الدخول لو مظهرك مش متطابق مع جنسك في الباسبور.",
-"en": "Per UK government advice: same-sex activity is not explicitly criminalised, but authorities have prosecuted LGBT+ people under \"debauchery\" laws, public acceptance is low, and same-sex couples showing affection get negative attention. It also warns about sexual content on social media, with some travellers arrested, and you may be denied entry if your appearance does not match the sex marker in your passport."
+"ar": "بص يا صاحبي، حسب الإرشاد الرسمي البريطاني: النشاط المثلي مش مجرم بنص صريح، لكن السلطات حاكمت ناس بقوانين \"الفجور\"، وفيه قبول مجتمعي قليل، والمثليين اللي بيظهروا مودة في الأماكن العامة بيجذبوا انتباه سلبي. كمان اتحذر من نشر محتوى جنسي على السوشيال ميديا، وفيه حالات اتقبض فيها على مسافرين. وممكن يتم رفض الدخول لو مظهرك مش متطابق مع جنسك في الباسبور.",
+"en": "Here's the deal: Per UK government advice: same-sex activity is not explicitly criminalised, but authorities have prosecuted LGBT+ people under \"debauchery\" laws, public acceptance is low, and same-sex couples showing affection get negative attention. It also warns about sexual content on social media, with some travellers arrested, and you may be denied entry if your appearance does not match the sex marker in your passport."
 },
 "k": [
 "مثلي",
@@ -197,8 +197,8 @@ QAadd([
 "en": "Should I avoid protests and politics?"
 },
 "a": {
-"ar": "أيوه. البيئة السياسية مقيدة، فابعد عن التجمعات الكبيرة والمظاهرات، ومتنشرش تعليقات سلبية على الحكومة على السوشيال ميديا، لأن الأجانب اللي بيشتركوا في نشاط سياسي أو ينتقدوا الحكومة ممكن يتعرضوا للاحتجاز حسب الإرشاد الرسمي البريطاني.",
-"en": "Yes. The political environment is restrictive, so avoid large gatherings and demonstrations and do not post negative comments about the government online, since foreign nationals involved in political activity or critical of the government may be detained, per UK government advice."
+"ar": "اسمع مني، أيوه. البيئة السياسية مقيدة، فابعد عن التجمعات الكبيرة والمظاهرات، ومتنشرش تعليقات سلبية على الحكومة على السوشيال ميديا، لأن الأجانب اللي بيشتركوا في نشاط سياسي أو ينتقدوا الحكومة ممكن يتعرضوا للاحتجاز حسب الإرشاد الرسمي البريطاني.",
+"en": "Quick tip: Yes. The political environment is restrictive, so avoid large gatherings and demonstrations and do not post negative comments about the government online, since foreign nationals involved in political activity or critical of the government may be detained, per UK government advice."
 },
 "k": [
 "مظاهرات",
@@ -223,8 +223,8 @@ QAadd([
 "en": "Do I need travel insurance?"
 },
 "a": {
-"ar": "يفضل جداً، خصوصاً لو هتعمل غوص أو رحلات مغامرات. الإنقاذ جوا أو بحراً ممكن يكلف أكتر من ٤٠٠٠ دولار في الساعة، والسلطات المصرية بتبدأ الإنقاذ بس لو الدفع مضمون حسب الإرشاد الرسمي البريطاني. اتأكد إن التأمين يغطي النشاط اللي هتعمله.",
-"en": "Strongly recommended, especially for diving or adventure trips. Air or sea rescue can cost more than USD 4,000 per hour, and Egyptian authorities only start rescue operations when payment is guaranteed, per UK government advice. Check your policy covers the activity you plan."
+"ar": "بسيطة، يفضل جداً، خصوصاً لو هتعمل غوص أو رحلات مغامرات. الإنقاذ جوا أو بحراً ممكن يكلف أكتر من ٤٠٠٠ دولار في الساعة، والسلطات المصرية بتبدأ الإنقاذ بس لو الدفع مضمون حسب الإرشاد الرسمي البريطاني. اتأكد إن التأمين يغطي النشاط اللي هتعمله.",
+"en": "Good to know: Strongly recommended, especially for diving or adventure trips. Air or sea rescue can cost more than USD 4,000 per hour, and Egyptian authorities only start rescue operations when payment is guaranteed, per UK government advice. Check your policy covers the activity you plan."
 },
 "k": [
 "تامين سفر",
@@ -248,8 +248,8 @@ QAadd([
 "en": "Is diving in the Red Sea safe?"
 },
 "a": {
-"ar": "الغوص شهير جداً، لكن مستويات الأمان بتختلف بين الشركات والمراكب، وفيه حوادث حصلت لسياح. احجز عن طريق شركة معروفة أو ممثل رحلتك، واطلب إجراءات السلامة على المركب، وما تغوصش أعمق من الحد المسموح في تأمينك (غير كده التأمين مش هيغطي). أسماك القرش هجماتها نادرة لكن حصلت.",
-"en": "Diving is hugely popular, but safety standards vary considerably between operators and boats, and there have been incidents involving tourists. Book through a reputable operator or your tour rep, request the safety briefing on board, and never dive deeper than your insurance allows or it will be void. Shark attacks are rare but have happened."
+"ar": "خد بالك، الغوص شهير جداً، لكن مستويات الأمان بتختلف بين الشركات والمراكب، وفيه حوادث حصلت لسياح. احجز عن طريق شركة معروفة أو ممثل رحلتك، واطلب إجراءات السلامة على المركب، وما تغوصش أعمق من الحد المسموح في تأمينك (غير كده التأمين مش هيغطي). أسماك القرش هجماتها نادرة لكن حصلت.",
+"en": "So basically: Diving is hugely popular, but safety standards vary considerably between operators and boats, and there have been incidents involving tourists. Book through a reputable operator or your tour rep, request the safety briefing on board, and never dive deeper than your insurance allows or it will be void. Shark attacks are rare but have happened."
 },
 "k": [
 "الغوص امان",
@@ -277,8 +277,8 @@ QAadd([
 "en": "Are quad bike and desert safari trips safe?"
 },
 "a": {
-"ar": "فيه حوادث خطيرة حصلت لسياح على الكواد في المنتجعات، ومستوى الأمان بيختلف بين الشركات. البس خوذة دايماً، واختار شركة موثوقة، وكن حذر.",
-"en": "There have been serious quad bike accidents involving tourists in resort areas, and safety standards vary. Always wear a helmet and choose a reputable operator."
+"ar": "على فكرة، فيه حوادث خطيرة حصلت لسياح على الكواد في المنتجعات، ومستوى الأمان بيختلف بين الشركات. البس خوذة دايماً، واختار شركة موثوقة، وكن حذر.",
+"en": "By the way: There have been serious quad bike accidents involving tourists in resort areas, and safety standards vary. Always wear a helmet and choose a reputable operator."
 },
 "k": [
 "كواد",
@@ -303,8 +303,8 @@ QAadd([
 "en": "Is a hot air balloon in Luxor safe?"
 },
 "a": {
-"ar": "الإرشاد الرسمي البريطاني بينصح تكلم شركة رحلتك قبل ما تحجز بالون، لأن بعض شركات السياحة البريطانية وقفت بيع الرحلات دي لأنها ما قدرتش تتأكد من معايير الأمان.",
-"en": "Official UK advice is to speak to your tour company before booking a hot air balloon flight, because some UK tour operators stopped selling them as they could not verify safety standards."
+"ar": "تعالى أقولك، الإرشاد الرسمي البريطاني بينصح تكلم شركة رحلتك قبل ما تحجز بالون، لأن بعض شركات السياحة البريطانية وقفت بيع الرحلات دي لأنها ما قدرتش تتأكد من معايير الأمان.",
+"en": "Let me tell you: Official UK advice is to speak to your tour company before booking a hot air balloon flight, because some UK tour operators stopped selling them as they could not verify safety standards."
 },
 "k": [
 "بالون",
@@ -328,8 +328,8 @@ QAadd([
 "en": "How should I behave during Ramadan?"
 },
 "a": {
-"ar": "مش لطيف تاكل أو تشرب أو تدخن علناً في النهار، وبلاش موسيقى عالية أو رقص أو شتيمة في الأماكن العامة. شوف مواعيد المحلات والمطاعم، لأن الفنادق والمطاعم اللي بتقدم أكل في ساعات الصيام ممكن تفصل الضيوف بساتر. والتزم باللبس المحتشم، والسواقة ساعة قبل المغرب بتبقى متهورة. حسب الإرشاد الرسمي البريطاني.",
-"en": "It is culturally insensitive to eat, drink or smoke in public in daylight hours, and best not to play loud music, dance or swear in public. Check shop and restaurant hours, since venues serving food during fasting hours may separate non-fasting guests with screens. Follow local dress codes, and expect erratic driving around dusk. This is per UK government advice."
+"ar": "بص يا صاحبي، مش لطيف تاكل أو تشرب أو تدخن علناً في النهار، وبلاش موسيقى عالية أو رقص أو شتيمة في الأماكن العامة. شوف مواعيد المحلات والمطاعم، لأن الفنادق والمطاعم اللي بتقدم أكل في ساعات الصيام ممكن تفصل الضيوف بساتر. والتزم باللبس المحتشم، والسواقة ساعة قبل المغرب بتبقى متهورة. حسب الإرشاد الرسمي البريطاني.",
+"en": "Here's the deal: It is culturally insensitive to eat, drink or smoke in public in daylight hours, and best not to play loud music, dance or swear in public. Check shop and restaurant hours, since venues serving food during fasting hours may separate non-fasting guests with screens. Follow local dress codes, and expect erratic driving around dusk. This is per UK government advice."
 },
 "k": [
 "رمضان ايه المسموح",
@@ -355,8 +355,8 @@ QAadd([
 "en": "Should I buy my visa from agents at the airport?"
 },
 "a": {
-"ar": "مش لازم. حسب الإرشاد الرسمي البريطاني: مفيش حاجة تلزمك تشتري من وسيط، والوسطاء غالباً بيطلبوا أكتر من الـ ٣٠ دولار المطلوبة. لو أي حد ضايقك بلغ شرطة السياحة في الصالة.",
-"en": "No need. Per official UK advice you do not have to buy a visa from an agent, and agents often charge more than the required USD 30. If an agent harasses you, report it to the tourist police in the terminal."
+"ar": "اسمع مني، مش لازم. حسب الإرشاد الرسمي البريطاني: مفيش حاجة تلزمك تشتري من وسيط، والوسطاء غالباً بيطلبوا أكتر من الـ ٣٠ دولار المطلوبة. لو أي حد ضايقك بلغ شرطة السياحة في الصالة.",
+"en": "Quick tip: No need. Per official UK advice you do not have to buy a visa from an agent, and agents often charge more than the required USD 30. If an agent harasses you, report it to the tourist police in the terminal."
 },
 "k": [
 "وسيط التاشيره",
@@ -379,8 +379,8 @@ QAadd([
 "en": "How do I extend my visa, or what if I overstay?"
 },
 "a": {
-"ar": "تقدر تقدم على تمديد التأشيرة في مكاتب الجوازات والهجرة المصرية. لو حاولت تخرج بتأشيرة منتهية ممكن تواجه صعوبات، منها غرامة لو التأشيرة منتهية من أكتر من ١٤ يوم. حسب الإرشاد الرسمي البريطاني.",
-"en": "You can apply for a visa extension at the Egyptian Passport and Immigration Offices. If you try to leave on an expired visa you may face difficulties, including a fine if it expired more than 14 days earlier, per UK government advice."
+"ar": "بسيطة، تقدر تقدم على تمديد التأشيرة في مكاتب الجوازات والهجرة المصرية. لو حاولت تخرج بتأشيرة منتهية ممكن تواجه صعوبات، منها غرامة لو التأشيرة منتهية من أكتر من ١٤ يوم. حسب الإرشاد الرسمي البريطاني.",
+"en": "Good to know: You can apply for a visa extension at the Egyptian Passport and Immigration Offices. If you try to leave on an expired visa you may face difficulties, including a fine if it expired more than 14 days earlier, per UK government advice."
 },
 "k": [
 "تمديد التاشيره",
@@ -405,8 +405,8 @@ QAadd([
 "en": "Do I need an international driving permit?"
 },
 "a": {
-"ar": "حسب الإرشاد البريطاني: لازم رخصة بلدك ورخصة دولية نسخة ١٩٤٩ معاك في العربية، وما تقدرش تطلع الدولية من برا بلدك، فاستخرجها قبل السفر. تقدر تسوق بيهم لحد ٦ شهور. الحزام إجباري للسواق والراكب قدام. القواعد دي للبريطانيين، فاتأكد من بلدك.",
-"en": "Per UK advice: carry your national licence and a 1949-version international driving permit, which you cannot buy abroad, so get it before travelling. You can drive up to 6 months. Seatbelts are required for the driver and front passenger. This is for UK licence holders, so check your own country's rules."
+"ar": "خد بالك، حسب الإرشاد البريطاني: لازم رخصة بلدك ورخصة دولية نسخة ١٩٤٩ معاك في العربية، وما تقدرش تطلع الدولية من برا بلدك، فاستخرجها قبل السفر. تقدر تسوق بيهم لحد ٦ شهور. الحزام إجباري للسواق والراكب قدام. القواعد دي للبريطانيين، فاتأكد من بلدك.",
+"en": "So basically: Per UK advice: carry your national licence and a 1949-version international driving permit, which you cannot buy abroad, so get it before travelling. You can drive up to 6 months. Seatbelts are required for the driver and front passenger. This is for UK licence holders, so check your own country's rules."
 },
 "k": [
 "رخصه دوليه",
@@ -431,8 +431,8 @@ QAadd([
 "en": "What are the main pyramids at Giza?"
 },
 "a": {
-"ar": "تلاتة: الهرم الأكبر (خوفو)، وهرم خفرع، وهرم منكاورع. وبينهم أبو الهول وأهرامات صغيرة تابعة ومقابر. هرم منكاورع هو الأصغر.",
-"en": "Three: the Great Pyramid (Khufu), the Pyramid of Khafre and the Pyramid of Menkaure, along with the Sphinx, smaller subsidiary pyramids and tombs. Menkaure's is the smallest."
+"ar": "على فكرة، تلاتة: الهرم الأكبر (خوفو)، وهرم خفرع، وهرم منكاورع. وبينهم أبو الهول وأهرامات صغيرة تابعة ومقابر. هرم منكاورع هو الأصغر.",
+"en": "By the way: Three: the Great Pyramid (Khufu), the Pyramid of Khafre and the Pyramid of Menkaure, along with the Sphinx, smaller subsidiary pyramids and tombs. Menkaure's is the smallest."
 },
 "k": [
 "الاهرامات الرئيسيه",
@@ -456,8 +456,8 @@ QAadd([
 "en": "How tall are the pyramids of Khafre and Menkaure?"
 },
 "a": {
-"ar": "هرم خفرع ارتفاعه الأصلي حوالي ١٤٣٫٥ متر وحالياً حوالي ١٣٦٫٤ متر. وهرم منكاورع ارتفاعه الأصلي حوالي ٦٥ متر.",
-"en": "Khafre's pyramid was originally about 143.5 m and is about 136.4 m today. Menkaure's was originally about 65 m."
+"ar": "تعالى أقولك، هرم خفرع ارتفاعه الأصلي حوالي ١٤٣٫٥ متر وحالياً حوالي ١٣٦٫٤ متر. وهرم منكاورع ارتفاعه الأصلي حوالي ٦٥ متر.",
+"en": "Let me tell you: Khafre's pyramid was originally about 143.5 m and is about 136.4 m today. Menkaure's was originally about 65 m."
 },
 "k": [
 "ارتفاع هرم خفرع",
@@ -494,8 +494,8 @@ QAadd([
 "en": "What is the Temple of Esna?"
 },
 "a": {
-"ar": "معبد خنوم في إسنا، على بعد حوالي ٦٤ كم جنوب الأقصر. اتخصص أساساً للإله الخالق خنوم والإلهة نيت. التزيين استمر في العصر البطلمي، واتضافت قاعة أعمدة كبيرة في العصر الروماني.",
-"en": "The Temple of Khnum at Esna, about 64 km south of Luxor, mainly dedicated to the creator god Khnum and the goddess Neith. Decoration continued in the Ptolemaic period, and a large columned hall was added in Roman times."
+"ar": "بص يا صاحبي، معبد خنوم في إسنا، على بعد حوالي ٦٤ كم جنوب الأقصر. اتخصص أساساً للإله الخالق خنوم والإلهة نيت. التزيين استمر في العصر البطلمي، واتضافت قاعة أعمدة كبيرة في العصر الروماني.",
+"en": "Here's the deal: The Temple of Khnum at Esna, about 64 km south of Luxor, mainly dedicated to the creator god Khnum and the goddess Neith. Decoration continued in the Ptolemaic period, and a large columned hall was added in Roman times."
 },
 "k": [
 "اسنا",
@@ -515,8 +515,8 @@ QAadd([
 "en": "What is Dendera Temple?"
 },
 "a": {
-"ar": "معبد هاتور في دندرة (محافظة قنا)، ومن أحسن مجمعات المعابد حفظاً في مصر القديمة.",
-"en": "The Temple of Hathor at Dendera (Qena), one of the best-preserved temple complexes of ancient Egypt."
+"ar": "اسمع مني، معبد هاتور في دندرة (محافظة قنا)، ومن أحسن مجمعات المعابد حفظاً في مصر القديمة.",
+"en": "Quick tip: The Temple of Hathor at Dendera (Qena), one of the best-preserved temple complexes of ancient Egypt."
 },
 "k": [
 "دندره",
@@ -536,8 +536,8 @@ QAadd([
 "en": "What is the Unfinished Obelisk in Aswan?"
 },
 "a": {
-"ar": "مسلة لسه في محجر الجرانيت في أسوان، طولها ٤١٫٧٥ متر ووزنها حوالي ١٠٩٠ طن، والعمل فيها بدأ في عهد حتشبسوت.",
-"en": "An obelisk still in the granite quarry at Aswan, 41.75 m long and weighing about 1,090 tonnes, begun under Hatshepsut."
+"ar": "بسيطة، مسلة لسه في محجر الجرانيت في أسوان، طولها ٤١٫٧٥ متر ووزنها حوالي ١٠٩٠ طن، والعمل فيها بدأ في عهد حتشبسوت.",
+"en": "Good to know: An obelisk still in the granite quarry at Aswan, 41.75 m long and weighing about 1,090 tonnes, begun under Hatshepsut."
 },
 "k": [
 "المسله الناقصه",
@@ -557,8 +557,8 @@ QAadd([
 "en": "What is the Nubian Museum in Aswan?"
 },
 "a": {
-"ar": "متحف عن تراث وحضارة النوبة، افتتح في ٢٣ نوفمبر ١٩٩٧ وكسب جايزة الأغاخان للعمارة سنة ٢٠٠١.",
-"en": "A museum of Nubian culture, heritage and civilization, inaugurated on 23 November 1997 and awarded the Aga Khan Award for Architecture in 2001."
+"ar": "خد بالك، متحف عن تراث وحضارة النوبة، افتتح في ٢٣ نوفمبر ١٩٩٧ وكسب جايزة الأغاخان للعمارة سنة ٢٠٠١.",
+"en": "So basically: A museum of Nubian culture, heritage and civilization, inaugurated on 23 November 1997 and awarded the Aga Khan Award for Architecture in 2001."
 },
 "k": [
 "المتحف النوبي",
@@ -576,8 +576,8 @@ QAadd([
 "en": "What is the National Museum of Egyptian Civilization?"
 },
 "a": {
-"ar": "متحف في الفسطاط بالقاهرة، افتتح رسمياً في ٣ أبريل ٢٠٢١ مع نقل ٢٢ مومياء منها ١٨ ملك من المتحف المصري في موكب اسمه \"موكب المومياوات الملكية الذهبي\". بيعرض حوالي ٥٠ ألف قطعة حسب المصدر.",
-"en": "A museum at Fustat in Cairo, officially inaugurated on 3 April 2021 with the moving of 22 mummies, including 18 kings, from the Egyptian Museum in the \"Pharaohs' Golden Parade\". It displays about 50,000 artifacts per the source."
+"ar": "على فكرة، متحف في الفسطاط بالقاهرة، افتتح رسمياً في ٣ أبريل ٢٠٢١ مع نقل ٢٢ مومياء منها ١٨ ملك من المتحف المصري في موكب اسمه \"موكب المومياوات الملكية الذهبي\". بيعرض حوالي ٥٠ ألف قطعة حسب المصدر.",
+"en": "By the way: A museum at Fustat in Cairo, officially inaugurated on 3 April 2021 with the moving of 22 mummies, including 18 kings, from the Egyptian Museum in the \"Pharaohs' Golden Parade\". It displays about 50,000 artifacts per the source."
 },
 "k": [
 "متحف الحضاره",
@@ -601,8 +601,8 @@ QAadd([
 "en": "What is Sultan Hassan Mosque?"
 },
 "a": {
-"ar": "مسجد ومدرسة ضخمة في القاهرة، اتبنوا بين ١٣٥٦ و١٣٦٣ في العصر المملوكي البحري بأمر السلطان الناصر حسن.",
-"en": "A monumental mosque and madrasa in Cairo, built between 1356 and 1363 in the Bahri Mamluk period, commissioned by Sultan an-Nasir Hasan."
+"ar": "تعالى أقولك، مسجد ومدرسة ضخمة في القاهرة، اتبنوا بين ١٣٥٦ و١٣٦٣ في العصر المملوكي البحري بأمر السلطان الناصر حسن.",
+"en": "Let me tell you: A monumental mosque and madrasa in Cairo, built between 1356 and 1363 in the Bahri Mamluk period, commissioned by Sultan an-Nasir Hasan."
 },
 "k": [
 "السلطان حسن",
@@ -620,8 +620,8 @@ QAadd([
 "en": "What is Al-Hussein Mosque?"
 },
 "a": {
-"ar": "مسجد وضريح قريب من خان الخليلي جنب الأزهر، فيه مقام الحسين بن علي اللي اتبنى أصلاً سنة ١١٥٤ واتعاد بناء المسجد سنة ١٨٧٤. من أقدس الأماكن الإسلامية في مصر، فالتزم باللبس المحتشم.",
-"en": "A mosque and mausoleum near Khan el-Khalili and next to Al-Azhar, containing the tomb of Husayn ibn Ali, originally built in 1154 and reconstructed in 1874. It is considered one of the holiest Islamic sites in Egypt, so dress modestly."
+"ar": "بص يا صاحبي، مسجد وضريح قريب من خان الخليلي جنب الأزهر، فيه مقام الحسين بن علي اللي اتبنى أصلاً سنة ١١٥٤ واتعاد بناء المسجد سنة ١٨٧٤. من أقدس الأماكن الإسلامية في مصر، فالتزم باللبس المحتشم.",
+"en": "Here's the deal: A mosque and mausoleum near Khan el-Khalili and next to Al-Azhar, containing the tomb of Husayn ibn Ali, originally built in 1154 and reconstructed in 1874. It is considered one of the holiest Islamic sites in Egypt, so dress modestly."
 },
 "k": [
 "مسجد الحسين",
@@ -641,8 +641,8 @@ QAadd([
 "en": "What is Bab Zuweila?"
 },
 "a": {
-"ar": "واحد من ٣ بوابات باقية في سور القاهرة القديمة، اتبنى سنة ١٠٩٢ بأمر بدر الجمالي، والمئذنتين اللي فوقه اتضافوا بين ١٤١٥ و١٤٢٢.",
-"en": "One of three remaining gates in the walls of historic Cairo, built in 1092 by Badr al-Jamali, with the two minarets on top added between 1415 and 1422."
+"ar": "اسمع مني، واحد من ٣ بوابات باقية في سور القاهرة القديمة، اتبنى سنة ١٠٩٢ بأمر بدر الجمالي، والمئذنتين اللي فوقه اتضافوا بين ١٤١٥ و١٤٢٢.",
+"en": "Quick tip: One of three remaining gates in the walls of historic Cairo, built in 1092 by Badr al-Jamali, with the two minarets on top added between 1415 and 1422."
 },
 "k": [
 "باب زويله",
@@ -661,8 +661,8 @@ QAadd([
 "en": "What is the Cairo Opera House?"
 },
 "a": {
-"ar": "دار الأوبرا الحالية في الزمالك افتتحت في ١٠ أكتوبر ١٩٨٨. ودار الأوبرا الخديوية القديمة افتتحت في ١ نوفمبر ١٨٦٩. شوف جدول العروض قبل ما تروح.",
-"en": "The current Cairo Opera House in Zamalek was inaugurated on 10 October 1988. The earlier Egyptian Royal Opera House opened on 1 November 1869. Check the programme before you go."
+"ar": "بسيطة، دار الأوبرا الحالية في الزمالك افتتحت في ١٠ أكتوبر ١٩٨٨. ودار الأوبرا الخديوية القديمة افتتحت في ١ نوفمبر ١٨٦٩. شوف جدول العروض قبل ما تروح.",
+"en": "Good to know: The current Cairo Opera House in Zamalek was inaugurated on 10 October 1988. The earlier Egyptian Royal Opera House opened on 1 November 1869. Check the programme before you go."
 },
 "k": [
 "دار الاوبرا",
@@ -681,8 +681,8 @@ QAadd([
 "en": "What is Medinet Habu?"
 },
 "a": {
-"ar": "معبد رمسيس الثالث الجنائزي على البر الغربي بالأقصر، ومن أكبر وأحسن المواقع حفظاً، وفيه نقوش بتصور معارك ضد \"شعوب البحر\".",
-"en": "The mortuary temple of Ramesses III on Luxor's west bank, among the largest and best preserved sites, with reliefs depicting the defeat of the \"Sea Peoples\"."
+"ar": "خد بالك، معبد رمسيس الثالث الجنائزي على البر الغربي بالأقصر، ومن أكبر وأحسن المواقع حفظاً، وفيه نقوش بتصور معارك ضد \"شعوب البحر\".",
+"en": "So basically: The mortuary temple of Ramesses III on Luxor's west bank, among the largest and best preserved sites, with reliefs depicting the defeat of the \"Sea Peoples\"."
 },
 "k": [
 "مدينه هابو",
@@ -701,8 +701,8 @@ QAadd([
 "en": "What is the Ramesseum?"
 },
 "a": {
-"ar": "معبد رمسيس الثاني الجنائزي في طيبة الغربية قبال الأقصر، وكان فيه تمثال ضخم للملك.",
-"en": "The memorial (mortuary) temple of Ramesses II in Theban Necropolis across from Luxor, which had a colossal statue of the king."
+"ar": "على فكرة، معبد رمسيس الثاني الجنائزي في طيبة الغربية قبال الأقصر، وكان فيه تمثال ضخم للملك.",
+"en": "By the way: The memorial (mortuary) temple of Ramesses II in Theban Necropolis across from Luxor, which had a colossal statue of the king."
 },
 "k": [
 "الرامسيوم",
@@ -720,8 +720,8 @@ QAadd([
 "en": "What is the Valley of the Queens?"
 },
 "a": {
-"ar": "مقابر ملكات وأبناء ملوك على البر الغربي بالأقصر. اسمه القديم \"مكان الجمال\" أو \"مكان أولاد الملك\". من أشهر مقابره مقبرة الملكة نفرتاري اللي اتحفرت سنة ١٩٠٤ على يد عالم المصريات الإيطالي سكياباريلي.",
-"en": "A burial place of queens and royal children on Luxor's west bank, anciently \"the Place of Beauty\" and/or \"the Place of the Royal Children\". Its best-known tomb is Queen Nefertari's, excavated in 1904 by the Italian Egyptologist Ernesto Schiaparelli."
+"ar": "تعالى أقولك، مقابر ملكات وأبناء ملوك على البر الغربي بالأقصر. اسمه القديم \"مكان الجمال\" أو \"مكان أولاد الملك\". من أشهر مقابره مقبرة الملكة نفرتاري اللي اتحفرت سنة ١٩٠٤ على يد عالم المصريات الإيطالي سكياباريلي.",
+"en": "Let me tell you: A burial place of queens and royal children on Luxor's west bank, anciently \"the Place of Beauty\" and/or \"the Place of the Royal Children\". Its best-known tomb is Queen Nefertari's, excavated in 1904 by the Italian Egyptologist Ernesto Schiaparelli."
 },
 "k": [
 "وادي الملكات",
@@ -741,8 +741,8 @@ QAadd([
 "en": "What is Deir el-Medina?"
 },
 "a": {
-"ar": "قرية العمال والحرفيين اللي بنوا مقابر وادي الملوك في عصر الدولة الحديثة. اسمها القديم \"مكان الحقيقة\" وكان العمال بيتسموا \"خدام مكان الحقيقة\".",
-"en": "The village of the workmen and artisans who built the tombs in the Valley of the Kings during the New Kingdom. Its ancient name was \"Place of Truth\", and the workers were called \"Servants in the Place of Truth\"."
+"ar": "بص يا صاحبي، قرية العمال والحرفيين اللي بنوا مقابر وادي الملوك في عصر الدولة الحديثة. اسمها القديم \"مكان الحقيقة\" وكان العمال بيتسموا \"خدام مكان الحقيقة\".",
+"en": "Here's the deal: The village of the workmen and artisans who built the tombs in the Valley of the Kings during the New Kingdom. Its ancient name was \"Place of Truth\", and the workers were called \"Servants in the Place of Truth\"."
 },
 "k": [
 "دير المدينه",
@@ -761,8 +761,8 @@ QAadd([
 "en": "Tell me about the Luxor Museum"
 },
 "a": {
-"ar": "متحف في الأقصر على الضفة الشرقية للنيل، اتفتح سنة ١٩٧٥. مجموعته أصغر بكتير من المتحف المصري الكبير والمتحف المصري في التحرير.",
-"en": "A museum in Luxor overlooking the east bank of the Nile, inaugurated in 1975. Its collection is far more restricted than Egypt's main collections in Cairo."
+"ar": "اسمع مني، متحف في الأقصر على الضفة الشرقية للنيل، اتفتح سنة ١٩٧٥. مجموعته أصغر بكتير من المتحف المصري الكبير والمتحف المصري في التحرير.",
+"en": "Quick tip: A museum in Luxor overlooking the east bank of the Nile, inaugurated in 1975. Its collection is far more restricted than Egypt's main collections in Cairo."
 },
 "k": [
 "متحف الاقصر",
@@ -779,8 +779,8 @@ QAadd([
 "en": "What is Marsa Matruh like?"
 },
 "a": {
-"ar": "مدينة ساحلية على المتوسط، فيها شواطئ رمل أبيض ناعم ومياه صافية هادية، والخليج محميّ بسلسلة صخور طبيعية بتعمل حاجز موج.",
-"en": "A Mediterranean coastal city with soft white beaches and calm transparent water, in a bay protected by a series of rocks forming a natural breakwater."
+"ar": "بسيطة، مدينة ساحلية على المتوسط، فيها شواطئ رمل أبيض ناعم ومياه صافية هادية، والخليج محميّ بسلسلة صخور طبيعية بتعمل حاجز موج.",
+"en": "Good to know: A Mediterranean coastal city with soft white beaches and calm transparent water, in a bay protected by a series of rocks forming a natural breakwater."
 },
 "k": [
 "مرسى مطروح",
@@ -799,8 +799,8 @@ QAadd([
 "en": "What is Wadi El Rayan?"
 },
 "a": {
-"ar": "منطقة في الفيوم فيها بحيرتين (علوية وسفلية) بينهم شلالات، وفيها ٣ ينابيع كبريتية جنب البحيرة السفلية.",
-"en": "An area in Faiyum with an upper and a lower lake with waterfalls between them, and three sulphur springs at the southern side of the lower lake."
+"ar": "خد بالك، منطقة في الفيوم فيها بحيرتين (علوية وسفلية) بينهم شلالات، وفيها ٣ ينابيع كبريتية جنب البحيرة السفلية.",
+"en": "So basically: An area in Faiyum with an upper and a lower lake with waterfalls between them, and three sulphur springs at the southern side of the lower lake."
 },
 "k": [
 "وادي الريان",
@@ -819,8 +819,8 @@ QAadd([
 "en": "What is Wadi El Hitan?"
 },
 "a": {
-"ar": "منطقة في الفيوم على بعد حوالي ١٥٠ كم جنوب غرب القاهرة، اتحطت في قائمة اليونسكو للتراث العالمي في يوليو ٢٠٠٥ لمئات الحفريات لأقدم أشكال الحيتان.",
-"en": "A site about 150 km south-west of Cairo, designated a UNESCO World Heritage Site in July 2005 for its hundreds of fossils of some of the earliest forms of whales."
+"ar": "على فكرة، منطقة في الفيوم على بعد حوالي ١٥٠ كم جنوب غرب القاهرة، اتحطت في قائمة اليونسكو للتراث العالمي في يوليو ٢٠٠٥ لمئات الحفريات لأقدم أشكال الحيتان.",
+"en": "By the way: A site about 150 km south-west of Cairo, designated a UNESCO World Heritage Site in July 2005 for its hundreds of fossils of some of the earliest forms of whales."
 },
 "k": [
 "وادي الحيتان",
@@ -842,8 +842,8 @@ QAadd([
 "en": "Where is the bust of Nefertiti?"
 },
 "a": {
-"ar": "تمثال نفرتيتي النصفي المشهور موجود في متحف نويس في برلين بألمانيا، مش في مصر. ونفرتيتي كانت الزوجة الملكية العظمى للملك أمنحتب الرابع (إخناتون) في الأسرة الـ ١٨.",
-"en": "The famous bust of Nefertiti is in the Neues Museum in Berlin, Germany, not in Egypt. Nefertiti was the great royal wife of Amenhotep IV (Akhenaten) of the 18th Dynasty."
+"ar": "تعالى أقولك، تمثال نفرتيتي النصفي المشهور موجود في متحف نويس في برلين بألمانيا، مش في مصر. ونفرتيتي كانت الزوجة الملكية العظمى للملك أمنحتب الرابع (إخناتون) في الأسرة الـ ١٨.",
+"en": "Let me tell you: The famous bust of Nefertiti is in the Neues Museum in Berlin, Germany, not in Egypt. Nefertiti was the great royal wife of Amenhotep IV (Akhenaten) of the 18th Dynasty."
 },
 "k": [
 "نفرتيتي",
@@ -862,8 +862,8 @@ QAadd([
 "en": "Who was Imhotep?"
 },
 "a": {
-"ar": "إمحوتب كان وزير الملك زوسر وكبير كهنة الإله رع في هليوبوليس، ومحتمل إنه مصمم هرم زوسر المدرج. المعروف عنه كشخصية تاريخية قليل.",
-"en": "Imhotep was chancellor to King Djoser and high priest of the sun god Ra at Heliopolis, and possibly the architect of Djoser's Step Pyramid. Little is known of him as a historical figure."
+"ar": "بص يا صاحبي، إمحوتب كان وزير الملك زوسر وكبير كهنة الإله رع في هليوبوليس، ومحتمل إنه مصمم هرم زوسر المدرج. المعروف عنه كشخصية تاريخية قليل.",
+"en": "Here's the deal: Imhotep was chancellor to King Djoser and high priest of the sun god Ra at Heliopolis, and possibly the architect of Djoser's Step Pyramid. Little is known of him as a historical figure."
 },
 "k": [
 "امحوتب",
@@ -885,8 +885,8 @@ QAadd([
 "en": "Who unified Egypt?"
 },
 "a": {
-"ar": "الملك نارمر (حوالي ٣١٠٠ ق.م) من الأسرة المبكرة، وبيتقال إنه وحد مصر العليا والسفلى. التاريخ ده تقريبي ومحل دراسة.",
-"en": "King Narmer (about 3100 BC) of the Early Dynastic Period is traditionally linked with uniting Upper and Lower Egypt. The date is approximate and still studied."
+"ar": "اسمع مني، الملك نارمر (حوالي ٣١٠٠ ق.م) من الأسرة المبكرة، وبيتقال إنه وحد مصر العليا والسفلى. التاريخ ده تقريبي ومحل دراسة.",
+"en": "Quick tip: King Narmer (about 3100 BC) of the Early Dynastic Period is traditionally linked with uniting Upper and Lower Egypt. The date is approximate and still studied."
 },
 "k": [
 "وحد مصر",
@@ -910,8 +910,8 @@ QAadd([
 "en": "Who was Muhammad Ali Pasha?"
 },
 "a": {
-"ar": "حكم مصر فعلياً من ١٨٠٥ لـ ١٨٤٨ ويعتبر مؤسس مصر الحديثة. أصله ألباني.",
-"en": "He was the de facto ruler of Egypt from 1805 to 1848 and is widely considered the founder of modern Egypt. He was of Albanian origin."
+"ar": "بسيطة، حكم مصر فعلياً من ١٨٠٥ لـ ١٨٤٨ ويعتبر مؤسس مصر الحديثة. أصله ألباني.",
+"en": "Good to know: He was the de facto ruler of Egypt from 1805 to 1848 and is widely considered the founder of modern Egypt. He was of Albanian origin."
 },
 "k": [
 "محمد علي",
@@ -933,8 +933,8 @@ QAadd([
 "en": "Who was Saladin?"
 },
 "a": {
-"ar": "صلاح الدين الأيوبي كان وزيراً في مصر من ٢٦ مارس ١١٦٩، وحكم كسلطان من ٢٦ سبتمبر ١١٧١ حسب المصدر، وهو مؤسس الدولة الأيوبية وأول سلطان لمصر والشام.",
-"en": "Saladin was vizier in Egypt from 26 March 1169 and reigned as sultan from 26 September 1171 (per the source). He founded the Ayyubid dynasty and was the first sultan of both Egypt and Syria."
+"ar": "خد بالك، صلاح الدين الأيوبي كان وزيراً في مصر من ٢٦ مارس ١١٦٩، وحكم كسلطان من ٢٦ سبتمبر ١١٧١ حسب المصدر، وهو مؤسس الدولة الأيوبية وأول سلطان لمصر والشام.",
+"en": "So basically: Saladin was vizier in Egypt from 26 March 1169 and reigned as sultan from 26 September 1171 (per the source). He founded the Ayyubid dynasty and was the first sultan of both Egypt and Syria."
 },
 "k": [
 "صلاح الدين",
@@ -954,8 +954,8 @@ QAadd([
 "en": "Who was Naguib Mahfouz?"
 },
 "a": {
-"ar": "كاتب مصري فاز بجائزة نوبل في الأدب سنة ١٩٨٨، عاش من ١١ ديسمبر ١٩١١ لـ ٣٠ أغسطس ٢٠٠٦. من أشهر أعماله الثلاثية (بين القصرين وقصر الشوق والسكرية) وأولاد حارتنا.",
-"en": "An Egyptian writer who won the 1988 Nobel Prize in Literature, living from 11 December 1911 to 30 August 2006. His most famous works include The Cairo Trilogy and Children of Gebelawi."
+"ar": "على فكرة، كاتب مصري فاز بجائزة نوبل في الأدب سنة ١٩٨٨، عاش من ١١ ديسمبر ١٩١١ لـ ٣٠ أغسطس ٢٠٠٦. من أشهر أعماله الثلاثية (بين القصرين وقصر الشوق والسكرية) وأولاد حارتنا.",
+"en": "By the way: An Egyptian writer who won the 1988 Nobel Prize in Literature, living from 11 December 1911 to 30 August 2006. His most famous works include The Cairo Trilogy and Children of Gebelawi."
 },
 "k": [
 "نجيب محفوظ",
@@ -975,8 +975,8 @@ QAadd([
 "en": "Who was Umm Kulthum?"
 },
 "a": {
-"ar": "مطربة مصرية ولدت ٤ مايو ١٩٠٤ وتوفيت ٣ فبراير ١٩٧٥. جنازتها في القاهرة سنة ١٩٧٥ جمعت أكتر من ٤ ملايين شخص، وأكبر تجمع بشري في تاريخ مصر حسب المصدر.",
-"en": "An Egyptian singer born 4 May 1904 and died 3 February 1975. Her funeral in Cairo in 1975 drew over 4 million people, the largest human gathering in Egypt's history per the source."
+"ar": "تعالى أقولك، مطربة مصرية ولدت ٤ مايو ١٩٠٤ وتوفيت ٣ فبراير ١٩٧٥. جنازتها في القاهرة سنة ١٩٧٥ جمعت أكتر من ٤ ملايين شخص، وأكبر تجمع بشري في تاريخ مصر حسب المصدر.",
+"en": "Let me tell you: An Egyptian singer born 4 May 1904 and died 3 February 1975. Her funeral in Cairo in 1975 drew over 4 million people, the largest human gathering in Egypt's history per the source."
 },
 "k": [
 "ام كلثوم",
@@ -995,8 +995,8 @@ QAadd([
 "en": "Who was Gamal Abdel Nasser?"
 },
 "a": {
-"ar": "ثاني رئيس لمصر، من ١٤ نوفمبر ١٩٥٤ لحد ٢٨ سبتمبر ١٩٧٠. وبعده أنور السادات (١٩٧٠ لـ ١٩٨١).",
-"en": "The second president of Egypt, from 14 November 1954 to 28 September 1970. Anwar Sadat followed (1970 to 1981)."
+"ar": "بص يا صاحبي، ثاني رئيس لمصر، من ١٤ نوفمبر ١٩٥٤ لحد ٢٨ سبتمبر ١٩٧٠. وبعده أنور السادات (١٩٧٠ لـ ١٩٨١).",
+"en": "Here's the deal: The second president of Egypt, from 14 November 1954 to 28 September 1970. Anwar Sadat followed (1970 to 1981)."
 },
 "k": [
 "جمال عبد الناصر",
@@ -1017,8 +1017,8 @@ QAadd([
 "en": "Are there ferries from Nuweiba to Aqaba?"
 },
 "a": {
-"ar": "نويبع ميناء على خليج العقبة فيه عبارات للعقبة في الأردن. اتواصل مع شركات العبارات مباشرة للجداول والتوفر، واتأكد من شروط الخروج والتأشيرة.",
-"en": "Nuweiba is a port on the Gulf of Aqaba with ferries to Aqaba in Jordan. Contact the ferry operators directly for schedules and availability, and check exit and visa requirements."
+"ar": "اسمع مني، نويبع ميناء على خليج العقبة فيه عبارات للعقبة في الأردن. اتواصل مع شركات العبارات مباشرة للجداول والتوفر، واتأكد من شروط الخروج والتأشيرة.",
+"en": "Quick tip: Nuweiba is a port on the Gulf of Aqaba with ferries to Aqaba in Jordan. Contact the ferry operators directly for schedules and availability, and check exit and visa requirements."
 },
 "k": [
 "عباره العقبه",
@@ -1041,8 +1041,8 @@ QAadd([
 "en": "What is the Cairo Tower?"
 },
 "a": {
-"ar": "برج في القاهرة اتفتح سنة ١٩٦١، تصميمه المفتوح المشبك مقصود بيه يحاكي العمارة الفرعونية، وفي أعلاه سطح مراقبة ومطعم دوار.",
-"en": "A tower in Cairo opened in 1961, with a partially open lattice design meant to evoke pharaonic architecture, crowned by an observation deck and a revolving restaurant."
+"ar": "بسيطة، برج في القاهرة اتفتح سنة ١٩٦١، تصميمه المفتوح المشبك مقصود بيه يحاكي العمارة الفرعونية، وفي أعلاه سطح مراقبة ومطعم دوار.",
+"en": "Good to know: A tower in Cairo opened in 1961, with a partially open lattice design meant to evoke pharaonic architecture, crowned by an observation deck and a revolving restaurant."
 },
 "k": [
 "برج القاهره",
