@@ -1,0 +1,51 @@
+/* ===== history quiz game: 100 levels ===== */
+(function(){
+var css=document.createElement('style');
+css.textContent='#qzb{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#8a4b08;color:#fff;font:inherit;cursor:pointer}#qz{position:fixed;inset:0;z-index:40;background:#fffaf0;display:flex;flex-direction:column}#qz[hidden]{display:none}#qztop{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#8a4b08;color:#fff;font-size:18px}#qzx{min-width:44px;min-height:44px;border:0;border-radius:22px;background:rgba(255,255,255,.18);color:#fff;font-size:20px;cursor:pointer}#qzbody{flex:1;overflow:auto;padding:14px 18px 24px;max-width:700px;width:100%;margin:0 auto;box-sizing:border-box;text-align:center}#qzst{display:flex;justify-content:space-between;gap:8px;font-size:16px;color:#14213d;margin:0 0 6px}#qzst b{color:#8a4b08}#qzbar{height:8px;border-radius:4px;background:#eadfc2;overflow:hidden;margin:0 0 8px}#qzbar i{display:block;height:100%;width:100%;background:#2e7d32;transition:width .25s linear}#qzbar i.lo{background:#c62828}#qzav{height:150px;display:flex;justify-content:center;align-items:flex-end;margin:0 0 6px}#qzav svg{height:150px;width:auto;overflow:visible}#qzq{font-size:20px;line-height:1.6;margin:8px 0 12px;color:#14213d}#qzo{display:grid;gap:10px}#qzo button{min-height:50px;padding:8px 14px;border:1px solid #c9962b;border-radius:14px;background:#fff;color:#14213d;font:inherit;font-size:18px;cursor:pointer}#qzo button.ok{background:#2e7d32;color:#fff;border-color:#2e7d32}#qzo button.no{background:#c62828;color:#fff;border-color:#c62828}#qzm{font-size:18px;margin:12px 0 4px;min-height:28px;color:#14213d}#qzgo{min-height:48px;padding:0 24px;border:0;border-radius:24px;background:#8a4b08;color:#fff;font:inherit;font-size:18px;cursor:pointer;margin-top:8px}#qzgo[hidden]{display:none}#qzin{font-size:17px;line-height:1.7;color:#14213d}';
+document.head.appendChild(css);
+var pn=document.createElement('div');pn.id='qz';pn.hidden=true;pn.setAttribute('role','dialog');
+pn.innerHTML='<div id="qztop"><strong id="qzt"></strong><button id="qzx" type="button" aria-label="close">✕</button></div><div id="qzbody"><div id="qzst"></div><div id="qzbar"><i></i></div><div id="qzav"></div><div id="qzin"></div><div id="qzq"></div><div id="qzo"></div><div id="qzm" aria-live="polite"></div><button id="qzgo" type="button"></button></div>';
+document.body.appendChild(pn);if(typeof mo!=='undefined')mo.observe(pn,{attributes:true,attributeFilter:['hidden']});
+var bt=document.createElement('button');bt.id='qzb';bt.type='button';
+var anchor=document.getElementById('hgb')||document.getElementById('hib');anchor.parentNode.insertBefore(bt,anchor.nextSibling);
+function $(i){return document.getElementById(i)}
+function ar(){return L==='ar'}
+var seq=[],lvl=1,cur=null,tmr=null,left=60,state='idle',best=0,lastLose=0,au=null,avEl=null,sh=0;
+try{best=+localStorage.getItem('qzbest')||0}catch(e){}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function build(){var B=window.QZB||[],e=[],m=[],h=[];B.forEach(function(b){(b[0]==='e'?e:b[0]==='m'?m:h).push(b)});seq=shuf(e).concat(shuf(m).slice(0,40),shuf(h));if(seq.length<100)seq=seq.concat(shuf(B)).slice(0,100)}
+function pair(s){var p=s.split('|');return {ar:p[0],en:p.length>1?p[1]:p[0]}}
+function play(k){stopA();var v=window.QZV&&window.QZV[k];if(!v)return;try{au=new Audio(v);au.play().catch(function(){})}catch(e){}}
+function stopA(){if(au){try{au.pause()}catch(e){}au=null}}
+function avatar(){var src=document.getElementById('gchar');var box=$('qzav');box.textContent='';if(!src)return;var c=src.cloneNode(true);c.removeAttribute('id');c.setAttribute('class','av');c.removeAttribute('width');c.removeAttribute('height');c.style.cssText='';box.appendChild(c);avEl=c}
+function mood(n,ms){if(window.PHX&&avEl)window.PHX.mood(avEl,n,ms)}
+function stats(){$('qzst').innerHTML='<span>'+(ar()?'المستوى':'Level')+' <b>'+lvl+'</b> / 100</span><span>⏱ <b>'+left+'</b></span><span>'+(ar()?'أحسن مستوى':'Best')+' <b>'+best+'</b></span>'}
+function bar(){var i=document.querySelector('#qzbar i');i.style.width=Math.max(0,left/60*100)+'%';i.className=left<=15?'lo':''}
+function stopT(){if(tmr){clearInterval(tmr);tmr=null}}
+function setBest(n){if(n>best){best=n;try{localStorage.setItem('qzbest',String(n))}catch(e){}}}
+function intro(){state='idle';stopT();stopA();left=60;lvl=1;$('qzo').textContent='';$('qzq').textContent='';$('qzm').textContent='';
+ $('qzin').textContent=ar()?'تحدي التاريخ! 100 مستوى. كل إجابة صح بتطلعك مستوى. لو غلطت أو الدقيقة خلصت، بترجع من المستوى الأول. يلا نشوف معلوماتك عن تاريخ مصر 🏺':'History challenge! 100 levels. Every right answer moves you up a level. If you get one wrong or the minute runs out, you start again from level 1. Let us see what you know about Egyptian history 🏺';
+ var g=$('qzgo');g.hidden=false;g.textContent=ar()?'ابدأ التحدي':'Start the challenge';g.onclick=function(){build();lvl=1;next()};stats();bar();mood('wow',1200)}
+function next(){state='q';cur=seq[lvl-1];if(!cur){win();return}left=60;$('qzin').textContent='';$('qzgo').hidden=true;$('qzm').textContent='';
+ $('qzq').textContent=ar()?cur[1]:cur[2];
+ var opts=shuf([0,1,2,3]);var box=$('qzo');box.textContent='';
+ opts.forEach(function(oi){var p=pair(cur[3+oi]);var b=document.createElement('button');b.type='button';b.textContent=ar()?p.ar:p.en;b.dataset.i=oi;b.onclick=function(){pick(oi,b)};box.appendChild(b)});
+ stats();bar();stopT();tmr=setInterval(function(){left--;stats();bar();if(left<=0){stopT();timeout()}},1000)}
+function lock(){var bs=$('qzo').querySelectorAll('button');for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].dataset.i==='0')bs[i].classList.add('ok')}}
+function pick(oi,b){if(state!=='q')return;stopT();state='a';lock();
+ if(oi===0){setBest(lvl);var done=lvl;if(lvl>=100){win();return}lvl++;mood('dance',2400);
+  play(done===1?'first':lvl===50?'lvl50':['cheer1','cheer2','cheer3','cheer4','yamssahel'][Math.floor(Math.random()*5)]);
+  $('qzm').textContent=ar()?'صح! 🎉 رايح للمستوى '+lvl:'Correct! 🎉 Heading to level '+lvl;var g=$('qzgo');g.hidden=false;g.textContent=ar()?'السؤال اللي بعده':'Next question';g.onclick=next;stats()}
+ else{b.classList.add('no');lose(ar()?'غلط! 😅 الإجابة الصح باينة بالأخضر.':'Not quite! 😅 The right answer is in green.','ch')}}
+function lose(msg){mood('think',2400);lastLose=1-lastLose;play(lastLose?'lose':'study');fail(msg)}
+function timeout(){state='a';lock();mood('wow',2000);play('timeout');fail(ar()?'الوقت خلص! ⏰ الإجابة الصح باينة بالأخضر.':'Time is up! ⏰ The right answer is in green.')}
+function fail(msg){var reached=lvl;$('qzm').textContent=msg+(ar()?' وصلت للمستوى '+reached+'.':' You reached level '+reached+'.');var g=$('qzgo');g.hidden=false;g.textContent=ar()?'ابدأ من الأول':'Start again';g.onclick=function(){build();lvl=1;next()};stats()}
+function win(){state='a';stopT();setBest(100);$('qzo').textContent='';$('qzq').textContent='';mood('dance',6000);play('lvl50');$('qzin').textContent=ar()?'🏆 كسبت كل الـ 100 مستوى! أنت فعلاً خبير في تاريخ مصر!':'🏆 You cleared all 100 levels! You really know Egyptian history!';var g=$('qzgo');g.hidden=false;g.textContent=ar()?'العب تاني':'Play again';g.onclick=function(){intro()};stats()}
+function open(){document.body.classList.remove('drawer');avatar();pn.hidden=false;intro()}
+function close(){pn.hidden=true;stopT();stopA();state='idle'}
+bt.onclick=open;$('qzx').onclick=close;
+function lab(){bt.textContent='🏺 '+(ar()?'تحدي التاريخ':'History quiz');$('qzt').textContent='🏺 '+(ar()?'تحدي التاريخ':'History quiz');$('qzx').setAttribute('aria-label',ar()?'قفل':'close')}
+lab();
+var _rq=render;render=function(){_rq.apply(this,arguments);lab();if(!pn.hidden){if(state==='q'&&cur){var q=cur;$('qzq').textContent=ar()?q[1]:q[2];var bs=$('qzo').querySelectorAll('button');for(var i=0;i<bs.length;i++){var p=pair(q[3+(+bs[i].dataset.i)]);bs[i].textContent=ar()?p.ar:p.en}stats()}else if(state==='idle')intro()}};
+if(typeof QAadd==='function'){QAadd([{"id":"x46-quiz","kind":"card","card":1,"hq":{"ar":"إيه هو تحدي التاريخ؟","en":"What is the history quiz?"},"a":{"ar":"بص يا صاحبي،\n• لعبة أسئلة عن تاريخ مصر فيها 100 مستوى.\n• كل إجابة صح بتطلعك مستوى، وصاحبك الفرعون بيرقص فرحان.\n• لو غلطت أو الدقيقة خلصت بترجع من المستوى الأول.\n• هتلاقيها في القائمة تحت قسم الثقافة والتاريخ.","en":"Here's the deal:\n• A quiz game about Egyptian history with 100 levels.\n• Every right answer moves you up a level and the pharaoh dances happily.\n• If you get one wrong or the minute runs out, you restart from level 1.\n• You will find it in the menu under Culture and history."},"k":["تحدي التاريخ","لعبة التاريخ","كويز التاريخ","لعبة اسئلة عن مصر","اختبار تاريخ مصر","history quiz","history game","egypt quiz","egypt history quiz","quiz game","trivia game","play a game"],"src":{"label":"My Egyptian Friend","href":"https://abdulrhman-tourist-friend.github.io/"}}])}
+})();
