@@ -66,7 +66,9 @@ setTimeout(place,1500);setTimeout(place,4000);
 (function(){try{
 var t=document.getElementById('tools');if(!t)return;
 /* [slug, Arabic name, English name]. Data file: places-<slug>.js sets window.PLACES_<SLUG> (upper case, - becomes _). */
-var GOV=[['cairo','القاهرة','Cairo'],['alex','الإسكندرية','Alexandria'],['luxor','الأقصر','Luxor'],['aswan','أسوان','Aswan'],['redsea','البحر الأحمر','Red Sea'],['ssinai','جنوب سيناء','South Sinai']];
+var GOV=[['cairo','القاهرة','Cairo'],['giza','الجيزة','Giza'],['alex','الإسكندرية','Alexandria'],['luxor','الأقصر','Luxor'],['aswan','أسوان','Aswan'],['redsea','البحر الأحمر','Red Sea'],['ssinai','جنوب سيناء','South Sinai'],['nsinai','شمال سيناء','North Sinai'],['suez','السويس','Suez'],['ismailia','الإسماعيلية','Ismailia'],['portsaid','بورسعيد','Port Said'],['fayoum','الفيوم','Fayoum'],['matrouh','مطروح','Matrouh'],['minya','المنيا','Minya'],['asyut','أسيوط','Asyut'],['sohag','سوهاج','Sohag'],['qena','قنا','Qena'],['newvalley','الوادي الجديد','New Valley'],['benisuef','بني سويف','Beni Suef']];
+/* data files: places-<slug>.js, unless a slug is listed in BUNDLE (several governorates in one file) */
+var BUNDLE={};['giza','fayoum','matrouh','suez','ismailia','portsaid','qena','sohag','minya','newvalley','asyut','benisuef','nsinai'].forEach(function(s){BUNDLE[s]='places-b2.js'});
 function ar(){return typeof L!=='undefined'&&L==='ar'}
 function mk(tg,c,x){var e=document.createElement(tg);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 var css=document.createElement('style');
@@ -83,7 +85,7 @@ t.appendChild(btn);
 var cur=GOV[0]&&GOV[0][0],loading={};
 function vname(s){return 'PLACES_'+s.toUpperCase().replace(/-/g,'_')}
 function data(s){var d=window[vname(s)];return d&&d.length?d:null}
-function load(s,cb){if(data(s))return cb();if(loading[s])return;loading[s]=1;var sc=document.createElement('script');sc.src='places-'+s+'.js';sc.onload=function(){loading[s]=0;cb()};sc.onerror=function(){loading[s]=0;body.textContent='';body.appendChild(mk('div','gvn',ar()?'مش قادر أحمّل الدليل دلوقتي. جرب تاني بعد شوية.':'Could not load the guide right now. Try again in a bit.'))};document.head.appendChild(sc)}
+function load(s,cb){if(data(s))return cb();if(loading[s])return;loading[s]=1;var sc=document.createElement('script');sc.src=BUNDLE[s]||('places-'+s+'.js');sc.onload=function(){loading[s]=0;cb()};sc.onerror=function(){loading[s]=0;body.textContent='';body.appendChild(mk('div','gvn',ar()?'مش قادر أحمّل الدليل دلوقتي. جرب تاني بعد شوية.':'Could not load the guide right now. Try again in a bit.'))};document.head.appendChild(sc)}
 function row(card,ic,lab,v){if(v)card.appendChild(mk('p',null,ic+' '+lab+': '+v))}
 function draw(){var a=ar();ttl.textContent=a?'🗺️ دليل المحافظات':'🗺️ Governorate guide';chips.textContent='';
  GOV.forEach(function(g){var b=mk('button',g[0]===cur?'on':'',a?g[1]:g[2]);b.type='button';b.onclick=function(){cur=g[0];draw()};chips.appendChild(b)});
