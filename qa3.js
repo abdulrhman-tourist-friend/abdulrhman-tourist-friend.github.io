@@ -8,8 +8,8 @@ QAadd([
 "en": "What is a mummy?"
 },
 "a": {
-"ar": "المومياء جسم ميت (إنسان أو حيوان) اتحفظ من التحلل. قدماء المصريين كانوا بيحنطوا الجسم عشان الروح ترجعله وتستمتع بالآخرة. • التحنيط الأساسي كان بتجفيف الجسم بالنطرون (ملح طبيعي من وادي النطرون). • بتتشال الأعضاء الداخلية وبتتحط في أواني الكانوب، والقلب بيفضل في الجسم. • العملية كانت بتاخد لحد حوالي ٧٠ يوم حسب المصدر. • وكلمة \"مومياء\" جاية من الكلمة العربية \"موميا\" (من العصور الوسطى).",
-"en": "A mummy is a body, human or animal, preserved from decay. Ancient Egyptians mummified the dead so the soul could reunite with the body and enjoy the afterlife. • The main method was drying the body with natron, a natural salt from Wadi Natrun. • The internal organs were removed and kept in canopic jars, while the heart stayed in the body. • The process is said to have taken up to about 70 days. • The English word \"mummy\" comes from the medieval Arabic word mumiya."
+"ar": "بص يا صاحبي، المومياء جسم ميت (إنسان أو حيوان) اتحفظ من التحلل. قدماء المصريين كانوا بيحنطوا الجسم عشان الروح ترجعله وتستمتع بالآخرة. • التحنيط الأساسي كان بتجفيف الجسم بالنطرون (ملح طبيعي من وادي النطرون). • بتتشال الأعضاء الداخلية وبتتحط في أواني الكانوب، والقلب بيفضل في الجسم. • العملية كانت بتاخد لحد حوالي ٧٠ يوم حسب المصدر. • وكلمة \"مومياء\" جاية من الكلمة العربية \"موميا\" (من العصور الوسطى).",
+"en": "Here's the deal: A mummy is a body, human or animal, preserved from decay. Ancient Egyptians mummified the dead so the soul could reunite with the body and enjoy the afterlife. • The main method was drying the body with natron, a natural salt from Wadi Natrun. • The internal organs were removed and kept in canopic jars, while the heart stayed in the body. • The process is said to have taken up to about 70 days. • The English word \"mummy\" comes from the medieval Arabic word mumiya."
 },
 "k": [
 "ايه هي المومياء",
@@ -41,8 +41,8 @@ QAadd([
 "en": "Were animals mummified too?"
 },
 "a": {
-"ar": "أيوه. اتلقى أكتر من مليون مومياء حيوان في مصر، كتير منها قطط، وكتير منها طائر أبو منجل المقدس. وفيه حيوانات أليفة كانت بتتدفن مع أصحابها.",
-"en": "Yes. Over one million animal mummies have been found in Egypt, many of them cats and many of them sacred ibis. Some household pets were buried alongside their owners."
+"ar": "اسمع مني، أيوه. اتلقى أكتر من مليون مومياء حيوان في مصر، كتير منها قطط، وكتير منها طائر أبو منجل المقدس. وفيه حيوانات أليفة كانت بتتدفن مع أصحابها.",
+"en": "Quick tip: Yes. Over one million animal mummies have been found in Egypt, many of them cats and many of them sacred ibis. Some household pets were buried alongside their owners."
 },
 "k": [
 "مومياوات حيوانات",
@@ -67,8 +67,8 @@ QAadd([
 "en": "How are hieroglyphs read?"
 },
 "a": {
-"ar": "• الهيروغليفية فيها أكتر من ١٠٠٠ علامة، بتجمع بين رموز للأفكار والأصوات والحروف. • عادةً بتتقري من اليمين للشمال، واتجاه وش الرموز (حيوان أو إنسان) بيبين الاتجاه الصح. • استخدامها استمر لحد القرن الرابع الميلادي تقريباً. • شامبليون أعلن فك رموزها في باريس سنة ١٨٢٢ بعد حجر رشيد.",
-"en": "• Hieroglyphs have more than 1,000 distinct signs, combining ideographic, logographic, syllabic and alphabetic elements. • They are ordinarily read right to left, and the direction asymmetrical signs face shows the reading order. • Use continued into the 4th century AD. • Champollion announced the transliteration of the Egyptian scripts in Paris in 1822, after the Rosetta Stone."
+"ar": "بسيطة، • الهيروغليفية فيها أكتر من ١٠٠٠ علامة، بتجمع بين رموز للأفكار والأصوات والحروف. • عادةً بتتقري من اليمين للشمال، واتجاه وش الرموز (حيوان أو إنسان) بيبين الاتجاه الصح. • استخدامها استمر لحد القرن الرابع الميلادي تقريباً. • شامبليون أعلن فك رموزها في باريس سنة ١٨٢٢ بعد حجر رشيد.",
+"en": "Good to know: • Hieroglyphs have more than 1,000 distinct signs, combining ideographic, logographic, syllabic and alphabetic elements. • They are ordinarily read right to left, and the direction asymmetrical signs face shows the reading order. • Use continued into the 4th century AD. • Champollion announced the transliteration of the Egyptian scripts in Paris in 1822, after the Rosetta Stone."
 },
 "k": [
 "ازاي اقرا الهيروغليفيه",
@@ -95,8 +95,8 @@ QAadd([
 "en": "What is a cartouche?"
 },
 "a": {
-"ar": "الخرطوش إطار بيحيط باسم الملك في النقوش الهيروغليفية. آخر اسمين للملك الجالس على العرش بيتحطوا دايماً جوا خرطوش، ونادراً بتتحط أسماء الآلهة جواه. وفي الأسواق ممكن تطلب اسمك مكتوب بالهيروغليفي.",
-"en": "A cartouche is an oval frame around a king's name in hieroglyphic inscriptions. The last two names of the sitting king are always placed in a cartouche, and the names of gods only rarely. In bazaars you can have your own name written in hieroglyphs."
+"ar": "خد بالك، الخرطوش إطار بيحيط باسم الملك في النقوش الهيروغليفية. آخر اسمين للملك الجالس على العرش بيتحطوا دايماً جوا خرطوش، ونادراً بتتحط أسماء الآلهة جواه. وفي الأسواق ممكن تطلب اسمك مكتوب بالهيروغليفي.",
+"en": "So basically: A cartouche is an oval frame around a king's name in hieroglyphic inscriptions. The last two names of the sitting king are always placed in a cartouche, and the names of gods only rarely. In bazaars you can have your own name written in hieroglyphs."
 },
 "k": [
 "خرطوش",
@@ -120,8 +120,8 @@ QAadd([
 "en": "What is Luxor, in short?"
 },
 "a": {
-"ar": "• الأقصر هي طيبة القديمة، عاصمة مصر العليا في الدولة الحديثة، ومن أقدم المدن المأهولة باستمرار في العالم. • بيقولوا عليها \"أكبر متحف مفتوح في العالم\". • معبدا الكرنك والأقصر على الضفة الشرقية للنيل (جنب المدينة الحديثة). • وعلى الضفة الغربية قدامهم آثار ومعابد ومقابر، زي وادي الملوك.",
-"en": "• Luxor is ancient Thebes, capital of Upper Egypt in the New Kingdom, and one of the oldest continuously inhabited cities in the world. • It is often called \"the world's greatest open-air museum\". • The Karnak and Luxor temples stand on the east bank within the modern city. • Across the Nile on the west bank lie monuments, temples and tombs, such as the Valley of the Kings."
+"ar": "على فكرة، • الأقصر هي طيبة القديمة، عاصمة مصر العليا في الدولة الحديثة، ومن أقدم المدن المأهولة باستمرار في العالم. • بيقولوا عليها \"أكبر متحف مفتوح في العالم\". • معبدا الكرنك والأقصر على الضفة الشرقية للنيل (جنب المدينة الحديثة). • وعلى الضفة الغربية قدامهم آثار ومعابد ومقابر، زي وادي الملوك.",
+"en": "By the way: • Luxor is ancient Thebes, capital of Upper Egypt in the New Kingdom, and one of the oldest continuously inhabited cities in the world. • It is often called \"the world's greatest open-air museum\". • The Karnak and Luxor temples stand on the east bank within the modern city. • Across the Nile on the west bank lie monuments, temples and tombs, such as the Valley of the Kings."
 },
 "k": [
 "ايه هي الاقصر",
@@ -153,8 +153,8 @@ QAadd([
 "en": "What about students?"
 },
 "a": {
-"ar": "للأجانب اللي معاهم كارنيه طالب ساري: تذكرة هضبة الأهرامات ٣٥٠ جنيه (بدل ٧٠٠)، والمتحف المصري الكبير ٩٢٠ جنيه (بدل ١٨٣٠) من ١ نوفمبر ٢٠٢٦. خد الكارنيه معاك، والأسعار بتتغير فتأكد قبل ما تروح. وفي أماكن تانية اتأكد عند الشباك.",
-"en": "For foreign visitors with a valid student ID: the Giza Plateau ticket is EGP 350 (instead of 700), and the Grand Egyptian Museum is EGP 920 (instead of 1,830) from 1 November 2026. Bring your ID, and check before you go since prices change. Other sites may differ, so check at the ticket window."
+"ar": "تعالى أقولك، للأجانب اللي معاهم كارنيه طالب ساري: تذكرة هضبة الأهرامات ٣٥٠ جنيه (بدل ٧٠٠)، والمتحف المصري الكبير ٩٢٠ جنيه (بدل ١٨٣٠) من ١ نوفمبر ٢٠٢٦. خد الكارنيه معاك، والأسعار بتتغير فتأكد قبل ما تروح. وفي أماكن تانية اتأكد عند الشباك.",
+"en": "Let me tell you: For foreign visitors with a valid student ID: the Giza Plateau ticket is EGP 350 (instead of 700), and the Grand Egyptian Museum is EGP 920 (instead of 1,830) from 1 November 2026. Bring your ID, and check before you go since prices change. Other sites may differ, so check at the ticket window."
 },
 "k": [
 "وللطلبه",
@@ -181,8 +181,8 @@ QAadd([
 "en": "What are prices like in general?"
 },
 "a": {
-"ar": "اللي أقدر أأكده هو أسعار تذاكر الأماكن الكبيرة للأجانب، مش أسعار الأكل والتاكسي (بتتغير بسرعة وما عنديش مصدر مؤكد ليها): • هضبة الأهرامات: ٧٠٠ جنيه للبالغ، ٣٥٠ للطالب. • المتحف المصري الكبير: ١٨٣٠ جنيه للبالغ، ٩٢٠ للطالب والطفل (من ١ نوفمبر ٢٠٢٦). • التذاكر بتتغير، فتأكد قبل ما تروح.",
-"en": "What I can confirm is ticket prices at the big sites for foreign visitors, not food and taxi prices (those change fast and I have no verified source): • Giza Plateau: EGP 700 adults, EGP 350 students. • Grand Egyptian Museum: EGP 1,830 adults, EGP 920 students and children (from 1 November 2026). • Tickets change, so check before you go."
+"ar": "بص يا صاحبي، اللي أقدر أأكده هو أسعار تذاكر الأماكن الكبيرة للأجانب، مش أسعار الأكل والتاكسي (بتتغير بسرعة وما عنديش مصدر مؤكد ليها): • هضبة الأهرامات: ٧٠٠ جنيه للبالغ، ٣٥٠ للطالب. • المتحف المصري الكبير: ١٨٣٠ جنيه للبالغ، ٩٢٠ للطالب والطفل (من ١ نوفمبر ٢٠٢٦). • التذاكر بتتغير، فتأكد قبل ما تروح.",
+"en": "Here's the deal: What I can confirm is ticket prices at the big sites for foreign visitors, not food and taxi prices (those change fast and I have no verified source): • Giza Plateau: EGP 700 adults, EGP 350 students. • Grand Egyptian Museum: EGP 1,830 adults, EGP 920 students and children (from 1 November 2026). • Tickets change, so check before you go."
 },
 "k": [
 "الاسعار عموما",
@@ -207,8 +207,8 @@ QAadd([
 "en": "Where is the best seafood restaurant?"
 },
 "a": {
-"ar": "مش هقولك اسم مطعم من غير مصدر مؤكد، لأن الأماكن والجودة والأسعار بتتغير. اللي أنصح بيه: اتأكد من فندقك أو من ناس من البلد في المدينة اللي إنت فيها، وشوف تقييمات حديثة، واتفق على السعر قبل ما تطلب. ولو قلتلي إنت في أنهي مدينة أساعدك تدور.",
-"en": "I won't name a restaurant without a verified source, because places, quality and prices change. My advice: check with your hotel or locals in the city you are in, check recent reviews, and agree the price before ordering. Tell me which city you are in and I can help you search."
+"ar": "اسمع مني، مش هقولك اسم مطعم من غير مصدر مؤكد، لأن الأماكن والجودة والأسعار بتتغير. اللي أنصح بيه: اتأكد من فندقك أو من ناس من البلد في المدينة اللي إنت فيها، وشوف تقييمات حديثة، واتفق على السعر قبل ما تطلب. ولو قلتلي إنت في أنهي مدينة أساعدك تدور.",
+"en": "Quick tip: I won't name a restaurant without a verified source, because places, quality and prices change. My advice: check with your hotel or locals in the city you are in, check recent reviews, and agree the price before ordering. Tell me which city you are in and I can help you search."
 },
 "k": [
 "مطعم سمك",
