@@ -19,8 +19,14 @@ function open(){
  }else{p.textContent=a?'لسه مفيش رقم. اتأكد إنك سمحت بالإشعارات للتطبيق، وبعدين افتح الشاشة دي تاني.':'No ID yet. Make sure you allowed notifications for the app, then open this screen again.';code.style.display='none';cp.style.display='none'}
  c.appendChild(p);c.appendChild(code);c.appendChild(cp);c.appendChild(cl);box.appendChild(c);box.onclick=function(e){if(e.target===box)close()};document.body.appendChild(box)}
 function bind(){var el=document.getElementById('title');if(!el||el.dataset.pid)return;el.dataset.pid='1';
- var st=function(){clearTimeout(t);t=setTimeout(open,1300)},en=function(){clearTimeout(t)};
- el.addEventListener('touchstart',st,{passive:true});el.addEventListener('touchend',en);el.addEventListener('touchmove',en);el.addEventListener('touchcancel',en);
- el.addEventListener('mousedown',st);el.addEventListener('mouseup',en);el.addEventListener('mouseleave',en);el.addEventListener('contextmenu',function(e){e.preventDefault()})}
-bind();setTimeout(bind,1500);setTimeout(bind,4000);
+ el.style.cssText+=';user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;cursor:default';
+ var taps=0,tt=null;
+ var st=function(e){clearTimeout(t);t=setTimeout(open,1000)};
+ var en=function(){clearTimeout(t)};
+ if(window.PointerEvent){el.addEventListener('pointerdown',st);el.addEventListener('pointerup',en);el.addEventListener('pointercancel',en);el.addEventListener('pointerleave',en)}
+ el.addEventListener('touchstart',st,{passive:true});el.addEventListener('touchend',en);el.addEventListener('touchcancel',en);
+ el.addEventListener('mousedown',st);el.addEventListener('mouseup',en);el.addEventListener('mouseleave',en);
+ el.addEventListener('contextmenu',function(e){e.preventDefault()});
+ el.addEventListener('click',function(){taps++;clearTimeout(tt);tt=setTimeout(function(){taps=0},2000);if(taps>=4){taps=0;open()}})}
+bind();setTimeout(bind,1500);setTimeout(bind,4000);setInterval(bind,5000);
 }catch(e){}})();
