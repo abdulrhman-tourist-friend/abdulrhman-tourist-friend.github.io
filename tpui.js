@@ -6,7 +6,7 @@ css.textContent='#tpb{min-height:44px;padding:0 16px;border:0;border-radius:22px
 document.head.appendChild(css);
 const pn=document.createElement('div');pn.id='tp';pn.hidden=true;pn.setAttribute('role','dialog');
 pn.innerHTML='<div id="tptop"><strong id="tpt"></strong><button id="tpx" type="button" aria-label="close">✕</button></div><div id="tpbody"></div>';
-document.body.appendChild(pn);
+document.body.appendChild(pn);if(typeof mo!=='undefined')mo.observe(pn,{attributes:true,attributeFilter:['hidden']});
 const bt=document.createElement('button');bt.id='tpb';bt.type='button';
 const anchor=document.getElementById('atb');anchor.parentNode.insertBefore(bt,anchor.nextSibling);
 let loaded=false,loading=false;
