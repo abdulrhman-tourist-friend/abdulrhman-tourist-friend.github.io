@@ -31,4 +31,6 @@ window.phSpeak=function(text,lang,id){window.say([{t:text,l:lang,k:id,src:lang==
  var m=r==='none'?(a?'المتصفح ده مفيهوش نطق صوتي. جرب Chrome، أو اقرا النطق بالحروف اللاتينية تحت العبارة.':'This browser has no speech output. Try Chrome, or read the transliteration under the phrase.')
  :(a?'مفيش صوت عربي شغال على جهازك للعبارة دي. على أندرويد: الإعدادات > اللغة > تحويل النص إلى كلام > نزّل صوت عربي من Google. وفي الأثناء اقرا النطق بالحروف اللاتينية تحت العبارة.':'No working Arabic voice on your device for this phrase. On Android: Settings > Language > Text-to-speech > install a Google Arabic voice. Meanwhile, read the transliteration under the phrase.');
  phMsg(m);clearTimeout(phMsg.t);var el=document.getElementById('phmsg');phMsg.t=setTimeout(function(){el.classList.remove('show')},9000)})};
+
+try{if(typeof phVoice==='function'){var _pv=phVoice,_vl=0;window.phVoice=function(){_pv.apply(this,arguments);if(_vl)return;_vl=1;['voices4.js','voices5.js','voices6.js','voices7.js','voices8.js'].forEach(function(u){var s=document.createElement('script');s.src=u;s.onerror=function(){};document.head.appendChild(s)})}}}catch(e){}
 }catch(e){}})();
