@@ -154,6 +154,21 @@ main{padding-top:54px}
 #phb{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#1f7a4d;color:#fff;font:inherit;cursor:pointer}
 #ph{position:fixed;inset:0;z-index:40;background:#fffaf0;display:flex;flex-direction:column}
 #ph[hidden]{display:none}
+#pl{position:fixed;inset:0;z-index:40;background:#fffaf0;display:flex;flex-direction:column}
+#pl[hidden]{display:none}
+#pltop{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#14213d;color:#ffe08a;font-size:18px}
+#plx{min-width:44px;min-height:44px;border:0;border-radius:22px;background:rgba(255,224,138,.15);color:#ffe08a;font-size:20px;cursor:pointer}
+#plbody{flex:1;overflow:auto;padding:16px}
+.plh{font-size:17px;font-weight:700;color:#14213d;margin:14px 0 8px}
+.plrow{display:flex;flex-wrap:wrap;gap:8px}
+.plc{min-height:44px;padding:0 14px;border:1px solid #c9b27a;border-radius:22px;background:#fff;color:#14213d;font:inherit;cursor:pointer}
+.plc.on{background:#14213d;color:#ffe08a;border-color:#14213d}
+.plplan{margin-top:16px;background:#fff;border:2px solid #e0a526;border-radius:14px;padding:14px 16px}
+.plplan h3{margin:0 0 8px;font-size:17px;color:#14213d}
+.plstop{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed #e6d3a3}
+.plnum{min-width:28px;height:28px;border-radius:14px;background:#14213d;color:#ffe08a;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.pltm{font-size:14px;color:#4a5568}
+.plnote{margin-top:12px;font-size:13px;color:#4a5568;background:#fff7e0;border-radius:10px;padding:8px 10px}
 #phtop{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#1f7a4d;color:#fff;font-size:18px}
 #phx{min-width:44px;min-height:44px;border:0;border-radius:22px;background:rgba(255,255,255,.18);color:#fff;font-size:20px;cursor:pointer}
 #phbody{flex:1;overflow:auto;padding:14px;max-width:760px;width:100%;margin:0 auto}
@@ -320,6 +335,7 @@ html.dk img,html.dk svg,html.dk video,html.dk #map,html.dk .leaflet-container{fi
 </div>
 <div id="map" hidden role="dialog"><div id="mtop"><strong id="mt"></strong><button id="mx" type="button" aria-label="close">✕</button></div>
 <div id="mbody"><div id="mwrap"><svg id="msvg" role="img" aria-label="Egypt" preserveAspectRatio="xMidYMid meet"></svg><div id="zc"><button id="zi" type="button">+</button><button id="zo" type="button">&minus;</button><button id="zr" type="button">&#x27F2;</button></div></div><div id="mside"><div id="mcard"></div><div id="mlist"></div></div></div></div>
+<div id="pl" hidden role="dialog"><div id="pltop"><strong id="plt"></strong><button id="plx" type="button" aria-label="close">✕</button></div><div id="plbody"></div></div>
 <div id="ph" hidden role="dialog"><div id="phtop"><strong id="pht"></strong><button id="phx" type="button" aria-label="close">✕</button></div><div id="phbody"></div><div id="phmsg" role="status"></div></div>
 <div id="hs" hidden role="dialog"><div id="hstop"><strong id="hst"></strong><button id="hsx" type="button" aria-label="close">✕</button></div><div id="hsbody"></div></div>
 <div id="em" hidden role="dialog"><div id="etop"><strong id="et"></strong><button id="ex" type="button" aria-label="close">✕</button></div><div id="ebody"></div></div>
@@ -332,7 +348,7 @@ html.dk img,html.dk svg,html.dk video,html.dk #map,html.dk .leaflet-container{fi
 <div id="at" hidden role="dialog"><div id="attop"><strong id="att"></strong><button id="atx" type="button" aria-label="close">✕</button></div><div id="atbody"></div></div>
 <div id="fd" hidden role="dialog"><div id="fdtop"><strong id="fdt"></strong><button id="fdx" type="button" aria-label="close">✕</button></div><div id="fdbody"></div></div>
 <div id="dr" hidden role="dialog"><div id="drtop"><strong id="drt"></strong><button id="drx" type="button" aria-label="close">✕</button></div><div id="drbody"></div></div> <div id="hg" hidden role="dialog"><div id="hgtop"><strong id="hgt"></strong><button id="hgx" type="button" aria-label="close">✕</button></div><div id="hgbody"></div></div> <div id="pr" hidden role="dialog"><div id="prtop"><strong id="prt"></strong><button id="prx" type="button" aria-label="close">✕</button></div><div id="prbody"></div></div>
-<aside id="side" aria-label="questions"><div id="tools"><div class="tg" data-ar="💬 المحادثات" data-en="💬 Chats"></div><button id="hib" type="button"></button><div class="tg" data-ar="🧭 الأماكن والتنقل" data-en="🧭 Places and getting around"></div><button id="mapb" type="button"></button><button id="atb" type="button"></button><div class="tg" data-ar="🍽️ الأكل والشرب" data-en="🍽️ Eating and drinking"></div><button id="fdb" type="button"></button><button id="drb" type="button"></button><div class="tg" data-ar="🏛️ الثقافة والتاريخ" data-en="🏛️ Culture and history"></div><button id="hgb" type="button"></button><button id="trb" type="button"></button><button id="prb" type="button"></button><div class="tg" data-ar="🗣️ اللغة" data-en="🗣️ Language"></div><button id="phb" type="button"></button><div class="tg" data-ar="🛟 معلومات مهمة" data-en="🛟 Practical and safety"></div><button id="cub" type="button"></button><button id="emb" type="button"></button></div><h2 id="sh"></h2><div id="chips"></div></aside>
+<aside id="side" aria-label="questions"><div id="tools"><div class="tg" data-ar="💬 المحادثات" data-en="💬 Chats"></div><button id="hib" type="button"></button><div class="tg" data-ar="🧭 الأماكن والتنقل" data-en="🧭 Places and getting around"></div><button id="mapb" type="button"></button><button id="plb" type="button"></button><button id="atb" type="button"></button><div class="tg" data-ar="🍽️ الأكل والشرب" data-en="🍽️ Eating and drinking"></div><button id="fdb" type="button"></button><button id="drb" type="button"></button><div class="tg" data-ar="🏛️ الثقافة والتاريخ" data-en="🏛️ Culture and history"></div><button id="hgb" type="button"></button><button id="trb" type="button"></button><button id="prb" type="button"></button><div class="tg" data-ar="🗣️ اللغة" data-en="🗣️ Language"></div><button id="phb" type="button"></button><div class="tg" data-ar="🛟 معلومات مهمة" data-en="🛟 Practical and safety"></div><button id="cub" type="button"></button><button id="emb" type="button"></button></div><h2 id="sh"></h2><div id="chips"></div></aside>
 <div id="bd"></div>
 <section id="col"><div id="chat" role="log" aria-live="polite"></div>
 <form id="f"><input id="q" dir="auto" autocomplete="off"><button type="button" id="mic" aria-label="mic">🎤</button><button class="send" type="submit" id="send"></button></form><div id="vs" role="status" aria-live="polite"></div>
@@ -510,6 +526,28 @@ function pickPin(k){selPin=k;const m=LM[k];sel=GOV.findIndex(x=>x.en===m.g);mark
  window.addEventListener('resize',()=>{if(!$('map').hidden&&s.firstChild)upd()})})();
 $('mapb').onclick=()=>{document.body.classList.remove('drawer');$('map').hidden=false;if(!$('msvg').firstChild)buildMap();else{mapText();setVB()}};
 $('mx').onclick=()=>{$('map').hidden=true};
+let plG=-1,plT=-1;
+$('plb').onclick=()=>{document.body.classList.remove('drawer');buildPl();$('pl').hidden=false};
+$('plx').onclick=()=>{$('pl').hidden=true};
+function buildPl(){const ar=L==='ar',b=$('plbody');b.innerHTML='';$('plt').textContent=ar?'🗓️ خطط يومك':'🗓️ Plan your day';
+ const h1=document.createElement('p');h1.className='plh';h1.textContent=ar?'انت فين النهارده يا صاحبي؟':'Where are you today, my friend?';b.appendChild(h1);
+ const g=document.createElement('div');g.className='plrow';GOV.forEach((x,i)=>{const c=document.createElement('button');c.type='button';c.className='plc'+(i===plG?' on':'');c.textContent=x[L];c.onclick=()=>{plG=i;buildPl()};g.appendChild(c)});b.appendChild(g);
+ const h2=document.createElement('p');h2.className='plh';h2.textContent=ar?'ومعاك قد إيه وقت؟':'And how much time do you have?';b.appendChild(h2);
+ const t=document.createElement('div');t.className='plrow';const T=ar?['ساعتين','نص يوم','يوم كامل']:['2 hours','Half a day','A full day'];T.forEach((x,i)=>{const c=document.createElement('button');c.type='button';c.className='plc'+(i===plT?' on':'');c.textContent=x;c.onclick=()=>{plT=i;buildPl()};t.appendChild(c)});b.appendChild(t);
+ if(plG<0||plT<0)return;
+ const g2=GOV[plG],places=g2[ar?'pa':'pe'];
+ const n=plT===0?Math.min(2,places.length):plT===1?Math.min(3,places.length):Math.min(6,places.length);
+ const per=plT===0?(ar?'ساعة تقريباً':'about 1 hour'):plT===1?(ar?'ساعة ونص تقريباً':'about 1.5 hours'):(ar?'ساعتين تقريباً':'about 2 hours');
+ const box=document.createElement('div');box.className='plplan';
+ const h3=document.createElement('h3');h3.textContent=ar?'يومك في '+g2.ar+' يا صاحبي 👌':'Your day in '+g2.en+', my friend 👌';box.appendChild(h3);
+ for(let i=0;i<n;i++){const st=document.createElement('div');st.className='plstop';
+  const nm=document.createElement('span');nm.className='plnum';nm.textContent=i+1;st.appendChild(nm);
+  const tx=document.createElement('div');const p1=document.createElement('div');p1.textContent=places[i];tx.appendChild(p1);
+  const p2=document.createElement('div');p2.className='pltm';p2.textContent=per;tx.appendChild(p2);st.appendChild(tx);box.appendChild(st)}
+ if(plT===2){const meal=document.createElement('div');meal.className='plstop';const nm2=document.createElement('span');nm2.className='plnum';nm2.textContent='🍽️';meal.appendChild(nm2);const mt=document.createElement('div');mt.textContent=ar?'وقت للأكل والراحة بين المزارات':'Time for food and rest between stops';meal.appendChild(mt);box.appendChild(meal)}
+ const nt=document.createElement('p');nt.className='plnote';nt.textContent=ar?'ملحوظة: الأوقات دي تقدير مني يا صاحبي مش معلومة رسمية، وبتختلف حسب الزحمة والمواصلات. اتأكد من مواعيد وتذاكر كل مكان قبل ما تتحرك. والأماكن دي أشهر حاجات المحافظة من قايمة الخريطة عندنا.':'Note: these times are my rough estimate, my friend, not official info. They change with crowds and transport. Check opening hours and tickets for each place before you go. The places are the best-known of this governorate from our map list.';box.appendChild(nt);
+ b.appendChild(box)}
+const _r5=render;render=function(){_r5.apply(this,arguments);const ar=L==='ar';$('plb').textContent='🗓️ '+(ar?'خطط يومك':'Plan your day');if(!$('pl').hidden)buildPl()};
 
 const PHC=[['all','الكل','All'],['greet','تحيات','Greetings'],['polite','مجاملات','Polite'],['basic','أساسيات','Basics'],['shop','تسوق ومساومة','Shopping'],['taxi','تاكسي واتجاهات','Taxi & directions'],['food','أكل وشرب','Food & drink'],['slang','سلانج','Slang']];
 const PH=[
@@ -947,7 +985,7 @@ $('tdx').onclick=()=>{$('td').hidden=true};
 const _r5=render;render=function(){_r5.apply(this,arguments);const ar=L==='ar';$('trb').textContent='🤝 '+(ar?'التقاليد والآداب':'Traditions and etiquette');if(!$('td').hidden)buildTd()};
 $('trb').textContent='🤝 '+(L==='ar'?'التقاليد والآداب':'Traditions and etiquette');
 })();
-const OV={map:'mx',em:'ex',ph:'phx',hs:'hsx',cu:'cux',pr:'prx',fd:'fdx',hg:'hgx',dr:'drx',at:'atx',tp:'tpx'};
+const OV={map:'mx',em:'ex',ph:'phx',hs:'hsx',cu:'cux',pr:'prx',fd:'fdx',hg:'hgx',dr:'drx',at:'atx',tp:'tpx',pl:'plx'};
 let stack=[],ignore=0,pend=0;
 if(history.state&&history.state.ov){try{history.replaceState(null,'')}catch(e){}}
 function push(){try{history.pushState({ov:1},'')}catch(e){}}
@@ -965,7 +1003,7 @@ window.addEventListener('popstate',()=>{
  stack.pop();ignore=0;$(OV[top]).click()});
 })();
 
-window.APPV='sayyah-v31';
+window.APPV='sayyah-v32';
 function byeShow(){try{const b=$('bye'),c=$('byechar');if(c&&!c.firstChild){const v=mk();v.removeAttribute('width');c.appendChild(v)}$('byet').textContent=(UI[L]&&UI[L].bye)||'';b.classList.add('on')}catch(e){}}
 function updCheck(){try{fetch('version.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==window.APPV){const u=UI[L];$('updt').textContent=u.upd||'Update ready';$('updb').textContent=u.updb||'Update';$('upd').hidden=false}}).catch(()=>{})}catch(e){}}
 window.addEventListener('load',()=>{updCheck();if('serviceWorker' in navigator&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>{if(r)r.update()}).catch(()=>{})});
