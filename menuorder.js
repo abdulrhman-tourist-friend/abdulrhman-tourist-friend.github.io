@@ -43,7 +43,7 @@ var G=[
  [['🚕 تنقل','🚕 Getting around'],['tpb','tvb']],
  [['🍽 أكل وشرب','🍽 Food and drink'],['fnb','fdb','drb']],
  [['🏛️ ثقافة وتاريخ','🏛️ Culture and history'],['trb','hxb','hgb']],
- [['🎲 تسلية','🎲 Fun'],['qzb','rfb']],
+ [['🎲 تسلية','🎲 Fun'],['qzb','cgb','rfb']],
  [['ℹ️ المعلومات المهمة','ℹ️ Important info'],['g0','g1','gfb']]];
 function R(k){if(!k)return null;var m=/^g(\d)$/.exec(k);return m?gb[+m[1]]||null:B(k)}
 var oldtg=[].slice.call(t.querySelectorAll('.tg'));
@@ -123,3 +123,7 @@ lab();
 
 /* pill style for the two buttons that rendered plain */
 (function(){try{var c=document.createElement('style');c.textContent='#tools #plb,#tools #gvb{min-height:44px;padding:0 16px;border:0;border-radius:22px;color:#fff;font:inherit;font-size:16px;cursor:pointer}#tools #plb{background:#2f6f6b}#tools #gvb{background:#6b4e16}';document.head.appendChild(c)}catch(e){}})();
+
+/* profile + card album game */
+(function(){try{function ld(s,cb){var e=document.createElement('script');e.src=s;if(cb)e.onload=cb;document.head.appendChild(e)}
+ld('profile.js');ld('qz4.js');ld('cardgame.js',function(){try{if(typeof render==='function')render()}catch(e){}})}catch(e){}})();
