@@ -687,7 +687,7 @@ if(window.EVENTS){window.FUN.events={o:3,label:['🎪 مهرجانات','🎪 Fe
  window.EVENTS.slice().sort(function(x,y){return (typeof x.month==='number'?x.month:99)-(typeof y.month==='number'?y.month:99)}).forEach(function(e){var d=mk('div','gpc');d.appendChild(mk('div','nm',a?e.name_ar:e.name_en));
   var m=typeof e.month==='number'?(a?MN[e.month-1][0]:MN[e.month-1][1]):(a?'بيتغير كل سنة':'Changes every year');d.appendChild(mk('span','bdg',m));if(e.moves)d.appendChild(mk('span','bdg mid',a?'تاريخه بيتحرك':'Date moves'));
   P(d,(a?'فين: ':'Where: ')+(a?e.where_ar:e.where_en));P(d,a?e.what_ar:e.what_en);if(e.sure===false)d.appendChild(mk('span','bdg mid',a?'مش مؤكد':'Not sure'));link(d,url(e.src),a?'المصدر':'Source');b.appendChild(d)})}}}
-if(window.SHOP){window.FUN.shop={o:4,label:['🎁 هدايا وتسوق','🎁 Gifts & shopping'],render:function(b,a){
+if(window.SHOP){window.FUN.shop={o:4,label:['🛍️ تسوق وتذكارات','🛍️ Shopping & souvenirs'],render:function(b,a){
  b.appendChild(mk('div','gpn',a?'نصايح تسوق من مصادر سفر مفتوحة، من غير أسعار ولا أسماء محلات. المساومة جزء من اللعبة في الأسواق، بس اتأكد دايماً من الأصلي قبل ما تدفع.':'Shopping tips from open travel sources, with no prices or shop names. Bargaining is part of the game in souqs, but always check what is genuine before you pay.'));
  window.SHOP.forEach(function(r){var d=mk('div','gpc');d.appendChild(mk('div','nm',a?r.item_ar:r.item_en));if(r.where_ar)P(d,(a?'فين: ':'Where: ')+(a?r.where_ar:r.where_en));P(d,a?r.tip_ar:r.tip_en);if(r.watch_ar)P(d,'⚠️ '+(a?r.watch_ar:r.watch_en),0,'wr');if(r.sure===false)d.appendChild(mk('span','bdg mid',a?'مش مؤكد':'Not sure'));link(d,url(r.src),a?'المصدر':'Source');b.appendChild(d)})}}}
 (function(){
