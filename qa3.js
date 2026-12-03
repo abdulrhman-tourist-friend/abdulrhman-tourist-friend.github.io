@@ -153,8 +153,8 @@ QAadd([
 "en": "What about students?"
 },
 "a": {
-"ar": "تعالى أقولك، للأجانب اللي معاهم كارنيه طالب ساري: تذكرة هضبة الأهرامات ٣٥٠ جنيه (بدل ٧٠٠)، والمتحف المصري الكبير ٩٢٠ جنيه (بدل ١٨٣٠) من ١ نوفمبر ٢٠٢٦. خد الكارنيه معاك، والأسعار بتتغير فتأكد قبل ما تروح. وفي أماكن تانية اتأكد عند الشباك.",
-"en": "Let me tell you: For foreign visitors with a valid student ID: the Giza Plateau ticket is EGP 350 (instead of 700), and the Grand Egyptian Museum is EGP 920 (instead of 1,830) from 1 November 2026. Bring your ID, and check before you go since prices change. Other sites may differ, so check at the ticket window."
+"ar": "لو معاك كارنيه طالب ساري، حسب موقع وزارة السياحة والآثار تذكرة هضبة الأهرامات ٣٥٠ جنيه بدل ٧٠٠. وللمتحف المصري الكبير ٩٢٠ بدل ١٨٣٠ من ١ نوفمبر ٢٠٢٦ حسب أهرام أونلاين. جيب الكارنيه معاك، والأسعار بتتغير فاتأكد قبل ما تروح. المواقع التانية ممكن تختلف.",
+"en": "With a valid student ID, per the Ministry of Tourism and Antiquities site the Giza Plateau area ticket is EGP 350 instead of 700. For the Grand Egyptian Museum it is EGP 920 instead of 1,830 from 1 November 2026, per Ahram Online. Bring your ID, and check before you go since prices change. Other sites may differ."
 },
 "k": [
 "وللطلبه",
@@ -171,7 +171,7 @@ QAadd([
 "and for students",
 "for students"
 ],
-"src": null
+"src": {"label": "egymonuments.gov.eg", "href": "https://egymonuments.gov.eg/archaeological-sites/giza-plateau/"}
 },
 {
 "id": "q-prices",
@@ -181,8 +181,8 @@ QAadd([
 "en": "What are prices like in general?"
 },
 "a": {
-"ar": "بص يا صاحبي، اللي أقدر أأكده هو أسعار تذاكر الأماكن الكبيرة للأجانب، مش أسعار الأكل والتاكسي (بتتغير بسرعة وما عنديش مصدر مؤكد ليها): • هضبة الأهرامات: ٧٠٠ جنيه للبالغ، ٣٥٠ للطالب. • المتحف المصري الكبير: ١٨٣٠ جنيه للبالغ، ٩٢٠ للطالب والطفل (من ١ نوفمبر ٢٠٢٦). • التذاكر بتتغير، فتأكد قبل ما تروح.",
-"en": "Here's the deal: What I can confirm is ticket prices at the big sites for foreign visitors, not food and taxi prices (those change fast and I have no verified source): • Giza Plateau: EGP 700 adults, EGP 350 students. • Grand Egyptian Museum: EGP 1,830 adults, EGP 920 students and children (from 1 November 2026). • Tickets change, so check before you go."
+"ar": "اللي أقدر أأكده هو تذاكر المواقع الكبيرة للأجانب، مش أسعار الأكل والتاكسي لأنها بتتغير بسرعة ومعنديش مصدر موثق ليها. • هضبة الأهرامات (دخول المنطقة): ٧٠٠ جنيه للبالغ و٣٥٠ للطالب، حسب موقع وزارة السياحة والآثار. • المتحف المصري الكبير: ١٨٣٠ للبالغ و٩٢٠ للطالب والطفل من ١ نوفمبر ٢٠٢٦، حسب أهرام أونلاين. • الأسعار بتتغير، فاتأكد قبل ما تروح.",
+"en": "What I can confirm is ticket prices at the big sites for foreign visitors, not food and taxi prices (those change fast and I have no verified source). • Giza Plateau (area entry): EGP 700 adults, EGP 350 students, per the Ministry of Tourism and Antiquities site. • Grand Egyptian Museum: EGP 1,830 adults, EGP 920 students and children from 1 November 2026, per Ahram Online. • Prices change, so check before you go."
 },
 "k": [
 "الاسعار عموما",
@@ -197,7 +197,7 @@ QAadd([
 "ticket prices",
 "daily budget"
 ],
-"src": null
+"src": {"label": "egymonuments.gov.eg", "href": "https://egymonuments.gov.eg/archaeological-sites/giza-plateau/"}
 },
 {
 "id": "q-seafood",
