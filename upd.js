@@ -3,17 +3,17 @@
 (function(){
 var V=window.APPV,pending=null,applying=false,lastCheck=0,hiddenAt=0;
 var CR={ar:'تحديث من المطور عبد الرحمن هاني: فيه نسخة جديدة جاهزة 🎉',en:'Update from developer Abdelrahman Hani: a new version is ready 🎉'};
-var BT={ar:'حدّث دلوقتي',en:'Update now'},WT={ar:'جاري التحديث...',en:'Updating...'};
+var BT={ar:'حدّث دلوقتي',en:'Update now'},WT={ar:'جاري التحديث... تحديث من المطور عبد الرحمن هاني',en:'Updating... Update from developer Abdelrahman Hani'},DN={ar:'تحديث من المطور عبد الرحمن هاني: التطبيق اتحدّث لآخر نسخة 🎉',en:'Update from developer Abdelrahman Hani: the app is now on the latest version 🎉'},mode='';
 function lang(){try{return typeof L!=='undefined'&&L==='en'?'en':'ar'}catch(e){return 'ar'}}
 function banner(txt,btn,hide){var u=document.getElementById('upd'),t=document.getElementById('updt'),b=document.getElementById('updb');if(!u||!t||!b)return;t.textContent=txt;b.textContent=btn;b.disabled=!!hide;u.hidden=false}
-function show(){var l=lang();banner(CR[l],BT[l],false);
+function show(){mode='';var l=lang();banner(CR[l],BT[l],false);
  try{if(window.BELL&&window.BELL.add)window.BELL.add('upd-'+pending,{ar:'تحديث جديد 🎉',en:'New update 🎉'},{ar:CR.ar,en:CR.en},null)}catch(e){}}
 function regUpdate(){if(!('serviceWorker' in navigator))return Promise.resolve(null);
  return navigator.serviceWorker.getRegistration().then(function(r){if(!r)return null;return r.update().then(function(){return r}).catch(function(){return r})}).catch(function(){return null})}
 function apply(){if(applying)return;applying=true;var l=lang();banner(WT[l],WT[l],true);
  try{sessionStorage.setItem('updTry',pending||'1')}catch(e){}
  var done=false;function go(){if(done)return;done=true;
-  location.reload()}
+  setTimeout(function(){location.reload()},2500)}
  if('serviceWorker' in navigator){navigator.serviceWorker.addEventListener('controllerchange',function(){setTimeout(go,150)});
   regUpdate().then(function(r){if(r&&r.waiting)r.waiting.postMessage('skip');setTimeout(go,9000)})}else go()}
 function check(force,auto){var now=Date.now();if(!force&&now-lastCheck<60000)return;lastCheck=now;
@@ -23,7 +23,9 @@ function check(force,auto){var now=Date.now();if(!force&&now-lastCheck<60000)ret
   var tried=null;try{tried=sessionStorage.getItem('updTry')}catch(e){}
   regUpdate();
   if(auto&&tried!==pending)apply()}).catch(function(){})}
-document.getElementById('updb')&&(document.getElementById('updb').onclick=function(){apply()});
+document.getElementById('updb')&&(document.getElementById('updb').onclick=function(){if(mode==='done'){var u=document.getElementById('upd');if(u)u.hidden=true;mode='';return}apply()});
+(function(){var seen=null;try{seen=localStorage.getItem('seenV');localStorage.setItem('seenV',V)}catch(e){}
+ if(seen&&seen!==V){var go2=function(){if(applying||pending)return;mode='done';var l=lang();banner(DN[l],'✓',false);try{if(window.BELL&&window.BELL.add)window.BELL.add('upd-done-'+V,{ar:'تحديث جديد 🎉',en:'New update 🎉'},{ar:DN.ar,en:DN.en},null)}catch(e){}setTimeout(function(){if(mode==='done'){var u=document.getElementById('upd');if(u)u.hidden=true;mode=''}},10000)};addEventListener('load',function(){setTimeout(go2,800)})}})();
 if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})}catch(e){}}
 addEventListener('load',function(){setTimeout(function(){check(true,true)},1500)});
 document.addEventListener('visibilitychange',function(){if(document.hidden){hiddenAt=Date.now();return}
