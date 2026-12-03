@@ -13,7 +13,21 @@ function ar(){return L==='ar'}
 var score=0,bestScore=0,tries=3,seq=[],lvl=1,cur=null,tmr=null,left=60,state='idle',best=0,lastLose=0,au=null,avEl=null,sh=0;
 try{best=+localStorage.getItem('qzbest')||0;bestScore=+localStorage.getItem('qzbests')||0}catch(e){}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
-function build(){var B=window.QZB||[],e=[],m=[],h=[];B.forEach(function(b){(b[0]==='e'?e:b[0]==='m'?m:h).push(b)});seq=shuf(e).concat(shuf(m).slice(0,40),shuf(h));if(seq.length<100)seq=seq.concat(shuf(B)).slice(0,100)}
+function qid(b){return b[1].replace(/\s+/g,' ').slice(0,60)}
+function seenGet(){try{return JSON.parse(localStorage.getItem('qzseen')||'{}')}catch(e){return {}}}
+function seenAdd(b){try{var o=seenGet();o[qid(b)]=1;var k=Object.keys(o);if(k.length>1500)delete o[k[0]];localStorage.setItem('qzseen',JSON.stringify(o))}catch(e){}}
+function pickTier(arr,n,sn){var u=[],o=[];arr.forEach(function(b){(sn[qid(b)]?o:u).push(b)});u=shuf(u);o=shuf(o);return u.concat(o).slice(0,n)}
+function build(){var B=window.QZB||[],e=[],m=[],h=[],sn=seenGet();B.forEach(function(b){(b[0]==='e'?e:b[0]==='m'?m:h).push(b)});
+ var ne=40,nm=35,nh=25;
+ var pe=pickTier(e,ne,sn),pm=pickTier(m,nm,sn),ph=pickTier(h,nh,sn);
+ /* fill gaps from the next tier up/down so there are always 100 levels */
+ var used={};pe.concat(pm,ph).forEach(function(b){used[qid(b)]=1});
+ var rest=shuf(B.filter(function(b){return !used[qid(b)]}));
+ var all=pe.concat(pm,ph);
+ while(all.length<100&&rest.length)all.push(rest.shift());
+ /* stay a ramp: within each tier order is random, tiers go easy to medium to hard */
+ var T3={e:[],m:[],h:[]};all.forEach(function(b){T3[b[0]].push(b)});
+ seq=shuf(T3.e).concat(shuf(T3.m),shuf(T3.h));if(seq.length<100)seq=seq.concat(shuf(B)).slice(0,100)}
 function pair(s){var p=s.split('|');return {ar:p[0],en:p.length>1?p[1]:p[0]}}
 function play(k){stopA();var v=window.QZV&&window.QZV[k];if(!v)return;try{au=new Audio(v);au.play().catch(function(){})}catch(e){}}
 function stopA(){if(au){try{au.pause()}catch(e){}au=null}}
@@ -26,7 +40,7 @@ function setBest(n){if(n>best){best=n;try{localStorage.setItem('qzbest',String(n
 function intro(){state='idle';stopT();stopA();left=60;lvl=1;score=0;tries=3;$('qzo').textContent='';$('qzq').textContent='';$('qzm').textContent='';
  $('qzin').textContent=ar()?'تحدي التاريخ! 100 مستوى. كل إجابة صح بتديك نقط وبتطلعك مستوى. ليك 3 محاولات في كل مستوى، ولو خلصوا بترجع من المستوى الأول. كل سؤال ليه دقيقة، وكل ما تطلع الأسئلة بتصعب. يلا نشوف معلوماتك عن تاريخ مصر 🏺':'History challenge! 100 levels. Every right answer earns points and moves you up a level. You get 3 attempts per level, and if they run out you start again from level 1. Each question has one minute, and questions get harder as you climb. Let us see what you know about Egyptian history 🏺';
  var g=$('qzgo');g.hidden=false;g.textContent=ar()?'ابدأ التحدي':'Start the challenge';g.onclick=function(){build();lvl=1;score=0;tries=3;next()};stats();bar();mood('wow',1200)}
-function next(){state='q';cur=seq[lvl-1];if(!cur){win();return}left=60;$('qzin').textContent='';$('qzgo').hidden=true;$('qzm').textContent='';
+function next(){state='q';cur=seq[lvl-1];if(!cur){win();return}seenAdd(cur);left=60;$('qzin').textContent='';$('qzgo').hidden=true;$('qzm').textContent='';
  $('qzq').textContent=ar()?cur[1]:cur[2];
  var opts=shuf([0,1,2,3]);var box=$('qzo');box.textContent='';
  opts.forEach(function(oi){var p=pair(cur[3+oi]);var b=document.createElement('button');b.type='button';b.textContent=ar()?p.ar:p.en;b.dataset.i=oi;b.onclick=function(){pick(oi,b)};box.appendChild(b)});
