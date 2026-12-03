@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.abdulrhmantouristfriend",
+        "sha256_cert_fingerprints": ["11:D1:5A:F9:26:4E:36:6F:B0:78:31:26:34:84:D4:A1:A7:A4:55:21:9C:CD:D8:3B:45:51:A3:62:13:05:7A:6F"]
+      }
+    }]
