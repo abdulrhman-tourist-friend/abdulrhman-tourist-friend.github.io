@@ -11,7 +11,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 window.OneSignalDeferred.push(async function(O){
  try{
   await O.init({appId:APP,serviceWorkerPath:'push/onesignal/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/push/onesignal/'},allowLocalhostAsSecureOrigin:false,notifyButton:{enable:false},promptOptions:{}});
-  OS=O;ready=true;
+  OS=O;ready=true;window.PUSHDBG={os:function(){return OS}};
   O.Notifications.addEventListener('foregroundWillDisplay',function(e){try{var n=e.notification||{},t=n.title||'',b=n.body||'';
    if(window.BELL&&(t||b)){var cr=/عبد الرحمن هاني|Abdelrahman Hani/.test(t+' '+b);
     window.BELL.add('push'+(n.notificationId||Date.now()),{ar:cr?t:CR_AR+(t?': '+t:''),en:cr?t:CR_EN+(t?': '+t:'')},{ar:b,en:b})}}catch(x){}});
