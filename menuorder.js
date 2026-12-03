@@ -16,8 +16,8 @@ function hist(){var a=ar();ib.textContent='';
  ib.appendChild(mk('div','isn',a?'خط زمني مختصر لتاريخ الإسلام في مصر من الفتح لحد النهارده. التواريخ والتفاصيل من المصادر المكتوبة تحت كل عصر.':'A short timeline of Islam in Egypt from the conquest to today. Dates and details come from the sources listed under each era.'));
  window.ISLAM.forEach(function(e){var d=mk('div','isc');d.appendChild(mk('div','nm',a?(e.era_ar||e.title_ar||e.name_ar):(e.era_en||e.title_en||e.name_en)));
   var yr=e.years||e.period||e.year;if(yr)d.appendChild(mk('span','bdg',String(yr)));if(e.sure===false)d.appendChild(mk('span','bdg mid',a?'مش مؤكد':'Not sure'));
-  var tx=a?(e.body_ar||e.what_ar||e.text_ar):(e.body_en||e.what_en||e.text_en);if(tx)d.appendChild(mk('p',null,tx));
-  var m=(e.src||'').match(/https?:\/\/[^\s,]+/);if(m){var l=mk('a',null,a?'المصدر':'Source');l.href=m[0];l.target='_blank';l.rel='noopener';d.appendChild(l)}
+  var tt=a?e.title_ar:e.title_en;if(tt)d.appendChild(mk('p',null,tt));var tx=a?(e.body_ar||e.what_ar||e.text_ar):(e.body_en||e.what_en||e.text_en);if(tx)d.appendChild(mk('p',null,tx));
+  ((e.src||'').match(/https?:\/\/[^\s,]+/g)||[]).forEach(function(u,i){var l=mk('a',null,(a?'المصدر ':'Source ')+(i+1));l.href=u;l.target='_blank';l.rel='noopener';d.appendChild(l)});
   ib.appendChild(d)})}
 function show(){var h=hasHist(),a=ar();tabs.textContent='';tabs.style.display=h?'':'none';
  if(h){[['pray','🕌 مواقيت الصلاة','🕌 Prayer times'],['hist','📜 تاريخ الإسلام في مصر','📜 Islam in Egypt: history']].forEach(function(c){var b=mk('button',c[0]===tab?'on':'',a?c[1]:c[2]);b.type='button';b.onclick=function(){tab=c[0];show()};tabs.appendChild(b)})}
