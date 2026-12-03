@@ -9,7 +9,7 @@ pn.innerHTML='<div id="hxtop"><strong id="hxt"></strong><button id="hxx" type="b
 document.body.appendChild(pn);
 if(typeof mo!=='undefined')mo.observe(pn,{attributes:true,attributeFilter:['hidden']});
 const bt=document.createElement('button');bt.id='hxb';bt.type='button';
-document.getElementById('tools').appendChild(bt);
+document.getElementById('prb').after(bt);
 function mk(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
 function build(){
  const ar=L==='ar';const b=document.getElementById('hxbody');b.innerHTML='';
