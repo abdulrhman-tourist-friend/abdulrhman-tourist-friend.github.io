@@ -43,7 +43,7 @@ var G=[
  [['🚕 تنقل','🚕 Getting around'],['tpb','tvb']],
  [['🍽 أكل وشرب','🍽 Food and drink'],['fnb','fdb','drb']],
  [['🏛️ ثقافة وتاريخ','🏛️ Culture and history'],['trb','hxb','hgb']],
- [['🎲 تسلية','🎲 Fun'],['qzb','cgb','rfb']],
+ [['🎲 تسلية','🎲 Fun'],['qzb','rfb']],
  [['ℹ️ المعلومات المهمة','ℹ️ Important info'],['g0','g1','gfb']]];
 function R(k){if(!k)return null;var m=/^g(\d)$/.exec(k);return m?gb[+m[1]]||null:B(k)}
 var oldtg=[].slice.call(t.querySelectorAll('.tg'));
@@ -126,4 +126,4 @@ lab();
 
 /* profile + card album game */
 (function(){try{function ld(s,cb){var e=document.createElement('script');e.src=s;if(cb)e.onload=cb;document.head.appendChild(e)}
-ld('profile.js');ld('qz4.js');ld('cardgame.js',function(){try{if(typeof render==='function')render()}catch(e){}})}catch(e){}})();
+ld('profile.js');ld('qz4.js');0}catch(e){}})();
