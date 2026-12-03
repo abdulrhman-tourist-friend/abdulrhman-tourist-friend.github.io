@@ -1,14 +1,46 @@
+/* "Islam in Egypt" panel: prayer times (moved here) and, when its data arrives, the history timeline */
+(function(){try{
+var pr=document.getElementById('pr'),body=document.getElementById('prbody'),prt=document.getElementById('prt'),prb=document.getElementById('prb');
+if(!pr||!body||!prt||!prb)return;
+function ar(){return typeof L!=='undefined'&&L==='ar'}
+function mk(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var css=document.createElement('style');
+css.textContent='#isltabs{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px 0}#isltabs button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #c9b27a;background:#fff;color:#14213d;font:inherit;cursor:pointer}#isltabs button.on{background:#14213d;color:#ffe08a}#islbody{flex:1;overflow:auto;padding:14px;max-width:760px;width:100%;margin:0 auto}#islbody[hidden]{display:none}.isc{background:#fff;border:1px solid #e6d3a3;border-radius:14px;margin:0 0 8px;padding:10px 14px}.isc .nm{font-weight:700;color:#14213d;font-size:16px}.isc .bdg{display:inline-block;font-size:12px;border-radius:10px;padding:2px 8px;margin:4px 6px 0 0;background:#eef2ff;color:#34406b}.isc .mid{background:#fff4e5;color:#7a4a00}.isc p{margin:6px 0 0;font-size:15px}.isc a{color:#14213d;font-size:14px;margin-inline-end:12px}.isn{background:#fff4e5;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:14px;color:#7a4a00}';
+document.head.appendChild(css);
+var tabs=mk('div');tabs.id='isltabs';var ib=mk('div');ib.id='islbody';ib.hidden=true;
+pr.insertBefore(tabs,body);pr.appendChild(ib);
+var tab='pray';
+function hasHist(){return !!window.ISLAM&&window.ISLAM.length}
+function title(){var t=ar()?'🕌 الديانة الإسلامية':'🕌 Islam in Egypt';if(prt.textContent!==t)prt.textContent=t}
+function hist(){var a=ar();ib.textContent='';
+ ib.appendChild(mk('div','isn',a?'خط زمني مختصر لتاريخ الإسلام في مصر من الفتح لحد النهارده. التواريخ والتفاصيل من المصادر المكتوبة تحت كل عصر.':'A short timeline of Islam in Egypt from the conquest to today. Dates and details come from the sources listed under each era.'));
+ window.ISLAM.forEach(function(e){var d=mk('div','isc');d.appendChild(mk('div','nm',a?(e.era_ar||e.title_ar||e.name_ar):(e.era_en||e.title_en||e.name_en)));
+  var yr=e.years||e.period||e.year;if(yr)d.appendChild(mk('span','bdg',String(yr)));if(e.sure===false)d.appendChild(mk('span','bdg mid',a?'مش مؤكد':'Not sure'));
+  var tx=a?(e.body_ar||e.what_ar||e.text_ar):(e.body_en||e.what_en||e.text_en);if(tx)d.appendChild(mk('p',null,tx));
+  var m=(e.src||'').match(/https?:\/\/[^\s,]+/);if(m){var l=mk('a',null,a?'المصدر':'Source');l.href=m[0];l.target='_blank';l.rel='noopener';d.appendChild(l)}
+  ib.appendChild(d)})}
+function show(){var h=hasHist(),a=ar();tabs.textContent='';tabs.style.display=h?'':'none';
+ if(h){[['pray','🕌 مواقيت الصلاة','🕌 Prayer times'],['hist','📜 تاريخ الإسلام في مصر','📜 Islam in Egypt: history']].forEach(function(c){var b=mk('button',c[0]===tab?'on':'',a?c[1]:c[2]);b.type='button';b.onclick=function(){tab=c[0];show()};tabs.appendChild(b)})}
+ else tab='pray';
+ body.style.display=tab==='pray'?'':'none';ib.hidden=tab!=='hist';if(tab==='hist')hist();title()}
+new MutationObserver(function(){title()}).observe(prt,{childList:true,characterData:true,subtree:true});
+prb.addEventListener('click',function(){tab='pray';show()});
+var _ri=render;render=function(){_ri.apply(this,arguments);prb.textContent=ar()?'🕌 الديانة الإسلامية':'🕌 Islam in Egypt';title();if(!pr.hidden)show()};
+prb.textContent=ar()?'🕌 الديانة الإسلامية':'🕌 Islam in Egypt';
+}catch(e){}})();
 /* menu order and small section headings */
 (function(){try{
 var t=document.getElementById('tools');if(!t)return;
 var gb=[].slice.call(t.querySelectorAll('.gbtn'));
 function B(id){return document.getElementById(id)}
 var G=[
- [['🚨 أساسيات','🚨 Essentials'],[B('emb'),B('hib'),B('cub'),B('shb')]],
+ [['🚨 أساسيات','🚨 Essentials'],[B('emb'),B('phb'),B('cub'),B('hib'),B('shb')]],
+ [['🕌 الديانة الإسلامية','🕌 Islam in Egypt'],[B('prb')]],
  [['🛂 قبل ما تسافر','🛂 Before you travel'],[B('vsb'),gb[0],gb[1],B('apb'),B('sfb')]],
  [['🗺 خطط وزور','🗺 Plan and explore'],[B('itb'),B('plb'),B('atb'),gb[2],B('mapb')]],
  [['🚕 تنقل','🚕 Getting around'],[B('tpb'),B('tvb')]],
- [['🍽 ثقافة وأكل','🍽 Culture and food'],[B('fdb'),B('drb'),B('trb'),B('hxb'),B('hgb'),B('prb'),B('phb')]],
+ [['🍽 أكل وشرب','🍽 Food and drink'],[B('fdb'),B('drb')]],
+ [['🏛️ ثقافة وتاريخ','🏛️ Culture and history'],[B('trb'),B('hxb'),B('hgb')]],
  [['🎲 تسلية','🎲 Fun'],[B('qzb'),B('rfb'),B('gfb')]]];
 var used=[];G.forEach(function(g){g[1].forEach(function(b){if(b)used.push(b)})});
 var oldtg=[].slice.call(t.querySelectorAll('.tg'));
