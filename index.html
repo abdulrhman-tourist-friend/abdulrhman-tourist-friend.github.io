@@ -1009,7 +1009,7 @@ window.addEventListener('popstate',()=>{
  stack.pop();ignore=0;$(OV[top]).click()});
 })();
 
-window.APPV='sayyah-v45';
+window.APPV='sayyah-v46';
 function byeShow(){try{const b=$('bye'),c=$('byechar');if(c&&!c.firstChild){const v=mk();v.removeAttribute('width');c.appendChild(v)}$('byet').textContent=(UI[L]&&UI[L].bye)||'';b.classList.add('on')}catch(e){}}
 function updCheck(){try{fetch('version.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==window.APPV){const u=UI[L];$('updt').textContent=u.upd||'Update ready';$('updb').textContent=u.updb||'Update';$('upd').hidden=false}}).catch(()=>{})}catch(e){}}
 window.addEventListener('load',()=>{updCheck();if('serviceWorker' in navigator&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>{if(r)r.update()}).catch(()=>{})});
@@ -1027,5 +1027,5 @@ if(L!=='ar'&&L!=='en'){L='ar';render()}else{render();$('splash').classList.add('
 <button id="dkb" type="button" aria-label="night mode"></button>
 <script>(function(){const b=document.getElementById('dkb'),h=document.documentElement;function u(){const d=h.classList.contains('dk');b.textContent=d?'☀️':'🌙';b.setAttribute('aria-label',(document.documentElement.lang==='en'?(d?'Day mode':'Night mode'):(d?'الوضع النهاري':'الوضع الليلي')));b.title=b.getAttribute('aria-label')}
 b.onclick=()=>{h.classList.toggle('dk');try{localStorage.setItem('dk',h.classList.contains('dk')?'1':'0')}catch(e){}u()};u();new MutationObserver(u).observe(h,{attributes:true,attributeFilter:['lang']})})();</script>
-<script src="hgui.js"></script><script src="tpui.js"></script><script src="airports.js"></script><script src="randfact.js"></script><script src="fuzzy.js"></script><script src="logo.js"></script>
+<script src="hgui.js"></script><script src="tpui.js"></script><script src="airports.js"></script><script src="randfact.js"></script><script src="pharaoh2.js"></script><script src="cheers.js"></script><script src="qbank.js"></script><script src="quiz.js"></script><script src="fuzzy.js"></script><script src="logo.js"></script>
 </body></html>
