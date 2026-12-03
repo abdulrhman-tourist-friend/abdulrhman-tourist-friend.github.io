@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صاحبي المصري | My Egyptian Friend</title>
+<meta name="description" content="My Egyptian Friend - a friendly travel companion for Egypt, made by Abdulrhman Hany">
+<meta name="theme-color" content="#14213d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#fffaf0;color:#1c2b4a;line-height:1.7}
+header{background:linear-gradient(180deg,#14213d,#1d3160);color:#fff;text-align:center;padding:34px 18px 26px;border-bottom:4px solid #c8962b}
+header img{width:96px;height:96px;border-radius:24px;border:3px solid #c8962b;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+header h1{font-size:30px;margin-top:12px;color:#f4c95d}
+header .en{font-size:17px;color:#e8ddc0;letter-spacing:.5px}
+.maker{margin-top:14px;display:inline-block;background:#c8962b;color:#14213d;font-weight:700;font-size:18px;padding:8px 22px;border-radius:30px}
+.maker small{display:block;font-weight:600;font-size:13px;color:#3d2f10}
+#langBtn{position:absolute;top:12px;inset-inline-end:12px;background:transparent;border:1.5px solid #c8962b;color:#f4c95d;border-radius:20px;padding:6px 16px;font-size:14px;cursor:pointer}
+main{max-width:640px;margin:0 auto;padding:22px 16px 40px}
+section{margin-bottom:30px}
+h2{font-size:21px;color:#14213d;border-inline-start:5px solid #c8962b;padding-inline-start:10px;margin-bottom:12px}
+.why{background:#fff;border:1.5px solid #e6d3a3;border-radius:16px;padding:18px;font-size:16.5px}
+.shots{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 14px;-webkit-overflow-scrolling:touch}
+.shots img{width:200px;flex:none;border-radius:16px;border:2px solid #e6d3a3;box-shadow:0 3px 10px rgba(20,33,61,.15)}
+.install{background:#14213d;color:#fff;border-radius:18px;padding:22px 18px;text-align:center}
+#instBtn{display:inline-block;background:#c8962b;color:#14213d;font-weight:800;font-size:19px;border:none;border-radius:14px;padding:15px 44px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+#instBtn:active{transform:scale(.97)}
+#instBtn.hidden{display:none}
+#instNote{margin-top:12px;font-size:14.5px;color:#e8ddc0}
+.guide{background:#fff;border:1.5px solid #e6d3a3;border-radius:16px;padding:18px}
+.guide h3{font-size:16.5px;color:#8a6d1f;margin:10px 0 4px}
+.guide p{font-size:15.5px}
+.free{display:inline-block;margin-top:14px;background:#e7f3e7;color:#1e6b34;border:1.5px solid #9fce9f;font-weight:700;font-size:15px;padding:7px 18px;border-radius:24px}
+footer{background:#14213d;color:#f4c95d;text-align:center;padding:18px;font-size:16px;font-weight:700;border-top:4px solid #c8962b}
+</style>
+</head>
+<body>
+<header>
+<button id="langBtn" type="button">English</button>
+<img src="../icon-192.png" alt="My Egyptian Friend logo">
+<h1>صاحبي المصري</h1>
+<div class="en">My Egyptian Friend</div>
+<div class="maker" id="maker">من صنع عبد الرحمن هاني<small>Made by Abdulrhman Hany</small></div>
+</header>
+<main>
+<section>
+<h2 id="whyH">ليه عملنا التطبيق ده؟</h2>
+<p class="why" id="whyP">عشان السائح يعرف مصر بسهولة. كل حاجة عن مصر في مكان واحد: الأماكن والمواصلات والأكل والتقاليد والفراعنة واللغة، بالعربي والإنجليزي. تسأل أي سؤال عن مصر وتلاقي إجابة واضحة وقصيرة، من غير ما تدور في عشر مواقع. البرنامج مجاني وهيفيدك في رحلتك.</p>
+</section>
+<section>
+<h2 id="shotsH">صور من البرنامج</h2>
+<div class="shots">
+<img src="shot1.png" alt="My Egyptian Friend - welcome screen">
+<img src="shot2.png" alt="My Egyptian Friend - chat">
+<img src="shot3.png" alt="My Egyptian Friend - topics">
+<img src="shot4.png" alt="My Egyptian Friend - Egyptian phrases">
+</div>
+</section>
+<section class="install">
+<button id="instBtn" type="button" class="hidden">⬇ ثبّت التطبيق</button>
+<div id="instNote">جاري تجهيز التثبيت…</div>
+<div class="guide" style="margin-top:16px;text-align:start">
+<h3 id="andrH">على أندرويد (كروم):</h3>
+<p id="andrP">اضغط زر التثبيت بالأعلى، أو من قائمة ⋮ في المتصفح اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». بعدها يظهر التطبيق على موبايلك مثل أي تطبيق.</p>
+<h3 id="iosH">على آيفون (سفاري):</h3>
+<p id="iosP">افتح الصفحة في سفاري، اضغط زر المشاركة في المتصفح، ثم اختر «إضافة إلى الشاشة الرئيسية».</p>
+</div>
+<span class="free" id="freeB">البرنامج مجاني بالكامل</span>
+</section>
+</main>
+<footer id="foot">تم إنشاء هذا البرنامج باسم عبد الرحمن</footer>
+<script>
+var T={
+ar:{btn:'English',whyH:'ليه عملنا التطبيق ده؟',whyP:'عشان السائح يعرف مصر بسهولة. كل حاجة عن مصر في مكان واحد: الأماكن والمواصلات والأكل والتقاليد والفراعنة واللغة، بالعربي والإنجليزي. تسأل أي سؤال عن مصر وتلاقي إجابة واضحة وقصيرة، من غير ما تدور في عشر مواقع. البرنامج مجاني وهيفيدك في رحلتك.',shotsH:'صور من البرنامج',inst:'⬇ ثبّت التطبيق',prep:'جاري تجهيز التثبيت…',ready:'اضغط الزر لتثبيت التطبيق على موبايلك',manual:'لو زر التثبيت لم يظهر، اتبع الخطوات بالأسفل',done:'تم التثبيت! ستجد التطبيق على شاشة موبايلك',andrH:'على أندرويد (كروم):',andrP:'اضغط زر التثبيت بالأعلى، أو من قائمة ⋮ في المتصفح اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». بعدها يظهر التطبيق على موبايلك مثل أي تطبيق.',iosH:'على آيفون (سفاري):',iosP:'افتح الصفحة في سفاري، اضغط زر المشاركة في المتصفح، ثم اختر «إضافة إلى الشاشة الرئيسية».',freeB:'البرنامج مجاني بالكامل',foot:'تم إنشاء هذا البرنامج باسم عبد الرحمن',maker:'من صنع عبد الرحمن هاني',makerEn:'Made by Abdulrhman Hany'},
+en:{btn:'العربية',whyH:'Why we built it',whyP:'So a tourist can get to know Egypt easily. Everything about Egypt in one place: places, transport, food, traditions, the pharaohs and the language, in Arabic and English. Ask any question about Egypt and get a clear, short answer without searching ten websites. It is free, and it will help you on your trip.',shotsH:'Screenshots',inst:'⬇ Install the app',prep:'Preparing install…',ready:'Tap the button to install the app on your phone',manual:'If the install button does not appear, follow the steps below',done:'Installed! You will find the app on your home screen',andrH:'On Android (Chrome):',andrP:'Tap the install button above, or from the browser ⋮ menu choose "Install app" or "Add to Home Screen". The app then sits on your phone like any app.',iosH:'On iPhone (Safari):',iosP:'Open this page in Safari, tap the browser Share button, then "Add to Home Screen".',freeB:'The app is completely free',foot:'This application was created by Abdulrhman',maker:'Made by Abdulrhman Hany',makerEn:'عبد الرحمن هاني'}
+};
+var L='ar';
+function $(id){return document.getElementById(id)}
+function render(){
+var t=T[L];
+document.documentElement.lang=L;document.documentElement.dir=(L==='ar'?'rtl':'ltr');
+document.title=(L==='ar'?'صاحبي المصري | My Egyptian Friend':'My Egyptian Friend | صاحبي المصري');
+$('langBtn').textContent=t.btn;$('whyH').textContent=t.whyH;$('whyP').textContent=t.whyP;$('shotsH').textContent=t.shotsH;
+$('instBtn').textContent=t.inst;$('andrH').textContent=t.andrH;$('andrP').textContent=t.andrP;$('iosH').textContent=t.iosH;$('iosP').textContent=t.iosP;
+$('freeB').textContent=t.freeB;$('foot').textContent=t.foot;
+$('maker').innerHTML=t.maker+'<small>'+t.makerEn+'</small>';
+}
+$('langBtn').onclick=function(){L=(L==='ar'?'en':'ar');render()};
+render();
+var deferred=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;$('instBtn').classList.remove('hidden');$('instNote').textContent=T[L].ready;});
+$('instBtn').onclick=function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(){deferred=null;});};
+window.addEventListener('appinstalled',function(){$('instBtn').classList.add('hidden');$('instNote').textContent=T[L].done;});
+setTimeout(function(){if(!deferred)$('instNote').textContent=T[L].manual;},4000);
+if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js');}
+</script>
+</body>
+</html>
