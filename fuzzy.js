@@ -1,18 +1,6 @@
 /* Fuzzy Q&A layer. Loads AFTER all qa files. Exact matcher first; when it finds nothing, return the nearest entry (never a dead end). */
 (function(){
 if(typeof T==='undefined'||typeof find==='undefined'||!window.QAtoks)return;
-if(window.QAadd)QAadd([
-{id:'fz-activities',kind:'card',card:1,hq:{ar:'الأنشطة السياحية في مصر',en:'Tourist activities in Egypt'},
-a:{ar:'بص يا صاحبي،\n• زيارة الآثار: الأهرامات وأبو الهول في الجيزة، ومعابد الأقصر وأسوان، وأبو سمبل في الجنوب.\n• الغطس والسنوركل في البحر الأحمر وسيناء: الغردقة وشرم الشيخ ودهب ومرسى علم، ومن أحسن أماكن الغطس في العالم.\n• الصحرا والواحات: واحة سيوة مكان رائع بعيد قرب حدود ليبيا.\n• ولو بتحب البحر والتاريخ مع بعض، إسكندرية فيها آثار وكورنيش وكوم الشقافة.\n• ومعلومة: بعض أماكن الغطس بره منطقة شرم الشيخ بتحتاج تأشيرة سياحية خاصة، اتأكد من مركز الغطس قبل ما تحجز.',
-en:'Here is the deal:\n• Visit the ancient sites: the Pyramids and Sphinx at Giza, the temples of Luxor and Aswan, and Abu Simbel in the far south.\n• Diving and snorkeling on the Red Sea and Sinai coasts: Hurghada, Sharm El Sheikh, Dahab and Marsa Alam, among the best diving in the world.\n• Desert and oases: Siwa Oasis is a stunning remote spot near the Libyan border.\n• Alexandria mixes history and sea, with ancient sites, the Corniche and Kom El Shoqafa.\n• Note: diving outside the Sharm El Sheikh area can need a tourist visa, so check with the dive center before booking.'},
-k:['انشطه سياحيه','الانشطه السياحيه','نشاط سياحي','انشطه في مصر','اعمل في مصر','اعمله في مصر','حاجات اعملها في مصر','ماذا افعل في مصر','tourist activities','activities in egypt','things to do in egypt','what to do in egypt','what can i do in egypt','activities'],
-src:{label:'Wikivoyage: Egypt',href:'https://en.wikivoyage.org/wiki/Egypt'}},
-{id:'fz-kom-shoqafa',kind:'card',card:1,hq:{ar:'سراديب كوم الشقافة',en:'Catacombs of Kom El Shoqafa'},
-a:{ar:'بص يا صاحبي،\n• كوم الشقافة (يعني "تل الشقف") مقابر أثرية تحت الأرض في إسكندرية.\n• اتحفرت في الصخر في القرن التاني الميلادي واستخدمت للدفن لحد القرن الرابع.\n• فيها تلات مستويات، ونزلة سلم دايري بيودي للمقابر.\n• بتجمع بين الطراز المصري القديم والإغريقي والروماني، يعني تمثال بوضع فرعوني بس بملابس رومانية.\n• اتكشفت سنة 1900 لما حمار وقع في فتحة المدخل.\n• اتسمّت كده لأن الزوار زمان كانوا بيكسروا الأواني اللي بيجيبوا فيها الأكل والنبيذ، فاتجمع تل من الشقف.',
-en:'Here is the deal:\n• Kom El Shoqafa (meaning "Mound of Shards") is an underground burial site in Alexandria.\n• It was cut into the rock in the 2nd century CE and used for burials until the 4th century.\n• It has three levels and a spiral staircase leading down to the tombs.\n• It mixes ancient Egyptian, Greek and Roman styles, for example figures posed like Egyptian statues but wearing Roman clothes.\n• It was rediscovered in 1900 when a donkey fell into the access shaft.\n• It got its name because visitors used to break the jars they brought food and wine in, leaving a mound of shards.'},
-k:['كوم الشقافه','كوم الشقافة','سراديب كوم الشقافه','سراديب كوم الشقافة','مقابر كوم الشقافة','كوم الشقاقة','كوم الشوقافة','kom el shoqafa','kom el shokafa','kom el shuqafa','kom ash shuqafa','catacombs of alexandria','alexandria catacombs','catacombs','سراديب اسكندريه','سراديب الاسكندرية'],
-src:{label:'Wikipedia: Catacombs of Kom El Shoqafa',href:'https://en.wikipedia.org/wiki/Catacombs_of_Kom_El_Shoqafa'}}]);
-
 var toks=window.QAtoks;
 var IDX=null,N=0;
 function lev(a,b){var m=a.length,n=b.length;if(!m)return n;if(!n)return m;var p=[],i,j;for(j=0;j<=n;j++)p[j]=j;for(i=1;i<=m;i++){var c=[i];for(j=1;j<=n;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a.charAt(i-1)===b.charAt(j-1)?0:1))}p=c}return p[n]}
