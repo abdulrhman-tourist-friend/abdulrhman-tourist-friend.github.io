@@ -40,7 +40,7 @@ var G=[
  [['🛂 قبل ما تسافر','🛂 Before you travel'],['vsb','g0','g1','apb','sfb']],
  [['🗺 خطط وزور','🗺 Plan and explore'],['itb','plb','atb','gvb','g2','mapb']],
  [['🚕 تنقل','🚕 Getting around'],['tpb','tvb']],
- [['🍽 أكل وشرب','🍽 Food and drink'],['fdb','drb']],
+ [['🍽 أكل وشرب','🍽 Food and drink'],['fnb','fdb','drb']],
  [['🏛️ ثقافة وتاريخ','🏛️ Culture and history'],['trb','hxb','hgb']],
  [['🎲 تسلية','🎲 Fun'],['qzb','rfb','gfb']]];
 function R(k){if(!k)return null;var m=/^g(\d)$/.exec(k);return m?t.querySelectorAll('.gbtn')[+m[1]]||null:B(k)}
@@ -110,3 +110,6 @@ x.onclick=function(){pan.hidden=true};
 var _rg=render;render=function(){_rg.apply(this,arguments);lab();if(!pan.hidden)draw()};
 lab();
 }catch(e){}})();
+
+/* food panel loader */
+(function(){try{var q=document.createElement('script');q.src='foodpanel.js';q.onload=function(){try{if(typeof render==='function')render()}catch(e){}};document.head.appendChild(q)}catch(e){}})();
