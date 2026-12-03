@@ -545,7 +545,7 @@ function buildPl(){const ar=L==='ar',b=$('plbody');b.innerHTML='';$('plt').textC
   const tx=document.createElement('div');const p1=document.createElement('div');p1.textContent=places[i];tx.appendChild(p1);
   const p2=document.createElement('div');p2.className='pltm';p2.textContent=per;tx.appendChild(p2);st.appendChild(tx);box.appendChild(st)}
  if(plT===2){const meal=document.createElement('div');meal.className='plstop';const nm2=document.createElement('span');nm2.className='plnum';nm2.textContent='🍽️';meal.appendChild(nm2);const mt=document.createElement('div');mt.textContent=ar?'وقت للأكل والراحة بين المزارات':'Time for food and rest between stops';meal.appendChild(mt);box.appendChild(meal)}
- const nt=document.createElement('p');nt.className='plnote';nt.textContent=ar?'ملحوظة: الأوقات دي تقدير مني يا صاحبي مش معلومة رسمية، وبتختلف حسب الزحمة والمواصلات. اتأكد من مواعيد وتذاكر كل مكان قبل ما تتحرك. والأماكن دي أشهر حاجات المحافظة من قايمة الخريطة عندنا.':'Note: these times are my rough estimate, my friend, not official info. They change with crowds and transport. Check opening hours and tickets for each place before you go. The places are the best-known of this governorate from our map list.';box.appendChild(nt);
+ const nt=document.createElement('p');nt.className='plnote';nt.textContent=ar?'ملحوظة: الأوقات دي تقدير مني يا صاحبي مش معلومة رسمية، وبتختلف حسب الزحمة والمواصلات. اتأكد من مواعيد وتذاكر كل مكان قبل ما تتحرك، وخد بالك إن بعض الأماكن ممكن تبعد عن بعضها ساعات بالطريق فاسأل عن المسافات الأول. والأماكن دي أشهر حاجات المحافظة من قايمة الخريطة عندنا.':'Note: these times are my rough estimate, my friend, not official info. They change with crowds and transport. Check opening hours and tickets for each place before you go, and keep in mind some places can be hours apart by road, so check distances first. The places are the best-known of this governorate from our map list.';box.appendChild(nt);
  b.appendChild(box)}
 const _r5=render;render=function(){_r5.apply(this,arguments);const ar=L==='ar';$('plb').textContent='🗓️ '+(ar?'خطط يومك':'Plan your day');if(!$('pl').hidden)buildPl()};
 
@@ -1003,7 +1003,7 @@ window.addEventListener('popstate',()=>{
  stack.pop();ignore=0;$(OV[top]).click()});
 })();
 
-window.APPV='sayyah-v32';
+window.APPV='sayyah-v33';
 function byeShow(){try{const b=$('bye'),c=$('byechar');if(c&&!c.firstChild){const v=mk();v.removeAttribute('width');c.appendChild(v)}$('byet').textContent=(UI[L]&&UI[L].bye)||'';b.classList.add('on')}catch(e){}}
 function updCheck(){try{fetch('version.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==window.APPV){const u=UI[L];$('updt').textContent=u.upd||'Update ready';$('updb').textContent=u.updb||'Update';$('upd').hidden=false}}).catch(()=>{})}catch(e){}}
 window.addEventListener('load',()=>{updCheck();if('serviceWorker' in navigator&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>{if(r)r.update()}).catch(()=>{})});
