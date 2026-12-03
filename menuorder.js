@@ -26,6 +26,7 @@ function show(){var h=hasHist(),a=ar();tabs.textContent='';tabs.style.display=h?
  body.style.display=tab==='pray'?'':'none';ib.hidden=tab==='pray';if(tab!=='pray')hist(tab);title()}
 new MutationObserver(function(){title()}).observe(prt,{childList:true,characterData:true,subtree:true});
 prb.addEventListener('click',function(){tab='pray';show()});
+window.RELOPEN=function(k){prb.click();tab=k;show()};
 var _ri=render;render=function(){_ri.apply(this,arguments);prb.textContent=ar()?'🕌 الديانات في مصر':'🕌 Religions in Egypt';title();if(!pr.hidden)show()};
 prb.textContent=ar()?'🕌 الديانات في مصر':'🕌 Religions in Egypt';
 }catch(e){}})();
@@ -36,16 +37,21 @@ var gb=[].slice.call(t.querySelectorAll('.gbtn'));
 function B(id){return document.getElementById(id)}
 var G=[
  [['🚨 أساسيات','🚨 Essentials'],['emb','phb','cub','hib','shb']],
- [['🕌 الديانات في مصر','🕌 Religions in Egypt'],['prb']],
- [['🛂 قبل ما تسافر','🛂 Before you travel'],['apb']],
+ [['🕌 الديانات في مصر','🕌 Religions in Egypt'],['isb','pyb','chb']],
+ [['🛂 قبل ما تسافر','🛂 Before you travel'],['apb','vsb','sfb']],
  [['🗺 خطط وزور','🗺 Plan and explore'],['itb','plb','atb','gvb','g2','mapb']],
  [['🚕 تنقل','🚕 Getting around'],['tpb','tvb']],
  [['🍽 أكل وشرب','🍽 Food and drink'],['fnb','fdb','drb']],
  [['🏛️ ثقافة وتاريخ','🏛️ Culture and history'],['trb','hxb','hgb']],
  [['🎲 تسلية','🎲 Fun'],['qzb','rfb']],
- [['ℹ️ المعلومات المهمة','ℹ️ Important info'],['vsb','g0','g1','sfb','gfb']]];
+ [['ℹ️ المعلومات المهمة','ℹ️ Important info'],['g0','g1','gfb']]];
 function R(k){if(!k)return null;var m=/^g(\d)$/.exec(k);return m?gb[+m[1]]||null:B(k)}
 var oldtg=[].slice.call(t.querySelectorAll('.tg'));
+var REL=[['isb','hist','🕌 الإسلام','🕌 Islam','#2a6f97'],['pyb','pray','🕐 مواقيت الصلاة','🕐 Prayer times','#2f6f6b'],['chb','christ','⛪ المسيحية','⛪ Christianity','#7a5a2a']];
+var rst=document.createElement('style');rst.textContent='#prb{display:none!important}'+REL.map(function(r){return '#'+r[0]+'{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:'+r[4]+';color:#fff;font:inherit;cursor:pointer}'}).join('');document.head.appendChild(rst);
+REL.forEach(function(r){var b=document.createElement('button');b.id=r[0];b.type='button';b.onclick=function(){document.body.classList.remove('drawer');if(window.RELOPEN)window.RELOPEN(r[1])};t.appendChild(b)});
+function relab(){var a=typeof L!=='undefined'&&L==='ar';REL.forEach(function(r){var b=B(r[0]);if(b)b.textContent=a?r[2]:r[3]})}
+relab();
 var stc=B('stc');
 var heads=[];
 G.forEach(function(g){var h=document.createElement('div');h.className='tg';h.setAttribute('data-ar',g[0][0]);h.setAttribute('data-en',g[0][1]);heads.push(h)});
@@ -58,7 +64,7 @@ function place(){if(busy||ok())return;busy=true;var a=typeof L!=='undefined'&&L=
  oldtg.forEach(function(d){d.style.display='none'});
  seq().forEach(function(c){t.appendChild(c)});busy=false}
 place();
-var _rm=render;render=function(){_rm.apply(this,arguments);var a=typeof L!=='undefined'&&L==='ar';heads.forEach(function(h,i){h.textContent=G[i][0][a?0:1]});place();setTimeout(place,0)};
+var _rm=render;render=function(){_rm.apply(this,arguments);relab();var a=typeof L!=='undefined'&&L==='ar';heads.forEach(function(h,i){h.textContent=G[i][0][a?0:1]});place();setTimeout(place,0)};
 new MutationObserver(function(){place()}).observe(t,{childList:true});
 setTimeout(place,1500);setTimeout(place,4000);
 }catch(e){}})();
