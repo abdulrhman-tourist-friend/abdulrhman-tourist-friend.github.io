@@ -41,7 +41,7 @@ function first(){var c=m.firstChild;c.innerHTML='<h3></h3><p></p><input id="pfn"
  c.querySelector('#pfg').onclick=function(){var n=localNameOk(c.querySelector('#pfn').value),e=c.querySelector('#pfe');if(!n){e.textContent=t('bad');return}
   P={name:n,avatar:null,cover:null,xp:0,level:1,cards:[],show_photos:false,on_board:true};save();
   api('/register',{name:n}).then(function(j){P.id=j.id;P.token=j.token;P.name=j.name;save();render()}).catch(function(er){if(er.message==='name_taken'){P=null;try{localStorage.removeItem(KEY)}catch(x){}e.textContent=t('taken');return}});
-  m.hidden=true;render()};m.hidden=false}
+  m.hidden=true;render();try{window.QZREFRESH&&window.QZREFRESH()}catch(e){}};m.hidden=false}
 function open(){if(!P){first();return}var c=m.firstChild;
  c.innerHTML='<h3></h3><div id="pfcov"></div><label id="l1"></label><input id="pfn" maxlength="20"><label id="l2"></label><input id="pfa" type="file" accept="image/*"><label id="l3"></label><input id="pfv" type="file" accept="image/*"><label id="l4"></label><input id="pfp" type="password" inputmode="numeric" maxlength="6"><label><input id="pfb" type="checkbox"> <span id="l5"></span></label><label><input id="pfh" type="checkbox"> <span id="l6"></span></label><p id="l7" style="font-size:12px"></p><div class="pe" id="pfe"></div><button id="pfs" type="button"></button><button id="pfx" type="button"></button><button id="pfd" type="button" style="background:#b3261e"></button>';
  var q=function(i){return c.querySelector('#'+i)};
