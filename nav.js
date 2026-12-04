@@ -1220,3 +1220,13 @@
     (document.head || document.documentElement).appendChild(c);
   } catch (e) {}
 })();
+
+
+/* 2026-12-04 d: keep the legacy chat composer behind the cream home (it is the chat page's own input) */
+(function () {
+  try {
+    var c = document.createElement('style'); c.id = 'm2fix7';
+    c.textContent = '#col #f{z-index:6!important}';
+    (document.head || document.documentElement).appendChild(c);
+  } catch (e) {}
+})();
