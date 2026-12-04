@@ -6,7 +6,7 @@ var L=location,ls=localStorage,ss=sessionStorage,ua=navigator.userAgent||'';
 if(/[?&]dev=abdo-dev-2468(&|$)/.test(L.search))ls.setItem('sayyah_dev','1');
 if(/[?&]dev=off(&|$)/.test(L.search))ls.removeItem('sayyah_dev');
 /* maintenance mode: single flag. MAINT_ON=false brings the app back for everyone */
-var MAINT_ON=true;
+var MAINT_ON=false;
 var ALLOW_PUSH=['3218251c-277f-45f8-9ac9-3a7f07b09b21'];
 if(MAINT_ON&&ls.getItem('sayyah_dev')!=='1'){
 document.documentElement.classList.add('mnt');
