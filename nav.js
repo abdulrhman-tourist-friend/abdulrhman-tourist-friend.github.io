@@ -1572,7 +1572,7 @@ try{(function(){
 if(window.__m2bx2)return;window.__m2bx2=1;
 var IDS=['map','em','ph','hs','cu','pr','fd','hg','dr','at','tp','pl','guide','sf','gf','tv','hxp','vs','gpsim','gptip','gpfun','gv','ap','rf','qz','qzal','qzrv','it','fp','td','hi','hist'];
 var M2=['m2set','m2nt','m2fav','m2lang','m2sheet','m2pedit'];
-var KEEP='#home4,#m2nav,#m2set,#m2nt,#m2fav,#m2lang,#m2sheet,#m2pedit';
+var KEEP='#home4,#m2nav,#m2set,#m2nt,#m2fav,#m2lang,#m2sheet,#m2pedit,#m2entry';
 function bigPage(e){
  if(e.closest(KEEP))return false;
  var cs=getComputedStyle(e);
@@ -1660,3 +1660,30 @@ s.textContent=[
 'html.m2d .cd{color:#6fe0a8!important}'
 ].join('');
 document.head.appendChild(s)})();}catch(e){}
+
+/* m2entry: one calm "ابدأ" screen per open. The tap gives the page the user activation that the back button needs. */
+try{(function(){
+if(window.__m2entry)return;window.__m2entry=1;
+try{if(!document.documentElement.classList.contains('ns'))return}catch(e){return}
+try{if(sessionStorage.getItem('m2entry')==='1')return}catch(e){}
+var en=false;try{en=localStorage.getItem('lang')==='en'}catch(e){}
+var css=document.createElement('style');css.id='m2entrycss';
+css.textContent='#m2entry{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(120% 80% at 50% 0%,#1d2c4d 0%,#14213d 55%,#0e182d 100%);color:#f4ead0;opacity:0;transition:opacity .45s ease;font-family:inherit}'
++'#m2entry.on{opacity:1}#m2entry.out{opacity:0;pointer-events:none}'
++'#m2entry .m2el{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);inset-inline-end:16px;border:1px solid rgba(217,178,100,.55);background:transparent;color:#f4ead0;border-radius:999px;padding:8px 16px;font:600 14px inherit;font-family:inherit;cursor:pointer}'
++'#m2entry img{width:116px;height:116px;border-radius:28px;box-shadow:0 0 0 2px rgba(217,178,100,.55),0 18px 50px rgba(0,0,0,.35)}'
++'#m2entry h1{margin:0;font-size:30px;font-weight:800;color:#e6c88a;letter-spacing:.2px}'
++'#m2entry .m2eb{margin-top:10px;min-width:210px;padding:16px 32px;border:0;border-radius:999px;background:linear-gradient(180deg,#e2c27a,#c9a24a);color:#14213d;font:800 20px inherit;font-family:inherit;box-shadow:0 10px 28px rgba(0,0,0,.35);cursor:pointer}'
++'#m2entry .m2eb:active{transform:scale(.98)}'
++'@media (prefers-reduced-motion:reduce){#m2entry{transition:none}}';
+document.head.appendChild(css);
+var d=document.createElement('div');d.id='m2entry';d.setAttribute('role','dialog');d.dir=en?'ltr':'rtl';
+d.innerHTML='<button type="button" class="m2el"></button><img alt="" src="icon-192.png"><h1></h1><button type="button" class="m2eb"></button>';
+d.querySelector('h1').textContent=en?'My Egyptian Friend':'صاحبي المصري';
+d.querySelector('.m2eb').textContent=en?'Start':'ابدأ';
+d.querySelector('.m2el').textContent=en?'العربية':'English';
+d.querySelector('.m2el').onclick=function(){try{localStorage.setItem('lang',en?'ar':'en')}catch(e){}try{location.reload()}catch(e){}};
+d.querySelector('.m2eb').onclick=function(){try{sessionStorage.setItem('m2entry','1')}catch(e){}d.classList.remove('on');d.classList.add('out');setTimeout(function(){try{d.remove()}catch(e){}},500)};
+function mount(){if(!document.body)return setTimeout(mount,30);document.body.appendChild(d);requestAnimationFrame(function(){d.classList.add('on')})}
+mount();
+})();}catch(e){}
