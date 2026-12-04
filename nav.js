@@ -1196,3 +1196,17 @@
     (document.head || document.documentElement).appendChild(c);
   } catch (e) {}
 })();
+
+
+/* 2026-12-04 b: chat page input row clears the bottom bar, bar keeps room for the gesture bar */
+(function () {
+  if (window.__m2fix5) return; window.__m2fix5 = 1;
+  try {
+    var c = document.createElement('style'); c.id = 'm2fix5';
+    c.textContent = '#m2nav{box-sizing:content-box!important;padding-bottom:calc(5px + env(safe-area-inset-bottom,0px))!important}'
+      + '#m2nav button{padding:6px 0 8px!important}'
+      + '#col{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}'
+      + '#col #f{position:sticky!important;bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;background:#fdf6e8!important;z-index:60!important;padding-top:6px!important;padding-bottom:8px!important;box-shadow:0 -8px 14px rgba(0,0,0,.06)!important}';
+    (document.head || document.documentElement).appendChild(c);
+  } catch (e) {}
+})();
