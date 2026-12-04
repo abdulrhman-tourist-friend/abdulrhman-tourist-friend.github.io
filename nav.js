@@ -17,7 +17,10 @@
       prof: 'ملفي الشخصي', about: 'عن التطبيق',
       joined: 'معانا من', level: 'المستوى', points: 'النقاط',
       made: 'تم إنشاؤه بواسطة المطور عبد الرحمن هاني',
-      back: 'رجوع', unread: 'جديد'
+      back: 'رجوع', unread: 'جديد',
+      share: 'شارك التطبيق', shareOk: 'اتنسخ لينك التطبيق', dl: 'حمّل التطبيق', time: 'وقت الاستخدام',
+      edit: 'تعديل', save: 'حفظ', cancel: 'إلغاء', name: 'الاسم', secret: 'الرقم السري', board: 'ظهورك في المتصدرين',
+      on: 'مفعّل', off: 'مطفي', saved: 'اتحفظ', added: 'اتضاف للمفضلة', removed: 'اتشال من المفضلة'
     },
     en: {
       home: 'Home', tr: 'Translator', map: 'Map', fav: 'Favorites', set: 'Settings',
@@ -29,7 +32,10 @@
       prof: 'My profile', about: 'About',
       joined: 'Joined', level: 'Level', points: 'Points',
       made: 'Created by developer Abdelrahman Hany',
-      back: 'Back', unread: 'New'
+      back: 'Back', unread: 'New',
+      share: 'Share the app', shareOk: 'App link copied', dl: 'Download the app', time: 'Time in the app',
+      edit: 'Edit', save: 'Save', cancel: 'Cancel', name: 'Name', secret: 'Secret number', board: 'Leaderboard visibility',
+      on: 'On', off: 'Off', saved: 'Saved', added: 'Added to favorites', removed: 'Removed from favorites'
     }
   };
 
@@ -98,6 +104,25 @@
   document.head.appendChild(st);
 
   var CSS2 = ''
+    + '#m2pedit{position:fixed;inset:0 0 64px 0;background:var(--m2bg);color:var(--m2ink);z-index:2147482400;overflow-y:auto;display:none;font-family:inherit}'
+    + '#m2pedit.show{display:block}'
+    + '.m2fl{font-size:12.5px;color:var(--m2mut);margin:10px 0 6px;font-weight:700}'
+    + '.m2in{width:100%;box-sizing:border-box;padding:12px 13px;border-radius:14px;border:1px solid var(--m2line);background:var(--m2soft);color:var(--m2ink);font-family:inherit;font-size:15px}'
+    + '.m2hint{font-size:12.5px;color:var(--m2mut);line-height:1.6}'
+    + '.m2save{width:100%;padding:14px;border-radius:16px;border:0;background:var(--m2ink);color:var(--m2bg);font-family:inherit;font-size:15px;font-weight:800;margin-top:6px}'
+    + '.m2eb{margin-inline-start:auto;border:1px solid var(--m2line);background:var(--m2soft);color:var(--m2ink);border-radius:12px;font-size:12.5px;padding:7px 12px;font-family:inherit;font-weight:700;flex:0 0 auto}'
+    + '.m2star{position:absolute;top:8px;inset-inline-start:8px;width:32px;height:32px;border-radius:10px;border:1px solid var(--m2line);background:var(--m2card);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3}'
+    + '.m2star svg{width:17px;height:17px;stroke:var(--m2mut);fill:none;stroke-width:1.7;stroke-linejoin:round}'
+    + '.m2star.on{border-color:var(--m2gold);background:#fdf3e0}'
+    + '.m2star.on svg{stroke:var(--m2gold);fill:var(--m2gold)}'
+    + '#m2toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:92px;background:#14213d;color:#f4ead0;padding:11px 16px;border-radius:14px;font-family:inherit;font-size:13.5px;z-index:2147483600;opacity:0;pointer-events:none;transition:.2s;box-shadow:0 10px 24px rgba(20,33,61,.3)}'
+    + '#m2toast.on{opacity:1;transform:translateX(-50%) translateY(0)}'
+    + '#m2sheet{position:fixed;inset:0;z-index:2147482600;display:none;align-items:center;justify-content:center;font-family:inherit}'
+    + '#m2sheet.show{display:flex}'
+    + '#m2sheet .m2lbd{position:absolute;inset:0;background:rgba(22,35,63,.38)}'
+    + '#m2sheet .m2lc{position:relative;width:80%;max-width:330px;background:var(--m2card);border:1px solid var(--m2line);border-radius:20px;padding:18px 16px 12px;box-shadow:0 18px 40px rgba(22,35,63,.18)}'
+    + '#m2sheet .m2lt{font-size:16px;font-weight:800;color:var(--m2ink);text-align:center;margin-bottom:12px}'
+    + '#m2sheet .m2lo{display:block;width:100%;margin-bottom:8px;padding:13px;border-radius:14px;border:1px solid var(--m2line);background:var(--m2soft);color:var(--m2ink);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}'
     + '#ph,[id^=ph]{background:#fdf6e9!important;color:#14213d!important}'
     + '#ph>div:first-child,[id^=ph]>div:first-child{background:#fffdf8!important;border-bottom:1px solid #eee0c6!important}'
     + '#ph>div:first-child *,[id^=ph]>div:first-child *{color:#14213d!important}'
@@ -134,6 +159,11 @@
       home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/>',
       map: '<path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4Z"/><path d="M9 4v13"/><path d="M15 6.5v13"/>',
       tr: '<path d="M4 5.5h9.5a2 2 0 0 1 2 2v4.5a2 2 0 0 1-2 2H8.5L5 17v-3h-.5a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2Z"/><path d="M10.5 9h9a2 2 0 0 1 2 2v3.5a2 2 0 0 1-2 2h-1v2.5L15 16.5h-4.5"/>',
+      share: '<path d="M12 15.5V4.2"/><path d="M8.2 7.8 12 4l3.8 3.8"/><path d="M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11A1.5 1.5 0 0 0 19 18.5V14"/>',
+      dl: '<path d="M12 4.5v10.8"/><path d="M8.2 11.6 12 15.4l3.8-3.8"/><path d="M5 18.5h14"/>',
+      clock: '<circle cx="12" cy="12" r="8.6"/><path d="M12 7.6V12l3 2"/>',
+      plan: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3.2v3.6M16 3.2v3.6M3.5 10h17M8.5 14h3M8.5 17h6"/>',
+      fun: '<rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="16" cy="11.2" r="1.1"/><circle cx="18.2" cy="14" r="1.1"/>',
       star: '<path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8Z"/>',
       gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.8 12h2.4M18.8 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/>',
       globe: '<circle cx="12" cy="12" r="9"/><path d="M3.5 9.5h17M3.5 14.5h17"/><path d="M12 3c2.5 2.6 3.7 5.7 3.7 9S14.5 18.4 12 21c-2.5-2.6-3.7-5.7-3.7-9S9.5 5.6 12 3Z"/>',
@@ -187,9 +217,9 @@
   function setCur(k) { nav.dataset.cur = k; paint(); }
 
   function closeOverlays() {
-    ['m2set', 'm2nt', 'm2fav'].forEach(function (id) { var e = document.getElementById(id); if (e) e.classList.remove('show'); });
+    ['m2set', 'm2nt', 'm2fav', 'm2pedit'].forEach(function (id) { var e = document.getElementById(id); if (e) e.classList.remove('show'); });
     var _lg = document.getElementById('m2lang'); if (_lg) _lg.classList.remove('show');
-    [].forEach(function () {}) || ['m2set', 'm2nt', 'm2fav'].forEach(function (id) { var e = document.getElementById(id); if (e) e.classList.remove('show'); });
+    [].forEach(function () {}) || ['m2set', 'm2nt', 'm2fav', 'm2pedit'].forEach(function (id) { var e = document.getElementById(id); if (e) e.classList.remove('show'); });
     document.body.classList.remove('drawer');
     var qb = document.getElementById('qb'); if (qb) qb.setAttribute('aria-expanded', 'false');
     var map = document.getElementById('map'); if (map) { map.hidden = true; map.classList.remove('show'); }
@@ -305,6 +335,143 @@
     }
   }
 
+
+  /* ---------- home tiles ---------- */
+  var m2sheet = el('div'); m2sheet.id = 'm2sheet';
+
+  function openSheet(titleAr, titleEn, rows) {
+    m2sheet.innerHTML = '';
+    var bd = el('div', 'm2lbd');
+    bd.onclick = function () { m2sheet.classList.remove('show'); };
+    m2sheet.appendChild(bd);
+    var card = el('div', 'm2lc');
+    card.appendChild(el('div', 'm2lt', L() === 'en' ? titleEn : titleAr));
+    rows.forEach(function (r) {
+      var b = el('button', 'm2lo', (L() === 'en' ? r.en : r.ar));
+      b.type = 'button';
+      b.onclick = function () {
+        m2sheet.classList.remove('show');
+        var t = document.getElementById(r.id);
+        if (t) t.click();
+        setTimeout(raiseCss, 300); setTimeout(raiseCss, 1100);
+      };
+      card.appendChild(b);
+    });
+    m2sheet.appendChild(card);
+    m2sheet.classList.add('show');
+  }
+
+  var CULT = ['isb', 'chb', 'pyb', 'hxb', 'hgb', 'trb', 'prb'];
+
+  function openCulture() {
+    openSheet('اكتشف مصر', 'Discover Egypt', [
+      { id: 'hxb', ar: 'التاريخ', en: 'History' },
+      { id: 'trb', ar: 'الثقافة والتقاليد', en: 'Culture and traditions' },
+      { id: 'isb', ar: 'الإسلام', en: 'Islam' },
+      { id: 'chb', ar: 'المسيحية', en: 'Christianity' },
+      { id: 'pyb', ar: 'مواقيت الصلاة', en: 'Prayer times' },
+      { id: 'hgb', ar: 'اللغة المصرية القديمة', en: 'Ancient Egyptian language' }
+    ]);
+  }
+
+  var TILES = [
+    { id: 'h4cTr', ar: 'خطط وبرامج', en: 'Plans and programs', ic: 'plan', rows: [{ id: 'itb', ar: 'برامج جاهزة', en: 'Ready-made plans' }, { id: 'plb', ar: 'خطط اليوم', en: 'Day plans' }], ta: 'خطط وبرامج', te: 'Plans and programs' },
+    { id: 'h4cMap', ar: 'التسلية والألعاب', en: 'Fun and games', ic: 'fun', rows: [{ id: 'qzb', ar: 'تحدي التاريخ', en: 'History quiz' }, { id: 'rfb', ar: 'معلومة عشوائية', en: 'Random fact' }], ta: 'التسلية والألعاب', te: 'Fun and games' }
+  ];
+
+  function applyTiles() {
+    var pyr = document.getElementById('h4cPyr');
+    if (pyr) pyr.onclick = openCulture;
+    TILES.forEach(function (d) {
+      var t = document.getElementById(d.id);
+      if (!t) return;
+      var lb = t.querySelector('.lb');
+      if (lb) lb.textContent = L() === 'en' ? d.en : d.ar;
+      var ic = t.querySelector('.ic');
+      if (ic) ic.innerHTML = icon(d.ic);
+      t.onclick = function () { openSheet(d.ta, d.te, d.rows); };
+    });
+  }
+
+  /* ---------- drawer: strip emoji ---------- */
+  var EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{2190}-\u{21FF}\u{2B00}-\u{2BFF}]/gu;
+  function cleanDrawer() {
+    var tools = document.getElementById('tools');
+    if (!tools) return;
+    CULT.forEach(function (id) { var b = document.getElementById(id); if (b && b.closest('#tools')) b.style.display = 'none'; });
+    var heads = tools.querySelectorAll('.tg');
+    for (var h = 0; h < heads.length; h++) {
+      var nx = heads[h].nextElementSibling, any = 0;
+      while (nx && !nx.classList.contains('tg')) {
+        if (nx.tagName === 'BUTTON' && nx.style.display !== 'none') any = 1;
+        nx = nx.nextElementSibling;
+      }
+      heads[h].style.display = any ? '' : 'none';
+    }
+    var w = document.createTreeWalker(tools, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      var v = n.nodeValue;
+      if (!v) continue;
+      var c = v.replace(EMOJI, '').replace(/\s{2,}/g, ' ').trim();
+      if (c !== v) n.nodeValue = c ? c : '';
+    }
+  }
+
+  /* ---------- android back ---------- */
+  var backArmed = false, backTimer = null;
+  function anyOpen() {
+    if (document.getElementById('m2set').classList.contains('show')) return 1;
+    if (document.getElementById('m2nt').classList.contains('show')) return 1;
+    if (document.getElementById('m2fav').classList.contains('show')) return 1;
+    if (document.getElementById('m2lang').classList.contains('show')) return 1;
+    if (m2sheet.classList.contains('show')) return 1;
+    if (document.body.classList.contains('drawer')) return 1;
+    var ids = ['ph', 'map', 'em', 'hs', 'guide', 'pl'];
+    for (var i = 0; i < ids.length; i++) {
+      var e = document.getElementById(ids[i]);
+      if (e && !e.hidden && getComputedStyle(e).display !== 'none') return 1;
+    }
+    var all = document.body.querySelectorAll('[id]');
+    for (var j = 0; j < all.length; j++) {
+      var x = all[j];
+      if (x.closest('#home4, #m2nav, #m2set, #m2nt, #m2fav, #m2lang, #m2sheet')) continue;
+      var cs = getComputedStyle(x);
+      if (cs.position !== 'fixed' && cs.position !== 'absolute') continue;
+      if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+      var r = x.getBoundingClientRect();
+      if (r.width >= innerWidth * 0.8 && r.height >= innerHeight * 0.55) return 1;
+    }
+    return 0;
+  }
+
+  function toast(msg) {
+    var t = document.getElementById('m2toast');
+    if (!t) {
+      t = el('div'); t.id = 'm2toast';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(t.__h);
+    t.__h = setTimeout(function () { t.classList.remove('on'); }, 1800);
+  }
+
+  function initBack() {
+    try { history.pushState({ m2: 1 }, ''); } catch (e) {}
+    window.addEventListener('popstate', function () {
+      if (anyOpen()) { goHome(); try { history.pushState({ m2: 1 }, ''); } catch (e) {} return; }
+      if (!backArmed) {
+        backArmed = true;
+        toast(L() === 'en' ? 'Press back again to leave the app' : 'اضغط رجوع تاني للخروج من التطبيق');
+        try { history.pushState({ m2: 1 }, ''); } catch (e) {}
+        clearTimeout(backTimer);
+        backTimer = setTimeout(function () { backArmed = false; }, 2000);
+        return;
+      }
+      backArmed = false;
+    });
+  }
+
   function goHome() {
     closeOverlays();
     hidePages();
@@ -320,6 +487,7 @@
     if (pb) { pb.click(); }
     setCur('tr');
     setTimeout(raiseCss, 350); setTimeout(raiseCss, 1200);
+    setTimeout(decorateStars, 500); setTimeout(decorateStars, 1400);
     setTimeout(function () {
       var xb = document.querySelector('#ph > div:first-child button');
       if (xb && !xb.__m2x) {
@@ -445,6 +613,155 @@
     lng.classList.add('show');
   }
 
+
+  /* ---------- time in the app ---------- */
+  function bumpTime() {
+    try {
+      var st = parseInt(localStorage.getItem('sayyah_time') || '0', 10) || 0;
+      var since = parseInt(localStorage.getItem('sayyah_time_start') || '0', 10) || 0;
+      if (since) { st += Math.max(0, Date.now() - since); localStorage.setItem('sayyah_time', String(st)); }
+      localStorage.setItem('sayyah_time_start', String(Date.now()));
+    } catch (e) {}
+  }
+  function fmtTime() {
+    try {
+      var ms = parseInt(localStorage.getItem('sayyah_time') || '0', 10) || 0;
+      var since = parseInt(localStorage.getItem('sayyah_time_start') || '0', 10) || 0;
+      if (since) ms += Math.max(0, Date.now() - since);
+      var m = Math.floor(ms / 60000), h = Math.floor(m / 60);
+      m = m % 60;
+      if (L() === 'en') return h ? h + 'h ' + m + 'm' : m + ' min';
+      return h ? h + ' ساعة و ' + m + ' دقيقة' : m + ' دقيقة';
+    } catch (e) { return '—'; }
+  }
+
+  /* ---------- favorites ---------- */
+  function favKey(t) { return String(t || '').trim().slice(0, 60); }
+  function favList() {
+    try { var a = JSON.parse(localStorage.getItem('sayyah_favs') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  }
+  function favSave(a) { try { localStorage.setItem('sayyah_favs', JSON.stringify(a)); } catch (e) {} }
+  function favHas(t) { var k = favKey(t); return favList().some(function (x) { return favKey(x.t || x.title) === k; }); }
+  function favToggle(t, sub) {
+    var k = favKey(t); if (!k) return false;
+    var a = favList();
+    var i = a.findIndex(function (x) { return favKey(x.t || x.title) === k; });
+    if (i >= 0) { a.splice(i, 1); favSave(a); return false; }
+    a.unshift({ t: k, s: String(sub || '').slice(0, 120), at: Date.now() });
+    favSave(a); return true;
+  }
+
+  function starFor(t, sub) {
+    var b = el('button', 'm2star' + (favHas(t) ? ' on' : ''));
+    b.type = 'button';
+    b.innerHTML = icon('star');
+    b.onclick = function (ev) {
+      ev.stopPropagation(); ev.preventDefault();
+      var added = favToggle(t, sub);
+      b.classList.toggle('on', added);
+      toast(added ? t('added') : t('removed'));
+      if (fav.classList.contains('show')) buildFav();
+    };
+    return b;
+  }
+
+  function decorateStars() {
+    var cards = document.querySelectorAll('#ph .phc, [id^=ph] .phc');
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      if (c.querySelector('.m2star')) continue;
+      var ttl = (c.innerText || '').split('\n').filter(function (x) { return x.trim(); })[0] || '';
+      var st = starFor(ttl.trim(), (c.innerText || '').split('\n')[1] || '');
+      c.style.position = 'relative';
+      c.appendChild(st);
+    }
+  }
+
+  function initDoubleTap() {
+    var lastT = 0, lastEl = null;
+    document.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (t.closest('#m2nav, #m2set, #m2nt, #m2fav, #m2lang, #m2sheet, .m2star')) return;
+      var card = t.closest('.phc, .h4card, .m2n, [data-fav]');
+      if (!card) return;
+      var now = Date.now();
+      if (card === lastEl && now - lastT < 420) {
+        var txt = (card.innerText || '').split('\n').filter(function (x) { return x.trim(); });
+        var added = favToggle((txt[0] || '').trim(), (txt[1] || '').trim());
+        toast(added ? t('added') : t('removed'));
+        var st = card.querySelector('.m2star');
+        if (st) st.classList.toggle('on', added);
+        lastT = 0; lastEl = null;
+        return;
+      }
+      lastT = now; lastEl = card;
+    }, true);
+  }
+
+  /* ---------- profile edit ---------- */
+  function profData() {
+    var d = { name: 'عبد الرحمن', secret: '', board: 1, photo: '', cover: '' };
+    try {
+      var p = JSON.parse(localStorage.getItem('sayyah_profile_v1') || '{}');
+      if (p && typeof p === 'object') { for (var k in d) if (p[k] !== undefined) d[k] = p[k]; }
+    } catch (e) {}
+    return d;
+  }
+  function profSave(d) { try { localStorage.setItem('sayyah_profile_v1', JSON.stringify(d)); } catch (e) {} }
+
+  var pedit = el('div'); pedit.id = 'm2pedit';
+
+  function openEdit() {
+    var d = profData();
+    pedit.innerHTML = '';
+    pedit.appendChild(head(t('edit'), function () { pedit.classList.remove('show'); set.classList.add('show'); buildSet(); }));
+    var w = el('div', 'm2w');
+
+    var f1 = el('div', 'm2card');
+    f1.appendChild(el('div', 'm2fl', t('name')));
+    var i1 = el('input', 'm2in'); i1.type = 'text'; i1.value = d.name;
+    f1.appendChild(i1);
+    f1.appendChild(el('div', 'm2fl', t('secret')));
+    var i2 = el('input', 'm2in'); i2.type = 'tel'; i2.inputMode = 'numeric'; i2.maxLength = 6; i2.value = d.secret || ''; i2.placeholder = '••••';
+    f1.appendChild(i2);
+    var swr = el('div', 'm2r'); swr.style.marginTop = '10px';
+    var tx = el('div', 'tx'); tx.appendChild(el('b', null, t('board'))); tx.appendChild(el('span', null, d.board ? t('on') : t('off')));
+    swr.appendChild(tx);
+    var swb = el('div', 'm2sw' + (d.board ? ' on' : ''), '<i></i>');
+    var board = !!d.board;
+    swb.onclick = function () { board = !board; swb.classList.toggle('on', board); tx.querySelector('span').textContent = board ? t('on') : t('off'); };
+    swr.appendChild(swb);
+    f1.appendChild(swr);
+    w.appendChild(f1);
+
+    var f2 = el('div', 'm2card');
+    f2.appendChild(el('div', 'm2fl', L() === 'en' ? 'Photo and cover' : 'الصورة والغلاف'));
+    f2.appendChild(el('div', 'm2hint', L() === 'en' ? 'Picking a photo and a cover needs the image picker, which is the next step.' : 'اختيار الصورة والغلاف محتاج منتقي صور، وده الخطوة اللي بعدها.'));
+    w.appendChild(f2);
+
+    var save = el('button', 'm2save', t('save')); save.type = 'button';
+    save.onclick = function () {
+      var nd = profData();
+      nd.name = i1.value.trim() || nd.name;
+      nd.secret = i2.value.trim();
+      nd.board = board ? 1 : 0;
+      profSave(nd);
+      pedit.classList.remove('show'); set.classList.add('show'); buildSet();
+      toast(t('saved'));
+    };
+    w.appendChild(save);
+    pedit.appendChild(w);
+    pedit.classList.add('show');
+    set.classList.remove('show');
+  }
+
+  /* ---------- share / download ---------- */
+  function shareApp() {
+    var url = location.origin + location.pathname;
+    if (navigator.share) { navigator.share({ title: 'صاحبي المصري', url: url }).catch(function () {}); return; }
+    try { navigator.clipboard.writeText(url); toast(t('shareOk')); } catch (e) { toast(url); }
+  }
+
   function readNotifs() {
     try {
       var raw = localStorage.getItem('nots');
@@ -519,10 +836,16 @@
     var stats = el('div', 'm2st');
     stats.innerHTML = '<div><b>' + (p.level || 1) + '</b><span>' + t('level') + '</span></div><div><b>' + (p.points || 0) + '</b><span>' + t('points') + '</span></div>';
     pc.appendChild(stats);
+    var eb = el('button', 'm2eb', t('edit')); eb.type = 'button'; eb.onclick = openEdit;
+    pcRow.appendChild(eb);
     var profRow = row('user', t('prof'), '', null, null);
     profRow.style.marginBottom = '10px';
     w.appendChild(profRow);
     w.appendChild(pc);
+
+    w.appendChild(row('share', t('share'), '', chev(), shareApp));
+    w.appendChild(row('dl', t('dl'), '', chev(), function () { location.href = 'install.html'; }));
+    w.appendChild(row('clock', t('time'), fmtTime(), null, null));
 
     var ab = el('div', 'm2card m2ab');
     ab.innerHTML = '<div class="lg">' + (L() === 'ar' ? 'صاحبي المصري' : 'My Egyptian Friend') + '</div><div class="sm">' + t('made') + '</div>';
@@ -567,13 +890,22 @@
     document.body.appendChild(nt);
     document.body.appendChild(fav);
     document.body.appendChild(lng);
+    document.body.appendChild(m2sheet);
+    document.body.appendChild(pedit);
+    bumpTime();
+    window.addEventListener('pagehide', bumpTime);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') bumpTime(); });
+    initDoubleTap();
     setCur('home');
     if (ls('m2d', '0') === '1') { document.documentElement.classList.add('m2d'); document.documentElement.classList.remove('dk'); }
+    applyTiles(); cleanDrawer(); initBack();
     setTimeout(pass, 500); setTimeout(pass, 1500); setTimeout(pass, 3500);
+    setTimeout(function () { applyTiles(); cleanDrawer(); decorateStars(); }, 1600);
+    setTimeout(function () { applyTiles(); cleanDrawer(); decorateStars(); }, 3600);
     var qb0 = document.getElementById('qb');
     if (qb0 && !qb0.__m2q) {
       qb0.__m2q = 1;
-      qb0.addEventListener('click', function () { setTimeout(raiseCss, 120); setTimeout(raiseCss, 600); setTimeout(pass, 300); });
+      qb0.addEventListener('click', function () { setTimeout(raiseCss, 120); setTimeout(raiseCss, 600); setTimeout(pass, 300); setTimeout(cleanDrawer, 350); });
     }
     var old = window.render;
     if (typeof old === 'function' && !old.__m2) {
