@@ -1427,3 +1427,10 @@
     var l=document.createElement('link');l.rel=a[0];if(a[1])l.type=a[1];l.sizes=a[3];l.href=a[2];document.head.appendChild(l);
   });
 }catch(e){}})();
+
+;(function(){try{
+  window.byeShow=function(){};
+  var c=document.createElement('style');c.id='m2fix21';
+  c.textContent='#bye{display:none!important;visibility:hidden!important}';
+  (document.head||document.documentElement).appendChild(c);
+}catch(e){}})();
