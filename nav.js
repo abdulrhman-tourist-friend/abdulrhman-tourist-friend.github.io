@@ -280,6 +280,8 @@
     'صاحبي المصري': 'My Egyptian Friend',
     'دليلك السياحي في مصر': 'Your tourist guide in Egypt',
     'مرحباً بك في مصر، أنا صاحبك المصري...': 'Welcome to Egypt, I am your Egyptian friend...',
+    'مرحباً بك في مصر، أنا صاحبك المصري..': 'Welcome to Egypt, I am your Egyptian friend..',
+    'أهلا بك يا صديقي في مصر.': 'Welcome to Egypt, my friend.',
     'كيف يمكنني مساعدتك اليوم؟': 'How can I help you today?',
     'المترجم العربي': 'Translator',
     'الخريطة والسياحة': 'Map and sights',
@@ -344,7 +346,7 @@
     var n;
     while ((n = w.nextNode())) {
       var p = n.parentNode;
-      if (!p || EN_SKIP[p.tagName] || p.closest('#m2nav, #m2set, #m2nt')) continue;
+      if (!p || EN_SKIP[p.tagName] || p.closest('#m2nav, #m2set, #m2nt, #sw') || p.id === 'sw') continue;
       var raw = n.nodeValue;
       var k = raw.trim();
       if (!k) continue;
@@ -438,6 +440,16 @@
       var ic = t.querySelector('.ic');
       if (ic) { ic.innerHTML = icon(d.ic); ic.style.color = '#b9873a'; ic.style.display = 'flex'; ic.style.alignItems = 'center'; ic.style.justifyContent = 'center'; }
       t.onclick = function () { openSheet(d.ta, d.te, d.rows); };
+      if (lb && !lb.__m2obs) {
+        lb.__m2obs = 1;
+        try {
+          var mo = new MutationObserver(function () {
+            var want = L() === 'en' ? d.en : d.ar;
+            if ((lb.textContent || '').trim() !== want) lb.textContent = want;
+          });
+          mo.observe(lb, { childList: true, characterData: true, subtree: true });
+        } catch (e) {}
+      }
     });
   }
 
