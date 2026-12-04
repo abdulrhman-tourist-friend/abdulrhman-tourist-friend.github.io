@@ -104,7 +104,11 @@
   document.head.appendChild(st);
 
   var CSS2 = ''
-    + '#map #mtop{background:#fdf6e9!important;border-bottom:1px solid #eee0c6!important}'
+    + '#mtop{background:#fdf6e9!important;border-bottom:1px solid #eee0c6!important}'
+    + '#mbody *{color:#14213d!important}'
+    + '#mbody p,#mbody small,#mbody .hint{color:#6b6350!important}'
+    + '#msvg path{fill:#efe3c8!important;stroke:#d8c8a4!important}'
+    + '#msvg path[fill*=url],#msvg path[data-sel]{fill:#e8d5ae!important}'
     + '#map #mt strong,#map #mt{color:#14213d!important}'
     + '#map #mx{background:#f6ecd8!important;color:#14213d!important;border:0!important}'
     + '#map #mbody{overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;background:#fdf6e9!important}'
