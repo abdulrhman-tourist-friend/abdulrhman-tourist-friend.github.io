@@ -1728,14 +1728,14 @@ var T={
 };
 function t(k){var v=T[k];return v[lg()==='en'?1:0]}
 var S=ld(),root,view='home',sel=-1,wrongMark={};
-var SV=function(){return '<svg class="m2gsc" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="m2gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b264" stop-opacity=".30"/><stop offset="1" stop-color="#d9b264" stop-opacity=".05"/></linearGradient></defs><circle cx="305" cy="48" r="20" fill="#e6c88a" opacity=".28"/><polygon points="40,185 120,70 200,185" fill="url(#m2gs)"/><polygon points="130,185 225,48 320,185" fill="url(#m2gs)"/><polygon points="270,185 325,105 380,185" fill="url(#m2gs)"/><path d="M0 185 Q100 168 200 182 T400 178 V220 H0Z" fill="#e8d9b5" opacity=".14"/><g fill="#0b1630" opacity=".72"><path d="M62 188 V170 Q62 158 74 158 Q80 150 88 156 Q96 150 100 160 Q106 164 108 172 L150 176 Q158 178 156 188Z"/></g></svg>'};
+var SV=function(){return '<svg class="m2gsc" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="m2gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b264" stop-opacity=".30"/><stop offset="1" stop-color="#d9b264" stop-opacity=".05"/></linearGradient></defs><circle cx="305" cy="48" r="20" fill="#e6c88a" opacity=".28"/><polygon points="40,185 120,70 200,185" fill="url(#m2gs)"/><polygon points="130,185 225,48 320,185" fill="url(#m2gs)"/><polygon points="270,185 325,105 380,185" fill="url(#m2gs)"/><path d="M0 185 Q100 168 200 182 T400 178 V220 H0Z" fill="#e8d9b5" opacity=".14"/><g fill="#0b1630" opacity=".85"><path d="M28 188 V180 Q28 176 34 176 H58 V150 Q58 134 70 132 Q84 132 86 148 V168 H146 Q156 170 156 188Z"/><path d="M84 140 L100 170 H84Z"/></g></svg>'};
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function btn(c,txt,act){return '<button type="button" class="m2gb '+c+'" data-a="'+act+'">'+esc(txt)+'</button>'}
 function top(back){return '<div class="m2gt"><button type="button" class="m2gx" aria-label="Close">✕</button>'+(back?'<button type="button" class="m2gk" data-a="home">'+esc(t('menu'))+'</button>':'<span></span>')+'<button type="button" class="m2gl" data-a="lang">'+(lg()==='en'?'العربية':'English')+'</button></div>'}
 function chip(){return '<div class="m2gp">'+S.pts+' '+esc(t('pts'))+'</div>'}
 function home(){
  var has=S.started&&!(S.q>=QS.length&&S.done);
- return top(false)+SV()+'<div class="m2gc m2gh"><div class="m2gey">𓂀</div><h1>'+esc(t('ttl'))+'</h1><p class="m2gtag">'+esc(t('tag'))+'</p>'+
+ return top(false)+SV()+'<div class="m2gc m2gh"><h1>'+esc(t('ttl'))+'</h1><p class="m2gtag">'+esc(t('tag'))+'</p>'+
  btn('pri',t('go'),'new')+btn(has?'sec':'sec dis',t('res'),has?'resume':'none')+btn('sec',t('gd'),'guide')+btn('sec',t('rw'),'rewards')+'</div>'}
 function quiz(){
  var q=QS[S.q];if(!q)return fin();var L=lg()==='en'?1:0;
@@ -1747,10 +1747,10 @@ function quiz(){
   else h+='<div class="m2gfb"><b>'+esc(t('no'))+'</b><span>'+esc(q.e[L])+'</span></div>'+btn('pri',t('again'),'retry')}
  return h+'</div>'}
 function fin(){
- return top(true)+'<div class="m2gc m2gh"><div class="m2gey">𓆣</div><h1>'+esc(t('done'))+'</h1><div class="m2gbig">'+S.pts+'</div><p class="m2gtag">'+esc(t('tot'))+'</p>'+btn('pri',t('rw'),'rewards')+btn('sec',t('again2'),'new')+'</div>'}
+ return top(true)+'<div class="m2gc m2gh"><div class="m2gey">✦</div><h1>'+esc(t('done'))+'</h1><div class="m2gbig">'+S.pts+'</div><p class="m2gtag">'+esc(t('tot'))+'</p>'+btn('pri',t('rw'),'rewards')+btn('sec',t('again2'),'new')+'</div>'}
 function guide(){var L=lg()==='en'?1:0;var h=top(true)+'<div class="m2gc"><h2>'+esc(t('gd'))+'</h2><ul class="m2gl2">';T.gtxt.forEach(function(x){h+='<li>'+esc(x[L])+'</li>'});return h+'</ul></div>'}
 function rewards(){var L=lg()==='en'?1:0;var h=top(true)+'<div class="m2gc"><h2>'+esc(t('rw'))+'</h2>'+chip()+'<div class="m2gbd">';
- BG.forEach(function(b){var on=S.badges.indexOf(b[0])>=0;h+='<div class="m2gbi'+(on?' on':'')+'"><div class="m2gmd">'+(on?'𓆣':'🔒')+'</div><div><b>'+esc(b[L?2:1])+'</b><span>'+esc(b[L?4:3])+'</span></div><em>'+esc(on?t('got'):t('locked'))+'</em></div>'});
+ BG.forEach(function(b){var on=S.badges.indexOf(b[0])>=0;h+='<div class="m2gbi'+(on?' on':'')+'"><div class="m2gmd">'+(on?'✦':'○')+'</div><div><b>'+esc(b[L?2:1])+'</b><span>'+esc(b[L?4:3])+'</span></div><em>'+esc(on?t('got'):t('locked'))+'</em></div>'});
  return h+'</div></div>'}
 function render(){
  if(!root)return;root.dir=lg()==='en'?'ltr':'rtl';
