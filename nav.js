@@ -1230,3 +1230,43 @@
     (document.head || document.documentElement).appendChild(c);
   } catch (e) {}
 })();
+
+
+/* 2026-12-04 e: the install row shows only when installing is a real option */
+(function () {
+  if (window.__m2fix8) return; window.__m2fix8 = 1;
+  var bip = null;
+  try { window.addEventListener('beforeinstallprompt', function (e) { bip = e; apply(); }); } catch (e) {}
+  function installed() {
+    try {
+      if (navigator.standalone === true) return true;
+      var mm = window.matchMedia;
+      if (mm && (mm('(display-mode: standalone)').matches || mm('(display-mode: fullscreen)').matches || mm('(display-mode: minimal-ui)').matches)) return true;
+      if (/^android-app:\/\//.test(document.referrer || '')) return true;
+      if (window.Capacitor) return true;
+    } catch (e) {}
+    return false;
+  }
+  function canInstall() {
+    if (bip) return true;
+    var ua = navigator.userAgent || '';
+    if (/iP(hone|ad|od)/.test(ua)) return true;
+    return false;
+  }
+  function apply() {
+    var set = document.getElementById('m2set');
+    if (!set) return;
+    var rows = set.querySelectorAll('.m2r');
+    var hide = installed() || !canInstall();
+    for (var i = 0; i < rows.length; i++) {
+      var b = rows[i].querySelector('b');
+      var txt = b ? (b.textContent || '').trim() : '';
+      if (txt === '\u062d\u0645\u0651\u0644 \u0627\u0644\u062a\u0637\u0628\u064a\u0642' || /^(Download the app|Install the app|Download app)$/i.test(txt)) {
+        rows[i].style.display = hide ? 'none' : '';
+      }
+    }
+  }
+  window.__m2applyInstallRow = apply;
+  document.addEventListener('click', function () { setTimeout(apply, 60); setTimeout(apply, 350); }, true);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
+})();
