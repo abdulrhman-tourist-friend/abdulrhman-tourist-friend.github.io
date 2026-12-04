@@ -1786,7 +1786,7 @@ function s2d(){var L=lg()==='en'?1:0,z=s2(),h=top(true)+'<div class="m2gc">'+s2p
  for(var i=0;i<5;i++){h+='<button type="button" class="m2gsb'+(z.seen.indexOf(i)>=0?' on':'')+(cur2===i?' cur':'')+'" data-a="sym" data-i="'+i+'">'+svg(i,40)+'</button>'}
  h+='</div>';
  if(cur2>=0)h+='<div class="m2gfb ok"><b>'+esc(SYM[cur2].n[L])+'</b><span>'+esc(SYM[cur2].d[L])+'</span></div>';
- if(z.seen.length>=5)h+=btn('pri',t('next'),'s2m');
+ if(z.seen.length>=5)h+=btn('pri',t('cont'),'s2m');
  return h+'</div>'}
 function s2m(){var L=lg()==='en'?1:0,z=s2();if(z.mq>=5)return s2r();var k=MORD[z.mq],o=mopts(k);
  var h=top(true)+'<div class="m2gc">'+s2prog(33+z.mq/5*33)+'<div class="m2gq">'+esc(t('q'))+' '+(z.mq+1)+' '+esc(t('of'))+' 5</div><div class="m2gbigs">'+svg(k,84)+'</div><h2>'+esc(t('m1'))+'</h2><div class="m2go">';
@@ -1802,7 +1802,7 @@ function s2r(){var L=lg()==='en'?1:0,z=s2(),open=z.doorOk;
  h+='</div></div>';
  if(!open){h+='<div class="m2gsy">';for(var j=0;j<5;j++){h+='<button type="button" class="m2gsb'+(doorSeq.indexOf(j)>=0?' on':'')+'" data-a="dpick" data-i="'+j+'">'+svg(j,40)+'</button>'}h+='</div>';
   if(doorBad)h+='<div class="m2gfb"><b>'+esc(t('rno'))+'</b></div>'+btn('pri',t('again'),'dretry')}
- else h+='<div class="m2gfb ok"><b>'+esc(t('rok'))+'</b></div>'+btn('pri',t('next'),'s2f');
+ else h+='<div class="m2gfb ok"><b>'+esc(t('rok'))+'</b></div>'+btn('pri',t('cont'),'s2f');
  return h+'</div>'}
 function s2fin(){return top(true)+'<div class="m2gc m2gh"><div class="m2gey">✦</div><h1>'+esc(t('f2'))+'</h1><div class="m2gbig">'+S.pts+'</div><p class="m2gtag">'+esc(t('tot'))+'</p>'+btn('pri',t('stg'),'stages')+btn('sec',t('rw'),'rewards')+'</div>'}
 function guide(){var L=lg()==='en'?1:0;var h=top(true)+'<div class="m2gc"><h2>'+esc(t('gd'))+'</h2><ul class="m2gl2">';T.gtxt.forEach(function(x){h+='<li>'+esc(x[L])+'</li>'});return h+'</ul></div>'}
