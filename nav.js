@@ -1168,3 +1168,31 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
 })();
+
+
+/* 2026-12-04: language pill text guard + input text fit */
+(function () {
+  if (window.__m2fix4) return; window.__m2fix4 = 1;
+  function pill() {
+    var b = document.getElementById('h4lang'); if (!b) return;
+    var s = b.querySelector('span'); if (!s) return;
+    var t = (s.textContent || '').replace(/\s+/g, ' ').trim();
+    if (t !== '\u0627\u0644\u0639\u0631\u0628\u064a\u0629') s.textContent = '\u0627\u0644\u0639\u0631\u0628\u064a\u0629';
+  }
+  pill();
+  var n = 0, iv = setInterval(function () { pill(); if (++n > 60) clearInterval(iv); }, 250);
+  try {
+    var mo = new MutationObserver(pill);
+    var hk = setInterval(function () {
+      var b = document.getElementById('h4lang');
+      if (b) { mo.observe(b, { childList: true, subtree: true, characterData: true }); clearInterval(hk); }
+    }, 300);
+    setTimeout(function () { clearInterval(hk); }, 20000);
+  } catch (e) {}
+  document.addEventListener('click', function () { setTimeout(pill, 50); setTimeout(pill, 300); }, true);
+  try {
+    var c = document.createElement('style'); c.id = 'm2fix4';
+    c.textContent = '#q,#h4q,#f input{min-width:0;text-overflow:ellipsis}';
+    (document.head || document.documentElement).appendChild(c);
+  } catch (e) {}
+})();
