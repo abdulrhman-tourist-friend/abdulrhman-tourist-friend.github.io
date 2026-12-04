@@ -97,6 +97,8 @@
   var st = el('style'); st.id = 'm2css'; st.textContent = CSS;
   document.head.appendChild(st);
 
+  function raiseCss() { try { if (st && st.parentNode) document.head.appendChild(st); } catch (e) {} }
+
   function icon(n) {
     var p = {
       home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/>',
@@ -287,6 +289,7 @@
     var pb = document.getElementById('phb');
     if (pb) { pb.click(); }
     setCur('tr');
+    setTimeout(raiseCss, 350); setTimeout(raiseCss, 1200);
     setTimeout(function () {
       var xb = document.querySelector('#ph > div:first-child button');
       if (xb && !xb.__m2x) {
@@ -342,6 +345,7 @@
     buildFav();
     fav.classList.add('show');
     setCur('fav');
+    setTimeout(raiseCss, 200);
   }
 
   function goMap() {
@@ -349,6 +353,7 @@
     var mb = document.getElementById('mapb');
     if (mb) { mb.click(); }
     setCur('map');
+    setTimeout(raiseCss, 350); setTimeout(raiseCss, 1200);
   }
 
   /* ---------- settings ---------- */
@@ -523,6 +528,7 @@
     buildSet();
     set.classList.add('show');
     setCur('set');
+    setTimeout(raiseCss, 200);
   }
 
   function mount() {
@@ -534,6 +540,11 @@
     setCur('home');
     if (ls('m2d', '0') === '1') { document.documentElement.classList.add('m2d'); document.documentElement.classList.remove('dk'); }
     setTimeout(pass, 500); setTimeout(pass, 1500); setTimeout(pass, 3500);
+    var qb0 = document.getElementById('qb');
+    if (qb0 && !qb0.__m2q) {
+      qb0.__m2q = 1;
+      qb0.addEventListener('click', function () { setTimeout(raiseCss, 120); setTimeout(raiseCss, 600); setTimeout(pass, 300); });
+    }
     var old = window.render;
     if (typeof old === 'function' && !old.__m2) {
       var wrapped = function () { var r = old.apply(this, arguments); try { paint(); } catch (e) {} try { setTimeout(pass, 120); } catch (e) {} return r; };
