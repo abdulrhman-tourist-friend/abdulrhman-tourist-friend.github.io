@@ -1712,6 +1712,7 @@ var QS=[
 var BG=[
 ['pyr','مستكشف الأهرامات','Pyramid Explorer','خلّص لغز أبو الهول','Finish the Sphinx riddle'],
 ['sec','حارس الأسرار','Keeper of Secrets','خلّص المرحلة من غير غلطة','Finish a stage with no mistakes'],
+['dis','مكتشف الحضارة','Civilization Discoverer','خلّص أسرار المقبرة','Finish the tomb secrets'],
 ['kng','ملك الألغاز الفرعونية','King of Pharaonic Riddles','اجمع 100 نقطة','Collect 100 points']
 ];
 var T={
@@ -1726,6 +1727,28 @@ var T={
  gtxt:[['كل سؤال ليه تلات اختيارات، اختار الإجابة الصح.','Every question has three choices. Pick the right one.'],['إجابة صح من أول مرة: 10 نقط. بعد محاولة تانية: 5 نقط.','Right on the first try: 10 points. After a retry: 5 points.'],['لو غلطت هتشوف معلومة تاريخية بسيطة وتجرب تاني.','If you miss, you get a short historical fact and a retry.'],['تقدمك بيتحفظ، تقدر ترجع تكمل في أي وقت.','Your progress is saved, so you can continue any time.'],['المراحل الجاية هتتفتح بالنقط.','More stages will unlock with your points.']],
  q:['سؤال','Question'],of:['من','of'],locked:['لسه مقفول','Locked'],got:['اتفتح','Unlocked']
 };
+
+T.stg=['المراحل','Stages'];T.start=['ابدأ','Start'];T.cont=['كمّل','Continue'];T.replay=['العب تاني','Play again'];T.soon=['قريباً','Soon'];
+T.lk2=['خلّص المرحلة الأولى الأول','Finish stage 1 first'];T.s2=['المرحلة الثانية: أسرار المقبرة','Stage 2: Secrets of the tomb'];
+T.s3=['المرحلة الثالثة: كنوز توت عنخ آمون','Stage 3: Treasures of Tutankhamun'];T.s4=['المرحلة الرابعة: الذاكرة الفرعونية','Stage 4: Pharaonic memory'];T.s5=['المرحلة الخامسة: الكنز الأخير','Stage 5: The final treasure'];
+T.d1=['اكتشف الرموز','Discover the symbols'];T.d2=['دوس على كل رمز عشان تعرف معناه','Tap each symbol to learn its meaning'];T.seen=['اكتشفت','Found'];
+T.m1=['إيه معنى الرمز ده؟','What does this symbol mean?'];T.mok=['تمام! معنى صح','Yes! Right meaning'];T.mno=['مش ده، الرمز ده معناه','Not this one. This symbol means'];
+T.r1=['افتح الباب','Open the door'];T.r2=['رتب الرموز بالترتيب الصح','Put the symbols in the right order'];
+T.rh=['الحياة الأول، بعدها نور النهار، وبعدها اللي بيسقي الأرض','First life, then the light of day, then what waters the land'];
+T.rno=['الباب لسه مقفول، رتبهم تاني','The door is still shut. Try another order'];T.rok=['الباب اتفتح! برافو','The door is open! Well done'];
+T.f2=['خلصت المرحلة التانية!','Stage 2 complete!'];T.bn=['مكافأة','Bonus'];
+var SYM=[
+{n:['الحياة','Life'],d:['مفتاح الحياة (عنخ)، رمز الحياة الأبدية عند المصريين القدماء.','The ankh, symbol of eternal life for the ancient Egyptians.'],p:'<ellipse cx="32" cy="18" rx="9" ry="12"/><path d="M32 30V58M18 38H46"/>'},
+{n:['الشمس','The Sun'],d:['قرص الشمس، رمز الإله رع إله الشمس.','The sun disc, symbol of Ra, the sun god.'],p:'<circle cx="32" cy="32" r="18"/><circle cx="32" cy="32" r="4" fill="currentColor"/>'},
+{n:['الميّه','Water'],d:['خطوط متموجة بتدل على الميّه، زي مية النيل.','Wavy lines that stand for water, like the Nile.'],p:'<path d="M10 22l8-6 8 6 8-6 8 6 8-6M10 34l8-6 8 6 8-6 8 6 8-6M10 46l8-6 8 6 8-6 8 6 8-6"/>'},
+{n:['الحماية','Protection'],d:['عين حورس، رمز الحماية والصحة.','The Eye of Horus, symbol of protection and good health.'],p:'<path d="M8 30Q32 10 56 30Q32 46 8 30Z"/><circle cx="32" cy="30" r="6" fill="currentColor"/><path d="M32 42V52Q30 58 24 58M20 38Q14 44 10 48"/>'},
+{n:['التجدد','Renewal'],d:['الجعران، رمز التجدد وبداية جديدة.','The scarab beetle, symbol of renewal and new beginnings.'],p:'<ellipse cx="32" cy="36" rx="14" ry="17"/><circle cx="32" cy="16" r="6"/><path d="M32 19V53M18 28L8 22M18 38H6M18 48L8 54M46 28L56 22M46 38H58M46 48L56 54"/>'}
+];
+var MORD=[3,0,4,1,2],DOOR=[0,1,2];
+function svg(i,sz){return '<svg viewBox="0 0 64 64" width="'+sz+'" height="'+sz+'" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+SYM[i].p+'</svg>'}
+function s2(){if(!S.s2)S.s2={st:'d',seen:[],mq:0,miss:0,doorOk:0};return S.s2}
+var cur2=-1,doorSeq=[],doorBad=0;
+function mopts(k){var a=[k,(k+1)%5,(k+3)%5],r=k%3,o=a.slice(r).concat(a.slice(0,r));return o}
 function t(k){var v=T[k];return v[lg()==='en'?1:0]}
 var S=ld(),root,view='home',sel=-1,wrongMark={};
 var SV=function(){return '<svg class="m2gsc" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="m2gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b264" stop-opacity=".30"/><stop offset="1" stop-color="#d9b264" stop-opacity=".05"/></linearGradient></defs><circle cx="305" cy="48" r="20" fill="#e6c88a" opacity=".28"/><polygon points="40,185 120,70 200,185" fill="url(#m2gs)"/><polygon points="130,185 225,48 320,185" fill="url(#m2gs)"/><polygon points="270,185 325,105 380,185" fill="url(#m2gs)"/><path d="M0 185 Q100 168 200 182 T400 178 V220 H0Z" fill="#e8d9b5" opacity=".14"/><g fill="#0b1630" opacity=".85"><path d="M28 188 V180 Q28 176 34 176 H58 V150 Q58 134 70 132 Q84 132 86 148 V168 H146 Q156 170 156 188Z"/><path d="M84 140 L100 170 H84Z"/></g></svg>'};
@@ -1734,9 +1757,9 @@ function btn(c,txt,act){return '<button type="button" class="m2gb '+c+'" data-a=
 function top(back){return '<div class="m2gt"><button type="button" class="m2gx" aria-label="Close">✕</button>'+(back?'<button type="button" class="m2gk" data-a="home">'+esc(t('menu'))+'</button>':'<span></span>')+'<button type="button" class="m2gl" data-a="lang">'+(lg()==='en'?'العربية':'English')+'</button></div>'}
 function chip(){return '<div class="m2gp">'+S.pts+' '+esc(t('pts'))+'</div>'}
 function home(){
- var has=S.started&&!(S.q>=QS.length&&S.done);
+ var has=S.started;
  return top(false)+SV()+'<div class="m2gc m2gh"><h1>'+esc(t('ttl'))+'</h1><p class="m2gtag">'+esc(t('tag'))+'</p>'+
- btn('pri',t('go'),'new')+btn(has?'sec':'sec dis',t('res'),has?'resume':'none')+btn('sec',t('gd'),'guide')+btn('sec',t('rw'),'rewards')+'</div>'}
+ btn('pri',t('go'),'stages')+btn(has?'sec':'sec dis',t('res'),has?'resume':'none')+btn('sec',t('gd'),'guide')+btn('sec',t('rw'),'rewards')+'</div>'}
 function quiz(){
  var q=QS[S.q];if(!q)return fin();var L=lg()==='en'?1:0;
  var h=top(true)+'<div class="m2gc"><div class="m2gst">'+esc(t('st1'))+'</div><div class="m2gpr"><i style="width:'+(S.q/QS.length*100)+'%"></i></div>'+chip()+
@@ -1747,14 +1770,48 @@ function quiz(){
   else h+='<div class="m2gfb"><b>'+esc(t('no'))+'</b><span>'+esc(q.e[L])+'</span></div>'+btn('pri',t('again'),'retry')}
  return h+'</div>'}
 function fin(){
- return top(true)+'<div class="m2gc m2gh"><div class="m2gey">✦</div><h1>'+esc(t('done'))+'</h1><div class="m2gbig">'+S.pts+'</div><p class="m2gtag">'+esc(t('tot'))+'</p>'+btn('pri',t('rw'),'rewards')+btn('sec',t('again2'),'new')+'</div>'}
+ return top(true)+'<div class="m2gc m2gh"><div class="m2gey">✦</div><h1>'+esc(t('done'))+'</h1><div class="m2gbig">'+S.pts+'</div><p class="m2gtag">'+esc(t('tot'))+'</p>'+btn('pri',t('stg'),'stages')+btn('sec',t('rw'),'rewards')+btn('sec',t('again2'),'new')+'</div>'}
+
+function stages(){
+ var d1=S.done,h=top(true)+'<div class="m2gc"><h2>'+esc(t('stg'))+'</h2>'+chip()+'<div class="m2gbd">';
+ function row(ttl,state,b){return '<div class="m2gbi on"><div class="m2gmd">'+state+'</div><div><b>'+esc(ttl)+'</b></div>'+(b||'')+'</div>'}
+ var b1=S.started&&!S.done?btn('pri sm',t('cont'),'resume1'):btn('pri sm',d1?t('replay'):t('start'),'new');
+ h+=row(t('st1'),d1?'✦':'○',b1);
+ if(d1){var s=S.s2;var b2=btn('pri sm',S.done2?t('replay'):(s&&(s.seen.length||s.mq||s.st!=='d')?t('cont'):t('start')),S.done2?'s2new':'s2go');h+=row(t('s2'),S.done2?'✦':'○',b2)}
+ else h+='<div class="m2gbi"><div class="m2gmd">○</div><div><b>'+esc(t('s2'))+'</b><span>'+esc(t('lk2'))+'</span></div></div>';
+ ['s3','s4','s5'].forEach(function(k){h+='<div class="m2gbi"><div class="m2gmd">○</div><div><b>'+esc(t(k))+'</b></div><em>'+esc(t('soon'))+'</em></div>'});
+ return h+'</div></div>'}
+function s2prog(n){return '<div class="m2gst">'+esc(t('s2'))+'</div><div class="m2gpr"><i style="width:'+n+'%"></i></div>'+chip()}
+function s2d(){var L=lg()==='en'?1:0,z=s2(),h=top(true)+'<div class="m2gc">'+s2prog(z.seen.length/5*33)+'<h2>'+esc(t('d1'))+'</h2><div class="m2gq">'+esc(t('d2'))+' ('+esc(t('seen'))+' '+z.seen.length+'/5)</div><div class="m2gsy">';
+ for(var i=0;i<5;i++){h+='<button type="button" class="m2gsb'+(z.seen.indexOf(i)>=0?' on':'')+(cur2===i?' cur':'')+'" data-a="sym" data-i="'+i+'">'+svg(i,40)+'</button>'}
+ h+='</div>';
+ if(cur2>=0)h+='<div class="m2gfb ok"><b>'+esc(SYM[cur2].n[L])+'</b><span>'+esc(SYM[cur2].d[L])+'</span></div>';
+ if(z.seen.length>=5)h+=btn('pri',t('next'),'s2m');
+ return h+'</div>'}
+function s2m(){var L=lg()==='en'?1:0,z=s2();if(z.mq>=5)return s2r();var k=MORD[z.mq],o=mopts(k);
+ var h=top(true)+'<div class="m2gc">'+s2prog(33+z.mq/5*33)+'<div class="m2gq">'+esc(t('q'))+' '+(z.mq+1)+' '+esc(t('of'))+' 5</div><div class="m2gbigs">'+svg(k,84)+'</div><h2>'+esc(t('m1'))+'</h2><div class="m2go">';
+ o.forEach(function(s,i){var c='m2gop';if(sel===i)c+=(s===k?' ok':' bad');else if(wrongMark[i])c+=' bad dim';else if(sel>=0&&o[sel]===k&&s!==k)c+=' dim';h+='<button type="button" class="'+c+'" data-a="mpick" data-i="'+i+'">'+esc(SYM[s].n[L])+'</button>'});
+ h+='</div>';
+ if(sel>=0){if(o[sel]===k)h+='<div class="m2gfb ok"><b>'+esc(t('mok'))+'</b><span>'+esc(SYM[k].d[L])+'</span></div>'+btn('pri',t('next'),'mnext');
+  else h+='<div class="m2gfb"><b>'+esc(t('mno'))+' '+esc(SYM[k].n[L])+'</b><span>'+esc(SYM[k].d[L])+'</span></div>'+btn('pri',t('again'),'retry')}
+ return h+'</div>'}
+function s2r(){var L=lg()==='en'?1:0,z=s2(),open=z.doorOk;
+ var h=top(true)+'<div class="m2gc">'+s2prog(66+(open?34:0))+'<h2>'+esc(t('r1'))+'</h2><div class="m2gq">'+esc(t('rh'))+'</div>'+
+ '<div class="m2gdr'+(open?' open':'')+'"><div class="m2gdl"></div><div class="m2gdrr"></div><div class="m2gslots">';
+ for(var i=0;i<3;i++){var v=open?DOOR[i]:doorSeq[i];h+='<div class="m2gsl'+(v!==undefined?' on':'')+'">'+(v!==undefined?svg(v,34):'')+'</div>'}
+ h+='</div></div>';
+ if(!open){h+='<div class="m2gsy">';for(var j=0;j<5;j++){h+='<button type="button" class="m2gsb'+(doorSeq.indexOf(j)>=0?' on':'')+'" data-a="dpick" data-i="'+j+'">'+svg(j,40)+'</button>'}h+='</div>';
+  if(doorBad)h+='<div class="m2gfb"><b>'+esc(t('rno'))+'</b></div>'+btn('pri',t('again'),'dretry')}
+ else h+='<div class="m2gfb ok"><b>'+esc(t('rok'))+'</b></div>'+btn('pri',t('next'),'s2f');
+ return h+'</div>'}
+function s2fin(){return top(true)+'<div class="m2gc m2gh"><div class="m2gey">✦</div><h1>'+esc(t('f2'))+'</h1><div class="m2gbig">'+S.pts+'</div><p class="m2gtag">'+esc(t('tot'))+'</p>'+btn('pri',t('stg'),'stages')+btn('sec',t('rw'),'rewards')+'</div>'}
 function guide(){var L=lg()==='en'?1:0;var h=top(true)+'<div class="m2gc"><h2>'+esc(t('gd'))+'</h2><ul class="m2gl2">';T.gtxt.forEach(function(x){h+='<li>'+esc(x[L])+'</li>'});return h+'</ul></div>'}
 function rewards(){var L=lg()==='en'?1:0;var h=top(true)+'<div class="m2gc"><h2>'+esc(t('rw'))+'</h2>'+chip()+'<div class="m2gbd">';
  BG.forEach(function(b){var on=S.badges.indexOf(b[0])>=0;h+='<div class="m2gbi'+(on?' on':'')+'"><div class="m2gmd">'+(on?'✦':'○')+'</div><div><b>'+esc(b[L?2:1])+'</b><span>'+esc(b[L?4:3])+'</span></div><em>'+esc(on?t('got'):t('locked'))+'</em></div>'});
  return h+'</div></div>'}
 function render(){
  if(!root)return;root.dir=lg()==='en'?'ltr':'rtl';
- var h=view==='home'?home():view==='quiz'?quiz():view==='guide'?guide():view==='rewards'?rewards():fin();
+ var h=view==='home'?home():view==='quiz'?quiz():view==='guide'?guide():view==='rewards'?rewards():view==='stages'?stages():view==='s2d'?s2d():view==='s2m'?s2m():view==='s2r'?s2r():view==='s2f'?s2fin():fin();
  root.innerHTML=h;var s=root.querySelector('.m2gc');if(s){s.classList.add('in')}
 }
 function addBadge(k){if(S.badges.indexOf(k)<0)S.badges.push(k)}
@@ -1762,8 +1819,22 @@ function chk(){if(S.pts>=100)addBadge('kng')}
 function act(a,i){
  if(a==='lang'){try{localStorage.setItem('m2glang',lg()==='en'?'ar':'en')}catch(e){}render();return}
  if(a==='home'){view='home';sel=-1;render();return}
- if(a==='new'){S={pts:S.pts,q:0,miss:0,badges:S.badges,started:1,done:0};wrongMark={};sel=-1;sv(S);view='quiz';render();return}
- if(a==='resume'){view=S.q>=QS.length?'fin':'quiz';sel=-1;wrongMark={};render();return}
+ if(a==='stages'){view='stages';sel=-1;render();return}
+ if(a==='resume1'){S.cur=1;view=S.q>=QS.length?'fin':'quiz';sel=-1;wrongMark={};sv(S);render();return}
+ if(a==='s2go'||a==='s2new'){if(a==='s2new'){S.s2=null;S.done2=0}var z=s2();S.cur=2;cur2=-1;sel=-1;wrongMark={};doorSeq=[];doorBad=0;view=z.st==='d'?'s2d':z.st==='m'?'s2m':z.st==='r'?'s2r':'s2f';sv(S);render();return}
+ if(a==='sym'){var z=s2();cur2=i;if(z.seen.indexOf(i)<0){z.seen.push(i);if(z.seen.length===5)S.pts+=5;sv(S)}render();return}
+ if(a==='s2m'){var z=s2();z.st='m';sv(S);view='s2m';sel=-1;wrongMark={};render();return}
+ if(a==='mpick'){var z=s2(),k=MORD[z.mq],o=mopts(k);if(sel>=0&&o[sel]===k)return;sel=i;
+  if(o[i]===k){S.pts+=Object.keys(wrongMark).length?5:10;chk();sv(S)}else{wrongMark[i]=1;z.miss++;sv(S)}render();return}
+ if(a==='mnext'){var z=s2();z.mq++;sel=-1;wrongMark={};if(z.mq>=5)z.st='r';sv(S);view=z.mq>=5?'s2r':'s2m';render();return}
+ if(a==='dpick'){if(doorBad||doorSeq.indexOf(i)>=0)return;doorSeq.push(i);
+  if(doorSeq.length===3){var z=s2();if(doorSeq.join()===DOOR.join()){z.doorOk=1;z.st='r';S.pts+=30;chk();sv(S)}else{doorBad=1;z.miss++;sv(S)}}
+  render();return}
+ if(a==='dretry'){doorSeq=[];doorBad=0;render();return}
+ if(a==='s2f'){var z=s2();z.st='f';S.done2=1;addBadge('dis');if(!z.miss)addBadge('sec');chk();sv(S);view='s2f';render();return}
+
+ if(a==='new'){S={pts:S.pts,q:0,miss:0,badges:S.badges,started:1,done:0,cur:1,s2:S.s2,done2:S.done2};wrongMark={};sel=-1;sv(S);view='quiz';render();return}
+ if(a==='resume'){if(S.cur===2){act('s2go');return}view=S.q>=QS.length?'fin':'quiz';sel=-1;wrongMark={};render();return}
  if(a==='guide'){view='guide';render();return}
  if(a==='rewards'){view='rewards';render();return}
  if(a==='pick'){var q=QS[S.q];if(sel===q.a)return;sel=i;
@@ -1809,6 +1880,18 @@ css.textContent='#m2g{position:fixed;inset:0;z-index:99980;background:linear-gra
 +'#m2g .m2gbi div:nth-child(2){flex:1;display:flex;flex-direction:column;gap:2px}#m2g .m2gbi span{font-size:13px;color:#e8d9b5}#m2g .m2gbi em{font-style:normal;font-size:12px;color:#7fd0c8}'
 +'#m2g .m2gmd{font-size:26px;color:#d9b264}'
 +'#m2g .m2gbig{font-size:60px;font-weight:800;color:#e6c88a}'
++'#m2g .m2gb.sm{width:auto;max-width:none;padding:8px 18px;font-size:15px}'
++'#m2g .m2gsy{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0}'
++'#m2g .m2gsb{width:62px;height:62px;border-radius:16px;border:1px solid rgba(47,168,160,.55);background:rgba(47,168,160,.12);color:#d9b264;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .3s,opacity .3s}'
++'#m2g .m2gsb.on{background:rgba(217,178,100,.18);border-color:#d9b264}#m2g .m2gsb.cur{box-shadow:0 0 0 2px rgba(127,208,200,.6)}'
++'#m2g .m2gbigs{align-self:center;color:#d9b264;padding:8px}'
++'#m2g .m2gdr{position:relative;height:170px;width:150px;align-self:center;border:3px solid #c9a24a;border-radius:75px 75px 6px 6px;background:#0b1630;overflow:hidden;margin:8px 0}'
++'#m2g .m2gdl,#m2g .m2gdrr{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(180deg,#24365e,#16254a);transition:transform 1.1s ease;z-index:1}'
++'#m2g .m2gdl{left:0;border-right:1px solid #c9a24a}#m2g .m2gdrr{right:0;border-left:1px solid #c9a24a}'
++'#m2g .m2gdr.open .m2gdl{transform:translateX(-100%)}#m2g .m2gdr.open .m2gdrr{transform:translateX(100%)}'
++'#m2g .m2gdr.open{background:radial-gradient(circle,rgba(230,200,138,.55),#0b1630 75%)}'
++'#m2g .m2gslots{position:absolute;z-index:2;left:0;right:0;bottom:12px;display:flex;gap:6px;justify-content:center}'
++'#m2g .m2gsl{width:36px;height:36px;border-radius:10px;border:1px dashed rgba(217,178,100,.7);color:#d9b264;display:flex;align-items:center;justify-content:center;background:rgba(11,22,48,.8)}#m2g .m2gsl.on{border-style:solid}'
 +'@media (prefers-reduced-motion:reduce){#m2g,#m2g *{transition:none!important;animation:none!important}}';
 document.head.appendChild(css);
 function open(){
