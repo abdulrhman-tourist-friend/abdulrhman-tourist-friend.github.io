@@ -158,6 +158,10 @@
     + '#ph .phc,[id^=ph] .phc{background:#fffdf8!important;border:1px solid #eee0c6!important;box-shadow:none!important}'
     + '#ph .phc div,[id^=ph] .phc div{color:#14213d!important}'
     + '#ph .phc>div:nth-child(2),[id^=ph] .phc>div:nth-child(2){color:#8a6a1f!important;font-weight:700!important}'
+    + '#ph,[id^=ph]{display:flex!important;flex-direction:column!important;overflow:hidden!important}'
+    + '#phtop,[id^=ph]>div:first-child{position:relative!important;flex:0 0 auto!important;z-index:6!important;background:#fffdf8!important}'
+    + '#phbody,[id^=ph]>div:nth-child(2){flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;padding-bottom:96px!important;margin-top:0!important}'
+    + '.m2star{display:none!important}'
     + '#ph .phc>div:nth-child(3),[id^=ph] .phc>div:nth-child(3){color:#8d8677!important}'
     + '#ph input,[id^=ph] input{background:#fffdf8!important;color:#14213d!important;border:1px solid #eee0c6!important}'
     + '#ph .phlg,[id^=ph] .phlg{color:#8d8677!important}'
@@ -763,15 +767,8 @@
   }
 
   function decorateStars() {
-    var cards = document.querySelectorAll('#ph .phc, [id^=ph] .phc');
-    for (var i = 0; i < cards.length; i++) {
-      var c = cards[i];
-      if (c.querySelector('.m2star')) continue;
-      var ttl = (c.innerText || '').split('\n').filter(function (x) { return x.trim(); })[0] || '';
-      var st = starFor(ttl.trim(), (c.innerText || '').split('\n')[1] || '');
-      c.style.position = 'relative';
-      c.appendChild(st);
-    }
+    var olds = document.querySelectorAll('.m2star');
+    for (var i = 0; i < olds.length; i++) if (olds[i].parentNode) olds[i].parentNode.removeChild(olds[i]);
   }
 
   function initDoubleTap() {
@@ -784,10 +781,9 @@
       var now = Date.now();
       if (card === lastEl && now - lastT < 420) {
         var txt = (card.innerText || '').split('\n').filter(function (x) { return x.trim(); });
-        var added = favToggle((txt[0] || '').trim(), (txt[1] || '').trim());
-        toast(added ? t('added') : t('removed'));
-        var st = card.querySelector('.m2star');
-        if (st) st.classList.toggle('on', added);
+        var ttl = (txt[0] || '').trim(), sub = (txt[1] || '').trim();
+        if (favHas(ttl)) toast(L() === 'en' ? 'Already in favorites' : 'موجود في المفضلة');
+        else { favToggle(ttl, sub); toast(t('added')); }
         lastT = 0; lastEl = null;
         return;
       }
