@@ -509,9 +509,28 @@
     t.__h = setTimeout(function () { t.classList.remove('on'); }, 1800);
   }
 
+  function appPageOpen() {
+    var all = document.body.querySelectorAll('[id]');
+    for (var i = 0; i < all.length; i++) {
+      var e = all[i];
+      if (e.closest('#home4, #m2nav, #m2set, #m2nt, #m2fav, #m2lang, #m2sheet, #m2pedit')) continue;
+      var cs = getComputedStyle(e);
+      if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+      if (cs.position !== 'fixed' && cs.position !== 'absolute') continue;
+      var r = e.getBoundingClientRect();
+      if (r.width >= innerWidth * 0.8 && r.height >= innerHeight * 0.55) return true;
+    }
+    return false;
+  }
+
   function initBack() {
     window.addEventListener('popstate', function () {
-      if (anyOpen()) { closeOverlays(); hidePages(); }
+      var open = false;
+      try { open = anyOpen() || appPageOpen() || (nav && nav.dataset && nav.dataset.cur && nav.dataset.cur !== 'home'); } catch (e) {}
+      if (!open) return;
+      closeOverlays();
+      try { goHome(); } catch (e) {}
+      try { history.pushState({ m2: 1 }, ''); } catch (e) {}
     });
   }
 
