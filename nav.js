@@ -164,6 +164,24 @@
     + '#m2nav button.m2home .m2hc{width:62px!important;height:62px!important;border-radius:50%!important;background:radial-gradient(circle at 38% 32%,#e2c481 0%,#c8962b 78%)!important;display:flex!important;align-items:center!important;justify-content:center!important;margin-top:-31px!important;box-shadow:0 0 24px 6px rgba(214,175,102,.45),0 6px 14px rgba(20,33,61,.35)!important;border:0!important;box-sizing:border-box!important}'
     + '#m2nav button.m2home .m2hc svg{width:27px!important;height:27px!important;stroke:#14213d!important;stroke-width:2!important;fill:none!important}'
     + '#m2nav button.m2home em{margin-top:5px!important;color:#f4c95d!important}'
+    + '#at{background:#fdf6e9!important;color:#14213d!important}'
+    + '#atbody,#atbody p,#atbody div,#atbody h1,#atbody h2,#atbody h3,#atbody h4,#atbody strong,#atbody span,#atbody li{color:#14213d!important}'
+    + '#atbody a,#atbody .cr a{color:#8a6a1f!important;text-decoration:underline!important;text-underline-offset:2px!important;font-weight:700!important}'
+    + '#atbody .cr{color:#6b5a2e!important;font-size:12.5px!important;line-height:1.75!important}'
+    + '#atbody .fnote{color:#6b5a2e!important;font-size:13px!important;line-height:1.85!important}'
+    + '#atbody .tg{background:#f6ecd8!important;color:#7a5a12!important;border:1px solid #e6d3ac!important;border-radius:10px!important}'
+    + '#atbody .ff{background:#f7eeda!important;color:#14213d!important;border:1px solid #e6d3ac!important;border-radius:14px!important}'
+    + '#atbody .fi{background:#f3e8cf!important;border-radius:16px!important}'
+    + '#atbody .fi img{background:#f3e8cf!important;display:block}'
+    + '#atbody .fi.m2ph{min-height:200px!important;display:flex!important;align-items:center!important;justify-content:center!important}'
+    + '#atbody .fi.m2ph img{display:none!important}'
+    + '#atbody .fi.m2ph:after{content:attr(data-alt);color:#7a5a12!important;font-size:14px!important;font-weight:800!important;text-align:center;padding:22px;line-height:1.9}'
+    + 'html.m2d #at{background:#0d1526!important}'
+    + 'html.m2d #atbody,html.m2d #atbody p,html.m2d #atbody div,html.m2d #atbody h1,html.m2d #atbody h2,html.m2d #atbody h3,html.m2d #atbody h4,html.m2d #atbody strong,html.m2d #atbody span,html.m2d #atbody li{color:#f2eee4!important}'
+    + 'html.m2d #atbody a,html.m2d #atbody .cr a{color:#d9b264!important}'
+    + 'html.m2d #atbody .cr{color:#bdb6a6!important}'
+    + 'html.m2d #atbody .fi{background:#161f33!important}'
+    + 'html.m2d #atbody .fi.m2ph:after{color:#d9b264!important}'
     + 'html.m2d body{background:#0d1526!important}'
     + 'html.m2d #home4{background:#0d1526!important}'
     + 'html.m2d #home4,html.m2d #home4 *{color:#f2eee4!important;filter:none!important;text-shadow:none!important}'
@@ -569,6 +587,35 @@
   }
 
 
+
+  function m2phFix(im) {
+    if (!im || im.tagName !== 'IMG') return;
+    if (im.naturalWidth > 0) { im.style.display = ''; if (im.parentElement) im.parentElement.classList.remove('m2ph'); return; }
+    var f = im.parentElement; if (!f) return;
+    if (!f.getAttribute('data-alt')) f.setAttribute('data-alt', (im.getAttribute('alt') || 'صورة المكان'));
+    f.classList.add('m2ph');
+  }
+  function fixPlaces() {
+    var b = document.getElementById('atbody'); if (!b) return;
+    var ims = b.querySelectorAll('img');
+    for (var i = 0; i < ims.length; i++) {
+      var im = ims[i];
+      try { im.setAttribute('loading', 'eager'); } catch (e) {}
+      if (im.complete) m2phFix(im);
+      else {
+        im.addEventListener('load', function () { m2phFix(this); });
+        im.addEventListener('error', function () { m2phFix(this); });
+      }
+    }
+    setTimeout(function () { var a = b.querySelectorAll('img'); for (var j = 0; j < a.length; j++) if (a[j].complete) m2phFix(a[j]); }, 1500);
+  }
+  document.addEventListener('error', function (e) { if (e.target && e.target.tagName === 'IMG') m2phFix(e.target); }, true);
+  document.addEventListener('click', function (e) {
+    var t = e.target; var hops = 0;
+    while (t && hops < 6 && t.id !== 'atb') { t = t.parentElement; hops++; }
+    if (t && t.id === 'atb') { setTimeout(fixPlaces, 300); setTimeout(fixPlaces, 1600); }
+  }, true);
+
   function fixMap() {
     var svg = document.getElementById('msvg');
     if (!svg || svg.__fixed) return;
@@ -588,7 +635,7 @@
     var mb = document.getElementById('mapb');
     if (mb) { mb.click(); }
     setCur('map');
-    setTimeout(fixMap, 200); setTimeout(fixMap, 800);
+    setTimeout(fixMap, 200); setTimeout(fixMap, 800); setTimeout(fixPlaces, 900);
     setTimeout(raiseCss, 350); setTimeout(raiseCss, 1200);
   }
 
