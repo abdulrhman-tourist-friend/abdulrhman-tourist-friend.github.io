@@ -525,11 +525,10 @@
 
   function initBack() {
     window.addEventListener('popstate', function () {
-      var open = false;
-      try { open = anyOpen() || appPageOpen() || (nav && nav.dataset && nav.dataset.cur && nav.dataset.cur !== 'home'); } catch (e) {}
-      if (!open) return;
+      var mine = false;
+      try { mine = anyOpen(); } catch (e) {}
+      if (!mine) return;
       closeOverlays();
-      try { goHome(); } catch (e) {}
       try { history.pushState({ m2: 1 }, ''); } catch (e) {}
     });
   }
