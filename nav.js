@@ -1210,3 +1210,13 @@
     (document.head || document.documentElement).appendChild(c);
   } catch (e) {}
 })();
+
+
+/* 2026-12-04 c: lift the chat input row clear of the raised home circle */
+(function () {
+  try {
+    var c = document.createElement('style'); c.id = 'm2fix6';
+    c.textContent = '#col #f{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))!important}';
+    (document.head || document.documentElement).appendChild(c);
+  } catch (e) {}
+})();
