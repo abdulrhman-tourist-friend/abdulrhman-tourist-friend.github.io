@@ -1499,7 +1499,7 @@ try{(function(){
 var c=document.createElement('style');c.id='m2wachat';
 c.textContent='#ncb,#sw{display:none!important}'
 +'main #hd{padding-top:10px!important;min-height:56px!important}'
-+'main form#f{background:transparent!important;border-top:0!important;gap:8px!important;padding:8px 10px calc(12px + env(safe-area-inset-bottom,0px))!important}'
++'main form#f,#col #f{background:transparent!important;border-top:0!important;gap:8px!important;padding:8px 10px calc(12px + env(safe-area-inset-bottom,0px))!important}'
 +'main #q{height:48px!important;box-sizing:border-box!important;border-radius:24px!important;border:1px solid #e6d8ba!important;background:#fffdf8!important;padding:0 18px!important;font-size:15px!important;box-shadow:0 2px 8px rgba(20,33,61,.05)!important}'
 +'main #mic{min-width:48px!important;width:48px!important;height:48px!important;border-radius:50%!important;border:1px solid #e6d8ba!important;background:#fffdf8!important;font-size:20px!important;padding:0!important}'
 +'main #micl{display:none!important}'
