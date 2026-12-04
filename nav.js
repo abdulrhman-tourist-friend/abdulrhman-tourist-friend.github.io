@@ -632,10 +632,12 @@
 
   function buildSplash() {
     var sp = document.getElementById('splash');
-    if (!sp || sp.getAttribute('data-m2s') === '1') return;
-    sp.setAttribute('data-m2s', '1');
+    if (!sp) return;
     sp.classList.add('m2spl');
     var box = document.getElementById('splashbox');
+    if (!box) return;
+    if (sp.getAttribute('data-m2s') === '1' && box.querySelector('.m2hero')) return;
+    sp.setAttribute('data-m2s', '1');
     var art = document.getElementById('splashart');
     if (art) art.style.display = 'none';
     if (box && !box.querySelector('.m2hero')) {
