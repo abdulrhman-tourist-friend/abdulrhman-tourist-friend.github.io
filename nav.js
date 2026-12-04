@@ -1324,3 +1324,13 @@
     (document.head || document.documentElement).appendChild(c);
   } catch (e) {}
 })();
+
+;(function(){try{
+  var c=document.createElement('style');c.id='m2fix15';
+  c.textContent='html.m2d #ph,html.m2d #phbody,html.m2d #phlist,html.m2d #map{background:#0d1526!important;color:#f2eee4!important}'
+  +'html.m2d #ph *{border-color:#243049!important}'
+  +'html.m2d #ph button,html.m2d #ph .card,html.m2d #ph li,html.m2d #ph [class*=ph],html.m2d #phlist>*{background-color:#161f33!important;color:#f2eee4!important}'
+  +'html.m2d #ph input,html.m2d #ph textarea,html.m2d #ph select{background:#161f33!important;color:#f2eee4!important;caret-color:#d9b264}'
+  +'html.m2d #ph input::placeholder{color:#9aa3b6!important}';
+  (document.head||document.documentElement).appendChild(c);
+}catch(e){}})();
