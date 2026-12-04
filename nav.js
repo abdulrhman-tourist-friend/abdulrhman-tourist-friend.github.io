@@ -1637,11 +1637,19 @@ function toast(){var t=document.getElementById('m2toast');
  if(!t){t=document.createElement('div');t.id='m2toast';document.body.appendChild(t)}
  t.textContent=ar()?'اضغط رجوع تاني للخروج':'Press back again to exit';
  t.classList.add('on');clearTimeout(t.__bx);t.__bx=setTimeout(function(){t.classList.remove('on')},2000)}
+var exiting=0;
+function leave(){exiting++;prog=Date.now();try{ob.call(history)}catch(e){}}
 window.addEventListener('popstate',function(){
+ if(exiting){prog=Date.now();if(exiting<40&&history.state!==null)leave();else{exiting=0;try{ob.call(history)}catch(e){}}return}
  var was=lastHome,now=Date.now();
  if(!was||now-prog<700)return;
  setTimeout(function(){
-  if(armed&&now-armed<2200){armed=0;prog=Date.now();try{ob.call(history)}catch(e){}return}
+  if(armed&&now-armed<2200){armed=0;if(history.state!==null)leave();else{prog=Date.now();try{ob.call(history)}catch(e){}}return}
   armed=now;try{history.pushState({m2:1},'')}catch(e){}toast()},0)
 });
 })();}catch(e){}
+
+try{(function(){var s=document.createElement('style');s.id='m2fix3';
+s.textContent='html:not(.m2d) [id$="body"]:not(#m2body),html:not(.m2d) .gpbody{color:#14213d}'+
+'html:not(.m2d) [id$="body"] input::placeholder,html:not(.m2d) [id$="body"] textarea::placeholder{color:#5a6377;opacity:1}';
+document.head.appendChild(s)})();}catch(e){}
