@@ -149,9 +149,10 @@ function build(){
 function hide(){if(H)H.classList.add('off');document.body.classList.remove('h4on')}
 function show(){build();if(H)H.classList.remove('off');document.body.classList.add('h4on')}
 window.HOME4={show:show,hide:hide};
-var n=0,t=setInterval(function(){try{
+var t=setInterval(function(){try{
  var sp=$('splash');
  var gone=!sp||sp.classList.contains('hidden')||sp.classList.contains('out')||getComputedStyle(sp).display==='none';
- if(gone){clearInterval(t);show()}else if(++n>60)clearInterval(t);
-}catch(e){clearInterval(t)}},600);
+ if(gone){clearInterval(t);show()}
+}catch(e){}
+},400);
 }catch(e){}})();
