@@ -1,5 +1,1 @@
-/* merge extra phrase categories into the phrasebook */
-(function(){try{if(!window.PH2||typeof PH==='undefined'||typeof PHC==='undefined')return;
-var add=[['help','مساعدة وصحة','Help & health'],['hotel','فندق','Hotel'],['num','أرقام','Numbers'],['time','وقت وأيام','Time & days']];
-add.forEach(function(c){if(!PHC.some(function(x){return x[0]===c[0]}))PHC.push(c)});
-window.PH2.forEach(function(r){PH.push(r)});}catch(e){}})();
+!function(){try{if(!window.PH2||"undefined"==typeof PH||"undefined"==typeof PHC)return;[["help","مساعدة وصحة","Help & health"],["hotel","فندق","Hotel"],["num","أرقام","Numbers"],["time","وقت وأيام","Time & days"]].forEach(function(e){PHC.some(function(n){return n[0]===e[0]})||PHC.push(e)}),window.PH2.forEach(function(e){PH.push(e)})}catch(e){}}();
