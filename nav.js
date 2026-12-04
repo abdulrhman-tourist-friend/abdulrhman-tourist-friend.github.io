@@ -715,6 +715,13 @@
 
   var lng = el('div'); lng.id = 'm2lang';
 
+  function doSwitch(to) {
+    var pb = document.getElementById('h4lang') || document.getElementById('sw');
+    if (pb) { window.__m2allow = 1; try { pb.click(); } catch (e) {} window.__m2allow = 0; }
+    else { try { localStorage.setItem('lang', to); } catch (e) {} if (typeof window.setLang === 'function') { try { window.setLang(to); } catch (e) {} } else { try { location.reload(); } catch (e) {} } }
+    setTimeout(function () { buildSet(); buildNt(); paint(); pass(); }, 280);
+    [150, 500, 1100, 2200].forEach(function (ms) { setTimeout(function () { try { applyTiles(); } catch (e) {} }, ms); });
+  }
   function askSwitch() {
     var to = L() === 'ar' ? 'en' : 'ar';
     lng.innerHTML = '';
@@ -729,13 +736,7 @@
     cancel.onclick = function () { lng.classList.remove('show'); };
     var ok = el('button', 'm2lok', L() === 'ar' ? '\u062a\u0623\u0643\u064a\u062f' : 'Confirm');
     ok.type = 'button';
-    ok.onclick = function () {
-      lng.classList.remove('show');
-      try { localStorage.setItem('lang', to); } catch (e) {}
-      if (typeof window.setLang === 'function') { try { window.setLang(to); } catch (e) {} }
-      else { try { location.reload(); } catch (e) {} }
-      setTimeout(function () { buildSet(); buildNt(); paint(); pass(); }, 280); [150, 500, 1100, 2200].forEach(function (ms) { setTimeout(function () { try { applyTiles(); } catch (e) {} }, ms); });
-    };
+    ok.onclick = function () { lng.classList.remove('show'); doSwitch(to); };
     rowb.appendChild(cancel); rowb.appendChild(ok);
     card.appendChild(rowb);
     lng.appendChild(card);
@@ -744,6 +745,7 @@
   document.addEventListener('click', function (e) {
     var b = e.target && e.target.closest ? e.target.closest('#h4lang, #sw') : null;
     if (!b) return;
+    if (window.__m2allow) return;
     e.stopImmediatePropagation(); e.preventDefault();
     askSwitch();
   }, true);
@@ -774,17 +776,8 @@
     cancel.onclick = function () { lng.classList.remove('show'); };
     var ok = el('button', 'm2lok', L() === 'ar' ? 'تأكيد' : 'Confirm');
     ok.type = 'button';
-    ok.onclick = function () {
-      lng.classList.remove('show');
-      if (pick === L()) return;
-      try { localStorage.setItem('lang', pick); } catch (e) {}
-      if (typeof window.setLang === 'function') {
-        try { window.setLang(pick); } catch (e) {}
-      } else {
-        try { location.reload(); } catch (e) {}
-      }
-      setTimeout(function () { buildSet(); buildNt(); paint(); pass(); }, 280); [150, 500, 1100, 2200].forEach(function (ms) { setTimeout(function () { try { applyTiles(); } catch (e) {} }, ms); });
-    };
+    ok.onclick = function () { lng.classList.remove('show'); if (pick === L()) return; doSwitch(pick); };
+
     rowb.appendChild(cancel); rowb.appendChild(ok);
     card.appendChild(rowb);
     lng.appendChild(card);
@@ -1308,7 +1301,7 @@
 (function () {
   try {
     var c = document.createElement('style'); c.id = 'm2fix9';
-    c.textContent = '#h4head #h4txt{transform:translateY(6px)}'
+    c.textContent = '#h4head #h4txt{transform:translateY(14px)}'
       + '#m2nav button.m2home .m2hc{width:54px!important;height:54px!important;margin-top:-16px!important}'
       + '#m2nav button.m2home .m2hc svg{width:24px!important;height:24px!important}'
       + '#m2nav button.m2home em{margin-top:3px!important}';
