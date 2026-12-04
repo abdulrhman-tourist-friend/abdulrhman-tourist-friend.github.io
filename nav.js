@@ -510,23 +510,33 @@
   }
 
   function initBack() {
-    try { history.pushState({ m2: 1 }, ''); } catch (e) {}
     window.addEventListener('popstate', function () {
-      if (anyOpen()) { goHome(); try { history.pushState({ m2: 1 }, ''); } catch (e) {} return; }
-      if (!backArmed) {
-        backArmed = true;
-        toast(L() === 'en' ? 'Press back again to leave the app' : 'اضغط رجوع تاني للخروج من التطبيق');
-        try { history.pushState({ m2: 1 }, ''); } catch (e) {}
-        clearTimeout(backTimer);
-        backTimer = setTimeout(function () { backArmed = false; }, 2000);
-        return;
-      }
-      backArmed = false;
+      if (anyOpen()) { closeOverlays(); hidePages(); }
     });
+  }
+
+
+  function closeAppPages() {
+    var all = document.body.querySelectorAll('[id]');
+    for (var i = 0; i < all.length; i++) {
+      var e = all[i];
+      if (e.closest('#home4, #m2nav, #m2set, #m2nt, #m2fav, #m2lang, #m2sheet, #m2pedit')) continue;
+      var cs = getComputedStyle(e);
+      if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+      if (cs.position !== 'fixed' && cs.position !== 'absolute') continue;
+      var r = e.getBoundingClientRect();
+      if (r.width < innerWidth * 0.8 || r.height < innerHeight * 0.55) continue;
+      var btns = e.querySelectorAll('button');
+      for (var b = 0; b < btns.length; b++) {
+        var bt = (btns[b].textContent || '').trim();
+        if (bt === '✕' || bt === '×' || bt === 'X' || bt === 'إغلاق' || bt === 'Close' || btns[b].getAttribute('aria-label') === 'Close') { btns[b].click(); break; }
+      }
+    }
   }
 
   function goHome() {
     closeOverlays();
+    try { closeAppPages(); } catch (e) {}
     hidePages();
     window.scrollTo(0, 0);
     var m = document.querySelector('main'); if (m) m.scrollTop = 0;
