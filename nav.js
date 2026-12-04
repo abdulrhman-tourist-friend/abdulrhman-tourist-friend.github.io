@@ -1483,3 +1483,37 @@ var n=0;var iv=setInterval(function(){
  else if(++n>60){clearInterval(iv)}
 },500);
 })();}catch(e){}
+
+/* m2compmove: home composer sits right under the emergency card with a small gap */
+try{(function(){
+var done=false,n=0;
+var iv=setInterval(function(){
+ var em=document.getElementById('h4em'),cp=document.getElementById('h4comp');
+ if(em&&cp){clearInterval(iv);if(!done){done=true;em.parentNode.insertBefore(cp,em.nextSibling);cp.style.marginTop='2px'}}
+ else if(++n>60){clearInterval(iv)}
+},500);
+})();}catch(e){}
+
+/* m2wachat: chat screen, messaging-app style - remove the two floating pills, one clean composer bar, bubbles not full width */
+try{(function(){
+var c=document.createElement('style');c.id='m2wachat';
+c.textContent='#ncb,#sw{display:none!important}'
++'main #hd{padding-top:10px!important;min-height:56px!important}'
++'main form#f{background:transparent!important;border-top:0!important;gap:8px!important;padding:8px 10px!important}'
++'main #q{height:48px!important;box-sizing:border-box!important;border-radius:24px!important;border:1px solid #e6d8ba!important;background:#fffdf8!important;padding:0 18px!important;font-size:15px!important;box-shadow:0 2px 8px rgba(20,33,61,.05)!important}'
++'main #mic{min-width:48px!important;width:48px!important;height:48px!important;border-radius:50%!important;border:1px solid #e6d8ba!important;background:#fffdf8!important;font-size:20px!important;padding:0!important}'
++'main #micl{min-width:0!important;min-height:0!important;width:auto!important;height:48px!important;border:0!important;background:transparent!important;color:#8a7c5e!important;font-size:11px!important;font-weight:700!important;padding:0 2px!important;margin:0!important;border-radius:0!important}'
++'main #send{min-width:48px!important;width:48px!important;height:48px!important;border-radius:50%!important;background:linear-gradient(180deg,#e6c684,#c9a24a)!important;padding:0!important;font-size:0!important;display:flex!important;align-items:center!important;justify-content:center!important;box-shadow:0 4px 12px rgba(201,162,74,.4)!important}'
++'main .msg.bot{width:auto!important;max-width:92%!important}'
++'main .msg.bot .bub{flex:0 1 auto!important;width:auto!important;max-width:100%!important}'
++'main .msg.me{max-width:82%!important}';
+(document.head||document.documentElement).appendChild(c);
+var SEND='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3a2c10" stroke-width="1.8"><path d="M4 20l16-8L4 4l3 8z"/></svg>';
+function paintSend(){var s=document.getElementById('send');if(s&&!s.querySelector('svg'))s.innerHTML=SEND}
+var n2=0;
+var iv2=setInterval(function(){
+ var s=document.getElementById('send');
+ if(s){clearInterval(iv2);paintSend();new MutationObserver(paintSend).observe(s,{childList:true})}
+ else if(++n2>60){clearInterval(iv2)}
+},500);
+})();}catch(e){}
