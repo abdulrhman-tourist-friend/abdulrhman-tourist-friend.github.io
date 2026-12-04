@@ -10,8 +10,8 @@ var CSS=[
 '#h4head{position:relative;height:168px;overflow:hidden;background:#e9dcc0 center 40%/cover no-repeat;border-bottom-left-radius:24px;border-bottom-right-radius:24px;box-shadow:0 6px 18px rgba(20,33,61,.10)}',
 '#h4scrim{position:absolute;inset:0;background:linear-gradient(270deg,rgba(253,247,234,.97) 0%,rgba(253,247,234,.88) 34%,rgba(253,247,234,.42) 58%,rgba(253,247,234,0) 78%)}',
 '#h4lang{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border:1px solid #e6d6b4;border-radius:17px;background:rgba(255,253,247,.95);color:#14213d;font:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(20,33,61,.12);z-index:3}',
-'#h4mascot{position:absolute;left:6px;bottom:-2px;height:152px;z-index:2;animation:h4bob 3.4s ease-in-out infinite alternate;transform-origin:50% 100%;filter:drop-shadow(3px 6px 8px rgba(20,33,61,.3))}',
-'#h4mascot img{height:152px;width:auto;display:block;animation:h4sway 5.2s ease-in-out infinite alternate;transform-origin:50% 100%}',
+'#h4mascot{position:absolute;left:6px;bottom:-2px;width:118px;height:152px;background-position:center bottom;background-size:contain;background-repeat:no-repeat;z-index:2;animation:h4bob 3.4s ease-in-out infinite alternate;transform-origin:50% 100%;filter:drop-shadow(3px 6px 8px rgba(20,33,61,.3))}',
+'#h4mascot{animation:h4bob 3.4s ease-in-out infinite alternate,h4sway 5.2s ease-in-out infinite alternate;transform-origin:50% 100%}',
 '#h4shadow{position:absolute;left:22px;bottom:0;width:104px;height:12px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(20,33,61,.32),rgba(20,33,61,0));animation:h4sh 3.4s ease-in-out infinite alternate;z-index:1}',
 '@keyframes h4bob{from{transform:translateY(0) scale(1)}to{transform:translateY(-6px) scale(1.012)}}',
 '@keyframes h4sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}',
@@ -79,7 +79,7 @@ function build(){
    +'<div id="h4scrim"></div>'
    +'<button type="button" id="h4lang">'+IC.globe+' <span>العربية</span> <span style="font-size:10px">▾</span></button>'
    +'<div id="h4txt"><h1 id="h4t1">صاحبي المصري</h1><div id="h4bar"></div><p id="h4t2">دليلك السياحي في مصر</p></div>'
-   +'<div id="h4shadow"></div><div id="h4mascot"><img alt="" id="h4mimg"></div>'
+   +'<div id="h4shadow"></div><div id="h4mascot"></div>'
  +'</div>'
  +'<div id="h4w"><div id="h4avwrap"><img id="h4av" alt="" src="'+AV+'"><span id="h4dot"></span></div>'
    +'<div id="h4bub">🇪🇬 مرحباً بك في مصر، أنا صاحبك المصري..<br>كيف يمكنني مساعدتك اليوم؟</div></div>'
@@ -103,7 +103,7 @@ function build(){
  +'</nav></div>'
  +'<div id="h4sheet"><div id="h4sc"><h3 id="h4scT">الإعدادات</h3><div id="h4scB"></div><button type="button" id="h4sx">إغلاق</button></div></div>';
  H.innerHTML=html;
- var mi=$('h4mimg');if(mi)mi.src=CHAR;
+ var mc=$('h4mascot');if(mc)mc.style.backgroundImage="url('"+CHAR+"')";
  H.querySelector('#h4head').style.backgroundImage="url('"+BAND+"')";
  document.body.appendChild(H);
  var on=function(id,fn){var e=$(id);if(e)e.onclick=function(ev){ev.preventDefault();try{fn(ev)}catch(x){}}};
