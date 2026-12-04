@@ -1673,7 +1673,7 @@ css.textContent='#m2entry{position:fixed;inset:0;z-index:2147483000;display:flex
 +'#m2entry .m2el{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);inset-inline-end:16px;border:1px solid rgba(217,178,100,.55);background:transparent;color:#f4ead0;border-radius:999px;padding:8px 16px;font:600 14px inherit;font-family:inherit;cursor:pointer}'
 +'#m2entry img{width:116px;height:116px;border-radius:28px;box-shadow:0 0 0 2px rgba(217,178,100,.55),0 18px 50px rgba(0,0,0,.35)}'
 +'#m2entry h1{margin:0;font-size:30px;font-weight:800;color:#e6c88a;letter-spacing:.2px}'
-+'#m2entry .m2eb{margin-top:10px;min-width:210px;padding:16px 32px;border:0;border-radius:999px;background:linear-gradient(180deg,#e2c27a,#c9a24a);color:#14213d;font:800 20px inherit;font-family:inherit;box-shadow:0 10px 28px rgba(0,0,0,.35);cursor:pointer}'
++'#m2entry .m2eb{position:static!important;align-self:center!important;margin:10px 0 0!important;width:220px;max-width:80vw;padding:16px 32px;border:0;border-radius:999px;background:linear-gradient(180deg,#e2c27a,#c9a24a);color:#14213d;font:800 20px inherit;font-family:inherit;box-shadow:0 10px 28px rgba(0,0,0,.35);cursor:pointer}'
 +'#m2entry .m2eb:active{transform:scale(.98)}'
 +'@media (prefers-reduced-motion:reduce){#m2entry{transition:none}}';
 document.head.appendChild(css);
