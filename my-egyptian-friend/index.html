@@ -6,6 +6,7 @@
 <title>صاحبي المصري | My Egyptian Friend</title>
 <meta name="description" content="My Egyptian Friend - a friendly travel companion for Egypt, made by Abdulrhman Hany">
 <meta name="theme-color" content="#14213d">
+<script>(function(){try{var ua=navigator.userAgent||'',st=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches),ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),inapp=/FBAN|FBAV|FB_IAB|Instagram|WhatsApp|MessengerForiOS|Messenger|Snapchat|TikTok|Line\/|MicroMessenger|Twitter/i.test(ua)||(/AppleWebKit/.test(ua)&&!/Safari\//.test(ua));if(st||(ios&&!inapp))location.replace('../');else if(ios)location.replace('../install.html')}catch(e){}})();</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../icon-512.png">
@@ -85,7 +86,7 @@ $('maker').innerHTML=t.maker+'<small>'+t.makerEn+'</small>';
 $('iosH').textContent=t.iosH;$('iosP').textContent=t.iosP;$('iosA').textContent=t.iosL;var o=$('iosOl');o.innerHTML='';t.iosS.forEach(function(s){var li=document.createElement('li');li.textContent=s;o.appendChild(li)});
 }
 var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-if(IOS){$('apkBox').style.display='none';$('iosBox').style.display='block'}
+if(IOS){$('apkBox').style.display='none'}
 $('langBtn').onclick=function(){L=(L==='ar'?'en':'ar');render()};
 render();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js');}
