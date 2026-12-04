@@ -151,11 +151,106 @@
     var bd = document.getElementById('bd'); if (bd) bd.classList.remove('show');
   }
 
+
+  /* ---------- English pass for the home screen and the drawer ---------- */
+  var EN = {
+    'صاحبي المصري': 'My Egyptian Friend',
+    'دليلك السياحي في مصر': 'Your tourist guide in Egypt',
+    'مرحباً بك في مصر، أنا صاحبك المصري...': 'Welcome to Egypt, I am your Egyptian friend...',
+    'كيف يمكنني مساعدتك اليوم؟': 'How can I help you today?',
+    'المترجم العربي': 'Translator',
+    'الخريطة والسياحة': 'Map and sights',
+    'اكتشف مصر': 'Discover Egypt',
+    'معلومات مفيدة': 'Useful info',
+    'طوارئ عاجلة': 'Emergency',
+    'الإسعاف': 'Ambulance',
+    'شرطة السياحة': 'Tourist police',
+    'المفضلة': 'Favorites',
+    'حسابي': 'My account',
+    'الإعدادات': 'Settings',
+    'أرقام الطوارئ': 'Emergency numbers',
+    'لسه بنجهز المفضلة يا صاحبي': 'Favorites is coming soon',
+    'الملف الشخصي': 'Profile',
+    'قريباً': 'Soon',
+    'اكتب رسالتك هنا...': 'Type your message here...',
+    'اكتب رسالتك هنا': 'Type your message here...',
+    'إرسال': 'Send',
+    'عربي': 'AR',
+    'طوارئ': 'Emergency',
+    'عبارات مصرية': 'Egyptian phrases',
+    'العملات المصرية': 'Egyptian currency',
+    'سجل المحادثات': 'Chat history',
+    'شارك التطبيق': 'Share the app',
+    'الإسلام': 'Islam',
+    'مواقيت الصلاة': 'Prayer times',
+    'المسيحية': 'Christianity',
+    'مطارات مصر': 'Egypt airports',
+    'التأشيرة': 'Visa',
+    'السفارات': 'Embassies',
+    'برامج جاهزة': 'Ready-made plans',
+    'خطط يومك': 'Day plans',
+    'أماكن سياحية': 'Tourist places',
+    'دليل المحافظات': 'Governorate guide',
+    'أماكن وفسح': 'Places and outings',
+    'الخريطة': 'Map',
+    'المواصلات في مصر': 'Getting around Egypt',
+    'المواصلات': 'Transport',
+    'الأكل والشرب': 'Food and drink',
+    'الأكل المصري': 'Egyptian food',
+    'المشروبات': 'Drinks',
+    'التقاليد والآداب': 'Traditions and etiquette',
+    'التاريخ': 'History',
+    'اللغة المصرية القديمة': 'Ancient Egyptian language',
+    'تحدي التاريخ': 'History quiz',
+    'معلومة عشوائية': 'Random fact',
+    'شريحة ونت': 'SIM and internet',
+    'بقشيش ونصب': 'Tipping and scams',
+    'تسوق وتذكارات': 'Shopping and souvenirs',
+    'الديانات في مصر': 'Religions in Egypt',
+    'الرئيسية': 'Home',
+    'المترجم': 'Translator',
+    'الأقسام': 'Sections',
+    'اقفل': 'Close'
+  };
+
+  var EN_SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1 };
+
+  function swap(root) {
+    if (!root || L() !== 'en') return;
+    var nodes = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var n;
+    while ((n = w.nextNode())) {
+      var p = n.parentNode;
+      if (!p || EN_SKIP[p.tagName] || p.closest('#m2nav, #m2set, #m2nt')) continue;
+      var raw = n.nodeValue;
+      var k = raw.trim();
+      if (!k) continue;
+      if (EN[k]) { n.nodeValue = raw.replace(k, EN[k]); continue; }
+      var out = raw;
+      for (var key in EN) {
+        if (key.length > 3 && out.indexOf(key) >= 0) out = out.split(key).join(EN[key]);
+      }
+      if (out !== raw) n.nodeValue = out;
+    }
+    var els = root.querySelectorAll('[placeholder],[aria-label],[title]');
+    for (var i = 0; i < els.length; i++) {
+      ['placeholder', 'aria-label', 'title'].forEach(function (a) {
+        var v = els[i].getAttribute(a);
+        if (v && EN[v.trim()]) els[i].setAttribute(a, EN[v.trim()]);
+      });
+    }
+  }
+
+  function pass() {
+    ['home4', 'side', 'tools', 'h4in'].forEach(function (id) { swap(document.getElementById(id)); });
+  }
+
   function goHome() {
     closeOverlays();
     window.scrollTo(0, 0);
     var m = document.querySelector('main'); if (m) m.scrollTop = 0;
     setCur('home');
+    setTimeout(pass, 150);
   }
 
   function goTr() {
@@ -243,7 +338,7 @@
       } else {
         try { localStorage.setItem('lang', next); location.reload(); } catch (e) {}
       }
-      setTimeout(function () { buildSet(); buildNt(); paint(); }, 260);
+      setTimeout(function () { buildSet(); buildNt(); paint(); pass(); }, 260);
     }));
 
     var sw = el('div', 'm2sw' + (darkOn() ? ' on' : ''), '<i></i>');
@@ -320,9 +415,10 @@
     document.body.appendChild(nt);
     setCur('home');
     if (ls('dk', '0') === '1') document.documentElement.classList.add('dk');
+    setTimeout(pass, 500); setTimeout(pass, 1500); setTimeout(pass, 3500);
     var old = window.render;
     if (typeof old === 'function' && !old.__m2) {
-      var wrapped = function () { var r = old.apply(this, arguments); try { paint(); } catch (e) {} return r; };
+      var wrapped = function () { var r = old.apply(this, arguments); try { paint(); } catch (e) {} try { setTimeout(pass, 120); } catch (e) {} return r; };
       wrapped.__m2 = 1;
       window.render = wrapped;
     }
