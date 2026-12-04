@@ -2319,3 +2319,8 @@ function loop(ts){
 var hb=document.createElement('button');hb.id='m2rb';hb.type='button';hb.style.display='none';hb.onclick=open;
 function mount(){if(!document.body)return setTimeout(mount,30);document.body.appendChild(hb)}mount();
 })();}catch(e){}
+
+/* immersive games: hide the tab bar while a game is open */
+try{(function(){var s=document.createElement('style');s.id='m2immcss';
+s.textContent='body:has(#m2g.on) #m2nav,body:has(#m2run.on) #m2nav{visibility:hidden!important;transform:translateY(130%)!important;pointer-events:none!important}#m2run .rx{top:calc(10px + env(safe-area-inset-top,0px))!important}';
+document.head.appendChild(s)})()}catch(e){}
