@@ -20,6 +20,7 @@ css.textContent=[
 '#sw,#pfbox{background:#14213d!important;color:#ffe08a!important;border-color:#c8962b!important}',
 '#qb{background:#14213d;color:#ffe08a;border-color:#c8962b}',
 '#spl{background:#0b1a3a}#spln{color:#f4c95d}#spln2{color:#c9b98a}',
+'#guide{background:linear-gradient(180deg,#0b1a3a 0%,#081430 100%);color:#f4ead0}#guide #bubble{background:#16294f;color:#f4ead0;border-color:#c8962b}#guide #gplay{background:#0f2247}',
 '#dkb{background:#c8962b;color:#14213d;border-color:#f4c95d}',
 'html.dk body{background:#fffaf0;color:#14213d}',
 'html.dk h1#title{color:#14213d}',
@@ -39,6 +40,7 @@ css.textContent=[
 'html.dk #sw,html.dk #pfbox{background:#fff!important;color:#14213d!important;border-color:#c9b27a!important}',
 'html.dk #qb{background:#fff;color:#14213d;border-color:#c9b27a}',
 'html.dk #spl{background:#fffaf0}html.dk #spln{color:#14213d}html.dk #spln2{color:#4a5568}',
+'html.dk #guide{background:linear-gradient(180deg,#fff3d6 0%,#fffaf0 100%);color:#14213d}html.dk #guide #bubble{background:#fff;color:#14213d;border-color:#e0a526}html.dk #guide #gplay{background:#fff7e0}',
 'html.dk #dkb{background:#14213d;color:#ffe08a;border-color:#c9b27a}'
 ].join('');
 document.head.appendChild(css);
