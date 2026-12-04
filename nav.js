@@ -1608,3 +1608,7 @@ document.head.appendChild(s)})();}catch(e){}
 try{(function(){var s=document.createElement('style');s.id='m2fix4';
 s.textContent='html:not(.m2d) #apbody a,html:not(.m2d) #rfbody a{color:#1d4f91}';
 document.head.appendChild(s)})();}catch(e){}
+
+try{(function(){var s=document.createElement('style');s.id='m2fix5';
+s.textContent='html.m2d .gpc .wr,html.m2d .gp .gpn{color:#f4ead0!important}';
+document.head.appendChild(s)})();}catch(e){}
