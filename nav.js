@@ -1757,12 +1757,12 @@ T.b1=['ركّب القناع الذهبي','Assemble the golden mask'];T.b2=['ر
 T.bno=['مش دي دلوقتي، جرب قطعة تانية','Not that piece yet. Try another one'];T.bok=['القناع اتركّب! برافو','The mask is assembled! Well done'];
 T.c1=['أسئلة عن الكنوز','Questions about the treasures'];T.f3=['خلصت المرحلة التالتة!','Stage 3 complete!'];
 var ART=[
-{n:['القناع الذهبي','The golden mask'],d:['القناع الذهبي كان على وش مومياء توت عنخ آمون، وهو من الذهب ومرصّع بأحجار ملونة.','The golden mask covered the face of Tutankhamun\'s mummy. It is gold inlaid with coloured stones.'],p:'<path d="M14 56V26Q14 6 32 6Q50 6 50 26V56L40 48V30H24V48Z"/><ellipse cx="32" cy="30" rx="9" ry="12"/><path d="M16 56Q32 44 48 56"/>'},
+{n:['القناع الذهبي','The golden mask'],d:['القناع الذهبي كان على وش مومياء توت عنخ آمون، وهو من الذهب ومرصّع بأحجار ملونة.','The golden mask covered the face of Tutankhamun\'s mummy. It is gold inlaid with coloured stones.'],p:'<path d="M16 30Q16 8 32 8Q48 8 48 30L54 54L42 46V28Q42 18 32 18Q22 18 22 28V46L10 54Z"/><ellipse cx="32" cy="30" rx="10" ry="13"/><path d="M27 27h3M34 27h3M32 29v6M29 38q3 2 6 0"/><path d="M14 58Q32 42 50 58M21 58Q32 49 43 58"/>'},
 {n:['العرش الذهبي','The golden throne'],d:['العرش الذهبي متزين بصورة الملك وزوجته على ضهر الكرسي.','The golden throne shows the king and his wife on its backrest.'],p:'<path d="M20 8H44V34H20Z"/><path d="M14 34H50V42H14Z"/><path d="M18 42V58M46 42V58M14 24H20M44 24H50V34"/>'},
 {n:['الأواني الكانوبية','Canopic jars'],d:['الأواني الكانوبية كانت بتحفظ أعضاء الجسم بعد التحنيط.','Canopic jars kept the body\'s organs after mummification.'],p:'<path d="M22 26H42V50Q42 58 32 58Q22 58 22 50Z"/><path d="M24 26Q24 8 32 8Q40 8 40 26"/><path d="M24 36H40"/>'},
 {n:['الصولجان والمذراة','The crook and flail'],d:['الصولجان والمذراة رمز سلطة الملك.','The crook and flail are symbols of the king\'s power.'],p:'<path d="M14 58V18Q14 8 22 8Q28 8 28 14"/><path d="M50 58V20M50 20L42 30M50 20V30M50 20L58 30"/>'}
 ];
-var MASK=['<path d="M14 56V26Q14 6 32 6Q50 6 50 26V56L40 48V30H24V48Z"/>','<ellipse cx="32" cy="30" rx="9" ry="12"/><path d="M28 28h2M34 28h2"/>','<path d="M16 56Q32 44 48 56"/>'];
+var MASK=['<path d="M16 30Q16 8 32 8Q48 8 48 30L54 54L42 46V28Q42 18 32 18Q22 18 22 28V46L10 54Z"/>','<ellipse cx="32" cy="30" rx="10" ry="13"/><path d="M27 27h3M34 27h3M32 29v6M29 38q3 2 6 0"/>','<path d="M14 58Q32 42 50 58M21 58Q32 49 43 58"/>'];
 var AORD=[2,0,3,1],BPOOL=[2,0,1];
 var CQ=[
 {q:['بدأ توت عنخ آمون حكمه وهو عنده كام سنة تقريباً؟','About how old was Tutankhamun when he became king?'],o:[['25 سنة','25'],['9 سنين','9'],['40 سنة','40']],a:1,e:['اتولى الحكم وهو حوالي 9 سنين، وحكم حوالي 10 سنين.','He became king at about 9 years old and ruled for about 10 years.']},
