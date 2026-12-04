@@ -1598,7 +1598,7 @@ function forceClose(){
 var prog=0,armed=0,exiting=0;
 var ob=history.back;history.back=function(){prog=Date.now();return ob.apply(this,arguments)};
 var og=history.go;history.go=function(){prog=Date.now();return og.apply(this,arguments)};
-setInterval(function(){try{if(!isHome())armed=0}catch(e){}},150);
+var lastHome=false;setInterval(function(){try{lastHome=isHome();if(!lastHome)armed=0}catch(e){}},100);
 function ar(){try{return L==='ar'}catch(e){return true}}
 function toast(){var t=document.getElementById('m2toast');
  if(!t){t=document.createElement('div');t.id='m2toast';document.body.appendChild(t)}
@@ -1613,7 +1613,7 @@ window.addEventListener('popstate',function(ev){
  if(exiting){ev.stopImmediatePropagation();prog=Date.now();if(exiting<60&&history.state!==null)leave();else{exiting=0;try{ob.call(history)}catch(e){}}return}
  var now=Date.now();
  if(now-prog<700)return;
- var home=false;try{home=isHome()}catch(e){}
+ var home=lastHome;/* state before this press: other back handlers already ran and may have closed the screen */
  if(!home){
   armed=0;
   setTimeout(function(){
