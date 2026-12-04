@@ -107,8 +107,7 @@
     + '#mtop{background:#fdf6e9!important;border-bottom:1px solid #eee0c6!important}'
     + '#mbody *{color:#14213d!important}'
     + '#mbody p,#mbody small,#mbody .hint{color:#6b6350!important}'
-    + '#msvg path{fill:#efe3c8!important;stroke:#d8c8a4!important}'
-    + '#msvg path[fill*=url],#msvg path[data-sel]{fill:#e8d5ae!important}'
+    + ''
     + '#map #mt strong,#map #mt{color:#14213d!important}'
     + '#map #mx{background:#f6ecd8!important;color:#14213d!important;border:0!important}'
     + '#map #mbody{overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;background:#fdf6e9!important}'
@@ -569,11 +568,27 @@
     setTimeout(raiseCss, 200);
   }
 
+
+  function fixMap() {
+    var svg = document.getElementById('msvg');
+    if (!svg || svg.__fixed) return;
+    svg.__fixed = 1;
+    var ps = svg.querySelectorAll('path');
+    for (var i = 0; i < ps.length; i++) {
+      var p = ps[i];
+      try {
+        var b = p.getBBox();
+        if (b && b.width * b.height > 6000) { p.style.fill = '#efe3c8'; p.style.stroke = '#d8c8a4'; p.style.strokeWidth = '1'; }
+      } catch (e) {}
+    }
+  }
+
   function goMap() {
     closeOverlays();
     var mb = document.getElementById('mapb');
     if (mb) { mb.click(); }
     setCur('map');
+    setTimeout(fixMap, 200); setTimeout(fixMap, 800);
     setTimeout(raiseCss, 350); setTimeout(raiseCss, 1200);
   }
 
