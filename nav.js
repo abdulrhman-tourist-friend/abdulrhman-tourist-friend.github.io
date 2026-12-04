@@ -426,7 +426,7 @@
 
   var TILES = [
     { id: 'h4cTr', ar: 'خطط وبرامج', en: 'Plans and programs', ic: 'plan', rows: [{ id: 'itb', ar: 'برامج جاهزة', en: 'Ready-made plans' }, { id: 'plb', ar: 'خطط اليوم', en: 'Day plans' }], ta: 'خطط وبرامج', te: 'Plans and programs' },
-    { id: 'h4cMap', ar: 'التسلية والألعاب', en: 'Fun and games', ic: 'fun', rows: [{ id: 'qzb', ar: 'تحدي التاريخ', en: 'History quiz' }, { id: 'rfb', ar: 'معلومة عشوائية', en: 'Random fact' }], ta: 'التسلية والألعاب', te: 'Fun and games' }
+    { id: 'h4cMap', ar: 'التسلية والألعاب', en: 'Fun and games', ic: 'fun', rows: [{ id: 'm2gb', ar: 'لعبة سر الكنز الفرعوني', en: 'Pharaonic Treasure game' }, { id: 'qzb', ar: 'تحدي التاريخ', en: 'History quiz' }, { id: 'rfb', ar: 'معلومة عشوائية', en: 'Random fact' }], ta: 'التسلية والألعاب', te: 'Fun and games' }
   ];
 
   function applyTiles() {
@@ -1686,4 +1686,138 @@ d.querySelector('.m2el').onclick=function(){try{localStorage.setItem('lang',en?'
 d.querySelector('.m2eb').onclick=function(){try{sessionStorage.setItem('m2entry','1')}catch(e){}d.classList.remove('on');d.classList.add('out');setTimeout(function(){try{d.remove()}catch(e){}},500)};
 function mount(){if(!document.body)return setTimeout(mount,30);document.body.appendChild(d);requestAnimationFrame(function(){d.classList.add('on')})}
 mount();
+})();}catch(e){}
+
+/* m2game: Pharaonic Treasure, phase 1 (home + stage 1). Lives under التسلية والألعاب. */
+try{(function(){
+if(window.__m2game)return;window.__m2game=1;
+var KEY='m2g1';
+function lg(){try{var s=localStorage.getItem('m2glang');if(s)return s;return localStorage.getItem('lang')==='en'?'en':'ar'}catch(e){return 'ar'}}
+function ld(){try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o.pts==='number')return o}catch(e){}return {pts:0,q:0,miss:0,badges:[],started:0}}
+function sv(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+var QS=[
+{q:['مين الملك اللي بنى الهرم الأكبر في الجيزة؟','Which king built the Great Pyramid at Giza?'],o:[['خوفو','Khufu'],['رمسيس الثاني','Ramses II'],['توت عنخ آمون','Tutankhamun']],a:0,
+ e:['الهرم الأكبر بناه الملك خوفو من الأسرة الرابعة من حوالي 4500 سنة. رمسيس الثاني وتوت عنخ آمون جم بعده بقرون كتير.','The Great Pyramid was built for King Khufu of the Fourth Dynasty, about 4,500 years ago. Ramses II and Tutankhamun came many centuries later.']},
+{q:['أبو الهول في الجيزة بيتنسب وجهه لأنهي ملك؟','Whose face is the Great Sphinx of Giza usually linked to?'],o:[['خفرع','Khafre'],['رمسيس الثاني','Ramses II'],['كليوباترا','Cleopatra']],a:0,
+ e:['أبو الهول واقف جنب هرم الملك خفرع، والأغلب إن وشه بيمثله. كليوباترا عاشت بعده بحوالي ألفين سنة.','The Sphinx stands beside the pyramid of Khafre, and most scholars link its face to him. Cleopatra lived about two thousand years later.']},
+{q:['إيه اسم كتابة المصريين القدماء بالرموز والصور؟','What is the picture-symbol writing of ancient Egypt called?'],o:[['الهيروغليفية','Hieroglyphs'],['المسمارية','Cuneiform'],['اللاتينية','Latin']],a:0,
+ e:['الهيروغليفية هي كتابة مصر القديمة. المسمارية كانت كتابة بلاد الرافدين، واللاتينية جت بعد كده بكتير.','Hieroglyphs are the writing of ancient Egypt. Cuneiform belongs to Mesopotamia, and Latin came much later.']},
+{q:['أي نهر قامت على ضفافه الحضارة المصرية القديمة؟','Which river was the heart of ancient Egyptian civilization?'],o:[['نهر النيل','The Nile'],['نهر الفرات','The Euphrates'],['نهر الأمازون','The Amazon']],a:0,
+ e:['النيل كان شريان الحياة: فيضانه كل سنة بيسيب أرض خصبة للزراعة. الفرات في العراق والأمازون في أمريكا الجنوبية.','The Nile was the lifeline: its yearly flood left fertile land for farming. The Euphrates is in Iraq and the Amazon in South America.']},
+{q:['مين الملك الصغير اللي اتكشفت مقبرته كاملة سنة 1922؟','Which boy king had his nearly intact tomb found in 1922?'],o:[['توت عنخ آمون','Tutankhamun'],['خوفو','Khufu'],['أخناتون','Akhenaten']],a:0,
+ e:['هاوارد كارتر اكتشف مقبرة توت عنخ آمون في وادي الملوك سنة 1922، وكانت شبه سليمة بكنوزها.','Howard Carter found the tomb of Tutankhamun in the Valley of the Kings in 1922, with its treasures almost intact.']},
+{q:['أي حجر ساعد العلماء على فك رموز الهيروغليفية؟','Which stone helped scholars decipher hieroglyphs?'],o:[['حجر رشيد','The Rosetta Stone'],['الحجر الأسود','The Black Stone'],['حجر الصوان','Flint stone']],a:0,
+ e:['حجر رشيد اتلاقى سنة 1799 ومكتوب عليه نص واحد بتلات خطوط، وشامبليون فك الرموز بيه سنة 1822.','The Rosetta Stone was found in 1799 and carries one text in three scripts. Champollion used it to decipher hieroglyphs in 1822.']}
+];
+var BG=[
+['pyr','مستكشف الأهرامات','Pyramid Explorer','خلّص لغز أبو الهول','Finish the Sphinx riddle'],
+['sec','حارس الأسرار','Keeper of Secrets','خلّص المرحلة من غير غلطة','Finish a stage with no mistakes'],
+['kng','ملك الألغاز الفرعونية','King of Pharaonic Riddles','اجمع 100 نقطة','Collect 100 points']
+];
+var T={
+ ttl:['سر الكنز الفرعوني','Pharaonic Treasure'],
+ tag:['اكتشف أسرار مصر... وعيش مغامرة عبر آلاف السنين','Discover the secrets of Egypt... and live an adventure across thousands of years'],
+ go:['ابدأ المغامرة','Start the adventure'],res:['استكمال اللعب','Continue'],gd:['دليل اللعبة','How to play'],rw:['الجوائز والمكافآت','Rewards'],
+ st1:['المرحلة الأولى: لغز أبو الهول','Stage 1: The Sphinx riddle'],
+ pts:['نقطة','pts'],ok:['برافو! إجابة صحيحة','Well done! Correct answer'],no:['مش دي، بس اتعلمنا حاجة جديدة','Not this one, but now you know more'],
+ again:['جرب تاني','Try again'],next:['السؤال الجاي','Next question'],menu:['القائمة','Menu'],
+ done:['خلصت المرحلة الأولى!','Stage 1 complete!'],bonus:['مكافأة المرحلة','Stage bonus'],tot:['مجموع نقاطك','Your points'],
+ again2:['العب المرحلة من الأول','Play the stage again'],
+ gtxt:[['كل سؤال ليه تلات اختيارات، اختار الإجابة الصح.','Every question has three choices. Pick the right one.'],['إجابة صح من أول مرة: 10 نقط. بعد محاولة تانية: 5 نقط.','Right on the first try: 10 points. After a retry: 5 points.'],['لو غلطت هتشوف معلومة تاريخية بسيطة وتجرب تاني.','If you miss, you get a short historical fact and a retry.'],['تقدمك بيتحفظ، تقدر ترجع تكمل في أي وقت.','Your progress is saved, so you can continue any time.'],['المراحل الجاية هتتفتح بالنقط.','More stages will unlock with your points.']],
+ q:['سؤال','Question'],of:['من','of'],locked:['لسه مقفول','Locked'],got:['اتفتح','Unlocked']
+};
+function t(k){var v=T[k];return v[lg()==='en'?1:0]}
+var S=ld(),root,view='home',sel=-1,wrongMark={};
+var SV=function(){return '<svg class="m2gsc" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="m2gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b264" stop-opacity=".30"/><stop offset="1" stop-color="#d9b264" stop-opacity=".05"/></linearGradient></defs><circle cx="305" cy="48" r="20" fill="#e6c88a" opacity=".28"/><polygon points="40,185 120,70 200,185" fill="url(#m2gs)"/><polygon points="130,185 225,48 320,185" fill="url(#m2gs)"/><polygon points="270,185 325,105 380,185" fill="url(#m2gs)"/><path d="M0 185 Q100 168 200 182 T400 178 V220 H0Z" fill="#e8d9b5" opacity=".14"/><g fill="#0b1630" opacity=".72"><path d="M62 188 V170 Q62 158 74 158 Q80 150 88 156 Q96 150 100 160 Q106 164 108 172 L150 176 Q158 178 156 188Z"/></g></svg>'};
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function btn(c,txt,act){return '<button type="button" class="m2gb '+c+'" data-a="'+act+'">'+esc(txt)+'</button>'}
+function top(back){return '<div class="m2gt"><button type="button" class="m2gx" aria-label="Close">✕</button>'+(back?'<button type="button" class="m2gk" data-a="home">'+esc(t('menu'))+'</button>':'<span></span>')+'<button type="button" class="m2gl" data-a="lang">'+(lg()==='en'?'العربية':'English')+'</button></div>'}
+function chip(){return '<div class="m2gp">'+S.pts+' '+esc(t('pts'))+'</div>'}
+function home(){
+ var has=S.started&&!(S.q>=QS.length&&S.done);
+ return top(false)+SV()+'<div class="m2gc m2gh"><div class="m2gey">𓂀</div><h1>'+esc(t('ttl'))+'</h1><p class="m2gtag">'+esc(t('tag'))+'</p>'+
+ btn('pri',t('go'),'new')+btn(has?'sec':'sec dis',t('res'),has?'resume':'none')+btn('sec',t('gd'),'guide')+btn('sec',t('rw'),'rewards')+'</div>'}
+function quiz(){
+ var q=QS[S.q];if(!q)return fin();var L=lg()==='en'?1:0;
+ var h=top(true)+'<div class="m2gc"><div class="m2gst">'+esc(t('st1'))+'</div><div class="m2gpr"><i style="width:'+(S.q/QS.length*100)+'%"></i></div>'+chip()+
+ '<div class="m2gq">'+esc(t('q'))+' '+(S.q+1)+' '+esc(t('of'))+' '+QS.length+'</div><h2>'+esc(q.q[L])+'</h2><div class="m2go">';
+ q.o.forEach(function(o,i){var c='m2gop';if(sel===i)c+=(i===q.a?' ok':' bad');else if(wrongMark[i])c+=' bad dim';else if(sel===q.a&&i!==q.a)c+=' dim';h+='<button type="button" class="'+c+'" data-a="pick" data-i="'+i+'">'+esc(o[L])+'</button>'});
+ h+='</div>';
+ if(sel>=0){if(sel===q.a)h+='<div class="m2gfb ok"><b>'+esc(t('ok'))+'</b><span>'+esc(q.e[L])+'</span></div>'+btn('pri',S.q+1>=QS.length?t('done'):t('next'),'next');
+  else h+='<div class="m2gfb"><b>'+esc(t('no'))+'</b><span>'+esc(q.e[L])+'</span></div>'+btn('pri',t('again'),'retry')}
+ return h+'</div>'}
+function fin(){
+ return top(true)+'<div class="m2gc m2gh"><div class="m2gey">𓆣</div><h1>'+esc(t('done'))+'</h1><div class="m2gbig">'+S.pts+'</div><p class="m2gtag">'+esc(t('tot'))+'</p>'+btn('pri',t('rw'),'rewards')+btn('sec',t('again2'),'new')+'</div>'}
+function guide(){var L=lg()==='en'?1:0;var h=top(true)+'<div class="m2gc"><h2>'+esc(t('gd'))+'</h2><ul class="m2gl2">';T.gtxt.forEach(function(x){h+='<li>'+esc(x[L])+'</li>'});return h+'</ul></div>'}
+function rewards(){var L=lg()==='en'?1:0;var h=top(true)+'<div class="m2gc"><h2>'+esc(t('rw'))+'</h2>'+chip()+'<div class="m2gbd">';
+ BG.forEach(function(b){var on=S.badges.indexOf(b[0])>=0;h+='<div class="m2gbi'+(on?' on':'')+'"><div class="m2gmd">'+(on?'𓆣':'🔒')+'</div><div><b>'+esc(b[L?2:1])+'</b><span>'+esc(b[L?4:3])+'</span></div><em>'+esc(on?t('got'):t('locked'))+'</em></div>'});
+ return h+'</div></div>'}
+function render(){
+ if(!root)return;root.dir=lg()==='en'?'ltr':'rtl';
+ var h=view==='home'?home():view==='quiz'?quiz():view==='guide'?guide():view==='rewards'?rewards():fin();
+ root.innerHTML=h;var s=root.querySelector('.m2gc');if(s){s.classList.add('in')}
+}
+function addBadge(k){if(S.badges.indexOf(k)<0)S.badges.push(k)}
+function chk(){if(S.pts>=100)addBadge('kng')}
+function act(a,i){
+ if(a==='lang'){try{localStorage.setItem('m2glang',lg()==='en'?'ar':'en')}catch(e){}render();return}
+ if(a==='home'){view='home';sel=-1;render();return}
+ if(a==='new'){S={pts:S.pts,q:0,miss:0,badges:S.badges,started:1,done:0};wrongMark={};sel=-1;sv(S);view='quiz';render();return}
+ if(a==='resume'){view=S.q>=QS.length?'fin':'quiz';sel=-1;wrongMark={};render();return}
+ if(a==='guide'){view='guide';render();return}
+ if(a==='rewards'){view='rewards';render();return}
+ if(a==='pick'){var q=QS[S.q];if(sel===q.a)return;sel=i;
+  if(i===q.a){S.pts+=Object.keys(wrongMark).length?5:10;chk();sv(S)}else{wrongMark[i]=1;S.miss++;sv(S)}render();return}
+ if(a==='retry'){sel=-1;render();return}
+ if(a==='next'){S.q++;sel=-1;wrongMark={};
+  if(S.q>=QS.length){S.done=1;S.pts+=20;addBadge('pyr');if(!S.miss)addBadge('sec');chk();view='fin'}
+  sv(S);render();return}
+}
+var css=document.createElement('style');css.id='m2gcss';
+css.textContent='#m2g{position:fixed;inset:0;z-index:99980;background:linear-gradient(180deg,#14213d 0%,#0b1630 100%);color:#faf4e4;font-family:inherit;overflow-y:auto;opacity:0;transition:opacity .35s ease;display:none}'
++'#m2g.on{opacity:1}'
++'#m2g .m2gt{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:14px 16px}'
++'#m2g .m2gx,#m2g .m2gl,#m2g .m2gk{background:rgba(250,244,228,.08);border:1px solid rgba(217,178,100,.5);color:#f4ead0;border-radius:999px;padding:8px 16px;font:600 14px inherit;font-family:inherit;cursor:pointer}'
++'#m2g .m2gsc{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;pointer-events:none;z-index:0}'
++'#m2g .m2gc{position:relative;z-index:2;max-width:480px;margin:0 auto;padding:8px 20px 110px;display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}'
++'#m2g .m2gc.in{opacity:1;transform:none}'
++'#m2g .m2gh{align-items:center;text-align:center;padding-top:6vh}'
++'#m2g .m2gey{font-size:54px;color:#d9b264;opacity:.9;animation:m2gf 5s ease-in-out infinite}'
++'@keyframes m2gf{50%{transform:translateY(-5px)}}'
++'#m2g h1{margin:0;font-size:32px;font-weight:800;color:#e6c88a}'
++'#m2g h2{margin:4px 0;font-size:21px;line-height:1.6;color:#faf4e4;font-weight:700}'
++'#m2g .m2gtag{margin:0 0 10px;font-size:15px;line-height:1.7;color:#e8d9b5;opacity:.92}'
++'#m2g .m2gb{width:100%;max-width:300px;padding:15px 20px;border-radius:999px;font:700 18px inherit;font-family:inherit;cursor:pointer;border:1px solid rgba(217,178,100,.55);transition:transform .2s ease,opacity .2s}'
++'#m2g .m2gb:active{transform:scale(.98)}'
++'#m2g .m2gb.pri{background:linear-gradient(180deg,#e2c27a,#c9a24a);color:#14213d;border:0;align-self:center}'
++'#m2g .m2gb.sec{background:rgba(47,168,160,.16);color:#faf4e4}'
++'#m2g .m2gb.dis{opacity:.4}'
++'#m2g .m2gst{color:#7fd0c8;font-weight:700;font-size:15px}'
++'#m2g .m2gpr{height:6px;border-radius:6px;background:rgba(250,244,228,.12);overflow:hidden}#m2g .m2gpr i{display:block;height:100%;background:#d9b264;transition:width .5s ease}'
++'#m2g .m2gp{align-self:flex-start;background:rgba(217,178,100,.16);border:1px solid rgba(217,178,100,.45);color:#e6c88a;border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px}'
++'#m2g .m2gq{color:#e8d9b5;font-size:14px;opacity:.85}'
++'#m2g .m2go{display:flex;flex-direction:column;gap:10px;margin-top:6px}'
++'#m2g .m2gop{padding:15px 16px;border-radius:16px;border:1px solid rgba(47,168,160,.55);background:rgba(47,168,160,.14);color:#faf4e4;font:600 17px inherit;font-family:inherit;text-align:start;cursor:pointer;transition:background .3s,opacity .3s,border-color .3s}'
++'#m2g .m2gop.ok{background:rgba(47,168,160,.42);border-color:#7fd0c8}#m2g .m2gop.bad{background:rgba(201,162,74,.2);border-color:#c9a24a}#m2g .m2gop.dim{opacity:.45}'
++'#m2g .m2gfb{background:rgba(232,217,181,.1);border:1px solid rgba(232,217,181,.3);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;line-height:1.7;font-size:15px;animation:m2gi .4s ease}'
++'#m2g .m2gfb b{color:#e6c88a}#m2g .m2gfb.ok b{color:#7fd0c8}'
++'@keyframes m2gi{from{opacity:0;transform:translateY(6px)}}'
++'#m2g .m2gl2{margin:0;padding:0 18px;line-height:2;font-size:16px;color:#faf4e4}'
++'#m2g .m2gbd{display:flex;flex-direction:column;gap:10px}'
++'#m2g .m2gbi{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:rgba(250,244,228,.06);border:1px solid rgba(250,244,228,.14);opacity:.7}'
++'#m2g .m2gbi.on{opacity:1;border-color:#d9b264;background:rgba(217,178,100,.14)}'
++'#m2g .m2gbi div:nth-child(2){flex:1;display:flex;flex-direction:column;gap:2px}#m2g .m2gbi span{font-size:13px;color:#e8d9b5}#m2g .m2gbi em{font-style:normal;font-size:12px;color:#7fd0c8}'
++'#m2g .m2gmd{font-size:26px;color:#d9b264}'
++'#m2g .m2gbig{font-size:60px;font-weight:800;color:#e6c88a}'
++'@media (prefers-reduced-motion:reduce){#m2g,#m2g *{transition:none!important;animation:none!important}}';
+document.head.appendChild(css);
+function open(){
+ S=ld();view='home';sel=-1;wrongMark={};
+ if(!root){root=document.createElement('div');root.id='m2g';root.setAttribute('role','dialog');
+  root.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('.m2gx');if(x){close();return}var b=e.target.closest&&e.target.closest('[data-a]');if(b){var a=b.getAttribute('data-a');if(a==='none')return;act(a,+b.getAttribute('data-i'))}});
+  document.body.appendChild(root)}
+ root.style.display='block';render();requestAnimationFrame(function(){root.classList.add('on')})}
+function close(){if(!root)return;root.classList.remove('on');setTimeout(function(){if(root&&!root.classList.contains('on'))root.style.display='none'},350)}
+var hb=document.createElement('button');hb.id='m2gb';hb.type='button';hb.style.display='none';hb.onclick=open;
+function mount(){if(!document.body)return setTimeout(mount,30);document.body.appendChild(hb)}mount();
 })();}catch(e){}
