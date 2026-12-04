@@ -1517,3 +1517,33 @@ var iv2=setInterval(function(){
  else if(++n2>60){clearInterval(iv2)}
 },500);
 })();}catch(e){}
+
+/* m2fixhome: from the chat screen, the Home tab and the phone back button return to home */
+try{(function(){
+function h4(){return document.getElementById('home4')}
+function chatUp(){var h=h4();return h&&h.classList.contains('off')}
+function showHome(){try{if(window.HOME4&&typeof HOME4.show==='function')HOME4.show()}catch(e){}}
+function overlayUp(){
+ var ids=['m2set','m2nt','m2fav','m2lang','m2sheet','m2pedit'];
+ for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e&&e.classList.contains('show'))return true}
+ var sh=document.getElementById('h4sheet');if(sh&&sh.classList.contains('on'))return true;
+ var ov=['map','em','ph','hs','cu','pr','fd','hg','dr','at','tp','pl'];
+ for(var j=0;j<ov.length;j++){var o=document.getElementById(ov[j]);if(o&&!o.hidden)return true}
+ return false;
+}
+var n=0;
+var iv=setInterval(function(){
+ var mn=document.getElementById('m2nav');
+ if(mn){clearInterval(iv);
+  mn.addEventListener('click',function(ev){
+   var b=ev.target&&ev.target.closest?ev.target.closest('button[data-k="home"]'):null;
+   if(b&&chatUp())showHome();
+  },true);
+ } else if(++n>60){clearInterval(iv)}
+},500);
+window.addEventListener('popstate',function(){
+ if(!chatUp()||overlayUp())return;
+ showHome();
+ try{history.pushState({m2:1},'')}catch(e){}
+},true);
+})();}catch(e){}
