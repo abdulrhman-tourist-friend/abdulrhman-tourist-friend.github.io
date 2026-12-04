@@ -1360,3 +1360,12 @@
   +'html.m2d body #ph #phlist *{color:inherit}';
   (document.head||document.documentElement).appendChild(c);
 }catch(e){}})();
+
+;(function(){try{
+  var c=document.createElement('style');c.id='m2fix19';
+  c.textContent='html.m2d body #map #mcard{background:#161f33!important;color:#f2eee4!important;border-color:#243049!important}'
+  +'html.m2d body #map #mcard *{color:#f2eee4!important}'
+  +'html.m2d body #map #mside button{background:#1b2438!important;color:#f2eee4!important;border:1px solid #2c3a57!important}'
+  +'html.m2d body #map #mx{background:#1b2438!important;color:#f2eee4!important}';
+  (document.head||document.documentElement).appendChild(c);
+}catch(e){}})();
