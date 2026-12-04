@@ -1369,3 +1369,37 @@
   +'html.m2d body #map #mx{background:#1b2438!important;color:#f2eee4!important}';
   (document.head||document.documentElement).appendChild(c);
 }catch(e){}})();
+
+;(function(){try{
+  var IDS=['pl','hs','em','sf','gf','tv','hxp','vs','gpsim','gptip','gpfun','gv','tp','ap','rf','qz','qzal','qzrv','it','fp','bell','pushask','pfbox','guide','bye','upd'];
+  function P(c){var m=c.match(/rgba?\(([^)]+)\)/);if(!m)return null;var a=m[1].split(',').map(parseFloat);return {r:a[0],g:a[1],b:a[2],a:a.length>3?a[3]:1}}
+  function L(p){return (0.299*p.r+0.587*p.g+0.114*p.b)/255}
+  function S(p){return Math.max(p.r,p.g,p.b)-Math.min(p.r,p.g,p.b)}
+  function fix(root){
+    var all=[root].concat([].slice.call(root.querySelectorAll('*')));
+    all.forEach(function(e){
+      if(e.tagName=='IMG'||e.tagName=='svg'||e.tagName=='path'||e.tagName=='VIDEO'||e.tagName=='CANVAS')return;
+      var cs=getComputedStyle(e);
+      var b=P(cs.backgroundColor);
+      if(b&&b.a>0.5&&L(b)>0.72&&S(b)<60&&!e.hasAttribute('data-m2b')){e.setAttribute('data-m2b',e.style.backgroundColor||'');e.style.setProperty('background-color',e===root?'#0d1526':'#161f33','important')}
+      var c=P(cs.color);
+      if(c&&L(c)<0.45&&S(c)<70&&!e.hasAttribute('data-m2c')){e.setAttribute('data-m2c',e.style.color||'');e.style.setProperty('color','#f2eee4','important')}
+      var bc=P(cs.borderTopColor);
+      if(bc&&L(bc)>0.7&&parseFloat(cs.borderTopWidth)>0&&!e.hasAttribute('data-m2l')){e.setAttribute('data-m2l','1');e.style.setProperty('border-color','#243049','important')}
+    });
+  }
+  function undo(){
+    [].slice.call(document.querySelectorAll('[data-m2b],[data-m2c],[data-m2l]')).forEach(function(e){
+      if(e.hasAttribute('data-m2b')){e.style.removeProperty('background-color');var v=e.getAttribute('data-m2b');if(v)e.style.backgroundColor=v;e.removeAttribute('data-m2b')}
+      if(e.hasAttribute('data-m2c')){e.style.removeProperty('color');var v2=e.getAttribute('data-m2c');if(v2)e.style.color=v2;e.removeAttribute('data-m2c')}
+      if(e.hasAttribute('data-m2l')){e.style.removeProperty('border-color');e.removeAttribute('data-m2l')}
+    });
+  }
+  var was=false;
+  setInterval(function(){
+    var on=document.documentElement.classList.contains('m2d');
+    if(!on){if(was){undo();was=false}return}
+    was=true;
+    IDS.forEach(function(id){var e=document.getElementById(id);if(e&&getComputedStyle(e).display!='none')fix(e)});
+  },600);
+}catch(e){}})();
