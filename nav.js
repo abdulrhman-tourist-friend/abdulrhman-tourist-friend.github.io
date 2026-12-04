@@ -1567,36 +1567,63 @@ try{(function(){var s=document.createElement('style');s.id='m2fix2';
 s.textContent='html:not(.m2d) .gpc .wr,html:not(.m2d) .gp .gpn{color:#14213d}';
 document.head.appendChild(s)})();}catch(e){}
 
-/* m2backexit: on home, first back shows a toast, second back within 2s leaves the app; inner screens still go home in one press */
+/* m2backexit v2: inner screens never exit. One back from any inner screen lands on home (and a second back there stays on home). Exit only from home: first back = toast, second within 2.2s = exit. */
 try{(function(){
-if(window.__m2bx)return;window.__m2bx=1;
-var IDS=['map','em','ph','hs','cu','pr','fd','hg','dr','at','tp','pl','guide','sf','gf','tv','hxp','vs','gpsim','gptip','gpfun','gv','ap','rf','qz','qzal','qzrv','it','fp'];
+if(window.__m2bx2)return;window.__m2bx2=1;
+var IDS=['map','em','ph','hs','cu','pr','fd','hg','dr','at','tp','pl','guide','sf','gf','tv','hxp','vs','gpsim','gptip','gpfun','gv','ap','rf','qz','qzal','qzrv','it','fp','td','hi','hist'];
 var M2=['m2set','m2nt','m2fav','m2lang','m2sheet','m2pedit'];
+var KEEP='#home4,#m2nav,#m2set,#m2nt,#m2fav,#m2lang,#m2sheet,#m2pedit';
+function bigPage(e){
+ if(e.closest(KEEP))return false;
+ var cs=getComputedStyle(e);
+ if(cs.display==='none'||cs.visibility==='hidden')return false;
+ if(cs.position!=='fixed'&&cs.position!=='absolute')return false;
+ var r=e.getBoundingClientRect();
+ return r.width>=innerWidth*0.8&&r.height>=innerHeight*0.55}
+function pages(){var all=document.body.querySelectorAll('[id]'),o=[];for(var i=0;i<all.length;i++){if(bigPage(all[i]))o.push(all[i])}return o}
 function isHome(){
  var h=document.getElementById('home4');if(!h||h.classList.contains('off'))return false;
  if(document.body.classList.contains('drawer'))return false;
  var sh=document.getElementById('h4sheet');if(sh&&sh.classList.contains('on'))return false;
  for(var i=0;i<M2.length;i++){var e=document.getElementById(M2[i]);if(e&&e.classList.contains('show'))return false}
  for(var j=0;j<IDS.length;j++){var o=document.getElementById(IDS[j]);if(o&&!o.hidden&&getComputedStyle(o).display!=='none'&&o.getBoundingClientRect().width>innerWidth*0.5)return false}
- return true}
-var lastHome=false;setInterval(function(){try{lastHome=isHome()}catch(e){}},120);
-var prog=0,armed=0;
+ return pages().length===0}
+function forceClose(){
+ try{document.body.classList.remove('drawer')}catch(e){}
+ try{var sh=document.getElementById('h4sheet');if(sh)sh.classList.remove('on')}catch(e){}
+ try{for(var i=0;i<M2.length;i++){var m=document.getElementById(M2[i]);if(m)m.classList.remove('show')}}catch(e){}
+ try{var ps=pages();for(var k=0;k<ps.length;k++){var bs=ps[k].querySelectorAll('button');for(var b=0;b<bs.length;b++){var t=(bs[b].textContent||'').trim(),al=bs[b].getAttribute('aria-label')||'';if(t==='✕'||t==='×'||t==='X'||t==='إغلاق'||t==='Close'||/close/i.test(al)){bs[b].click();break}}}}catch(e){}
+ try{for(var j=0;j<IDS.length;j++){var o=document.getElementById(IDS[j]);if(o&&!o.closest(KEEP)&&!o.hidden&&getComputedStyle(o).display!=='none'&&o.getBoundingClientRect().width>innerWidth*0.5&&o.hasAttribute('hidden')===false&&o.tagName!=='BUTTON'){o.hidden=true}}}catch(e){}
+ try{var hb=document.querySelector('#m2nav button[data-k="home"]');if(hb&&!isHome())hb.click()}catch(e){}}
+var prog=0,armed=0,exiting=0;
 var ob=history.back;history.back=function(){prog=Date.now();return ob.apply(this,arguments)};
 var og=history.go;history.go=function(){prog=Date.now();return og.apply(this,arguments)};
+setInterval(function(){try{if(!isHome())armed=0}catch(e){}},150);
 function ar(){try{return L==='ar'}catch(e){return true}}
 function toast(){var t=document.getElementById('m2toast');
  if(!t){t=document.createElement('div');t.id='m2toast';document.body.appendChild(t)}
  t.textContent=ar()?'اضغط رجوع تاني للخروج':'Press back again to exit';
  t.classList.add('on');clearTimeout(t.__bx);t.__bx=setTimeout(function(){t.classList.remove('on')},2000)}
-var exiting=0;
 function leave(){exiting++;prog=Date.now();try{ob.call(history)}catch(e){}}
+function sentinel(){try{history.pushState({m2:1},'')}catch(e){}}
+/* browsers skip history entries a page adds before any tap, so add one on the first real touch */
+var g=0;function gest(){if(g)return;g=1;sentinel();['pointerdown','touchstart','click','keydown'].forEach(function(n){document.removeEventListener(n,gest,true)})}
+['pointerdown','touchstart','click','keydown'].forEach(function(n){document.addEventListener(n,gest,true)});
 window.addEventListener('popstate',function(ev){
  if(exiting){ev.stopImmediatePropagation();prog=Date.now();if(exiting<60&&history.state!==null)leave();else{exiting=0;try{ob.call(history)}catch(e){}}return}
- var was=lastHome,now=Date.now();
- if(!was||now-prog<700)return;
+ var now=Date.now();
+ if(now-prog<700)return;
+ var home=false;try{home=isHome()}catch(e){}
+ if(!home){
+  armed=0;
+  setTimeout(function(){
+   try{if(history.state===null)sentinel()}catch(e){}
+   try{if(!isHome()){forceClose();setTimeout(function(){try{if(!isHome())forceClose()}catch(e){}},200)}}catch(e){}
+  },90);
+  return}
  ev.stopImmediatePropagation();
  if(armed&&now-armed<2200){armed=0;if(history.state!==null)leave();else{prog=Date.now();try{ob.call(history)}catch(e){}}return}
- armed=now;try{history.pushState({m2:1},'')}catch(e){}toast()
+ armed=now;sentinel();toast()
 },true);
 })();}catch(e){}
 
