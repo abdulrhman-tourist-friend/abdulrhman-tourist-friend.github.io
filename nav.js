@@ -1420,3 +1420,10 @@
   +'#mbody{padding-bottom:110px!important;box-sizing:border-box!important}';
   (document.head||document.documentElement).appendChild(c);
 }catch(e){}})();
+
+;(function(){try{
+  [['icon','image/png','favicon-32.png','32x32'],['apple-touch-icon','','apple-touch-icon.png','180x180']].forEach(function(a){
+    [].slice.call(document.querySelectorAll('link[rel="'+a[0]+'"]')).forEach(function(o){o.parentNode.removeChild(o)});
+    var l=document.createElement('link');l.rel=a[0];if(a[1])l.type=a[1];l.sizes=a[3];l.href=a[2];document.head.appendChild(l);
+  });
+}catch(e){}})();
