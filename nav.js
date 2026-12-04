@@ -1450,3 +1450,34 @@
   +'body>div:has(>[id$="top"]):not(#map):not(#ph){padding-bottom:84px!important;box-sizing:border-box!important}';
   (document.head||document.documentElement).appendChild(c);
 }catch(e){}})();
+
+
+/* map render fix: no CSS filters on the SVG map (they tile/band on some Android GPUs) */
+(function(){try{var s=document.createElement('style');s.id='m2fixmapgpu';s.textContent='#msvg .pin .pb,#msvg .g,#msvg .g:hover,#msvg .g:focus,#msvg .pin:hover .pb,#msvg .pin:focus .pb{filter:none!important;-webkit-filter:none!important}#msvg .g{transition:none!important}';document.head.appendChild(s)}catch(e){}})();
+
+/* m2fixemg: emergency sheet exits - Home tap closes it, phone back closes it and stays on home, tapping the dim area closes it */
+try{(function(){
+var sh=document.getElementById('h4sheet'),hm=document.getElementById('h4home');
+if(!sh||!hm)return;
+var st=document.createElement('style');st.id='m2fixemg';
+st.textContent='#h4nav2{position:relative;z-index:13}';
+document.head.appendChild(st);
+var pushed=false,skipPop=false;
+var OV=['map','em','ph','hs','cu','pr','fd','hg','dr','at','tp','pl'];
+function isOpen(){return sh.classList.contains('on')}
+function closeSheet(){sh.classList.remove('on')}
+function anyOv(){for(var i=0;i<OV.length;i++){var o=document.getElementById(OV[i]);if(o&&!o.hidden)return true}return false}
+new MutationObserver(function(){
+ if(isOpen()){if(!pushed){try{history.pushState({h4em:1},'');pushed=true}catch(e){}}}
+ else if(pushed){pushed=false;skipPop=true;try{history.back()}catch(e){skipPop=false}}
+}).observe(sh,{attributes:true,attributeFilter:['class']});
+window.addEventListener('popstate',function(){
+ if(skipPop){skipPop=false;return}
+ if(!pushed)return;
+ if(anyOv()){try{history.pushState({h4em:1},'')}catch(e){}return}
+ pushed=false;closeSheet();
+},true);
+var oldHome=hm.onclick;
+hm.onclick=function(ev){if(isOpen()){closeSheet();return}if(oldHome)return oldHome.call(this,ev)};
+sh.addEventListener('click',function(e){if(e.target===sh)closeSheet()});
+})();}catch(e){}
