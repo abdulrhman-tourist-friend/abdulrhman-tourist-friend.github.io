@@ -1547,3 +1547,13 @@ window.addEventListener('popstate',function(){
  try{history.pushState({m2:1},'')}catch(e){}
 },true);
 })();}catch(e){}
+
+/* m2fixhl: keep the bottom bar highlight on Home after back returns to home */
+try{(function(){
+function fix(){var h=document.getElementById('home4'),mn=document.getElementById('m2nav');if(!h||!mn)return;
+ if(h.classList.contains('off'))return;
+ var ids=['m2set','m2nt','m2fav','m2lang','m2sheet','m2pedit'];for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e&&e.classList.contains('show'))return}
+ var ov=['map','em','ph','hs','cu','pr','fd','hg','dr','at','tp','pl'];for(var j=0;j<ov.length;j++){var o=document.getElementById(ov[j]);if(o&&!o.hidden)return}
+ mn.dataset.cur='home';var bs=mn.querySelectorAll('button');for(var k=0;k<bs.length;k++)bs[k].classList.toggle('on',bs[k].dataset.k==='home')}
+window.addEventListener('popstate',function(){setTimeout(fix,120);setTimeout(fix,500)});
+})();}catch(e){}
