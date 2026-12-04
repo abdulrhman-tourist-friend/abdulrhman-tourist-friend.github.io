@@ -1606,24 +1606,27 @@ function toast(){var t=document.getElementById('m2toast');
  t.classList.add('on');clearTimeout(t.__bx);t.__bx=setTimeout(function(){t.classList.remove('on')},2000)}
 function leave(){exiting++;prog=Date.now();try{ob.call(history)}catch(e){}}
 function sentinel(){try{history.pushState({m2:1},'')}catch(e){}}
-/* browsers skip history entries a page adds before any tap, so add one on the first real touch */
-var g=0;function gest(){if(g)return;g=1;sentinel();['pointerdown','touchstart','click','keydown'].forEach(function(n){document.removeEventListener(n,gest,true)})}
-['pointerdown','touchstart','click','keydown'].forEach(function(n){document.addEventListener(n,gest,true)});
+function soft(){sentinel();needG=1}
+/* Browsers skip history entries a page adds without a real tap, and touchstart/pointerdown do not count as a tap. Add backed-up entries only on events that carry user activation. */
+var needG=1,gn=0;
+function act(){try{return navigator.userActivation?navigator.userActivation.hasBeenActive:true}catch(e){return true}}
+function gest(){if(!needG||!act())return;needG=0;gn++;sentinel()}
+['pointerup','touchend','click','keydown'].forEach(function(n){document.addEventListener(n,gest,true)});
 window.addEventListener('popstate',function(ev){
- if(exiting){ev.stopImmediatePropagation();prog=Date.now();if(exiting<60&&history.state!==null)leave();else{exiting=0;try{ob.call(history)}catch(e){}}return}
+ if(exiting){ev.stopImmediatePropagation();prog=Date.now();if(exiting<200&&history.state!==null)leave();else{exiting=0;try{ob.call(history)}catch(e){}}return}
  var now=Date.now();
  if(now-prog<700)return;
  var home=lastHome;/* state before this press: other back handlers already ran and may have closed the screen */
  if(!home){
   armed=0;
   setTimeout(function(){
-   try{if(history.state===null)sentinel()}catch(e){}
+   try{if(history.state===null)soft();else needG=1}catch(e){}
    try{if(!isHome()){forceClose();setTimeout(function(){try{if(!isHome())forceClose()}catch(e){}},200)}}catch(e){}
   },90);
   return}
  ev.stopImmediatePropagation();
  if(armed&&now-armed<2200){armed=0;if(history.state!==null)leave();else{prog=Date.now();try{ob.call(history)}catch(e){}}return}
- armed=now;sentinel();toast()
+ armed=now;soft();toast()
 },true);
 })();}catch(e){}
 
