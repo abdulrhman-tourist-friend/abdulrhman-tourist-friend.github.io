@@ -1434,3 +1434,9 @@
   c.textContent='#bye{display:none!important;visibility:hidden!important}';
   (document.head||document.documentElement).appendChild(c);
 }catch(e){}})();
+
+;(function(){try{
+  var c=document.createElement('style');c.id='m2fix22';
+  c.textContent='#splash{background:#14213d!important}';
+  (document.head||document.documentElement).appendChild(c);
+}catch(e){}})();
