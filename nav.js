@@ -1351,3 +1351,12 @@
   +'html.m2d #phcats button{background:#1b2438!important;border:1px solid #2c3a57!important;color:#f2eee4!important}';
   (document.head||document.documentElement).appendChild(c);
 }catch(e){}})();
+
+;(function(){try{
+  var c=document.createElement('style');c.id='m2fix18';
+  c.textContent='html.m2d body #ph #phtop{background:#0d1526!important;color:#f2eee4!important;border-bottom:1px solid #243049!important}'
+  +'html.m2d body #ph #phtop strong{color:#f2eee4!important;background:transparent!important}'
+  +'html.m2d body #ph #phtop button{background:#1b2438!important;color:#f2eee4!important}'
+  +'html.m2d body #ph #phlist *{color:inherit}';
+  (document.head||document.documentElement).appendChild(c);
+}catch(e){}})();
