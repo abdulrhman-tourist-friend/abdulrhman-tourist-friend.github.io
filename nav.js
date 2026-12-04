@@ -734,7 +734,7 @@
       try { localStorage.setItem('lang', to); } catch (e) {}
       if (typeof window.setLang === 'function') { try { window.setLang(to); } catch (e) {} }
       else { try { location.reload(); } catch (e) {} }
-      setTimeout(function () { buildSet(); buildNt(); paint(); pass(); }, 280);
+      setTimeout(function () { buildSet(); buildNt(); paint(); pass(); }, 280); [150, 500, 1100, 2200].forEach(function (ms) { setTimeout(function () { try { applyTiles(); } catch (e) {} }, ms); });
     };
     rowb.appendChild(cancel); rowb.appendChild(ok);
     card.appendChild(rowb);
@@ -783,7 +783,7 @@
       } else {
         try { location.reload(); } catch (e) {}
       }
-      setTimeout(function () { buildSet(); buildNt(); paint(); pass(); }, 280);
+      setTimeout(function () { buildSet(); buildNt(); paint(); pass(); }, 280); [150, 500, 1100, 2200].forEach(function (ms) { setTimeout(function () { try { applyTiles(); } catch (e) {} }, ms); });
     };
     rowb.appendChild(cancel); rowb.appendChild(ok);
     card.appendChild(rowb);
