@@ -1639,3 +1639,21 @@ document.head.appendChild(s)})();}catch(e){}
 try{(function(){var s=document.createElement('style');s.id='m2fix5';
 s.textContent='html.m2d .gpc .wr,html.m2d .gp .gpn{color:#f4ead0!important}';
 document.head.appendChild(s)})();}catch(e){}
+
+try{(function(){var s=document.createElement('style');s.id='m2fix6';
+s.textContent=[
+/* light surfaces: dark text, both themes */
+'.fu{color:#14213d!important}',
+'#foot{color:#3b4360!important}',
+'html:not(.m2d) .src,html.m2d #home4 .src{color:#5a5340!important}',
+'html:not(.m2d) #qzalb p{color:#14213d!important}',
+'html:not(.m2d) .phlg,html:not(.m2d) .phe{color:#5c5646!important}',
+/* dark mode: cream rows in the emergency sheet keep a cream card, so label and number need dark colours */
+'html.m2d #h4sheet .h4row{color:#14213d!important}',
+'html.m2d #h4sheet .h4row .v{color:#8a5a00!important}',
+/* dark mode: dim colours on navy */
+'html.m2d #em .num b{color:#ff9a90!important}',
+'html.m2d .vsn,html.m2d .gvn,html.m2d .bdg.mid{color:#f0c36a!important}',
+'html.m2d .cd{color:#6fe0a8!important}'
+].join('');
+document.head.appendChild(s)})();}catch(e){}
