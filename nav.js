@@ -1093,8 +1093,8 @@
     w.appendChild(row('moon', t('dark'), darkOn() ? t('darkon') : t('darkoff'), sw, function () {
       var on = !darkOn();
       document.documentElement.classList.toggle('m2d', on);
-      document.documentElement.classList.toggle('dk', !on);
-      try { localStorage.setItem('m2d', on ? '1' : '0'); localStorage.setItem('dk', on ? '0' : '1'); } catch (e) {}
+      document.documentElement.classList.remove('dk');
+      try { localStorage.setItem('m2d', on ? '1' : '0'); localStorage.setItem('dk', '0'); } catch (e) {}
       sw.classList.toggle('on', on);
       themeHome(on);
       var tx = sw.parentNode.querySelector('.tx span');
@@ -1311,6 +1311,16 @@
       + '#m2nav button.m2home .m2hc{width:54px!important;height:54px!important;margin-top:-16px!important}'
       + '#m2nav button.m2home .m2hc svg{width:24px!important;height:24px!important}'
       + '#m2nav button.m2home em{margin-top:3px!important}';
+    (document.head || document.documentElement).appendChild(c);
+  } catch (e) {}
+})();
+
+/* 2026-12-04 h: leaving dark mode must not leave the dark class behind; hide the bar while the splash is up */
+(function () {
+  try {
+    if (localStorage.getItem('m2d') !== '1') document.documentElement.classList.remove('dk');
+    var c = document.createElement('style'); c.id = 'm2fix14';
+    c.textContent = 'body:has(#splash:not(.hidden):not(.out)) #m2nav{display:none!important}';
     (document.head || document.documentElement).appendChild(c);
   } catch (e) {}
 })();
