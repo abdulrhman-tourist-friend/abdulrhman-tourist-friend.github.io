@@ -1450,3 +1450,7 @@
   +'body>div:has(>[id$="top"]):not(#map):not(#ph){padding-bottom:84px!important;box-sizing:border-box!important}';
   (document.head||document.documentElement).appendChild(c);
 }catch(e){}})();
+
+
+/* map page scrolls so every chip row is reachable */
+(function(){try{var s=document.createElement('style');s.id='m2fixmap';s.textContent='#map{overflow-y:auto!important;-webkit-overflow-scrolling:touch;padding-bottom:90px!important;box-sizing:border-box}';document.head.appendChild(s)}catch(e){}})();
