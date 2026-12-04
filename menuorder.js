@@ -126,4 +126,4 @@ lab();
 
 /* profile + card album game */
 (function(){try{function ld(s,cb){var e=document.createElement('script');e.src=s;if(cb)e.onload=cb;document.head.appendChild(e)}
-ld('profile.js');ld('qz4.js');ld('pushid.js');ld('nopick.js');ld('theme1.js');ld('splashart.js');ld('homeart.js');ld('splash2.js');ld('home4.js');0}catch(e){}})();
+ld('profile.js');ld('qz4.js');ld('pushid.js');ld('nopick.js');ld('theme1.js');ld('splashart.js');ld('homeart.js');ld('splash2.js');ld('home3.js');0}catch(e){}})();
