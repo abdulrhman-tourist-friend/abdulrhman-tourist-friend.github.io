@@ -1383,7 +1383,7 @@
       var b=P(cs.backgroundColor);
       if(b&&b.a>0.5&&L(b)>0.72&&S(b)<60&&!e.hasAttribute('data-m2b')){e.setAttribute('data-m2b',e.style.backgroundColor||'');e.style.setProperty('background-color',e===root?'#0d1526':'#161f33','important')}
       var c=P(cs.color);
-      if(c&&L(c)<0.45&&S(c)<70&&!e.hasAttribute('data-m2c')){e.setAttribute('data-m2c',e.style.color||'');e.style.setProperty('color','#f2eee4','important')}
+      if(c&&!(b&&b.a>0.5&&S(b)>=60)&&L(c)<0.45&&S(c)<70&&!e.hasAttribute('data-m2c')){e.setAttribute('data-m2c',e.style.color||'');e.style.setProperty('color','#f2eee4','important')}
       var bc=P(cs.borderTopColor);
       if(bc&&L(bc)>0.7&&parseFloat(cs.borderTopWidth)>0&&!e.hasAttribute('data-m2l')){e.setAttribute('data-m2l','1');e.style.setProperty('border-color','#243049','important')}
     });
@@ -1402,4 +1402,21 @@
     was=true;
     IDS.forEach(function(id){var e=document.getElementById(id);if(e&&getComputedStyle(e).display!='none')fix(e)});
   },600);
+}catch(e){}})();
+
+;(function(){try{
+  var c=document.createElement('style');c.id='m2fix20';
+  c.textContent='#qz #qztop{background:#14213d!important;color:#f4c95d!important;border-bottom:2px solid #c9962f!important}'
+  +'#qz #qztop *{color:#f4c95d!important}'
+  +'#qz #qztop button{background:rgba(244,201,93,.14)!important}'
+  +'#qz #qzbar{background:#d9d2c0!important}'
+  +'html.m2d #qz #qzbar{background:#243049!important}'
+  +'#qz #qzbar i{background:#c9962f!important}'
+  +'#qz #qzgo{background:#c9962f!important;color:#14213d!important}'
+  +'#qz #qzalbtn{color:#c9962f!important;border-color:#c9962f!important}'
+  +'#qz{padding-bottom:84px!important;box-sizing:border-box!important}'
+  +'#qz img{max-height:130px!important;width:auto!important;object-fit:contain}'
+  +'#pl,#hs,#em,#sf,#gf,#tv,#hxp,#vs,#gpsim,#gptip,#gpfun,#gv,#tp,#ap,#rf,#qzal,#it,#fp{padding-bottom:84px!important;box-sizing:border-box!important}'
+  +'#mbody{padding-bottom:110px!important;box-sizing:border-box!important}';
+  (document.head||document.documentElement).appendChild(c);
 }catch(e){}})();
