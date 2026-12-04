@@ -799,6 +799,37 @@
     } catch (e) { return '—'; }
   }
 
+
+  var themedRecs = [];
+  function themeHome(on) {
+    var root = document.getElementById('home4');
+    if (!root) return;
+    if (on) {
+      if (root.__themed) return;
+      root.__themed = 1; themedRecs = [];
+      var els = root.querySelectorAll('*');
+      for (var i = 0; i < els.length; i++) {
+        var e = els[i], cs = getComputedStyle(e);
+        themedRecs.push({ e: e, bg: e.style.backgroundColor, col: e.style.color });
+        var b = (cs.backgroundColor || '').match(/\d+(\.\d+)?/g);
+        if (b && b.length >= 3) {
+          var s3 = (+b[0]) + (+b[1]) + (+b[2]);
+          var a = b.length > 3 ? +b[3] : 1;
+          if (s3 > 560 && a > 0.4) e.style.backgroundColor = '#161f33';
+        }
+        var c = (cs.color || '').match(/\d+(\.\d+)?/g);
+        if (c && c.length >= 3) {
+          var t3 = (+c[0]) + (+c[1]) + (+c[2]);
+          if (t3 < 340) e.style.color = '#f2eee4';
+        }
+      }
+    } else if (root.__themed) {
+      root.__themed = 0;
+      themedRecs.forEach(function (r) { r.e.style.backgroundColor = r.bg; r.e.style.color = r.col; });
+      themedRecs = [];
+    }
+  }
+
   function darkOn() { return document.documentElement.classList.contains('m2d'); }
 
   function buildSet() {
@@ -815,6 +846,7 @@
       document.documentElement.classList.toggle('dk', !on);
       try { localStorage.setItem('m2d', on ? '1' : '0'); localStorage.setItem('dk', on ? '0' : '1'); } catch (e) {}
       sw.classList.toggle('on', on);
+      themeHome(on);
       var tx = sw.parentNode.querySelector('.tx span');
       if (tx) tx.textContent = on ? t('darkon') : t('darkoff');
     }));
@@ -901,7 +933,7 @@
     applyTiles(); cleanDrawer(); initBack();
     setTimeout(pass, 500); setTimeout(pass, 1500); setTimeout(pass, 3500);
     setTimeout(function () { applyTiles(); cleanDrawer(); decorateStars(); }, 1600);
-    setTimeout(function () { applyTiles(); cleanDrawer(); decorateStars(); }, 3600);
+    setTimeout(function () { applyTiles(); cleanDrawer(); decorateStars(); if (darkOn()) themeHome(true); }, 3600);
     var qb0 = document.getElementById('qb');
     if (qb0 && !qb0.__m2q) {
       qb0.__m2q = 1;
