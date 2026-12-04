@@ -806,9 +806,9 @@
   function initDoubleTap() {
     var lastT = 0, lastEl = null;
     document.addEventListener('click', function (ev) {
-      var t = ev.target;
-      if (t.closest('#m2nav, #m2set, #m2nt, #m2fav, #m2lang, #m2sheet, .m2star')) return;
-      var card = t.closest('.phc, .h4card, .m2n, [data-fav]');
+      var tg = ev.target;
+      if (tg.closest('#m2nav, #m2set, #m2nt, #m2fav, #m2lang, #m2sheet, .m2star')) return;
+      var card = tg.closest('.phc, .h4card, .m2n, [data-fav]');
       if (!card) return;
       var now = Date.now();
       if (card === lastEl && now - lastT < 420) {
