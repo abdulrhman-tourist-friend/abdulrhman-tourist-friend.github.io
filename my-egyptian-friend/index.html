@@ -24,6 +24,7 @@ main{max-width:640px;margin:0 auto;padding:22px 16px 40px}
 section{margin-bottom:30px}
 h2{font-size:21px;color:#14213d;border-inline-start:5px solid #c8962b;padding-inline-start:10px;margin-bottom:12px}
 .why{background:#fff;border:1.5px solid #e6d3a3;border-radius:16px;padding:18px;font-size:16.5px}
+.newl{margin:0 0 16px;padding:0 20px 0 0;line-height:1.9}.newl li{margin-bottom:4px}
 .shots{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 14px;-webkit-overflow-scrolling:touch}
 .shots img{width:200px;flex:none;border-radius:16px;border:2px solid #e6d3a3;box-shadow:0 3px 10px rgba(20,33,61,.15)}
 .install{background:#14213d;color:#fff;border-radius:18px;padding:22px 18px;text-align:center}
@@ -50,15 +51,17 @@ footer{background:#14213d;color:#f4c95d;text-align:center;padding:18px;font-size
 <main>
 <section>
 <h2 id="whyH">ليه عملنا التطبيق ده؟</h2>
-<p class="why" id="whyP">عشان السائح يعرف مصر بسهولة. كل حاجة عن مصر في مكان واحد: الأماكن والمواصلات والأكل والتقاليد والفراعنة واللغة، بالعربي والإنجليزي. تسأل أي سؤال عن مصر وتلاقي إجابة واضحة وقصيرة، من غير ما تدور في عشر مواقع. البرنامج مجاني وهيفيدك في رحلتك.</p>
+<p class="why" id="whyP">عشان السائح يعرف مصر بسهولة. كل حاجة عن مصر في مكان واحد: الأماكن والمواصلات والأكل والتقاليد والفراعنة واللغة، بالعربي والإنجليزي. اكتب أي سؤال عن مصر وتلاقي إجابة واضحة وقصيرة، من غير ما تدور في عشر مواقع. البرنامج مجاني وهيفيدك في رحلتك.</p>
 </section>
 <section>
+<h2 id="newH">الجديد في التحديث</h2>
+<ul class="newl" id="newL"></ul>
 <h2 id="shotsH">صور من البرنامج</h2>
 <div class="shots">
-<img src="shot1.png" alt="My Egyptian Friend - welcome screen">
-<img src="shot2.png" alt="My Egyptian Friend - chat">
-<img src="shot3.png" alt="My Egyptian Friend - topics">
-<img src="shot4.png" alt="My Egyptian Friend - Egyptian phrases">
+<img src="1-app-home.jpg" alt="My Egyptian Friend - home">
+<img src="2-app-game.jpg" alt="My Egyptian Friend - games">
+<img src="3-app-stages.jpg" alt="My Egyptian Friend - game stages">
+<img src="4-app-map.jpg" alt="My Egyptian Friend - map">
 </div>
 </section>
 <section class="install">
@@ -71,8 +74,8 @@ footer{background:#14213d;color:#f4c95d;text-align:center;padding:18px;font-size
 <footer id="foot">تم إنشاء هذا البرنامج باسم عبد الرحمن</footer>
 <script>
 var T={
-ar:{iosH:'📱 على الآيفون: ضيف التطبيق للشاشة الرئيسية',iosS:['افتح الصفحة دي في متصفح سفاري (Safari).','دوس على زرار المشاركة (المربع اللي فيه سهم لفوق). لو مش ظاهر، دوس على زرار الثلاث نقط الأول وبعدين «مشاركة».','انزل في القايمة واختار «إضافة إلى الشاشة الرئيسية». لو مش لاقيها، انزل لآخر القايمة، دوس «تعديل الإجراءات» وضيفها.','شغّل خيار «فتح كتطبيق ويب» (Open as Web App).','دوس «إضافة» وهتلاقي أيقونة صاحبي المصري على شاشتك.'],iosL:'مش عايز تثبته؟ افتح التطبيق على سفاري عادي ←',iosP:'التطبيق هيشتغل كأنه تطبيق عادي بأيقونة وبشاشة كاملة، ومن غير تحميل من أي متجر.',apk:'⬇ حمّل التطبيق (APK)',apkn:'ملف تثبيت أندرويد مباشر. ممكن الموبايل يطلب السماح بالتثبيت من مصادر غير معروفة، وده طبيعي مع أي ملف APK.',btn:'English',whyH:'ليه عملنا التطبيق ده؟',whyP:'عشان السائح يعرف مصر بسهولة. كل حاجة عن مصر في مكان واحد: الأماكن والمواصلات والأكل والتقاليد والفراعنة واللغة، بالعربي والإنجليزي. تسأل أي سؤال عن مصر وتلاقي إجابة واضحة وقصيرة، من غير ما تدور في عشر مواقع. البرنامج مجاني وهيفيدك في رحلتك.',shotsH:'صور من البرنامج',freeB:'البرنامج مجاني بالكامل',foot:'تم إنشاء هذا البرنامج باسم عبد الرحمن',maker:'من صنع عبد الرحمن هاني',makerEn:'Made by Abdulrhman Hany'},
-en:{iosH:'📱 On iPhone: add the app to your Home Screen',iosS:['Open this page in Safari.','Tap the Share button (the square with an arrow pointing up). If you do not see it, tap the three-dots menu first, then Share.','Scroll down and tap "Add to Home Screen" (إضافة إلى الشاشة الرئيسية). If it is missing, scroll to the bottom of the list, tap Edit Actions and add it.','Turn on "Open as Web App".','Tap Add, and the My Egyptian Friend icon appears on your screen.'],iosL:'Do not want to install? Just open the app in Safari ->',iosP:'The app then works like a normal app, with an icon and full screen, with no store download.',apk:'⬇ Download the app (APK)',apkn:'Direct Android install file. Your phone may ask to allow installs from unknown sources, which is normal for any APK file.',btn:'العربية',whyH:'Why we built it',whyP:'So a tourist can get to know Egypt easily. Everything about Egypt in one place: places, transport, food, traditions, the pharaohs and the language, in Arabic and English. Ask any question about Egypt and get a clear, short answer without searching ten websites. It is free, and it will help you on your trip.',shotsH:'Screenshots',freeB:'The app is completely free',foot:'This application was created by Abdulrhman',maker:'Made by Abdulrhman Hany',makerEn:'عبد الرحمن هاني'}
+ar:{newH:'الجديد في التحديث',newL:['تصميم جديد بالذهبي والكحلي','الكلام واضح ومقروء في الوضع الفاتح والداكن','شاشة ابدأ للدخول، وزرار الرجوع بقى شغال أحسن','ألعاب في التسلية والألعاب: سر الكنز الفرعوني بمراحله','قريباً: مهمة الفرعون المجنونة (لسه مش متاحة)'],iosH:'📱 على الآيفون: ضيف التطبيق للشاشة الرئيسية',iosS:['افتح الصفحة دي في متصفح سفاري (Safari).','دوس على زرار المشاركة (المربع اللي فيه سهم لفوق). لو مش ظاهر، دوس على زرار الثلاث نقط الأول وبعدين «مشاركة».','انزل في القايمة واختار «إضافة إلى الشاشة الرئيسية». لو مش لاقيها، انزل لآخر القايمة، دوس «تعديل الإجراءات» وضيفها.','شغّل خيار «فتح كتطبيق ويب» (Open as Web App).','دوس «إضافة» وهتلاقي أيقونة صاحبي المصري على شاشتك.'],iosL:'مش عايز تثبته؟ افتح التطبيق على سفاري عادي ←',iosP:'التطبيق هيشتغل كأنه تطبيق عادي بأيقونة وبشاشة كاملة، ومن غير تحميل من أي متجر.',apk:'⬇ حمّل التطبيق (APK)',apkn:'ملف تثبيت أندرويد مباشر. ممكن الموبايل يطلب السماح بالتثبيت من مصادر غير معروفة، وده طبيعي مع أي ملف APK.',btn:'English',whyH:'ليه عملنا التطبيق ده؟',whyP:'عشان السائح يعرف مصر بسهولة. كل حاجة عن مصر في مكان واحد: الأماكن والمواصلات والأكل والتقاليد والفراعنة واللغة، بالعربي والإنجليزي. اكتب أي سؤال عن مصر وتلاقي إجابة واضحة وقصيرة، من غير ما تدور في عشر مواقع. البرنامج مجاني وهيفيدك في رحلتك.',shotsH:'صور من البرنامج',freeB:'البرنامج مجاني بالكامل',foot:'تم إنشاء هذا البرنامج باسم عبد الرحمن',maker:'من صنع عبد الرحمن هاني',makerEn:'Made by Abdulrhman Hany'},
+en:{newH:"What's new in this update",newL:['A new gold and navy design','Readable text in both light and dark mode','A start screen, and better back button behavior','Games under Fun and Games: The Pharaonic Treasure Secret with its stages','Coming soon: Pharaoh\'s Crazy Mission (not available yet)'],iosH:'📱 On iPhone: add the app to your Home Screen',iosS:['Open this page in Safari.','Tap the Share button (the square with an arrow pointing up). If you do not see it, tap the three-dots menu first, then Share.','Scroll down and tap "Add to Home Screen" (إضافة إلى الشاشة الرئيسية). If it is missing, scroll to the bottom of the list, tap Edit Actions and add it.','Turn on "Open as Web App".','Tap Add, and the My Egyptian Friend icon appears on your screen.'],iosL:'Do not want to install? Just open the app in Safari ->',iosP:'The app then works like a normal app, with an icon and full screen, with no store download.',apk:'⬇ Download the app (APK)',apkn:'Direct Android install file. Your phone may ask to allow installs from unknown sources, which is normal for any APK file.',btn:'العربية',whyH:'Why we built it',whyP:'So a tourist can get to know Egypt easily. Everything about Egypt in one place: places, transport, food, traditions, the pharaohs and the language, in Arabic and English. Type any question about Egypt and get a clear, short answer without searching ten websites. It is free, and it will help you on your trip.',shotsH:'Screenshots',freeB:'The app is completely free',foot:'This application was created by Abdulrhman',maker:'Made by Abdulrhman Hany',makerEn:'عبد الرحمن هاني'}
 };
 var L='ar';
 function $(id){return document.getElementById(id)}
@@ -80,7 +83,7 @@ function render(){
 var t=T[L];
 document.documentElement.lang=L;document.documentElement.dir=(L==='ar'?'rtl':'ltr');
 document.title=(L==='ar'?'صاحبي المصري | My Egyptian Friend':'My Egyptian Friend | صاحبي المصري');
-$('langBtn').textContent=t.btn;$('apkBtn').textContent=t.apk;$('apkNote').textContent=t.apkn;$('whyH').textContent=t.whyH;$('whyP').textContent=t.whyP;$('shotsH').textContent=t.shotsH;
+$('langBtn').textContent=t.btn;$('apkBtn').textContent=t.apk;$('apkNote').textContent=t.apkn;$('whyH').textContent=t.whyH;$('whyP').textContent=t.whyP;$('shotsH').textContent=t.shotsH;$('newH').textContent=t.newH;$('newL').innerHTML=t.newL.map(function(x){return '<li>'+x+'</li>'}).join('');
 $('freeB').textContent=t.freeB;$('foot').textContent=t.foot;
 $('maker').innerHTML=t.maker+'<small>'+t.makerEn+'</small>';
 $('iosH').textContent=t.iosH;$('iosP').textContent=t.iosP;$('iosA').textContent=t.iosL;var o=$('iosOl');o.innerHTML='';t.iosS.forEach(function(s){var li=document.createElement('li');li.textContent=s;o.appendChild(li)});
