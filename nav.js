@@ -346,7 +346,7 @@
     var n;
     while ((n = w.nextNode())) {
       var p = n.parentNode;
-      if (!p || EN_SKIP[p.tagName] || p.closest('#m2nav, #m2set, #m2nt, #sw') || p.id === 'sw') continue;
+      if (!p || EN_SKIP[p.tagName] || p.closest('#m2nav, #m2set, #m2nt, #m2lang, #sw') || p.id === 'sw') continue;
       var raw = n.nodeValue;
       var k = raw.trim();
       if (!k) continue;
@@ -714,6 +714,39 @@
 
 
   var lng = el('div'); lng.id = 'm2lang';
+
+  function askSwitch() {
+    var to = L() === 'ar' ? 'en' : 'ar';
+    lng.innerHTML = '';
+    var bd = el('div', 'm2lbd');
+    bd.onclick = function () { lng.classList.remove('show'); };
+    lng.appendChild(bd);
+    var card = el('div', 'm2lc');
+    card.appendChild(el('div', 'm2lt', L() === 'ar' ? '\u062a\u062d\u0648\u0651\u0644 \u0644\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a\u061f' : 'Switch to Arabic?'));
+    var rowb = el('div', 'm2lb2');
+    var cancel = el('button', 'm2lcn', L() === 'ar' ? '\u0625\u0644\u063a\u0627\u0621' : 'Cancel');
+    cancel.type = 'button';
+    cancel.onclick = function () { lng.classList.remove('show'); };
+    var ok = el('button', 'm2lok', L() === 'ar' ? '\u062a\u0623\u0643\u064a\u062f' : 'Confirm');
+    ok.type = 'button';
+    ok.onclick = function () {
+      lng.classList.remove('show');
+      try { localStorage.setItem('lang', to); } catch (e) {}
+      if (typeof window.setLang === 'function') { try { window.setLang(to); } catch (e) {} }
+      else { try { location.reload(); } catch (e) {} }
+      setTimeout(function () { buildSet(); buildNt(); paint(); pass(); }, 280);
+    };
+    rowb.appendChild(cancel); rowb.appendChild(ok);
+    card.appendChild(rowb);
+    lng.appendChild(card);
+    lng.classList.add('show');
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('#h4lang, #sw') : null;
+    if (!b) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    askSwitch();
+  }, true);
 
   function openLang() {
     lng.innerHTML = '';
@@ -1269,4 +1302,16 @@
   window.__m2applyInstallRow = apply;
   document.addEventListener('click', function () { setTimeout(apply, 60); setTimeout(apply, 350); }, true);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
+})();
+
+/* 2026-12-04 f: title clears the pill, smaller raised home circle */
+(function () {
+  try {
+    var c = document.createElement('style'); c.id = 'm2fix9';
+    c.textContent = '#h4head #h4txt{transform:translateY(6px)}'
+      + '#m2nav button.m2home .m2hc{width:54px!important;height:54px!important;margin-top:-16px!important}'
+      + '#m2nav button.m2home .m2hc svg{width:24px!important;height:24px!important}'
+      + '#m2nav button.m2home em{margin-top:3px!important}';
+    (document.head || document.documentElement).appendChild(c);
+  } catch (e) {}
 })();
