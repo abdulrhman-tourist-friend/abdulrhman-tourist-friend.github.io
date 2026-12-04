@@ -87,6 +87,8 @@ jobs:
           if n.get("title_en"):
               body_en = cap(n["title_en"], 60) + ": " + body_en
 
+          banner = SITE + "1-push-banner.jpg"
+          logo512 = SITE + "icon-512.png"
           payload = {
               "app_id": os.environ["ONESIGNAL_APP_ID"],
               "target_channel": "push",
@@ -94,6 +96,14 @@ jobs:
               "contents": {"en": body_en, "ar": body_ar},
               "url": n.get("url") or SITE,
               "idempotency_key": key,
+              "android_accent_color": "FFC8962B",
+              "small_icon": "ic_stat_onesignal_default",
+              "large_icon": logo512,
+              "big_picture": banner,
+              "chrome_web_icon": logo512,
+              "chrome_web_image": banner,
+              "firefox_icon": logo512,
+              "web_buttons": [{"id": "more", "text": "اضغط لعرض المزيد ✨", "url": n.get("url") or SITE, "icon": SITE + "icon-192.png"}],
           }
           if test_mode:
               payload["include_subscription_ids"] = test_ids
