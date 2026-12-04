@@ -1604,3 +1604,7 @@ try{(function(){var s=document.createElement('style');s.id='m2fix3';
 s.textContent='html:not(.m2d) [id$="body"]:not(#m2body),html:not(.m2d) .gpbody{color:#14213d}'+
 'html:not(.m2d) [id$="body"] input::placeholder,html:not(.m2d) [id$="body"] textarea::placeholder{color:#5a6377;opacity:1}';
 document.head.appendChild(s)})();}catch(e){}
+
+try{(function(){var s=document.createElement('style');s.id='m2fix4';
+s.textContent='html:not(.m2d) #apbody a,html:not(.m2d) #rfbody a{color:#1d4f91}';
+document.head.appendChild(s)})();}catch(e){}
