@@ -1,4 +1,6 @@
 /*gate*/(function(){try{
+/* no old shell flash: legacy UI hidden from the very first paint, released by the cream home */
+try{document.documentElement.classList.add('boot');var nf=document.createElement('style');nf.id='noflick';nf.textContent='html.boot #MAIN,html.boot #hd,html.boot #foot,html.boot #upd,html.boot #stc,html.boot #guide,html.boot #map,html.boot #pl,html.boot #ph,html.boot #hs,html.boot #em{visibility:hidden!important}';(document.head||document.documentElement).appendChild(nf);setTimeout(function(){try{var h=document.getElementById('home4');if(!h||h.classList.contains('off'))document.documentElement.classList.remove('boot')}catch(e){}},45000);}catch(e){}
 var L=location,ls=localStorage,ss=sessionStorage,ua=navigator.userAgent||'';
 if(/[?&]dev=abdo-dev-2468(&|$)/.test(L.search))ls.setItem('sayyah_dev','1');
 if(/[?&]dev=off(&|$)/.test(L.search))ls.removeItem('sayyah_dev');
@@ -12,7 +14,7 @@ st.textContent='html.mnt body>*:not(#mntx){display:none!important}html.mnt,html.
 (document.head||document.documentElement).appendChild(st);
 var mk=function(){try{if(!document.body||document.getElementById('mntx'))return;var d=document.createElement('div');d.id='mntx';
 d.setAttribute('style','position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(1100px 700px at 50% -8%,#1d3160 0,#0b1a3a 62%,#081430 100%) fixed;color:#f4ead0;font-family:inherit');
-d.innerHTML='<div style="font-size:60px;line-height:1">\u{1F6E0}\uFE0F</div><div style="font-size:26px;font-weight:800;color:#f4c95d;margin:14px 0 4px">صاحبي المصري</div><div dir="rtl" style="font-size:20px;font-weight:700;margin:10px 0 4px">التطبيق بيتجدد 🔨</div><div dir="rtl" style="font-size:16px;color:#e8d9a8;max-width:320px;line-height:1.9">بنجهزلك تجربة أحلى بكثير. هنرجعلكم قريب جدا، مستنيينك!</div><div dir="ltr" style="font-size:13px;color:#9aa7c7;margin-top:16px;max-width:320px;line-height:1.7">My Egyptian Friend is getting a fresh new look. Back very soon!</div>';
+d.innerHTML=' \u{1F6E0}\uFE0F صاحبي المصري التطبيق بيتجدد 🔨 بنجهزلك تجربة أحلى بكثير. هنرجعلكم قريب جدا، مستنيينك! My Egyptian Friend is getting a fresh new look. Back very soon! ';
 document.body.appendChild(d)}catch(e){}};
 if(document.body)mk();else document.addEventListener('DOMContentLoaded',mk);
 var un=function(){try{ls.setItem('sayyah_dev','1');location.reload()}catch(e){}};
