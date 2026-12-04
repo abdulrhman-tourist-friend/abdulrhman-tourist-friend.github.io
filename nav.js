@@ -716,11 +716,17 @@
   var lng = el('div'); lng.id = 'm2lang';
 
   function doSwitch(to) {
-    var pb = document.getElementById('h4lang') || document.getElementById('sw');
-    if (pb) { window.__m2allow = 1; try { pb.click(); } catch (e) {} window.__m2allow = 0; }
-    else { try { localStorage.setItem('lang', to); } catch (e) {} if (typeof window.setLang === 'function') { try { window.setLang(to); } catch (e) {} } else { try { location.reload(); } catch (e) {} } }
-    setTimeout(function () { buildSet(); buildNt(); paint(); pass(); }, 280);
-    [150, 500, 1100, 2200].forEach(function (ms) { setTimeout(function () { try { applyTiles(); } catch (e) {} }, ms); });
+    if (window.__m2switching) return;
+    window.__m2switching = 1;
+    try { localStorage.setItem('lang', to); } catch (e) {}
+    try {
+      var sp = document.getElementById('splash');
+      if (sp) {
+        sp.classList.remove('hidden'); sp.classList.remove('out');
+        sp.style.cssText = 'display:flex;opacity:1;z-index:2147483600;pointer-events:none';
+      }
+    } catch (e) {}
+    setTimeout(function () { try { location.reload(); } catch (e) {} }, 1700);
   }
   function askSwitch() {
     var to = L() === 'ar' ? 'en' : 'ar';
