@@ -1611,3 +1611,37 @@ var iv=setInterval(function(){
  else if(++n>120){clearInterval(iv)}
 },500);
 })();}catch(e){}
+
+try{(function(){var s=document.createElement('style');s.id='m2fix2';
+s.textContent='html:not(.m2d) .gpc .wr,html:not(.m2d) .gp .gpn{color:#14213d}';
+document.head.appendChild(s)})();}catch(e){}
+
+/* m2backexit: on home, first back shows a toast, second back within 2s leaves the app; inner screens still go home in one press */
+try{(function(){
+if(window.__m2bx)return;window.__m2bx=1;
+var IDS=['map','em','ph','hs','cu','pr','fd','hg','dr','at','tp','pl','guide','sf','gf','tv','hxp','vs','gpsim','gptip','gpfun','gv','ap','rf','qz','qzal','qzrv','it','fp'];
+var M2=['m2set','m2nt','m2fav','m2lang','m2sheet','m2pedit'];
+function isHome(){
+ var h=document.getElementById('home4');if(!h||h.classList.contains('off'))return false;
+ if(document.body.classList.contains('drawer'))return false;
+ var sh=document.getElementById('h4sheet');if(sh&&sh.classList.contains('on'))return false;
+ for(var i=0;i<M2.length;i++){var e=document.getElementById(M2[i]);if(e&&e.classList.contains('show'))return false}
+ for(var j=0;j<IDS.length;j++){var o=document.getElementById(IDS[j]);if(o&&!o.hidden&&getComputedStyle(o).display!=='none'&&o.getBoundingClientRect().width>innerWidth*0.5)return false}
+ return true}
+var lastHome=false;setInterval(function(){try{lastHome=isHome()}catch(e){}},120);
+var prog=0,armed=0;
+var ob=history.back;history.back=function(){prog=Date.now();return ob.apply(this,arguments)};
+var og=history.go;history.go=function(){prog=Date.now();return og.apply(this,arguments)};
+function ar(){try{return L==='ar'}catch(e){return true}}
+function toast(){var t=document.getElementById('m2toast');
+ if(!t){t=document.createElement('div');t.id='m2toast';document.body.appendChild(t)}
+ t.textContent=ar()?'اضغط رجوع تاني للخروج':'Press back again to exit';
+ t.classList.add('on');clearTimeout(t.__bx);t.__bx=setTimeout(function(){t.classList.remove('on')},2000)}
+window.addEventListener('popstate',function(){
+ var was=lastHome,now=Date.now();
+ if(!was||now-prog<700)return;
+ setTimeout(function(){
+  if(armed&&now-armed<2200){armed=0;prog=Date.now();try{ob.call(history)}catch(e){}return}
+  armed=now;try{history.pushState({m2:1},'')}catch(e){}toast()},0)
+});
+})();}catch(e){}
