@@ -256,8 +256,24 @@
     ['home4', 'side', 'tools', 'h4in'].forEach(function (id) { swap(document.getElementById(id)); });
   }
 
+  function hidePages() {
+    var keep = { m2nav: 1, m2set: 1, m2nt: 1, m2fav: 1, m2lang: 1, home4: 1, bd: 1, side: 1, MAIN: 1 };
+    var all = document.body.querySelectorAll('[id]');
+    for (var i = 0; i < all.length; i++) {
+      var e = all[i];
+      if (keep[e.id]) continue;
+      if (e.closest('#home4, #m2nav, #m2set, #m2nt, #m2fav, #m2lang')) continue;
+      var cs = getComputedStyle(e);
+      if (cs.position !== 'fixed' && cs.position !== 'absolute') continue;
+      if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+      var r = e.getBoundingClientRect();
+      if (r.width >= innerWidth * 0.8 && r.height >= innerHeight * 0.55) e.style.display = 'none';
+    }
+  }
+
   function goHome() {
     closeOverlays();
+    hidePages();
     window.scrollTo(0, 0);
     var m = document.querySelector('main'); if (m) m.scrollTop = 0;
     setCur('home');
