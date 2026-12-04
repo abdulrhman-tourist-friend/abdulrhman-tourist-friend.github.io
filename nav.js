@@ -524,11 +524,15 @@
   }
 
   function initBack() {
+    try { history.pushState({ m2: 1 }, ''); } catch (e) {}
     window.addEventListener('popstate', function () {
-      var mine = false;
-      try { mine = anyOpen(); } catch (e) {}
-      if (!mine) return;
+      var open = false;
+      try { open = anyOpen() || appPageOpen(); } catch (e) {}
+      window.__m2back = (window.__m2back || 0) + 1;
+      if (!open) return;
       closeOverlays();
+      try { closeAppPages(); } catch (e) {}
+      try { hidePages(); } catch (e) {}
       try { history.pushState({ m2: 1 }, ''); } catch (e) {}
     });
   }
