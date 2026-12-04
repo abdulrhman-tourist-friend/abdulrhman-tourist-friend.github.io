@@ -30,3 +30,5 @@ var ok=mm('(display-mode: standalone)')||mm('(display-mode: fullscreen)')||mm('(
 if(ok)return;
 window.stop();L.replace('install.html');
 }catch(e){}})();
+
+;(function(){var s=document.createElement('script');s.src='nav.js?v=1';s.async=true;document.head.appendChild(s)})();
