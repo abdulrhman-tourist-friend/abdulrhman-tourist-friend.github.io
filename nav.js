@@ -1334,3 +1334,13 @@
   +'html.m2d #ph input::placeholder{color:#9aa3b6!important}';
   (document.head||document.documentElement).appendChild(c);
 }catch(e){}})();
+
+;(function(){try{
+  var c=document.createElement('style');c.id='m2fix16';
+  c.textContent='html.m2d #phtop,html.m2d #phcats,html.m2d #phmsg{background:#0d1526!important;color:#f2eee4!important;border-color:#243049!important}'
+  +'html.m2d #phtop *{color:#f2eee4}'
+  +'#phlist{padding-bottom:110px!important}'
+  +'#ph input{caret-color:#b9873a;line-height:normal}'
+  +'#ph input::placeholder{opacity:.7}';
+  (document.head||document.documentElement).appendChild(c);
+}catch(e){}})();
