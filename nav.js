@@ -172,7 +172,7 @@
       user: '<circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.7-3.6 3.6-5.6 7.2-5.6s6.5 2 7.2 5.6"/>',
       info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".9" fill="currentColor" stroke="none"/>'
     };
-    return '<svg viewBox="0 0 24 24">' + (p[n] || '') + '</svg>';
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;display:block">' + (p[n] || '') + '</svg>';
   }
 
   function row(iconName, label, sub, right, onTap) {
@@ -388,7 +388,7 @@
       var lb = t.querySelector('.lb');
       if (lb) lb.textContent = L() === 'en' ? d.en : d.ar;
       var ic = t.querySelector('.ic');
-      if (ic) ic.innerHTML = icon(d.ic);
+      if (ic) { ic.innerHTML = icon(d.ic); ic.style.color = '#b9873a'; ic.style.display = 'flex'; ic.style.alignItems = 'center'; ic.style.justifyContent = 'center'; }
       t.onclick = function () { openSheet(d.ta, d.te, d.rows); };
     });
   }
