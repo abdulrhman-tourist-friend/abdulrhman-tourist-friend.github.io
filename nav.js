@@ -1344,3 +1344,10 @@
   +'#ph input::placeholder{opacity:.7}';
   (document.head||document.documentElement).appendChild(c);
 }catch(e){}})();
+
+;(function(){try{
+  var c=document.createElement('style');c.id='m2fix17';
+  c.textContent='html.m2d #phtop>*:not(button),html.m2d #phtop span,html.m2d #phtop h1,html.m2d #phtop h2,html.m2d #phtop div{background:transparent!important}'
+  +'html.m2d #phcats button{background:#1b2438!important;border:1px solid #2c3a57!important;color:#f2eee4!important}';
+  (document.head||document.documentElement).appendChild(c);
+}catch(e){}})();
