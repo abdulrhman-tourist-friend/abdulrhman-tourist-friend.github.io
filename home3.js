@@ -12,7 +12,7 @@ var CSS=[
 '#h3eye{width:74px;height:auto;align-self:center;margin:4px 0 0}',
 '#h3t{font-size:31px;line-height:1.1;font-weight:900;text-align:center;margin:2px 0 0;background:linear-gradient(180deg,#f7ecd2 0%,#ddbc76 50%,#b08a45 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}',
 '#h3tag{text-align:center;font-size:13px;color:#c9bb96;margin:6px 0 10px}',
-'#h3hero{width:100%;height:auto;display:block;border-radius:14px;border:1.5px solid #a98a4e;box-sizing:border-box}',
+'#h3hero{width:calc(100% + 28px);margin:0 -14px;height:auto;display:block;box-sizing:border-box;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 84%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 84%,transparent 100%)}',
 '#h3f{margin:12px 0 4px;display:flex;align-items:center;gap:8px;background:#fbf7ea;border:1.5px solid #a98a4e;border-radius:24px;padding:0 14px;height:46px}',
 '#h3q{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:#1b2c47;min-width:0}',
 '#h3q::placeholder{color:#8d8267}',
