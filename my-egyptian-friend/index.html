@@ -71,7 +71,7 @@ footer{background:#14213d;color:#f4c95d;text-align:center;padding:18px;font-size
 </section>
 <section><img class="sph" src="1-sphinx-dl.webp" alt="Great Sphinx of Giza"></section>
 <section>
-<h2 id="teamH">فريق العمل</h2>
+<h2 id="teamH">Team Seyouf</h2>
 <p class="tms" id="teamS">مشروع التخرج</p>
 <ol class="tml" id="teamL"></ol>
 </section>
@@ -89,7 +89,7 @@ ar:{newH:'الجديد في التحديث',newL:['تصميم جديد بالذ�
 en:{newH:"What's new in this update",newL:['A new gold and navy design','Readable text in both light and dark mode','A start screen, and better back button behavior','Games under Fun and Games: The Pharaonic Treasure Secret with its stages','Coming soon: Pharaoh\'s Crazy Mission (not available yet)'],iosH:'📱 On iPhone: add the app to your Home Screen',iosS:['Open this page in Safari.','Tap the Share button (the square with an arrow pointing up). If you do not see it, tap the three-dots menu first, then Share.','Scroll down and tap "Add to Home Screen" (إضافة إلى الشاشة الرئيسية). If it is missing, scroll to the bottom of the list, tap Edit Actions and add it.','Turn on "Open as Web App".','Tap Add, and the My Egyptian Friend icon appears on your screen.'],iosL:'Do not want to install? Just open the app in Safari ->',iosP:'The app then works like a normal app, with an icon and full screen, with no store download.',apk:'⬇ Download the app (APK)',apkn:'Direct Android install file. Your phone may ask to allow installs from unknown sources, which is normal for any APK file.',btn:'العربية',whyH:'Why we built it',whyP:'So a tourist can get to know Egypt easily. Everything about Egypt in one place: places, transport, food, traditions, the pharaohs and the language, in Arabic and English. Type any question about Egypt and get a clear, short answer without searching ten websites. It is free, and it will help you on your trip.',shotsH:'Screenshots',freeB:'The app is completely free',foot:'This application was created by Abdulrhman',maker:'Made by Abdulrhman Hany',makerEn:'عبد الرحمن هاني'}
 };
 var TEAM=['عبدالرحمن هاني فتحي ابراهيم','الاء ناصر محمد بكير','اسراء اشرف محمد ابو الاسعاد','اسماء مجدي محمود عبدالباسط','اسماء محمد الحسيني احمد','شهد اشرف امين عرابي','شهد محمد نجيب محمد','شهد محمد عبدالرحمن عباس','هاجر احمد حامد حمزه','محمود حسن نصر','نور الدين محمود احمد إمام احمد','نور الدين ابراهيم علي حسن','احمد خالد سعيد انور','احمد ابراهيم يوسف الضوي','احمد عزت عبدالحميد علي'];
-function team(){var ar=L==='ar';$('teamH').textContent=ar?'فريق العمل':'The team';$('teamS').textContent=ar?'مشروع التخرج':'Graduation project';$('teamL').innerHTML=TEAM.map(function(n,i){return '<li'+(i?'':' class="ld"')+'><span class="n">'+(i?(i+1):'\u2605')+'</span><span>'+n+'</span>'+(i?'':'<span class="cp">'+(ar?'قائد الفريق':'Team captain')+'</span>')+'</li>'}).join('')}
+function team(){var ar=L==='ar';$('teamH').textContent='Team Seyouf';$('teamS').textContent=ar?'مشروع التخرج':'Graduation project';$('teamL').innerHTML=TEAM.map(function(n,i){return '<li'+(i?'':' class="ld"')+'><span class="n">'+(i?(i+1):'\u2605')+'</span><span>'+n+'</span>'+(i?'':'<span class="cp">'+(ar?'قائد الفريق':'Team captain')+'</span>')+'</li>'}).join('')}
 var L='ar';
 function $(id){return document.getElementById(id)}
 function render(){
