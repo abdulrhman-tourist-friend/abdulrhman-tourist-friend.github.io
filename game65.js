@@ -465,3 +465,104 @@ function boot(){if(!document.body)return setTimeout(boot,40);css();ensure();rend
  try{var mo=new MutationObserver(function(){clearTimeout(boot.t);boot.t=setTimeout(function(){ensure();render()},500)});mo.observe(document.body,{childList:true,subtree:true})}catch(e){}}
 boot();
 }()}catch(e){}
+/* sayyah fair price calculator */
+try{!function(){
+if(window.__m2fair)return;window.__m2fair=1;
+function nd(v){var a="٠١٢٣٤٥٦٧٨٩";return String(v).replace(/[0-9]/g,function(d){return a[+d]})}
+function eg(n){return nd(Math.round(n))}
+var DIST=10, AIR=0, NIGHT=0;
+var ROUTES=[["مطار القاهرة ← وسط البلد",20,1],["الأهرامات ← وسط البلد",13,0],["المعادي ← مدينة نصر",15,0],["سيدي جابر ← كورنيش إسكندرية",6,0]];
+function calc(){
+ var d=DIST;
+ var tx=15+4*Math.max(0,d-1);
+ var uMin=Math.max(20,12+3.10*d), uMax=Math.max(25,15+4.30*d);
+ if(AIR){uMin+=50;uMax+=65}
+ if(NIGHT){tx=tx*1.25;uMin=uMin*1.2;uMax=uMax*1.25}
+ var lo=Math.min(tx,uMin), hi=Math.max(tx,uMax);
+ return {tx:tx,uMin:uMin,uMax:uMax,lo:lo,hi:hi};
+}
+function css(){if(document.getElementById("m2fcss"))return;var st=document.createElement("style");st.id="m2fcss";st.textContent=
+"#m2f{position:fixed;inset:0;z-index:2147483000;background:#fdf6e6;color:#14213d;display:none;flex-direction:column;font-family:inherit;overflow:auto;-webkit-overflow-scrolling:touch}"+
+"#m2f.on{display:flex}"+
+"#m2f .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 10px;background:linear-gradient(180deg,#12224a,#0b1630);color:#faf4e4}"+
+"#m2f .top h2{margin:0;font-size:17px;font-weight:800;color:#e6c88a}"+
+"#m2f .top .x{background:rgba(250,244,228,.12);border:0;color:#faf4e4;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer}"+
+"#m2f .bd{padding:14px 16px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}"+
+"#m2f p{margin:0;font-size:13.5px;line-height:1.65;color:#3c4a63}"+
+"#m2f .card{background:#fff;border:1px solid #ecdcb8;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 6px 18px rgba(20,33,61,.06)}"+
+"#m2f .row{display:flex;align-items:center;justify-content:space-between;gap:10px}"+
+"#m2f .lab{font-size:13.5px;font-weight:700;color:#14213d}"+
+"#m2f .val{font-size:20px;font-weight:800;color:#8a6a1f}"+
+"#m2f .val small{font-size:12px;font-weight:700;color:#7b8798}"+
+"#m2f input[type=range]{width:100%;accent-color:#c9a24a;height:26px}"+
+"#m2f .chips{display:flex;flex-wrap:wrap;gap:8px}"+
+"#m2f .chips button{border:1px solid #e3d3ab;background:#fbf4e2;color:#3c4a63;border-radius:999px;padding:8px 12px;font:600 12px inherit;font-family:inherit;cursor:pointer}"+
+"#m2f .chips button.sel{background:#14213d;color:#f7eed8;border-color:#14213d}"+
+"#m2f .tg{display:flex;gap:8px}"+
+"#m2f .tg button{flex:1;border:1px solid #e3d3ab;background:#fbf4e2;color:#3c4a63;border-radius:12px;padding:10px;font:700 12.5px inherit;font-family:inherit;cursor:pointer}"+
+"#m2f .tg button.sel{background:#2fa8a0;color:#fff;border-color:#2fa8a0}"+
+"#m2f .q{display:flex;gap:8px}"+
+"#m2f .q input{flex:1;border:1px solid #e3d3ab;border-radius:12px;padding:12px;font:700 15px inherit;font-family:inherit;background:#fff;color:#14213d;text-align:center}"+
+"#m2f .q button{border:0;border-radius:12px;padding:12px 18px;background:linear-gradient(180deg,#e2c27a,#c9a24a);color:#14213d;font:800 14px inherit;font-family:inherit;cursor:pointer}"+
+"#m2f .res{display:none;border-radius:14px;padding:12px 14px;font:700 14px inherit;font-family:inherit;line-height:1.6}"+
+"#m2f .res.on{display:block}"+
+"#m2f .res.ok{background:#e8f6ee;color:#146b3a;border:1px solid #b9e3c9}"+
+"#m2f .res.mid{background:#fdf3dc;color:#8a5a10;border:1px solid #f0dcae}"+
+"#m2f .res.bad{background:#fdeaea;color:#9c2222;border:1px solid #f3c4c4}"+
+"#m2f .src{font-size:11.5px;line-height:1.7;color:#7b8798}"+
+"#m2f .src b{color:#3c4a63}";
+document.head.appendChild(st)}
+
+function fmt(){var c=calc();
+ document.getElementById("m2fd").textContent=eg(DIST);
+ document.getElementById("m2ftx").innerHTML=eg(c.tx)+' <small>جنيه</small>';
+ document.getElementById("m2fub").innerHTML=eg(c.uMin)+' – '+eg(c.uMax)+' <small>جنيه</small>';
+ document.getElementById("m2fband").innerHTML='السعر العادل للمشوار ده من <b>'+eg(c.lo)+'</b> لـ <b>'+eg(c.hi)+'</b> جنيه';
+}
+function judge(){
+ var c=calc(),el=document.getElementById("m2fjr");
+ var v=parseFloat((document.getElementById("m2fq").value||"").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}));
+ if(!isFinite(v)||v<=0){el.className="res on mid";el.textContent="اكتب المبلغ اللي السواق طلبه بالأرقام.";return}
+ var hi=c.hi,mid=hi*1.2;
+ if(v<=hi){el.className="res on ok";el.textContent="ده سعر عادل. ادفع وارتاح."}
+ else if(v<=mid){el.className="res on mid";el.textContent="زيادة بسيطة. ممكن تفاصل بهدوء وتقول له السعر العادل لحد "+eg(hi)+" جنيه."}
+ else{el.className="res on bad";el.textContent="ده كتير على المشوار ده. العادل لحد "+eg(hi)+" جنيه، واللي طلبه "+eg(v)+" جنيه."}
+}
+function build(){
+ css();
+ if(document.getElementById("m2f"))return document.getElementById("m2f");
+ var o=document.createElement("div");o.id="m2f";o.dir="rtl";
+ o.innerHTML='<div class="top"><h2>حاسبة السعر العادل</h2><button type="button" class="x" aria-label="قفل">✕</button></div>'+
+ '<div class="bd">'+
+ '<p>اعرف المشوار يستاهل كام قبل ما تدفع، ولو السواق طلب أكتر من اللازم الحاسبة تقولك.</p>'+
+ '<div class="card"><div class="row"><span class="lab">المسافة</span><span class="val" id="m2fd">١٠</span></div>'+
+ '<input type="range" id="m2frange" min="1" max="80" step="1" value="10">'+
+ '<div class="chips" id="m2fchips"></div></div>'+
+ '<div class="card"><div class="tg"><button type="button" id="m2fair">من المطار</button><button type="button" id="m2fngt">بالليل</button></div>'+
+ '<div class="row"><span class="lab">تاكسي أبيض بالعداد</span><span class="val" id="m2ftx"></span></div>'+
+ '<div class="row"><span class="lab">أوبر أو كريم</span><span class="val" id="m2fub"></span></div>'+
+ '<p id="m2fband"></p></div>'+
+ '<div class="card"><div class="lab">السواق طلب كام؟</div><div class="q"><input id="m2fq" inputmode="numeric" placeholder="مثال: ١٢٠"><button type="button" id="m2fgo">احسب</button></div><div class="res" id="m2fjr"></div></div>'+
+ '<p class="src"><b>الأرقام إرشادية:</b> تاكسي القاهرة، فتح العداد ١٥ جنيه + ٤ جنيه لكل كيلو بعد الأول (تعريفة محافظة القاهرة، مارس ٢٠٢٦). أوبر وكريم في مصر، فتح ١٢–١٥ جنيه + ٣٫١٠–٤٫٣٠ جنيه لكل كيلو، وأقل مشوار ٢٠–٢٥ جنيه، ورسوم الاستقبال من مطار القاهرة ٥٠–٦٥ جنيه (أكتوبر ٢٠٢٦). الأسعار بتتغير، راجعها قبل ما تدفع، ولو حسيت إنك بتتزنق اتصل بـ ١٢٦ شرطة السياحة.</p>'+
+ '</div>';
+ document.body.appendChild(o);
+ o.querySelector(".x").addEventListener("click",close);
+ var r=o.querySelector("#m2frange");
+ r.addEventListener("input",function(){DIST=+r.value;fmt()});
+ var ch=o.querySelector("#m2fchips");
+ ROUTES.forEach(function(rt,i){var b=document.createElement("button");b.type="button";b.textContent=rt[0];b.addEventListener("click",function(){
+   DIST=rt[1];r.value=rt[1];AIR=rt[2]?1:0;
+   o.querySelector("#m2fair").className=AIR?"sel":"";
+   [].forEach.call(ch.children,function(x){x.className=""});b.className="sel";fmt()});ch.appendChild(b)});
+ o.querySelector("#m2fair").addEventListener("click",function(){AIR=AIR?0:1;this.className=AIR?"sel":"";fmt()});
+ o.querySelector("#m2fngt").addEventListener("click",function(){NIGHT=NIGHT?0:1;this.className=NIGHT?"sel":"";fmt()});
+ o.querySelector("#m2fgo").addEventListener("click",judge);
+ fmt();
+ return o;
+}
+function open(){var o=build();o.classList.add("on");document.documentElement.style.overflow="hidden"}
+function close(){var o=document.getElementById("m2f");if(o)o.classList.remove("on");document.documentElement.style.overflow=""}
+function inject(){try{if(document.getElementById("m2fb"))return;var bs=document.querySelectorAll("button");for(var i=0;i<bs.length;i++){var x=bs[i].textContent||"";if(x.indexOf("بقشيش")>=0){var b=bs[i].cloneNode(true);b.id="m2fb";b.textContent="حاسبة السعر العادل";b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();open()},true);bs[i].parentNode.insertBefore(b,bs[i].nextSibling);return}}}catch(e){}}
+function boot(){if(!document.body)return setTimeout(boot,40);inject();try{var mo=new MutationObserver(function(){clearTimeout(boot.t);boot.t=setTimeout(inject,300)});mo.observe(document.body,{childList:true,subtree:true})}catch(e){}}
+boot();
+}()}catch(e){}
