@@ -493,7 +493,7 @@ function css(){if(document.getElementById("m2fcss"))return;var st=document.creat
 "#m2f .row{display:flex;align-items:center;justify-content:space-between;gap:10px}"+
 "#m2f .lab{font-size:13.5px;font-weight:700;color:#14213d}"+
 "#m2f .val{font-size:20px;font-weight:800;color:#8a6a1f}"+
-"#m2f .val small{font-size:12px;font-weight:700;color:#7b8798}"+
+"#m2f .val small{font-size:12px;font-weight:700;color:#7b8798}#m2f .val{unicode-bidi:isolate}"+
 "#m2f input[type=range]{width:100%;accent-color:#c9a24a;height:26px}"+
 "#m2f .chips{display:flex;flex-wrap:wrap;gap:8px}"+
 "#m2f .chips button{border:1px solid #e3d3ab;background:#fbf4e2;color:#3c4a63;border-radius:999px;padding:8px 12px;font:600 12px inherit;font-family:inherit;cursor:pointer}"+
@@ -516,7 +516,7 @@ document.head.appendChild(st)}
 function fmt(){var c=calc();
  document.getElementById("m2fd").textContent=eg(DIST);
  document.getElementById("m2ftx").innerHTML=eg(c.tx)+' <small>جنيه</small>';
- document.getElementById("m2fub").innerHTML=eg(c.uMin)+' – '+eg(c.uMax)+' <small>جنيه</small>';
+ document.getElementById("m2fub").innerHTML='من '+eg(c.uMin)+' لـ '+eg(c.uMax)+' <small>جنيه</small>';
  document.getElementById("m2fband").innerHTML='السعر العادل للمشوار ده من <b>'+eg(c.lo)+'</b> لـ <b>'+eg(c.hi)+'</b> جنيه';
 }
 function judge(){
