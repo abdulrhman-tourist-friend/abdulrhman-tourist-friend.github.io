@@ -368,7 +368,7 @@ function dist(a,b,c,d){var R=6371,p=Math.PI/180;var dLat=(c-a)*p,dLon=(d-b)*p;va
 var PLACE=null,KM=null,ASKED=0,NEED=0,shown="",node=null;
 
 function css(){if(document.getElementById("m2plcss"))return;var st=document.createElement("style");st.id="m2plcss";st.textContent=
-"#m2plc{position:fixed;z-index:9990;top:calc(env(safe-area-inset-top,0px) + 14px);left:50%;transform:translateX(-50%);display:none;align-items:center;gap:6px;max-width:min(58vw,240px);padding:9px 15px;border-radius:999px;border:1px solid rgba(217,178,100,.6);background:rgba(11,22,48,.82);color:#f7eed8;font:700 12.5px/1.2 inherit;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;box-shadow:0 8px 22px rgba(4,10,24,.35);backdrop-filter:blur(6px)}"+
+"#m2plc{position:fixed;z-index:9990;top:calc(env(safe-area-inset-top,0px) + 14px);left:50%;transform:translateX(-50%);display:none;align-items:center;gap:6px;max-width:min(66vw,250px);padding:9px 15px;border-radius:14px;border:1px solid rgba(217,178,100,.6);background:rgba(11,22,48,.82);color:#f7eed8;font:700 12.5px/1.2 inherit;font-family:inherit;white-space:normal;text-align:center;line-height:1.3;cursor:pointer;box-shadow:0 8px 22px rgba(4,10,24,.35);backdrop-filter:blur(6px)}"+
 "#m2plc.on{display:inline-flex}#m2plc b{font-weight:800;color:#e6c88a}"+
 "#m2plov{position:fixed;inset:0;z-index:9991;background:rgba(6,12,28,.55);display:none;align-items:flex-end;justify-content:center}"+
 "#m2plov.on{display:flex}"+
@@ -457,7 +457,7 @@ function gps(){
    setPlace(best,bd);
   },function(){NEED=1;render()},{enableHighAccuracy:false,timeout:12000,maximumAge:600000})}catch(e){NEED=1;render()}
 }
-function boot(){if(!document.body)return setTimeout(boot,40);css();ensure();render();gps();
+function boot(){if(!document.body)return setTimeout(boot,40);css();ensure();render();gps();setInterval(function(){try{render()}catch(e){}},1500);
  try{var mo=new MutationObserver(function(){clearTimeout(boot.t);boot.t=setTimeout(function(){ensure();render()},500)});mo.observe(document.body,{childList:true,subtree:true})}catch(e){}}
 boot();
 }()}catch(e){}
