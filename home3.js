@@ -227,3 +227,33 @@ var t=0,iv=setInterval(function(){
    if(++t>1200) clearInterval(iv);
  },500);
 }catch(e){}}();
+
+/* add to home screen: one discreet bar, shown once, remembered after it is dismissed */
+;!function(){try{
+ if(window.__m2a2h) return; window.__m2a2h=1;
+ try{ if(localStorage.getItem('sayyah_a2hs')==='1') return; }catch(e){}
+ try{ if(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches) return; }catch(e){}
+ function build(){
+  try{
+   if(document.getElementById('m2a2h')) return;
+   var d=document.createElement('div'); d.id='m2a2h';
+   d.style.cssText='position:fixed;left:10px;right:10px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:9990;background:#fffdf7;border:1px solid #e6dcc6;border-radius:16px;box-shadow:0 10px 26px rgba(20,33,61,.16);padding:11px 10px 11px 12px;font-family:inherit;color:#14213d;display:flex;gap:9px;align-items:flex-start';
+   var ic=document.createElement('div'); ic.textContent='\uD83D\uDCF2'; ic.style.cssText='font-size:20px;line-height:1.1'; d.appendChild(ic);
+   var b=document.createElement('div'); b.style.cssText='flex:1;min-width:0';
+   var t=document.createElement('div'); t.textContent='ضيف التطبيق على شاشتك واشتغل من غير نت';
+   t.style.cssText='font-size:13.5px;font-weight:800;margin-bottom:4px;line-height:1.4';
+   var s1=document.createElement('div'); s1.textContent='آيفون: زرار المشاركة ← إضافة إلى الشاشة الرئيسية';
+   s1.style.cssText='font-size:11.5px;color:#6b6257;line-height:1.7';
+   var s2=document.createElement('div'); s2.textContent='أندرويد: القائمة ⋮ ← تثبيت التطبيق';
+   s2.style.cssText='font-size:11.5px;color:#6b6257;line-height:1.7';
+   b.appendChild(t); b.appendChild(s1); b.appendChild(s2); d.appendChild(b);
+   var x=document.createElement('button'); x.type='button'; x.textContent='\u2715';
+   x.setAttribute('aria-label','قفل');
+   x.style.cssText='flex:0 0 auto;width:34px;height:34px;border:0;background:none;color:#8a8072;font-size:17px;line-height:1;cursor:pointer;padding:0';
+   x.onclick=function(){ try{localStorage.setItem('sayyah_a2hs','1')}catch(e){} try{d.parentElement.removeChild(d)}catch(e){} };
+   d.appendChild(x);
+   document.body.appendChild(d);
+  }catch(e){}
+ }
+ setTimeout(build,2600);
+}catch(e){}}();
