@@ -365,7 +365,7 @@ var LM=[
 ];
 function nd(v){var a="٠١٢٣٤٥٦٧٨٩";return String(v).replace(/[0-9]/g,function(d){return a[+d]})}
 function dist(a,b,c,d){var R=6371,p=Math.PI/180;var dLat=(c-a)*p,dLon=(d-b)*p;var s=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(a*p)*Math.cos(c*p)*Math.sin(dLon/2)*Math.sin(dLon/2);return 2*R*Math.asin(Math.min(1,Math.sqrt(s)))}
-var NEAR=null,PICK=null,ASKED=0;
+var NEAR=null,PICK=null,ASKED=0,ASKQ="";
 function setNear(la,lo,fromGps){
  var best=null,bd=1e9;
  for(var i=0;i<LM.length;i++){var d=dist(la,lo,LM[i][1],LM[i][2]);if(d<bd){bd=d;best=LM[i]}}
@@ -373,9 +373,9 @@ function setNear(la,lo,fromGps){
  paint();
 }
 function css(){if(document.getElementById("m2plcss"))return;var st=document.createElement("style");st.id="m2plcss";st.textContent=
-".m2pl{display:inline-flex;align-items:center;gap:8px;margin:0 0 8px;padding:8px 14px;border-radius:999px;border:1px solid rgba(217,178,100,.55);background:rgba(11,22,48,.06);color:#14213d;font:600 13px inherit;font-family:inherit;cursor:pointer;max-width:100%;text-align:start}"+
+".m2pl{display:inline-flex;align-items:center;gap:8px;margin:0 0 8px;padding:9px 16px;white-space:nowrap;border-radius:999px;border:1px solid rgba(217,178,100,.55);background:rgba(11,22,48,.06);color:#14213d;font:600 13px inherit;font-family:inherit;cursor:pointer;max-width:100%;text-align:start}"+
 ".m2pl:active{transform:scale(.98)}.m2pl b{font-weight:800;color:#8a6a1f}"+
-".m2plw{display:flex;justify-content:flex-start;padding:0 4px}"+
+".m2plw{display:flex;justify-content:flex-start;width:100%;padding:0 2px}"+
 "#m2plov{position:fixed;inset:0;z-index:2147482600;background:rgba(6,12,28,.55);display:none;align-items:flex-end;justify-content:center}"+
 "#m2plov.on{display:flex}"+
 "#m2plov .sh{background:#0b1630;border-top:1px solid rgba(217,178,100,.35);border-radius:22px 22px 0 0;width:100%;max-width:520px;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));color:#faf4e4;font-family:inherit}"+
@@ -387,17 +387,18 @@ function css(){if(document.getElementById("m2plcss"))return;var st=document.crea
 document.head.appendChild(st)}
 
 function setVal(el,v){try{var s=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,"value").set;s.call(el,v);el.dispatchEvent(new Event("input",{bubbles:true}))}catch(e){}}
+function send(el,btn){try{var s2=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,"value").set;s2.call(el,"");el.dispatchEvent(new Event("input",{bubbles:true}));var s3=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,"value").set;s3.call(el,ASKQ);el.dispatchEvent(new Event("input",{bubbles:true}));if(btn)btn.click()}catch(e){}}
 function ask(name,km){
- var t="أنا واقف جنب "+name+(km!=null?" ("+nd(Math.max(1,Math.round(km)))+" كم)":"")+". إيه أقرب حاجة أعملها هنا؟";
- var q=document.getElementById("q");
- if(q&&q.getClientRects().length){setVal(q,t);var f=document.getElementById("f");if(f&&f.requestSubmit){try{f.requestSubmit()}catch(e){}}else{var b=f&&f.querySelector("button");if(b)b.click()}return}
+ ASKQ=name;
+ var q=document.getElementById("q"),sd=document.getElementById("send");
+ if(q&&q.getClientRects().length&&sd){send(q,sd);return}
  var h=document.getElementById("h4q");
- if(h&&h.getClientRects().length){setVal(h,t);var c=document.getElementById("h4comp");var b2=c&&c.querySelector("button");if(b2)b2.click()}
+ if(h&&h.getClientRects().length){var c=document.getElementById("h4comp");var b=c?c.querySelector("button"):null;if(b){send(h,b);return}}
 }
 function label(){
  if(NEAR)return "انت قريب من <b>"+NEAR.name+"</b> · "+nd(Math.max(1,Math.round(NEAR.km)))+" كم";
  if(PICK)return "انت جنب <b>"+PICK[0]+"</b>";
- return "قولّي انت فين عشان أساعدك في المكان";
+ return "قولّي انت فين";
 }
 function paint(){
  var cs=document.querySelectorAll(".m2pl");
