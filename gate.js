@@ -41,6 +41,7 @@ x.setAttribute('style','position:absolute;top:6px;right:8px;width:30px;height:30
 x.onclick=function(){try{d.parentNode.removeChild(d)}catch(e){}};d.appendChild(x);document.body.appendChild(d)}catch(e){}};
 if(document.body)setTimeout(mkh,1500);else document.addEventListener('DOMContentLoaded',function(){setTimeout(mkh,1500)})}
 return}
+if((function(){try{return ls.getItem('sayyah_web')==='1'}catch(e){return false}})()||/[?&]web=1/.test(location.search)){try{ls.setItem('sayyah_web','1')}catch(e){};return}
 window.stop();L.replace('install.html');
 }catch(e){}})();
 
