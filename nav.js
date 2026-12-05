@@ -512,3 +512,46 @@ fix();
  setInterval(btn,1200); btn();
  window.M2PACK={chooser:chooser,show:showMap,has:has};
 }catch(e){} })();
+
+/* m2team: the long team list folded into one row, "تيم السيوف", so settings stays short */
+(function(){ try{
+ if(window.__m2team) return; window.__m2team=1;
+ var html=null;
+ function open(){
+   var o=document.getElementById('m2teambox');
+   if(o){ o.style.display='flex'; return; }
+   var src=document.querySelector('.m2tm');
+   var content=html||(src?src.innerHTML:'');
+   o=document.createElement('div'); o.id='m2teambox';
+   o.style.cssText='position:fixed;inset:0;z-index:2147483001;background:rgba(20,24,38,.62);display:flex;align-items:center;justify-content:center;padding:16px';
+   var c=document.createElement('div');
+   c.style.cssText='background:#fffdf7;border-radius:18px;padding:16px;max-width:340px;width:100%;max-height:82vh;overflow:auto;box-shadow:0 18px 50px rgba(0,0,0,.35);font-family:inherit';
+   c.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div style="font-weight:800;color:#1b2a4a;font-size:17px">تيم السيوف</div><button type="button" style="background:none;border:0;font-size:18px;color:#8a8072">✕</button></div><div id="m2teamc">'+content+'</div>';
+   c.querySelector('button').onclick=function(){ o.style.display='none'; };
+   o.appendChild(c);
+   o.onclick=function(ev){ if(ev.target===o) o.style.display='none'; };
+   document.body.appendChild(o);
+ }
+ function run(){
+   var src=document.querySelector('.m2tm');
+   if(src){
+     if(!html) html=src.innerHTML;
+     if(src.style.display!=='none') src.style.display='none';
+   }
+   var set=document.getElementById('m2set'); if(!set) return;
+   var w=set.querySelector('.m2w'); if(!w) return;
+   if(document.getElementById('m2teamRow')) return;
+   var r=document.createElement('div'); r.id='m2teamRow'; r.className='m2r'; r.style.cursor='pointer';
+   var ic=document.createElement('div'); ic.className='ic';
+   ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;display:block"><circle cx="9" cy="8.4" r="3.2"/><path d="M3.2 19.4c.7-3.1 3-4.7 5.8-4.7s5.1 1.6 5.8 4.7"/><path d="M16 5.6a3 3 0 0 1 0 5.8"/><path d="M17.4 14.9c2 .5 3.3 2 3.8 4.5"/></svg>';
+   r.appendChild(ic);
+   var tx=document.createElement('div'); tx.className='tx';
+   var b=document.createElement('b'); b.textContent='تيم السيوف';
+   var sp=document.createElement('span'); sp.textContent='كل أسماء الفريق';
+   tx.appendChild(b); tx.appendChild(sp); r.appendChild(tx);
+   r.onclick=open;
+   w.appendChild(r);
+ }
+ setInterval(run,1200); run();
+ window.M2TEAM={open:open};
+}catch(e){} })();
