@@ -516,17 +516,35 @@ fix();
 /* m2team: the long team list folded into one row, "تيم السيوف", so settings stays short */
 (function(){ try{
  if(window.__m2team) return; window.__m2team=1;
- var html=null;
+ var data=null;
+ function collect(){
+   var src=document.querySelector('.m2tm'); if(!src) return null;
+   var lines=(src.innerText||'').split('\n').map(function(s){return s.replace(/\s+/g,' ').trim();}).filter(function(s){return s.length>1;});
+   var head=[],names=[];
+   lines.forEach(function(l){
+     if(/^[0-9]+\s*$/.test(l)) return;
+     if(/فريق العمل|مشروع التخرج/.test(l)&&names.length===0) head.push(l);
+     else names.push(l);
+   });
+   return {head:head,names:names};
+ }
  function open(){
    var o=document.getElementById('m2teambox');
    if(o){ o.style.display='flex'; return; }
-   var src=document.querySelector('.m2tm');
-   var content=html||(src?src.innerHTML:'');
+   var dd=data||collect();
+   var head=(dd&&dd.head.length?dd.head:['فريق العمل','مشروع التخرج']);
+   var names=(dd&&dd.names)||[];
+   var li=names.map(function(n,i){
+     return '<li style="display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid #efe6d2;color:#2b2b2b;font-size:14px;line-height:1.5">'
+       +'<span style="color:#b08b3a;font-weight:800;font-size:12.5px;min-width:18px">'+(i+1)+'</span><span>'+n+'</span></li>';
+   }).join('');
    o=document.createElement('div'); o.id='m2teambox';
    o.style.cssText='position:fixed;inset:0;z-index:2147483001;background:rgba(20,24,38,.62);display:flex;align-items:center;justify-content:center;padding:16px';
    var c=document.createElement('div');
-   c.style.cssText='background:#fffdf7;border-radius:18px;padding:16px;max-width:340px;width:100%;max-height:82vh;overflow:auto;box-shadow:0 18px 50px rgba(0,0,0,.35);font-family:inherit';
-   c.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div style="font-weight:800;color:#1b2a4a;font-size:17px">تيم السيوف</div><button type="button" style="background:none;border:0;font-size:18px;color:#8a8072">✕</button></div><div id="m2teamc">'+content+'</div>';
+   c.style.cssText='background:#fffdf7;border-radius:18px;padding:16px 16px 6px;max-width:340px;width:100%;max-height:82vh;overflow:auto;box-shadow:0 18px 50px rgba(0,0,0,.35);font-family:inherit;text-align:right';
+   c.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><div style="font-weight:800;color:#1b2a4a;font-size:17px">تيم السيوف</div><button type="button" style="background:none;border:0;font-size:18px;color:#8a8072">✕</button></div>'
+     +'<div style="color:#6b6257;font-size:12.5px;margin-bottom:12px">'+head.join(' · ')+'</div>'
+     +'<ol style="list-style:none;margin:0;padding:0">'+li+'</ol>';
    c.querySelector('button').onclick=function(){ o.style.display='none'; };
    o.appendChild(c);
    o.onclick=function(ev){ if(ev.target===o) o.style.display='none'; };
@@ -535,7 +553,7 @@ fix();
  function run(){
    var src=document.querySelector('.m2tm');
    if(src){
-     if(!html) html=src.innerHTML;
+     if(!data) data=collect();
      if(src.style.display!=='none') src.style.display='none';
    }
    var set=document.getElementById('m2set'); if(!set) return;
