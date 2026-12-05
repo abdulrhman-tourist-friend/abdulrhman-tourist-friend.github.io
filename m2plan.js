@@ -321,8 +321,8 @@
    var set=document.getElementById('m2set'); if(!set) return;
    if(document.getElementById('m2planRow')) return;
    var r=document.createElement('div'); r.id='m2planRow'; r.className='m2r';
-   r.style.cursor='pointer'; r.setAttribute('data-m2keep','1');
-   var a=document.createElement('div'); a.textContent='خطط يومك';
+   r.style.cursor='pointer';
+   var a=document.createElement('div'); a.textContent=T().title;
    var b=document.createElement('div'); b.textContent='‹'; b.style.color='#8a8072';
    r.appendChild(a); r.appendChild(b);
    r.onclick=function(){ open(); };
