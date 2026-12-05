@@ -58,25 +58,33 @@ function row(k,v,s){
  r.appendChild(a);r.appendChild(z);return r;
 }
 function open(){var d=sheet();d.classList.add("show");d.scrollTop=0}
-function btn(){
- var tl=document.getElementById("tools");
- if(!tl||document.getElementById("m2prBtn"))return;
+function mkBtn(id){
  var src=document.getElementById("plb");
- if(!src)return;
+ if(!src)return null;
  var b=src.cloneNode(true);
- b.id="m2prBtn";
+ b.id=id;
  b.removeAttribute("data-q");b.removeAttribute("data-k");b.removeAttribute("data-id");
  b.onclick=function(ev){if(ev&&ev.preventDefault)ev.preventDefault();open()};
- var t=b.querySelector("b")||b;
- var label="🎟️ أسعار التذاكر الرسمية";
- if(b.children.length&&b.children[0]&&b.children[0].tagName==="SPAN"){b.children[0].textContent="🎟️"}
  b.textContent="";
- var sp=document.createElement("span");sp.textContent="🎟️";
+ var sp=document.createElement("span");sp.textContent="\ud83c\udf9f\ufe0f";
  var tx=document.createElement("b");tx.textContent="أسعار التذاكر الرسمية";
  b.appendChild(sp);b.appendChild(tx);
- var anchor=document.getElementById("m2planBar2");
- if(anchor&&anchor.parentNode===tl)tl.insertBefore(b,anchor.nextSibling);
- else tl.insertBefore(b,tl.firstChild);
+ b.style.cssText="display:flex!important;align-items:center!important;gap:8px!important;width:100%!important;box-sizing:border-box!important;background:#14213d!important;color:#f6e7c1!important;border:1px solid #c9a227!important;border-radius:14px!important;padding:13px 14px!important;margin:0 0 10px!important;font-family:inherit!important;font-size:14.5px!important;font-weight:800!important;cursor:pointer!important;text-align:right!important;justify-content:flex-start!important";
+ return b;
+}
+function btn(){
+ var tl=document.getElementById("tools");
+ if(!tl)return;
+ if(!document.getElementById("m2prBtn")){
+  var b=mkBtn("m2prBtn");
+  if(!b)return;
+  tl.insertBefore(b,tl.firstChild);
+ }
+ var at=document.getElementById("atbody");
+ if(at&&!document.getElementById("m2prBtn2")){
+  var b2=mkBtn("m2prBtn2");
+  if(b2){b2.style.margin="10px 0 12px!important";at.insertBefore(b2,at.firstChild)}
+ }
 }
 function injectCards(){
  var cs=document.querySelectorAll("#atbody .fi");
