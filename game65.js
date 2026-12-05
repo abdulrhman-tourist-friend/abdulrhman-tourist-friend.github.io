@@ -816,3 +816,96 @@ function run(){try{build();entry()}catch(e){}}
 if(document.body)run();else document.addEventListener("DOMContentLoaded",run);
 setInterval(run,1500);
 }()}catch(e){}
+/* sayyah home arrangement: shorter hero, weather chip, thin emergency, travel hub */
+try{!function(){
+if(window.__m2home)return;window.__m2home=1;
+function css(){if(document.getElementById("m2hcss"))return;var s=document.createElement("style");s.id="m2hcss";
+s.textContent=
+"#h4head{height:140px!important;min-height:0!important;max-height:140px!important}"+
+"#h4mascot{top:6px!important;bottom:6px!important;left:4px!important;right:auto!important;width:102px!important;height:128px!important}"+
+"#h4head #h4txt{top:32px!important}"+
+"#h4head #h4bar{margin:5px 0 5px auto!important}"+
+"#m2lang4btn{top:8px!important;height:30px!important}"+
+"#m2wxBar{display:none!important}"+
+"#m2wxchip{position:absolute;top:8px;right:122px;z-index:6;display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 9px;border-radius:999px;background:rgba(255,255,255,.88);border:1px solid rgba(201,162,74,.55);color:#14213d;font-weight:800;font-size:11px;white-space:nowrap;box-shadow:0 4px 12px rgba(20,33,61,.14);cursor:pointer;max-width:150px;overflow:hidden}"+
+"#m2wxchip .v{overflow:hidden;text-overflow:ellipsis}"+
+"#h4cards{grid-template-columns:1fr 1fr!important;gap:8px!important}"+
+".h4card small,.h4card .ds,.h4card p{display:none!important}"+
+"#h4em{padding:6px 8px!important;border-radius:12px!important;align-items:center!important;min-height:0!important;flex-wrap:nowrap!important;gap:6px!important}"+"#h4em>.ic{width:18px!important;min-width:18px!important}"+"#h4em>span:nth-child(3){display:none!important}"+"#h4em>span:nth-child(2){min-width:0!important;white-space:nowrap!important}"+"#h4sp{flex:0 0 auto!important}"+"#h4comp{margin-top:auto!important}"+
+"#h4em .ic svg{width:16px!important;height:16px!important}"+
+"#h4em span>b{display:inline!important;font-size:12.5px!important}"+
+"#h4em span>small{display:inline!important;font-size:11.5px!important;margin-right:6px!important;color:#7d2a1e!important}"+
+"#m2fb{display:none!important}"+
+"#m2flink{display:block!important;width:100%;text-align:right;background:transparent;border:0;border-bottom:1px solid #f0e6cc;padding:9px 4px;color:#8a6a1f;font-weight:800;font-size:12.5px;font-family:inherit;cursor:pointer}"+
+"#m2tr #m2f{position:static!important;inset:auto!important;display:flex!important;background:transparent!important;overflow:visible!important;flex-direction:column;gap:10px;min-height:0!important}"+
+"#m2tr #m2f .top{display:none!important}"+
+"#m2tr #m2f .bd{padding:0!important}"+
+"#m2tr #m2ftabs{border-radius:12px;padding:8px}";
+document.head.appendChild(s)}
+
+function chip(){
+ var h=document.getElementById("h4head");if(!h)return;
+ var c=document.getElementById("m2wxchip");
+ if(!c){c=document.createElement("button");c.id="m2wxchip";c.type="button";
+  c.innerHTML='<span id="m2wxi"></span><span class="v" id="m2wxv"></span>';
+  c.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();week()},true);
+  h.appendChild(c)}
+ var ic=document.getElementById("m2wxi"),v=document.getElementById("m2wxv");
+ var top=document.getElementById("m2wxTop"),ico=document.getElementById("m2wxIcon");
+ var t=top?(top.textContent||"").trim():"";
+ var i=ico?(ico.textContent||"").trim():"";
+ if(t&&v&&v.textContent!==t)v.textContent=t;
+ if(i&&ic&&ic.textContent!==i)ic.textContent=i;
+}
+function week(){
+ try{
+  var wx=document.getElementById("m2wxBar");if(!wx)return;
+  var bs=wx.querySelectorAll("button");
+  for(var i=0;i<bs.length;i++){var t=(bs[i].textContent||"");if(t.indexOf("أيام")>=0){bs[i].click();return}}
+ }catch(e){}
+}
+function sub(){
+ var b=document.getElementById("m2trbtn");if(!b)return;
+ var s=b.querySelector("span");
+ var want="المواصلات والأسعار وحاسبة السعر العادل";
+ if(s&&s.textContent!==want)s.textContent=want;
+}
+function embed(){
+ var tr=document.getElementById("m2tr");if(!tr)return;
+ var bd=tr.querySelector(".bd");if(!bd)return;
+ var f=document.getElementById("m2f");
+ if(!f){var tile=document.getElementById("m2fb");if(tile){try{tile.click()}catch(e){}f=document.getElementById("m2f");if(f)f.classList.remove("on");document.documentElement.style.overflow=""}}
+ if(!f)return;
+ if(f.parentNode===bd)return;
+ if(!document.getElementById("m2fh")){
+  var h=document.createElement("div");h.id="m2fh";h.className="sec";
+  h.innerHTML='<h3>حاسبة السعر العادل</h3><div class="src">اختار المسافة أو المكان وشوف العادل كام قبل ما تدفع. نفس الأرقام الرسمية اللي فوق.</div>';
+  bd.appendChild(h)}
+ bd.appendChild(f);
+}
+function link(){
+ var fb=document.getElementById("m2fb");if(!fb)return;
+ if(document.getElementById("m2flink"))return;
+ var a=document.createElement("button");a.id="m2flink";a.type="button";
+ a.textContent="حاسبة السعر العادل ›";
+ a.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();openCalc()},true);
+ fb.parentNode.insertBefore(a,fb.nextSibling);
+}
+function openCalc(){
+ var tr=document.getElementById("m2tr");if(!tr)return;
+ tr.classList.add("on");tr.scrollTop=0;
+ setTimeout(function(){var h=document.getElementById("m2fh");if(h)h.scrollIntoView({block:"start"})},250);
+}
+function arfix(){
+ try{
+  var em=document.getElementById("h4em");if(!em)return;
+  var sm=em.querySelector("small");if(!sm)return;
+  var t=sm.textContent||"";
+  var c=t.replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]});
+  if(c!==t)sm.textContent=c;
+ }catch(e){}
+}
+function run(){try{css();chip();sub();embed();link();arfix()}catch(e){}}
+if(document.body)run();else document.addEventListener("DOMContentLoaded",run);
+setInterval(run,1500);
+}()}catch(e){}
