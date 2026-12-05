@@ -160,3 +160,15 @@ fix();
   }
  }catch(e){}
 })();
+
+/* m2off: a quiet bar when the phone has no connection, the app still runs from the cache */
+(function(){ try{
+ if(window.__m2off) return; window.__m2off=1;
+ var bar=null;
+ function mk(){ if(bar) return bar; bar=document.createElement('div'); bar.id='m2offbar';
+  bar.style.cssText='position:fixed;left:0;right:0;top:0;z-index:2147482000;background:#1b2a4a;color:#fff;font-family:inherit;font-size:12px;font-weight:600;text-align:center;padding:6px 10px;line-height:1.5;';
+  bar.textContent='مفيش نت دلوقتي، التطبيق شغال من الموبايل'; return bar; }
+ function sync(){ try{ if(navigator.onLine){ if(bar) bar.style.display='none'; } else { if(!document.body) return; document.body.appendChild(mk()); bar.style.display='block'; } }catch(e){} }
+ addEventListener('online',sync); addEventListener('offline',sync); sync();
+ setInterval(sync,20000);
+}catch(e){} })();
