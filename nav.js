@@ -250,3 +250,75 @@ fix();
  }
  setInterval(row,1500); row();
 }catch(e){} })();
+
+/* m2upd: updates from the developer, plain Arabic, saved on the phone so they still show with no connection */
+(function(){ try{
+ if(window.__m2upd) return; window.__m2upd=1;
+ var UPD=[{id:'2026-12-05',t:'تحديث جديد من عبد الرحمن هاني',s:'المطور',items:[
+   'صور حقيقية لكل الأماكن السياحية بدل الصور القديمة',
+   'أصوات وموسيقى جوّه الألعاب، وتقدر تقفلها من الإعدادات',
+   'تفتح التطبيق من غير تسجيل: زرار "كمّل من غير اسم" تحت خانة الاسم',
+   'رمز QR في الإعدادات توريه للي جنبك فيدخل التطبيق على طول',
+   'التطبيق شغال من غير نت: الأماكن والخريطة بيفتحوا أوفلاين',
+   'لينك يفتح مكان معين على طول، زي الأهرامات'
+ ]}];
+ function gs(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
+ function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+ var all=UPD;
+ try{ var c=JSON.parse(gs('m2upd_cache','null')); if(c&&c.length&&c[0].id>UPD[0].id) all=c; else ss('m2upd_cache',JSON.stringify(UPD)); }catch(e){ ss('m2upd_cache',JSON.stringify(UPD)); }
+ function seen(){ return gs('m2upd_seen',''); }
+ function unread(){ var s=seen(); return all.filter(function(u){return u.id>s;}).length; }
+ function markSeen(){ ss('m2upd_seen',all[0].id); paint(); }
+ function paint(){
+   var b=document.getElementById('m2updBadge'); if(!b) return;
+   var n=unread();
+   b.textContent=n>9?'9+':String(n);
+   b.style.display=n>0?'inline-block':'none';
+ }
+ function listHtml(){
+   var h='';
+   all.forEach(function(u){
+     h+='<div style="text-align:right;margin-bottom:14px">'
+       +'<div style="font-weight:800;color:#1b2a4a;font-size:15px">'+u.t+'</div>'
+       +'<div style="color:#9a8f7d;font-size:12px;margin:2px 0 8px">'+u.s+' · '+u.id+'</div>'
+       +'<ul style="margin:0;padding-right:18px;color:#4a4438;font-size:13.5px;line-height:1.85">';
+     u.items.forEach(function(i){ h+='<li>'+i+'</li>'; });
+     h+='</ul></div>';
+   });
+   return h;
+ }
+ function open(){
+   var o=document.getElementById('m2updbox');
+   if(o){ o.style.display='flex'; markSeen(); return; }
+   o=document.createElement('div'); o.id='m2updbox';
+   o.style.cssText='position:fixed;inset:0;z-index:2147483001;background:rgba(20,24,38,.62);display:flex;align-items:center;justify-content:center;padding:18px';
+   var c=document.createElement('div');
+   c.style.cssText='background:#fffdf7;border-radius:18px;padding:18px;max-width:340px;width:100%;max-height:78vh;overflow:auto;box-shadow:0 18px 50px rgba(0,0,0,.35);font-family:inherit';
+   c.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div style="font-weight:800;color:#1b2a4a;font-size:17px">تحديثات البرنامج</div><button type="button" style="background:none;border:0;font-size:18px;color:#8a8072;cursor:pointer">✕</button></div>'+listHtml();
+   c.querySelector('button').onclick=function(){ o.style.display='none'; };
+   o.appendChild(c);
+   o.onclick=function(ev){ if(ev.target===o) o.style.display='none'; };
+   document.body.appendChild(o);
+   markSeen();
+ }
+ function row(){
+   var set=document.getElementById('m2set'); if(!set) return;
+   var w=set.querySelector('.m2w'); if(!w) return;
+   if(document.getElementById('m2updRow')) { paint(); return; }
+   var r=document.createElement('div'); r.id='m2updRow'; r.className='m2r'; r.style.cursor='pointer';
+   var ic=document.createElement('div'); ic.className='ic';
+   ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;display:block"><path d="M6.6 9.6a5.4 5.4 0 0 1 10.8 0c0 4 1.6 5.4 1.6 5.4H5s1.6-1.4 1.6-5.4z"/><path d="M10.2 18.4a2 2 0 0 0 3.6 0"/></svg>';
+   r.appendChild(ic);
+   var tx=document.createElement('div'); tx.className='tx';
+   var b=document.createElement('b'); b.textContent='تحديثات البرنامج';
+   var sp=document.createElement('span'); sp.textContent='الجديد من عبد الرحمن هاني';
+   tx.appendChild(b); tx.appendChild(sp); r.appendChild(tx);
+   var bd=document.createElement('div'); bd.id='m2updBadge';
+   bd.style.cssText='background:#d23b3b;color:#fff;border-radius:999px;min-width:20px;height:20px;line-height:20px;text-align:center;font-size:12px;font-weight:800;padding:0 5px;margin-right:auto;display:none';
+   r.appendChild(bd);
+   r.onclick=function(){ open(); };
+   w.appendChild(r);
+   paint();
+ }
+ setInterval(row,1500); row();
+}catch(e){} })();
