@@ -68,7 +68,15 @@ var MAP=[
  [/Abu Simbel/i,'/photos/33-abusimbel.webp'],
  [/Bibliotheca/i,'/photos/34-alex.webp'],
  [/Qaitbay/i,'/photos/46-qaitbay.webp'],
- [/White Desert/i,'/photos/48-white.webp']
+ [/White Desert/i,'/photos/48-white.webp'],
+ [/Khan el-Khalili/i,'/photos/1-50-khan.webp'],
+ [/Ibn Tulun/i,'/photos/2-51-ibntulun.webp'],
+ [/Hanging Church/i,'/photos/3-52-hanging.webp'],
+ [/Pompey/i,'/photos/4-53-pompey.webp'],
+ [/Valley of the Kings/i,'/photos/5-54-valley.webp'],
+ [/Dendera/i,'/photos/6-55-dendera.webp'],
+ [/Catherine/i,'/photos/7-56-catherine.webp'],
+ [/Shali/i,'/photos/8-57-siwa.webp']
 ];
 function L(){try{return localStorage.getItem('lang')==='en'?'en':'ar'}catch(e){return 'ar'}}
 function fix(){
