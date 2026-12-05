@@ -357,3 +357,49 @@ fix();
  }
  setInterval(row,1500); row();
 }catch(e){} })();
+
+/* m2geo: coordinates for every place, the base for nearby, offline city packs and the audio guide.
+   Source: Wikipedia/Wikimedia coordinates, free. */
+(function(){ try{
+ if(window.__m2geo) return; window.__m2geo=1;
+ var P=[
+  {k:'Giza Pyramids',ar:'أهرامات الجيزة',city:'cairo',lat:29.9761,lon:31.1328},
+  {k:'Step Pyramid of Djoser',ar:'سقارة',city:'cairo',lat:29.8711,lon:31.2167},
+  {k:'Bent Pyramid',ar:'دهشور',city:'cairo',lat:29.7903,lon:31.2092},
+  {k:'Grand Egyptian Museum',ar:'المتحف المصري الكبير',city:'cairo',lat:29.9950,lon:31.1193},
+  {k:'Saladin Citadel',ar:'قلعة صلاح الدين',city:'cairo',lat:30.0294,lon:31.2614},
+  {k:'Khan el-Khalili',ar:'خان الخليلي',city:'cairo',lat:30.0475,lon:31.2622},
+  {k:'Al-Azhar Mosque',ar:'الجامع الأزهر',city:'cairo',lat:30.0457,lon:31.2627},
+  {k:'Ibn Tulun',ar:'مسجد ابن طولون',city:'cairo',lat:30.0289,lon:31.2494},
+  {k:'Hanging Church',ar:'الكنيسة المعلقة',city:'cairo',lat:30.0054,lon:31.2301},
+  {k:'Bibliotheca Alexandrina',ar:'مكتبة الإسكندرية',city:'alex',lat:31.2089,lon:29.9092},
+  {k:'Qaitbay',ar:'قلعة قايتباي',city:'alex',lat:31.2130,lon:29.8852},
+  {k:'Pompey',ar:'عمود السواري',city:'alex',lat:31.1825,lon:29.8964},
+  {k:'Karnak',ar:'معبد الكرنك',city:'luxor',lat:25.7183,lon:32.6583},
+  {k:'Luxor Temple',ar:'معبد الأقصر',city:'luxor',lat:25.7000,lon:32.6392},
+  {k:'Valley of the Kings',ar:'وادي الملوك',city:'luxor',lat:25.7408,lon:32.6022},
+  {k:'Hatshepsut',ar:'معبد حتشبسوت',city:'luxor',lat:25.7383,lon:32.6066},
+  {k:'Edfu',ar:'معبد إدفو',city:'aswan',lat:24.9778,lon:32.8733},
+  {k:'Kom Ombo',ar:'معبد كوم أمبو',city:'aswan',lat:24.4519,lon:32.9281},
+  {k:'Philae',ar:'معبد فيلة',city:'aswan',lat:24.0208,lon:32.8894},
+  {k:'Abu Simbel',ar:'أبو سمبل',city:'aswan',lat:22.3369,lon:31.6256},
+  {k:'Dendera',ar:'معبد دندرة',city:'qena',lat:26.1417,lon:32.6703},
+  {k:'Catherine',ar:'دير سانت كاترين',city:'sinai',lat:28.5556,lon:33.9761},
+  {k:'White Desert',ar:'الصحراء البيضاء',city:'newvalley',lat:27.2773,lon:28.2004},
+  {k:'Shali',ar:'قلعة شالي',city:'siwa',lat:29.2013,lon:25.5191}
+ ];
+ function norm(s){ return (s||'').replace(/[\u0640]/g,'').toLowerCase(); }
+ function find(txt){ var t=norm(txt); for(var i=0;i<P.length;i++){ if(t.indexOf(norm(P[i].k))>=0) return P[i]; } return null; }
+ function haversine(a,b,c,d){ var R=6371000,r=Math.PI/180; var dLat=(c-a)*r,dLon=(d-b)*r; var s=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(dLon/2)*Math.sin(dLon/2); return 2*R*Math.asin(Math.sqrt(s)); }
+ function tag(){
+   var cards=document.querySelectorAll('.fi');
+   for(var i=0;i<cards.length;i++){
+     var c=cards[i]; if(c.getAttribute('data-lat')) continue;
+     var p=find(c.innerText||''); if(!p) continue;
+     c.setAttribute('data-lat',p.lat); c.setAttribute('data-lon',p.lon); c.setAttribute('data-city',p.city); c.setAttribute('data-par',p.ar);
+   }
+ }
+ try{ new MutationObserver(tag).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+ setInterval(tag,1200); tag();
+ window.M2GEO={places:P,find:find,haversine:haversine,tag:tag};
+}catch(e){} })();
