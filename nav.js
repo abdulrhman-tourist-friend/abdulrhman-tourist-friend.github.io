@@ -574,3 +574,184 @@ fix();
  setInterval(run,1200); run();
  window.M2TEAM={open:open};
 }catch(e){} })();
+
+/* m2near: "قريب مني" sorts the places by how far they are from where you stand, with walking time and the opening hours we can actually source */
+(function(){ try{
+ if(window.__m2near) return; window.__m2near=1;
+ var GEO=window.M2GEO||{places:[],haversine:function(){return 0;}};
+
+ /* hours we could source from the official pages; anything not here says so instead of guessing */
+ var HOURS={
+  'Giza Pyramids':{o:'07:00',c:'17:00'},
+  'Grand Egyptian Museum':{o:'08:30',c:'19:00',n:'الجاليريهات ٩ص لـ ٦م، والسبت والأربع لـ ٩م'},
+  'Karnak':{c:'17:00'},
+  'Saladin Citadel':{c:'17:00'}
+ };
+
+ var CITY={
+  cairo:{ar:'القاهرة',lat:30.0444,lon:31.2357},
+  alex:{ar:'الإسكندرية',lat:31.2001,lon:29.9187},
+  luxor:{ar:'الأقصر',lat:25.6872,lon:32.6396},
+  aswan:{ar:'أسوان',lat:24.0889,lon:32.8998},
+  qena:{ar:'قنا',lat:26.1551,lon:32.7160},
+  sinai:{ar:'سانت كاترين',lat:28.5556,lon:33.9761},
+  newvalley:{ar:'الواحات',lat:25.5173,lon:29.4666},
+  siwa:{ar:'سيوة',lat:29.2032,lon:25.5195}
+ };
+
+ var state={on:false,from:null,label:''};
+
+ function ad(n){ return String(n).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+ function fmtDist(m){
+   if(m<950) return ad(Math.max(10,Math.round(m/10)*10))+' م';
+   if(m<1950){ return ad((m/1000).toFixed(1)).replace('.','٫')+' كم'; }
+   return ad(Math.round(m/1000))+' كم';
+ }
+ function fmtWalk(m){
+   var min=Math.max(1,Math.round(m/80));
+   if(min===1) return 'دقيقة مشي';
+   if(min===2) return 'دقيقتين مشي';
+   if(min>90) return ad(Math.round(min/60))+' ساعات مشي';
+   return ad(min)+' دقايق مشي';
+ }
+ function clock(){
+   try{
+     var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+     var h=0,m=0;
+     for(var i=0;i<p.length;i++){ if(p[i].type==='hour') h=parseInt(p[i].value,10); if(p[i].type==='minute') m=parseInt(p[i].value,10); }
+     return h*60+m;
+   }catch(e){ var d=new Date(); return d.getHours()*60+d.getMinutes(); }
+ }
+ function fmtClock(t){
+   var a=t.split(':'), h=parseInt(a[0],10), m=parseInt(a[1]||'0',10);
+   var h12=h%12; if(h12===0) h12=12;
+   var s=ad(h12); if(m) s+=':'+ad(m<10?'0'+m:m);
+   return s+(h<12?'ص':'م');
+ }
+ function status(k){
+   var h=HOURS[k]; if(!h) return 'المواعيد مش متأكدة';
+   var now=clock();
+   var o=h.o?hm(h.o):null, c=h.c?hm(h.c):null;
+   if(o!==null&&c!==null){
+     if(now>=o&&now<c) return 'فاتح دلوقتي • يقفل '+fmtClock(h.c);
+     return 'مقفول • يفتح '+fmtClock(h.o);
+   }
+   if(c!==null) return now<c? 'يقفل '+fmtClock(h.c) : 'مقفول دلوقتي';
+   return 'المواعيد مش متأكدة';
+ }
+ function hm(t){ var a=t.split(':'); return parseInt(a[0],10)*60+parseInt(a[1]||'0',10); }
+
+ function cards(){ return [].slice.call(document.querySelectorAll('.fi')); }
+
+ function bar(){
+   var host=document.getElementById('atbody'); if(!host) return null;
+   var b=document.getElementById('m2nearBar');
+   if(b&&b.parentNode===host) return b;
+   if(b&&b.parentNode) b.parentNode.removeChild(b);
+   b=document.createElement('div'); b.id='m2nearBar';
+   b.style.cssText='display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 14px;font-family:inherit';
+   var btn=document.createElement('button'); btn.type='button'; btn.id='m2nearBtn';
+   btn.style.cssText='display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:800;font-family:inherit;background:#1b2a4a;color:#f6e7c1;cursor:pointer';
+   btn.textContent='📍 قريب مني';
+   btn.onclick=go;
+   b.appendChild(btn);
+   var note=document.createElement('span'); note.id='m2nearNote';
+   note.style.cssText='font-size:12px;color:#6b6257;font-family:inherit';
+   b.appendChild(note);
+   host.insertBefore(b,host.firstChild);
+   return b;
+ }
+ function note(txt){
+   var n=document.getElementById('m2nearNote'); if(n) n.textContent=txt||'';
+ }
+
+ function paint(lat,lon,label){
+   var P=GEO.places||[];
+   var list=[];
+   cards().forEach(function(c){
+     var la=parseFloat(c.getAttribute('data-lat')), lo=parseFloat(c.getAttribute('data-lon'));
+     if(isNaN(la)||isNaN(lo)) return;
+     var d=GEO.haversine(lat,lon,la,lo);
+     var key=null;
+     for(var i=0;i<P.length;i++){ if(P[i].lat===la&&P[i].lon===lo){ key=P[i].k; break; } }
+     list.push({el:c,d:d,key:key});
+   });
+   list.sort(function(a,b){ return a.d-b.d; });
+   list.forEach(function(it){
+     var fb=it.el.querySelector('.fb')||it.el;
+     var old=fb.querySelector('.m2nearRow'); if(old) old.parentNode.removeChild(old);
+     var row=document.createElement('div'); row.className='m2nearRow';
+     row.style.cssText='display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 2px;font-size:12.5px;color:#2b2b2b;font-family:inherit';
+     var d1=document.createElement('span'); d1.style.cssText='font-weight:800;color:#1b2a4a'; d1.textContent=fmtDist(it.d);
+     var d2=document.createElement('span'); d2.textContent='• '+fmtWalk(it.d);
+     var st=document.createElement('span');
+     var txt=it.key?status(it.key):'المواعيد مش متأكدة';
+     st.textContent='• '+txt;
+     st.style.cssText='color:'+(txt.indexOf('فاتح')===0?'#1f7a4d':(txt.indexOf('مقفول')===0?'#a33a2a':'#8a8072'))+';font-weight:700';
+     row.appendChild(d1); row.appendChild(d2); row.appendChild(st);
+     var tg=fb.querySelector('.tg');
+     if(tg&&tg.nextSibling) fb.insertBefore(row,tg.nextSibling); else fb.appendChild(row);
+   });
+   var host=document.getElementById('atbody');
+   if(host){ list.forEach(function(it){ host.appendChild(it.el); }); }
+   state.on=true; state.from={lat:lat,lon:lon}; state.label=label||'';
+   var b=document.getElementById('m2nearBtn');
+   if(b) b.textContent='📍 الأقرب الأول';
+   note(label? ('المسافات من '+label):'المسافات من موقعك دلوقتي');
+ }
+
+ function clear(){
+   [].slice.call(document.querySelectorAll('.m2nearRow')).forEach(function(x){ if(x.parentNode) x.parentNode.removeChild(x); });
+   var host=document.getElementById('atbody');
+   if(host){
+     var list=cards().slice();
+     list.sort(function(a,b){ return (parseInt(a.getAttribute('data-o')||'0',10))-(parseInt(b.getAttribute('data-o')||'0',10)); });
+     list.forEach(function(c){ host.appendChild(c); });
+   }
+   state.on=false; state.from=null; state.label='';
+   var b=document.getElementById('m2nearBtn'); if(b) b.textContent='📍 قريب مني';
+   note('');
+ }
+
+ function cityPicker(){
+   var b=document.getElementById('m2nearBar'); if(!b) return;
+   var old=document.getElementById('m2nearCities'); if(old){ old.parentNode.removeChild(old); return; }
+   var w=document.createElement('div'); w.id='m2nearCities';
+   w.style.cssText='display:flex;gap:6px;flex-wrap:wrap;width:100%;margin-top:8px';
+   Object.keys(CITY).forEach(function(k){
+     var c=CITY[k];
+     var btn=document.createElement('button'); btn.type='button';
+     btn.style.cssText='border:1px solid #e2d6bb;background:#fffdf7;color:#1b2a4a;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer';
+     btn.textContent=c.ar;
+     btn.onclick=function(){ paint(c.lat,c.lon,'وسط '+c.ar); };
+     w.appendChild(btn);
+   });
+   b.appendChild(w);
+   note('مش عارفين مكانك، اختار مدينتك');
+ }
+
+ function go(){
+   if(state.on){ clear(); return; }
+   if(!navigator.geolocation){ cityPicker(); return; }
+   note('بندور على مكانك...');
+   navigator.geolocation.getCurrentPosition(function(pos){
+     var old=document.getElementById('m2nearCities'); if(old) old.parentNode.removeChild(old);
+     paint(pos.coords.latitude,pos.coords.longitude,'');
+   },function(){
+     cityPicker();
+   },{enableHighAccuracy:true,timeout:9000,maximumAge:60000});
+ }
+
+ function ensure(){
+   var host=document.getElementById('atbody'); if(!host) return;
+   var cs=cards(); if(!cs.length) return;
+   cs.forEach(function(c,i){ if(!c.getAttribute('data-o')) c.setAttribute('data-o',String(i)); });
+   bar();
+   if(state.on&&state.from){
+     var any=host.querySelector('.m2nearRow');
+     if(!any) paint(state.from.lat,state.from.lon,state.label);
+   }
+ }
+ setInterval(ensure,1200); ensure();
+ window.M2NEAR={go:go,city:function(k){ var c=CITY[k]; if(c) paint(c.lat,c.lon,'وسط '+c.ar); },clear:clear};
+}catch(e){} })();
