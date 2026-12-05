@@ -365,7 +365,7 @@ var LM=[
 ];
 function nd(v){var a="٠١٢٣٤٥٦٧٨٩";return String(v).replace(/[0-9]/g,function(d){return a[+d]})}
 function dist(a,b,c,d){var R=6371,p=Math.PI/180;var dLat=(c-a)*p,dLon=(d-b)*p;var s=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(a*p)*Math.cos(c*p)*Math.sin(dLon/2)*Math.sin(dLon/2);return 2*R*Math.asin(Math.min(1,Math.sqrt(s)))}
-var PLACE=null,KM=null,ASKED=0,shown="",node=null;
+var PLACE=null,KM=null,ASKED=0,NEED=0,shown="",node=null;
 
 function css(){if(document.getElementById("m2plcss"))return;var st=document.createElement("style");st.id="m2plcss";st.textContent=
 "#m2plc{position:fixed;z-index:9990;top:calc(env(safe-area-inset-top,0px) + 14px);left:50%;transform:translateX(-50%);display:none;align-items:center;gap:6px;max-width:62vw;padding:9px 15px;border-radius:999px;border:1px solid rgba(217,178,100,.6);background:rgba(11,22,48,.82);color:#f7eed8;font:700 12.5px/1.2 inherit;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;box-shadow:0 8px 22px rgba(4,10,24,.35);backdrop-filter:blur(6px)}"+
@@ -394,8 +394,8 @@ function ensure(){
 
 function render(){
  var n=ensure();
- if(!PLACE){n.classList.remove("on");return}
- var t="انت قريب من <b>"+PLACE[0]+"</b>"+(KM!=null?" · "+nd(Math.max(1,Math.round(KM)))+" كم":"");
+ if(!PLACE&&!NEED){n.classList.remove("on");return}
+ var t=PLACE?("انت قريب من <b>"+PLACE[0]+"</b>"+(KM!=null?" · "+nd(Math.max(1,Math.round(KM)))+" كم":"")):"قولّي انت فين";
  if(shown!==t){n.innerHTML=t;shown=t}
  if(overlayOpen()||!homeVisible()){n.classList.remove("on")}else{n.classList.add("on")}
 }
@@ -445,7 +445,7 @@ function gps(){
    var la=p.coords.latitude,lo=p.coords.longitude,best=null,bd=1e9;
    for(var i=0;i<LM.length;i++){var d=dist(la,lo,LM[i][1],LM[i][2]);if(d<bd){bd=d;best=LM[i]}}
    setPlace(best,bd);
-  },function(){},{enableHighAccuracy:false,timeout:12000,maximumAge:600000})}catch(e){}
+  },function(){NEED=1;render()},{enableHighAccuracy:false,timeout:12000,maximumAge:600000})}catch(e){NEED=1;render()}
 }
 function boot(){if(!document.body)return setTimeout(boot,40);css();ensure();render();gps();
  try{var mo=new MutationObserver(function(){clearTimeout(boot.t);boot.t=setTimeout(function(){ensure();render()},500)});mo.observe(document.body,{childList:true,subtree:true})}catch(e){}}
