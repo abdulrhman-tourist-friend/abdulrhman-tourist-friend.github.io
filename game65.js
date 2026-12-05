@@ -348,3 +348,90 @@ function watchRun(){try{var mo2=new MutationObserver(function(){cardify()});mo2.
 function boot(){if(!document.body)return setTimeout(boot,40);css();watch();watchRun();inject();cardify()}
 boot();
 }()}catch(e){}
+/* sayyah place-aware chat */
+try{!function(){
+if(window.__m2place)return;window.__m2place=1;
+var LM=[
+["الأهرامات",29.97916667,31.13416667],
+["أبو الهول",29.97526,31.13758],
+["الكرنك",25.7183,32.6583],
+["معبد الأقصر",25.7,32.63916667],
+["وادي الملوك",25.74083333,32.60222222],
+["فيلة",24.02083333,32.88944444],
+["أبو سمبل",22.33694444,31.62555556],
+["المتحف المصري",30.047778,31.233333],
+["خان الخليلي",30.0475,31.26222222],
+["قلعة قايتباي",31.213,29.8852]
+];
+function nd(v){var a="٠١٢٣٤٥٦٧٨٩";return String(v).replace(/[0-9]/g,function(d){return a[+d]})}
+function dist(a,b,c,d){var R=6371,p=Math.PI/180;var dLat=(c-a)*p,dLon=(d-b)*p;var s=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(a*p)*Math.cos(c*p)*Math.sin(dLon/2)*Math.sin(dLon/2);return 2*R*Math.asin(Math.min(1,Math.sqrt(s)))}
+var NEAR=null,PICK=null,ASKED=0;
+function setNear(la,lo,fromGps){
+ var best=null,bd=1e9;
+ for(var i=0;i<LM.length;i++){var d=dist(la,lo,LM[i][1],LM[i][2]);if(d<bd){bd=d;best=LM[i]}}
+ NEAR={name:best[0],km:bd};PICK=fromGps?null:best[0];
+ paint();
+}
+function css(){if(document.getElementById("m2plcss"))return;var st=document.createElement("style");st.id="m2plcss";st.textContent=
+".m2pl{display:inline-flex;align-items:center;gap:8px;margin:0 0 8px;padding:8px 14px;border-radius:999px;border:1px solid rgba(217,178,100,.55);background:rgba(11,22,48,.06);color:#14213d;font:600 13px inherit;font-family:inherit;cursor:pointer;max-width:100%;text-align:start}"+
+".m2pl:active{transform:scale(.98)}.m2pl b{font-weight:800;color:#8a6a1f}"+
+".m2plw{display:flex;justify-content:flex-start;padding:0 4px}"+
+"#m2plov{position:fixed;inset:0;z-index:2147482600;background:rgba(6,12,28,.55);display:none;align-items:flex-end;justify-content:center}"+
+"#m2plov.on{display:flex}"+
+"#m2plov .sh{background:#0b1630;border-top:1px solid rgba(217,178,100,.35);border-radius:22px 22px 0 0;width:100%;max-width:520px;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));color:#faf4e4;font-family:inherit}"+
+"#m2plov h3{margin:0 0 12px;font-size:16px;font-weight:800;color:#e6c88a;text-align:center}"+
+"#m2plov .ls{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-height:52vh;overflow:auto}"+
+"#m2plov .ls button{padding:12px 10px;border-radius:14px;border:1px solid rgba(217,178,100,.4);background:rgba(250,244,228,.06);color:#faf4e4;font:700 14px inherit;font-family:inherit;cursor:pointer}"+
+"#m2plov .ls button:active{background:rgba(217,178,100,.25)}"+
+"#m2plov .x{margin-top:12px;width:100%;padding:12px;border-radius:999px;border:0;background:rgba(250,244,228,.1);color:#f4ead0;font:700 15px inherit;font-family:inherit;cursor:pointer}";
+document.head.appendChild(st)}
+
+function setVal(el,v){try{var s=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,"value").set;s.call(el,v);el.dispatchEvent(new Event("input",{bubbles:true}))}catch(e){}}
+function ask(name,km){
+ var t="أنا واقف جنب "+name+(km!=null?" ("+nd(Math.max(1,Math.round(km)))+" كم)":"")+". إيه أقرب حاجة أعملها هنا؟";
+ var q=document.getElementById("q");
+ if(q&&q.getClientRects().length){setVal(q,t);var f=document.getElementById("f");if(f&&f.requestSubmit){try{f.requestSubmit()}catch(e){}}else{var b=f&&f.querySelector("button");if(b)b.click()}return}
+ var h=document.getElementById("h4q");
+ if(h&&h.getClientRects().length){setVal(h,t);var c=document.getElementById("h4comp");var b2=c&&c.querySelector("button");if(b2)b2.click()}
+}
+function label(){
+ if(NEAR)return "انت قريب من <b>"+NEAR.name+"</b> · "+nd(Math.max(1,Math.round(NEAR.km)))+" كم";
+ if(PICK)return "انت جنب <b>"+PICK[0]+"</b>";
+ return "قولّي انت فين عشان أساعدك في المكان";
+}
+function paint(){
+ var cs=document.querySelectorAll(".m2pl");
+ for(var i=0;i<cs.length;i++){cs[i].innerHTML=label()}
+}
+function sheet(){
+ css();
+ var ov=document.getElementById("m2plov");
+ if(!ov){ov=document.createElement("div");ov.id="m2plov";document.body.appendChild(ov);
+  ov.addEventListener("click",function(e){if(e.target===ov)ov.classList.remove("on")})}
+ var h='<div class="sh"><h3>انت قريب من أنهي مكان؟</h3><div class="ls">';
+ for(var i=0;i<LM.length;i++){h+='<button type="button" data-i="'+i+'">'+LM[i][0]+'</button>'}
+ h+='</div><button type="button" class="x">إلغاء</button></div>';
+ ov.innerHTML=h;
+ ov.querySelector(".ls").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-i]");if(!b)return;var i=+b.getAttribute("data-i");NEAR=null;PICK=LM[i];ov.classList.remove("on");paint();ask(LM[i][0],null)});
+ ov.querySelector(".x").addEventListener("click",function(){ov.classList.remove("on")});
+ ov.classList.add("on");
+}
+function tap(){if(NEAR){ask(NEAR.name,NEAR.km)}else if(PICK){ask(PICK[0],null)}else{sheet()}}
+function mk(){var b=document.createElement("div");b.className="m2plw";var p=document.createElement("button");p.type="button";p.className="m2pl";p.innerHTML=label();p.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();tap()},true);b.appendChild(p);return b}
+function inject(){
+ css();
+ var f=document.getElementById("f");
+ if(f&&f.parentNode&&!f.parentNode.querySelector(".m2plw")){f.parentNode.insertBefore(mk(),f)}
+ var c=document.getElementById("h4comp");
+ if(c&&c.parentNode&&!c.parentNode.querySelector(".m2plw")){c.parentNode.insertBefore(mk(),c)}
+ paint();
+}
+function gps(){
+ if(ASKED)return;ASKED=1;
+ try{if(!navigator.geolocation)return;
+  navigator.geolocation.getCurrentPosition(function(p){if(!p||!p.coords)return;setNear(p.coords.latitude,p.coords.longitude,true)},function(){},{enableHighAccuracy:false,timeout:8000,maximumAge:600000})}catch(e){}
+}
+function boot(){if(!document.body)return setTimeout(boot,40);inject();gps();
+ try{var mo=new MutationObserver(function(){clearTimeout(boot.t);boot.t=setTimeout(inject,300)});mo.observe(document.body,{childList:true,subtree:true})}catch(e){}}
+boot();
+}()}catch(e){}
