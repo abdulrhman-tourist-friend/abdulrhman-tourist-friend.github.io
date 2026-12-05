@@ -567,3 +567,241 @@ function inject(){try{if(document.getElementById("m2fb"))return;var bs=document.
 function boot(){if(!document.body)return setTimeout(boot,40);inject();try{var mo=new MutationObserver(function(){clearTimeout(boot.t);boot.t=setTimeout(inject,300)});mo.observe(document.body,{childList:true,subtree:true})}catch(e){}}
 boot();
 }()}catch(e){}
+/* sayyah official tickets tab inside the fairness calculator */
+try{!function(){
+if(window.__m2tick)return;window.__m2tick=1;
+function ar(x){var d="٠١٢٣٤٥٦٧٨٩";return String(x).replace(/[0-9]/g,function(c){return d[+c]})}
+function num(v){var d="٠١٢٣٤٥٦٧٨٩";return String(v).replace(/[٠-٩]/g,function(c){return String(d.indexOf(c))})}
+/* نفس أرقام صفحة "أسعار التذاكر الرسمية" اللي في التطبيق: [الاسم, أجانب, طالب أجنبي, مصري, طالب مصري] */
+var P=[
+["الأهرامات وهضبة الجيزة",700,350,60,30],
+["معبد الكرنك",600,300,40,20],
+["وادي الملوك",750,375,60,30],
+["المتحف المصري في التحرير",550,275,30,10],
+["معبد الأقصر",500,250,40,20],
+["معبد فيلة",550,275,40,20],
+["معبد كوم أمبو",450,225,40,20]
+];
+var CUR=0, SEL=0;
+function css(){if(document.getElementById("m2tk-css"))return;var s=document.createElement("style");s.id="m2tk-css";
+s.textContent=
+"#m2ftabs{display:flex;gap:8px;padding:10px 16px 4px;background:#0b1630}"+
+"#m2ftabs button{flex:1;border:1px solid rgba(230,200,138,.35);background:rgba(250,244,228,.08);color:#e9dcc0;border-radius:12px;padding:9px 8px;font:700 13px inherit;font-family:inherit;cursor:pointer}"+
+"#m2ftabs button.sel{background:#e6c88a;color:#14213d;border-color:#e6c88a}"+
+"#m2ftkbd{padding:14px 16px calc(24px + env(safe-area-inset-bottom,0px));display:none;flex-direction:column;gap:12px}"+
+"#m2ftkbd.on{display:flex}"+
+"#m2ftkbd .lead{margin:0;font-size:13px;line-height:1.7;color:#3c4a63}"+
+"#m2ftkbd .sw{display:flex;gap:8px}"+
+"#m2ftkbd .sw button{flex:1;border:1px solid #e3d3ab;background:#fbf4e2;color:#3c4a63;border-radius:12px;padding:10px;font:700 12.5px inherit;font-family:inherit;cursor:pointer}"+
+"#m2ftkbd .sw button.sel{background:#14213d;color:#f7eed8;border-color:#14213d}"+
+"#m2ftkbd .tl{background:#fff;border:1px solid #ecdcb8;border-radius:16px;overflow:hidden}"+
+"#m2ftkbd .tr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid #f2e8d2;cursor:pointer}"+
+"#m2ftkbd .tr:last-child{border-bottom:0}"+
+"#m2ftkbd .tr.sel{background:#fdf3dc}"+
+"#m2ftkbd .tr .tn{font-size:13.5px;font-weight:800;color:#14213d}"+
+"#m2ftkbd .tr .tp{font-size:15px;font-weight:800;color:#8a6a1f;white-space:nowrap;unicode-bidi:isolate}"+
+"#m2ftkbd .tr .tp small{font-size:11.5px;font-weight:700;color:#7b8798}"+
+"#m2ftkbd .tr .ts{display:block;font-size:11.5px;font-weight:600;color:#7b8798;margin-top:3px}"+
+"#m2ftkbd .qc{background:#fff;border:1px solid #ecdcb8;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}"+
+"#m2ftkbd .qc .lab{font-size:13.5px;font-weight:700;color:#14213d}"+
+"#m2ftkbd .q{display:flex;gap:8px}"+
+"#m2ftkbd .q input{flex:1;border:1px solid #e3d3ab;border-radius:12px;padding:12px;font:700 15px inherit;font-family:inherit;background:#fff;color:#14213d;text-align:center}"+
+"#m2ftkbd .q button{border:0;border-radius:12px;padding:12px 18px;background:linear-gradient(180deg,#e2c27a,#c9a24a);color:#14213d;font:800 14px inherit;font-family:inherit;cursor:pointer}"+
+"#m2ftkbd .res{display:none;border-radius:14px;padding:12px 14px;font:700 14px inherit;font-family:inherit;line-height:1.65}"+
+"#m2ftkbd .res.on{display:block}"+
+"#m2ftkbd .res.ok{background:#e8f6ee;color:#146b3a;border:1px solid #b9e3c9}"+
+"#m2ftkbd .res.mid{background:#fdf3dc;color:#8a5a10;border:1px solid #f0dcae}"+
+"#m2ftkbd .res.bad{background:#fdeaea;color:#9c2222;border:1px solid #f3c4c4}"+
+"#m2ftkbd .warn{background:#fff4f2;border:1px solid #f3d3cd;border-radius:16px;padding:12px 14px;font-size:12.5px;line-height:1.75;color:#7d2a1e}"+
+"#m2ftkbd .foot{font-size:11.5px;line-height:1.7;color:#7b8798;text-align:center}";
+document.head.appendChild(s)}
+
+function price(){var p=P[SEL];return CUR===0?p[3]:p[1]}
+function render(){
+ var i,l="",st=CUR===0?4:2,ss=CUR===0?5:3;
+ for(i=0;i<P.length;i++){
+  var p=P[i];
+  l+='<div class="tr'+(i===SEL?' sel':'')+'" data-i="'+i+'"><div><span class="tn">'+p[0]+'</span><span class="ts">طالب '+ar(p[ss])+' جنيه</span></div><div class="tp">'+ar(p[st])+' <small>جنيه</small></div></div>';
+ }
+ document.getElementById("m2tklist").innerHTML=l;
+ document.getElementById("m2tklab").textContent="دفعت كام في "+P[SEL][0]+"؟";
+ var b=document.getElementById("m2tktag");if(b)b.textContent="الرسمي "+ar(price())+" جنيه";
+ var r=document.getElementById("m2tkres");if(r){r.className="res";r.textContent=""}
+}
+function judge(){
+ var el=document.getElementById("m2tkres");
+ var v=parseFloat(num(document.getElementById("m2tkq").value||""));
+ var off=price();
+ if(!isFinite(v)||v<=0){el.className="res on mid";el.textContent="اكتب المبلغ اللي دفعته بالأرقام.";return}
+ if(v<=off*1.05){el.className="res on ok";el.textContent="ده سعر الشباك بالظبط. تمام، مفيش نصب."}
+ else if(v<=off*1.3){el.className="res on mid";el.textContent="زيادة بسيطة. الرسمي "+ar(off)+" جنيه، والفرق "+ar(Math.round(v-off))+" جنيه."}
+ else{el.className="res on bad";el.textContent="ده أكتر من الرسمي بـ "+ar(Math.round(v-off))+" جنيه. الرسمي "+ar(off)+" جنيه بس، والتذكرة من الشباك الرسمي أو الموقع الرسمي."}
+}
+function build(){
+ var f=document.getElementById("m2f");if(!f)return;
+ if(document.getElementById("m2ftabs"))return;
+ css();
+ var top=f.querySelector(".top");if(!top)return;
+ var bd=f.querySelector(".bd");if(!bd)return;
+ bd.id="m2fbdx";
+ var tabs=document.createElement("div");tabs.id="m2ftabs";
+ tabs.innerHTML='<button type="button" data-t="0" class="sel">التاكسي</button><button type="button" data-t="1">التذاكر</button>';
+ top.insertAdjacentElement("afterend",tabs);
+ var tk=document.createElement("div");tk.id="m2ftkbd";tk.className="bd";
+ tk.innerHTML='<p class="lead">أسعار التذاكر الرسمية من الشباك. لو حد بره الشباك طلب أكتر، ده نصب.</p>'+
+ '<div class="sw"><button type="button" data-c="0" class="sel">مصريين</button><button type="button" data-c="1">أجانب</button></div>'+
+ '<div class="tl" id="m2tklist"></div>'+
+ '<div class="qc"><div class="lab" id="m2tklab">دفعت كام؟</div><div class="q"><input id="m2tkq" inputmode="numeric" placeholder="١٠٠"><button type="button" id="m2tkgo">احسب</button></div><div class="res" id="m2tkres"></div></div>'+
+ '<div class="warn">لو حد بيبيعلك تذكرة بأكتر من السعر ده، ده نصب. التذكرة من الشباك الرسمي أو الموقع الرسمي بس، وبلاش تدفع لحد على الطريق.</div>'+
+ '<div class="foot">الأسعار بالجنيه المصري، وآخر تحديث ٥ ديسمبر ٢٠٢٦. الأسعار بتتغير، اتأكد قبل ما تروح. المتحف المصري الكبير وأبو سمبل لسه من غير سعر مؤكد، اسأل في الشباك.</div>';
+ f.appendChild(tk);
+ tabs.addEventListener("click",function(ev){
+  var t=ev.target.closest?ev.target.closest("button[data-t]"):null;if(!t)return;
+  var k=t.getAttribute("data-t");
+  var bs=tabs.querySelectorAll("button");
+  for(var i=0;i<bs.length;i++)bs[i].className=(bs[i]===t?"sel":"");
+  bd.style.display=(k==="0")?"flex":"none";
+  tk.style.display=(k==="0")?"none":"flex";
+  tk.className=(k==="0")?"bd":"bd on";
+  if(k==="0")tk.style.display="none";else tk.style.display="flex";
+  if(k==="1")render();
+ });
+ tk.addEventListener("click",function(ev){
+  var t=ev.target.closest?ev.target.closest(".tr"):null;
+  if(t){SEL=+t.getAttribute("data-i");render();return}
+  var c=ev.target.closest?ev.target.closest("button[data-c]"):null;
+  if(c){CUR=+c.getAttribute("data-c");var bs=tk.querySelectorAll(".sw button");for(var i=0;i<bs.length;i++)bs[i].className=(bs[i]===c?"sel":"");render();return}
+  if(ev.target.id==="m2tkgo")judge();
+ });
+ if(bd)bd.style.display="flex";
+}
+function run(){try{build()}catch(e){}}
+if(document.body)run();else document.addEventListener("DOMContentLoaded",run);
+setInterval(run,1500);
+}()}catch(e){}
+/* sayyah: masafir gowa masr entry */
+try{!function(){
+if(window.__m2tr)return;window.__m2tr=1;
+function ar(x){var d="٠١٢٣٤٥٦٧٨٩";return String(x).replace(/[0-9]/g,function(c){return d[+c]})}
+/* [الاسم, كم من القاهرة, المواصلات, أقل ميزانية للفرد في اليوم, أعلى ميزانية, أحسن وقت, ليه تروح, يوم واحد] */
+var S=[
+["الإسكندرية",220,"قطر أو جوباص",700,1200,"طول السنة، وأحلى في الخريف","الكورنيش والمكتبة وقلعة قايتباي وأكلة سمك على البحر",0],
+["مرسى مطروح",520,"باص من القاهرة أو من إسكندرية",900,1500,"يوليو وأغسطس","أنضف بحر في مصر، وعجيبة على ٢٤ كم منها",0],
+["العلمين الجديدة",450,"باص",800,1400,"الصيف","أبراج العلمين والممشى والمتحف الروماني",0],
+["رشيد",260,"من إسكندرية باص أو ميكروباص ساعة",300,600,"طول السنة","بيت زكي وأبو مندور وأحلى سمك في الدلتا",1],
+["بورسعيد",220,"قطر",500,900,"الربيع والخريف","الممشى السياحي والمتحف الحربي وأكلة سمك",0],
+["الإسماعيلية",150,"قطر",400,700,"الشتا","قناة السويس والبحيرات المرة والمتحف",1],
+["العين السخنة",150,"باص أو بعربيتك",600,1200,"طول السنة","أقرب بحر للقاهرة، ساعة ونص على الطريق",1],
+["رأس سدر",200,"باص",600,1000,"الصيف والخريف","بحر هادي ورخيص وقريب",1],
+["الفيوم",100,"باص",400,700,"الشتا والربيع","وادي الريان وبحيرة قارون والسواقي",1],
+["وادي الحيتان",150,"عربية من الفيوم",700,1200,"نوفمبر لـ مارس","محمية تراث عالمي وحفريات حيتان",1],
+["المنيا",240,"قطر",400,700,"الشتا","بني حسن وتونة الجبل ومقابر الأشراف",0],
+["أسيوط",370,"قطر",450,800,"الشتا","دير المحرق وأبو تيج",0],
+["سوهاج",460,"قطر",450,800,"الشتا","أبيدوس ومعبد سيتي الأول",0],
+["الأقصر",650,"قطر من ٢٩٠ جنيه (ثانية مكيفة)",900,1500,"أكتوبر لـ مارس","الكرنك ووادي الملوك، أكبر متحف مفتوح في العالم",0],
+["أسوان",900,"قطر من ١٥٠ جنيه (تهوية) أو ٢٥٠ (ثالثة مكيفة)",900,1500,"نوفمبر لـ مارس","النيل والفيلة ومعبد فيلة",0],
+["أبو سمبل",1100,"طيران أو باص من أسوان ٣ ساعات",1100,1800,"نوفمبر لـ مارس","تعامد الشمس ٢٢ فبراير و٢٢ أكتوبر",0],
+["الغردقة",500,"باص أو طيران",1200,2000,"طول السنة","شعاب مرجانية وجزيرة الجفتون",0],
+["شرم الشيخ",550,"طيران أو باص",1400,2500,"أكتوبر لـ أبريل","راس محمد ونعمة والبلو هول",0],
+["دهب",650,"طيران لشرم وبعدها باص ساعة",700,1200,"طول السنة","أرخص وأحلى غطس في مصر",0],
+["سيوة",750,"باص من القاهرة أو من مطروح",800,1300,"أكتوبر لـ مارس","عين كليوباترا والغروب على بحيرة الملح",0]
+];
+var CAP=0, DAY=0;
+function css(){if(document.getElementById("m2tr-css"))return;var s=document.createElement("style");s.id="m2tr-css";
+s.textContent=
+"#m2trbtn{display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid #ecdcb8;border-radius:16px;padding:13px 14px;margin:10px 12px 4px;box-shadow:0 6px 18px rgba(20,33,61,.07);cursor:pointer;text-align:right}"+
+"#m2trbtn b{font-size:14.5px;font-weight:800;color:#14213d}"+
+"#m2trbtn span{font-size:12px;color:#6b7793;line-height:1.5}"+
+"#m2tr{position:fixed;inset:0;z-index:2147483200;background:#fdf6e6;color:#14213d;display:none;flex-direction:column;font-family:inherit;overflow:auto;-webkit-overflow-scrolling:touch}"+
+"#m2tr.on{display:flex}"+
+"#m2tr .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 10px;background:linear-gradient(180deg,#12224a,#0b1630);color:#faf4e4}"+
+"#m2tr .top h2{margin:0;font-size:17px;font-weight:800;color:#e6c88a}"+
+"#m2tr .top .x{background:rgba(250,244,228,.12);border:0;color:#faf4e4;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer}"+
+"#m2tr .bd{padding:14px 16px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}"+
+"#m2tr p{margin:0;font-size:13px;line-height:1.7;color:#3c4a63}"+
+"#m2tr .chips{display:flex;flex-wrap:wrap;gap:8px}"+
+"#m2tr .chips button{border:1px solid #e3d3ab;background:#fbf4e2;color:#3c4a63;border-radius:999px;padding:8px 12px;font:600 12px inherit;font-family:inherit;cursor:pointer}"+
+"#m2tr .chips button.sel{background:#14213d;color:#f7eed8;border-color:#14213d}"+
+"#m2tr .cnt{font-size:12px;font-weight:700;color:#7b8798}"+
+"#m2tr .st{background:#fff;border:1px solid #ecdcb8;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;cursor:pointer}"+
+"#m2tr .st .h{display:flex;align-items:center;justify-content:space-between;gap:8px}"+
+"#m2tr .st .h b{font-size:14.5px;font-weight:800;color:#14213d}"+
+"#m2tr .st .dc{font-size:10.5px;font-weight:800;color:#146b3a;background:#e8f6ee;border:1px solid #b9e3c9;border-radius:999px;padding:3px 8px;white-space:nowrap}"+
+"#m2tr .st .l{font-size:12px;color:#6b7793;line-height:1.6}"+
+"#m2tr .st .p{font-size:12.5px;font-weight:800;color:#8a6a1f}"+
+"#m2tr .st .det{display:none;margin-top:8px;padding-top:9px;border-top:1px dashed #eadfc4;font-size:12.5px;line-height:1.75;color:#3c4a63}"+
+"#m2tr .st.open .det{display:block}"+
+"#m2tr .sec{background:#fff;border:1px solid #ecdcb8;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}"+
+"#m2tr .sec h3{margin:0;font-size:14px;font-weight:800;color:#14213d}"+
+"#m2tr .fr{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;line-height:1.8;color:#3c4a63}"+
+"#m2tr .fr b{font-weight:800;color:#14213d;white-space:nowrap}"+
+"#m2tr .lk{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}"+
+"#m2tr .lk a{flex:1;min-width:calc(50% - 8px);text-align:center;text-decoration:none;background:#14213d;color:#f6e7c1;border:1px solid #c9a227;border-radius:12px;padding:10px 8px;font-size:12.5px;font-weight:800}"+
+"#m2tr .src{font-size:11.5px;line-height:1.7;color:#7b8798}"+
+"#m2tr .foot{font-size:11.5px;line-height:1.7;color:#7b8798;text-align:center}";
+document.head.appendChild(s)}
+
+function list(){
+ var box=document.getElementById("m2trl");if(!box)return;
+ var i,h="",n=0;
+ for(i=0;i<S.length;i++){
+  var s=S[i];
+  if(DAY&&!s[7])continue;
+  if(CAP&&s[3]*4>CAP)continue;
+  n++;
+  h+='<div class="st" data-i="'+i+'"><div class="h"><b>'+s[0]+'</b>'+(s[7]?'<span class="dc">يوم واحد</span>':'')+'</div>'+
+  '<div class="l">'+ar(s[1])+' كم من القاهرة · '+s[2]+'</div>'+
+  '<div class="p">من '+ar(s[3])+' جنيه للفرد في اليوم</div>'+
+  '<div class="det">'+s[6]+'<br>أحسن وقت: '+s[5]+(s[7]?'<br>ينفع تروح وترجع في نفس اليوم':'')+'</div></div>';
+ }
+ box.innerHTML=h;
+ document.getElementById("m2trn").textContent=ar(n)+" محطة";
+}
+function build(){
+ if(document.getElementById("m2tr"))return;
+ css();
+ var d=document.createElement("div");d.id="m2tr";d.dir="rtl";
+ d.innerHTML='<div class="top"><h2>مسافر جوه مصر؟</h2><button type="button" class="x" id="m2trx">✕</button></div>'+
+ '<div class="bd">'+
+ '<p>أسعار بالجنيه لرحلة عيلة ٤ أفراد. اختار ميزانيتك وشوف المحطات اللي على قدها، والمواصلات الرسمية تحت.</p>'+
+ '<div class="chips" id="m2trc"><button type="button" data-c="0" class="sel">الكل</button><button type="button" data-c="2000">لحد ٢٠٠٠ جنيه</button><button type="button" data-c="3000">لحد ٣٠٠٠ جنيه</button><button type="button" data-c="5000">لحد ٥٠٠٠ جنيه</button><button type="button" data-d="1">يوم واحد بس</button></div>'+
+ '<div class="cnt" id="m2trn">٢٠ محطة</div>'+
+ '<div id="m2trl" style="display:flex;flex-direction:column;gap:10px"></div>'+
+ '<div class="sec"><h3>مواصلات بأسعار رسمية</h3>'+
+ '<div class="fr"><span>القاهرة ← الإسكندرية</span><b>قطر ٦٥ أو ٩٠ جنيه</b></div>'+
+ '<div class="fr"><span>جوباص القاهرة ← الإسكندرية</span><b>من ٢١٠ جنيه</b></div>'+
+ '<div class="fr"><span>القاهرة ← الأقصر</span><b>قطر من ٢٩٠ جنيه</b></div>'+
+ '<div class="fr"><span>القاهرة ← أسوان</span><b>قطر من ١٥٠ جنيه</b></div>'+
+ '<div class="lk"><a href="https://enr.gov.eg" target="_blank" rel="noopener">سكة حديد مصر</a><a href="https://go-bus.com" target="_blank" rel="noopener">جوباص</a></div>'+
+ '<div class="src">أسعار القطارات بعد زيادة يوليو ٢٠٢٦، وأسعار جوباص فبراير ٢٠٢٦. الحجز من الموقع الرسمي بس.</div></div>'+
+ '<div class="sec"><h3>رحلات يوم واحد</h3>'+
+ '<div class="fr"><span>من القاهرة</span><b>السخنة · رأس سدر · الإسماعيلية · الفيوم · وادي الحيتان</b></div>'+
+ '<div class="fr"><span>من إسكندرية</span><b>رشيد · العلمين</b></div></div>'+
+ '<div class="foot">أسعار اليوم للفرد تقديرية لـ ٢٠٢٦ (سكن وأكل وتنقل)، مش أسعار رسمية. أسعار المواصلات فوق من المصادر الرسمية.</div>'+
+ '</div>';
+ document.body.appendChild(d);
+ d.addEventListener("click",function(ev){
+  var t=ev.target;
+  if(t.id==="m2trx"){d.classList.remove("on");return}
+  var c=t.closest?t.closest("button[data-c]"):null;
+  if(c){var bs=d.querySelectorAll("#m2trc button");for(var i=0;i<bs.length;i++)bs[i].className="";c.className="sel";CAP=+c.getAttribute("data-c");DAY=0;list();return}
+  var db=t.closest?t.closest("button[data-d]"):null;
+  if(db){DAY=DAY?0:1;db.className=DAY?"sel":"";if(DAY){CAP=0;var b2=d.querySelectorAll("#m2trc button");for(var j=0;j<b2.length;j++)b2[j].className=(j===0?"sel":"")}list();return}
+  var st=t.closest?t.closest(".st"):null;
+  if(st){st.classList.toggle("open")}
+ });
+ list();
+}
+function entry(){
+ var h=document.getElementById("h4in");if(!h)return;
+ if(document.getElementById("m2trbtn"))return;
+ var card=document.getElementById("h4cards");if(!card)return;
+ var b=document.createElement("div");b.id="m2trbtn";
+ b.innerHTML='<b>مسافر جوه مصر؟</b><span>أسعار بالجنيه ومواصلات ورحلات يوم واحد</span>';
+ b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();var d=document.getElementById("m2tr");if(d){d.classList.add("on");d.scrollTop=0}},true);
+ if(card.nextSibling)h.insertBefore(b,card.nextSibling);else h.appendChild(b);
+}
+function run(){try{build();entry()}catch(e){}}
+if(document.body)run();else document.addEventListener("DOMContentLoaded",run);
+setInterval(run,1500);
+}()}catch(e){}
