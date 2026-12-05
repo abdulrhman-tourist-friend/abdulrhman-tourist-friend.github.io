@@ -1,0 +1,35 @@
+name: sayyah-fix
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rewrite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: identity backup and snapshots
+        run: |
+          git config user.name "abdulrhman-tourist-friend"
+          git config user.email "abdulrhman-tourist-friend@users.noreply.github.com"
+          git rev-parse 'HEAD^{tree}' > /tmp/tree_before
+          git rev-list --count main > /tmp/count_before
+          git push origin HEAD:refs/heads/backup-$(date +%Y%m%d-%H%M%S)
+      - name: rewrite messages
+        run: |
+          MSG='تحديث من المطور عبد الرحمن هاني'
+          export MSG
+          FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch -f --msg-filter 'cat >/dev/null; printf "%s" "$MSG"' main
+      - name: verify content unchanged
+        run: |
+          echo "count before=$(cat /tmp/count_before) after=$(git rev-list --count main)"
+          echo "tree before=$(cat /tmp/tree_before)"
+          echo "tree after =$(git rev-parse 'HEAD^{tree}')"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$(cat /tmp/tree_before)" || { echo "TREE CHANGED abort"; exit 1; }
+          test "$(git rev-list --count main)" = "$(cat /tmp/count_before)" || { echo "COUNT CHANGED abort"; exit 1; }
+          echo "distinct subjects:"
+          git log --format='%s' main | sort -u
+      - name: force push
+        run: git push --force origin main
