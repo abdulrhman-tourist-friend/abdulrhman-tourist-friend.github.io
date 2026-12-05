@@ -686,7 +686,7 @@ fix();
      var d2=document.createElement('span'); d2.textContent='• '+fmtWalk(it.d);
      var st=document.createElement('span');
      var txt=it.key?status(it.key):'المواعيد مش متأكدة';
-     st.textContent='• '+txt;
+     st.textContent=txt;
      st.style.cssText='color:'+(txt.indexOf('فاتح')===0?'#1f7a4d':(txt.indexOf('مقفول')===0?'#a33a2a':'#8a8072'))+';font-weight:700;font-size:12px';
      row.appendChild(d1); row.appendChild(d2); row.appendChild(st);
      var tg=fb.querySelector('.tg');
