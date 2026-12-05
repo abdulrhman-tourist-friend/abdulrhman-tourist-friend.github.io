@@ -161,18 +161,53 @@ fix();
  }catch(e){}
 })();
 
-/* m2off: a quiet bar when the phone has no connection, the app still runs from the cache */
+/* m2off: offline state shown as a row in settings, nothing overlays the app */
 (function(){ try{
  if(window.__m2off) return; window.__m2off=1;
- var bar=null;
- function mk(){ if(bar) return bar; bar=document.createElement('div'); bar.id='m2offbar';
-  bar.style.cssText='position:fixed;left:0;right:0;top:0;z-index:2147482000;background:#1b2a4a;color:#fff;font-family:inherit;font-size:12px;font-weight:600;text-align:center;padding:6px 10px;line-height:1.5;';
-  bar.textContent='مفيش نت دلوقتي، التطبيق شغال من الموبايل'; return bar; }
- function sync(){ try{ if(navigator.onLine){ if(bar) bar.style.display='none'; } else { if(!document.body) return; document.body.appendChild(mk()); bar.style.display='block'; } }catch(e){} }
- addEventListener('online',sync); addEventListener('offline',sync); sync();
- setInterval(sync,20000);
+ var ready=false;
+ function probe(){
+   try{
+     if(!(window.caches&&caches.keys)) return;
+     caches.keys().then(function(k){
+       var mine=k.filter(function(x){return x.indexOf('sayyah-')===0;});
+       if(!mine.length){ ready=false; return; }
+       caches.open(mine[0]).then(function(c){ c.keys().then(function(a){ ready=a.length>8; paint(); }); });
+     }).catch(function(){});
+   }catch(e){}
+ }
+ function txt(){
+   if(!navigator.onLine) return ['مفيش نت دلوقتي، والتطبيق شغال من الموبايل','#d98324'];
+   if(ready) return ['محفوظ على الموبايل، بيفتح من غير نت','#2e8b57'];
+   return ['بيتحفظ على الموبايل أول مرة','#8a8072'];
+ }
+ function paint(){
+   var sp=document.getElementById('m2offTxt'), dot=document.getElementById('m2offDot');
+   if(!sp) return;
+   var t=txt(); sp.textContent=t[0]; if(dot) dot.style.background=t[1];
+ }
+ function row(){
+   var set=document.getElementById('m2set'); if(!set) return;
+   var w=set.querySelector('.m2w'); if(!w) return;
+   if(document.getElementById('m2offRow')){ paint(); return; }
+   var r=document.createElement('div'); r.id='m2offRow'; r.className='m2r';
+   var ic=document.createElement('div'); ic.className='ic';
+   ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;display:block"><path d="M3.6 8.6a12 12 0 0 1 16.8 0"/><path d="M6.6 12a8 8 0 0 1 10.8 0"/><path d="M9.6 15.4a4 4 0 0 1 4.8 0"/><circle cx="12" cy="18.6" r="1"/></svg>';
+   r.appendChild(ic);
+   var tx=document.createElement('div'); tx.className='tx';
+   var b=document.createElement('b'); b.textContent='شغال من غير نت';
+   var sp=document.createElement('span'); sp.id='m2offTxt'; sp.textContent='بيتحفظ على الموبايل أول مرة';
+   tx.appendChild(b); tx.appendChild(sp); r.appendChild(tx);
+   var dot=document.createElement('div'); dot.id='m2offDot';
+   dot.style.cssText='width:10px;height:10px;border-radius:50%;background:#8a8072;margin-right:auto';
+   r.appendChild(dot);
+   w.appendChild(r);
+   probe(); paint();
+ }
+ addEventListener('online',function(){ paint(); probe(); });
+ addEventListener('offline',paint);
+ setInterval(row,1500); row();
+ probe();
 }catch(e){} })();
-
 /* m2gname: a row in settings so a guest who skipped the name can add it later. Hidden for anyone who already has a name. */
 (function(){ try{
  if(window.__m2gname) return; window.__m2gname=1;
