@@ -403,7 +403,7 @@ function place(){
   var fx=[].slice.call(document.querySelectorAll("div,section,aside")).filter(function(e){var st=getComputedStyle(e);if(st.position!=="fixed")return false;var b=e.getBoundingClientRect();return b.top<20&&b.height>60&&b.height<220&&b.width>innerWidth*0.6});
   for(var i=0;i<fx.length;i++){var t2=(fx[i].innerText||"");if(t2.length<8)continue;if(/Add to Home|الشاشة الرئيسية|تثبيت|ثبت التطبيق/.test(t2)){var bb=fx[i].getBoundingClientRect();if(bb.bottom+8>top)top=Math.round(bb.bottom+8)}}
  }catch(e){}
- n.style.top=top+"px";n.style.left="auto";n.style.right=left+"px";
+ n.style.top=top+"px";n.style.left="auto";n.style.right=left+"px";n.style.transform="none";
 }
 function render(){
  var n=ensure();place();
