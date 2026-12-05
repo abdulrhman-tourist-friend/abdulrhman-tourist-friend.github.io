@@ -30,6 +30,7 @@ function css(){if(document.getElementById("m2f63css"))return;
  "#m2updSheet .u63c span{display:block;font-size:13px;line-height:1.65;color:#6f6656}"+
  "#m2updSheet .u63n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:8px;background:#f6efdc;color:#a9861f;font-size:12px;font-weight:800;margin-left:6px}"+
  "#m2updSheet .u63f{margin-top:6px;text-align:center;font-size:12px;color:#8a8072}"+
+ "#pfm{z-index:2147482600!important}"+
  "#m2updRow .u63dot{width:8px;height:8px;border-radius:50%;background:#c9a227;flex:none;margin-inline-start:auto}";
  (document.head||document.documentElement).appendChild(s)}
 function sheet(){
