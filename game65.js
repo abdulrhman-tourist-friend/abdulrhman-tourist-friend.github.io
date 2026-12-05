@@ -154,7 +154,7 @@ function step(dt){
  for(var i=0;i<G.rivals.length;i++){var r=G.rivals[i];r.d+=(r.spd+Math.sin(t*.7+r.ph)*3.4)*dt;
   if(r.d<G.dist-26){r.d=G.dist+40+Math.random()*30;r.lane=Math.floor(Math.random()*3)}
   if(Math.abs(r.d-G.dist)<9&&Math.abs(r.lane-G.lx)<.62&&Math.random()<.5)r.d=G.dist+14}
- while(G.dist+G.nextObs<G.dist+260)spawn();
+ if(G.nextObs<240)spawn();
  var i2,o;
  for(i2=G.obs.length-1;i2>=0;i2--){o=G.obs[i2];var dz=o.at-G.dist;
   if(dz<-14){G.obs.splice(i2,1);continue}
@@ -320,7 +320,7 @@ function open(){css();
    e.preventDefault()});
   window.addEventListener("resize",function(){if(ov&&ov.style.display!=="none")size()});
   prep()}
- ov.style.display="block";size();reset();v="ready";
+ ov.style.display="block";hideChrome();size();reset();v="ready";
  var pv=document.getElementById("m2rcv");
  var best=0;try{best=(JSON.parse(localStorage.getItem("m2rc1"))||{}).best||0}catch(e){}
  pv.innerHTML='<div class="card"><h2>'+T("ttl")+'</h2><h1>'+T("sub")+'</h1><p>'+T("how")+'</p>'+(best?'<p>'+T("best")+": "+nd(best)+'</p>':'')+'<button type="button" class="rb pri" data-a="go">'+T("go")+'</button><button type="button" class="rb" data-a="x">'+T("exit")+'</button></div>';
@@ -332,7 +332,9 @@ function open(){css();
 function start(){reset();v="play";lastT=0;
  var pv=document.getElementById("m2rcv");pv.classList.remove("on");pv.innerHTML="";
  cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
-function close(){v="idle";cancelAnimationFrame(raf);if(!ov)return;ov.classList.remove("on");setTimeout(function(){if(ov&&!ov.classList.contains("on"))ov.style.display="none"},320)}
+function hideChrome(){try{var b=document.getElementById("m2gbar");if(b){b.dataset.m2rcHide="1";b.style.display="none"}var h=document.querySelector("header");if(h&&!h.dataset.m2rcHide){h.dataset.m2rcHide="1";h.style.display="none"}}catch(e){}}
+function showChrome(){try{var b=document.getElementById("m2gbar");if(b&&b.dataset.m2rcHide){b.style.display="";delete b.dataset.m2rcHide}var h=document.querySelector("header");if(h&&h.dataset.m2rcHide){h.style.display="";delete h.dataset.m2rcHide}}catch(e){}}
+function close(){showChrome();v="idle";cancelAnimationFrame(raf);if(!ov)return;ov.classList.remove("on");setTimeout(function(){if(ov&&!ov.classList.contains("on"))ov.style.display="none"},320)}
 
 /* tile inside التسلية panel */
 function inject(){try{if(document.getElementById("m2rcb2"))return;var bs=document.querySelectorAll("button.m2lo");for(var i=0;i<bs.length;i++){var x=bs[i].textContent||"";if(x.indexOf("المجنونة")>=0||/crazy mission/i.test(x)){var b=bs[i].cloneNode(true);b.id="m2rcb2";b.textContent=EN()?"Chariot race":"سباق العربات الفرعونية";b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();open()},true);bs[i].parentNode.appendChild(b);return}}}catch(e){}}
