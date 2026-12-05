@@ -1,6 +1,6 @@
-const C='sayyah-v156';
+const C='sayyah-v157';
 const PH=['33-abusimbel','34-alex','35-azhar','36-citadel','37-dahshur','38-edfu','39-gem','40-giza','41-hatshepsut','42-karnak','43-kom','44-luxor','45-philae','46-qaitbay','47-saqqara','48-white'].map(function(n){return './photos/'+n+'.webp'});
-const F=['./','./index.html','./manifest.webmanifest','./install.html','./gate.js','./nav.js','./team58.js','./fix59.js','./fix60.js','./fix61.js','./fix62.js','./fix63.js','./fix64.js','./matcher2.js','./icon-192.png','./icon-512.png','./icon-maskable-512.png'].concat(PH);
+const F=['./','./index.html','./manifest.webmanifest','./install.html','./gate.js','./nav.js','./game65.js','./team58.js','./fix59.js','./fix60.js','./fix61.js','./fix62.js','./fix63.js','./fix64.js','./matcher2.js','./icon-192.png','./icon-512.png','./icon-maskable-512.png'].concat(PH);
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.allSettled(F.map(u=>fetch(u,{cache:'reload'}).then(r=>{if(!r.ok)throw new Error(u);return c.put(u,r)})))).then(()=>self.skipWaiting()))});
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
