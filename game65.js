@@ -61,7 +61,6 @@ function inject(){try{if(document.getElementById("m2trow"))return;var bs=documen
 function watchMenu(){try{var mo=new MutationObserver(function(){if(document.getElementById("m2trow"))return;clearTimeout(watchMenu.t);watchMenu.t=setTimeout(inject,250)});mo.observe(document.body,{childList:true,subtree:true})}catch(e){}}
 try{if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()}}}catch(e){}mount();watchMenu();
 }()}catch(e){}
-
 /* sayyah race patch: stage 3 - pharaoh chariot race */
 try{!function(){
 if(window.__m2race)return;window.__m2race=1;
@@ -96,7 +95,7 @@ var G=null,v="idle";
 function loadImg(k,src){try{var im=new Image();im.decoding="async";im.onload=function(){IMG[k]=im};im.onerror=function(){};im.src=src}catch(e){}}
 function prep(){loadImg("desert","/dep/art/1-desert-race.webp");loadImg("cart","/dep/art/2-chariot.webp");loadImg("atlas","/dep/art/1-atlas.webp")}
 function css(){if(document.getElementById("m2rccss"))return;var st=document.createElement("style");st.id="m2rccss";st.textContent=
-"#m2rc{position:fixed;inset:0;z-index:99983;background:#0b1630;display:none;touch-action:none;user-select:none;-webkit-user-select:none;font-family:inherit;color:#faf4e4;overflow:hidden;opacity:0;transition:opacity .3s ease}"+
+"#m2rc{position:fixed;inset:0;z-index:2147482000;background:#0b1630;display:none;touch-action:none;user-select:none;-webkit-user-select:none;font-family:inherit;color:#faf4e4;overflow:hidden;opacity:0;transition:opacity .3s ease}"+
 "#m2rc.on{opacity:1}#m2rc canvas{position:absolute;left:0;top:0;display:block}"+
 "#m2rc .rx{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);inset-inline-end:14px;z-index:6;background:rgba(11,22,48,.6);border:1px solid rgba(217,178,100,.5);color:#f4ead0;border-radius:999px;padding:8px 16px;font:600 14px inherit;font-family:inherit;cursor:pointer}"+
 "#m2rc .rh{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);inset-inline-start:14px;z-index:5;display:flex;flex-direction:column;gap:6px;pointer-events:none}"+
@@ -321,7 +320,7 @@ function open(){css();
    e.preventDefault()});
   window.addEventListener("resize",function(){if(ov&&ov.style.display!=="none")size()});
   prep()}
- ov.style.display="block";hideChrome();size();reset();v="ready";
+ ov.style.display="block";hideChrome();hidePanel();size();reset();v="ready";
  var pv=document.getElementById("m2rcv");
  var best=0;try{best=(JSON.parse(localStorage.getItem("m2rc1"))||{}).best||0}catch(e){}
  pv.innerHTML='<div class="card"><h2>'+T("ttl")+'</h2><h1>'+T("sub")+'</h1><p>'+T("how")+'</p>'+(best?'<p>'+T("best")+": "+nd(best)+'</p>':'')+'<button type="button" class="rb pri" data-a="go">'+T("go")+'</button><button type="button" class="rb" data-a="x">'+T("exit")+'</button></div>';
@@ -336,6 +335,7 @@ function start(){reset();v="play";lastT=0;
 function findBar(){try{var best=null,bs=1e9;var all=document.querySelectorAll("nav,div,footer,section");for(var i=0;i<all.length;i++){var e=all[i];if(!e.getClientRects().length)continue;var r=e.getBoundingClientRect();if(r.height<40||r.height>150)continue;if(r.bottom<innerHeight-8)continue;var t=e.innerText||"";if(t.indexOf("الرئيسية")<0||t.indexOf("المترجم")<0)continue;if(e.querySelectorAll("*").length<bs){bs=e.querySelectorAll("*").length;best=e}}}catch(q){}return best}
 function hideChrome(){try{var b=findBar();if(b&&!b.dataset.m2rcHide){b.dataset.m2rcHide="1";b.style.display="none"}var h=document.querySelector("header");if(h&&!h.dataset.m2rcHide){h.dataset.m2rcHide="1";h.style.display="none"}}catch(e){}}
 function showChrome(){try{var b=findBar();if(b&&b.dataset.m2rcHide){b.style.display="";delete b.dataset.m2rcHide}document.querySelectorAll("[data-m2rc-hide]").forEach(function(e){e.style.display="";delete e.dataset.m2rcHide});var h=document.querySelector("header");if(h&&h.dataset.m2rcHide){h.style.display="";delete h.dataset.m2rcHide}}catch(e){}}
+function hidePanel(){try{var b=document.getElementById("m2rcb2");if(!b)return;var p=b.parentElement;while(p&&p!==document.body){var s2=getComputedStyle(p);if((s2.position==="fixed"||s2.position==="absolute")&&p.getBoundingClientRect().height>innerHeight*0.3){p.dataset.m2rcHide="1";p.style.display="none";return}p=p.parentElement}}catch(e){}}
 function close(){showChrome();v="idle";cancelAnimationFrame(raf);if(!ov)return;ov.classList.remove("on");setTimeout(function(){if(ov&&!ov.classList.contains("on"))ov.style.display="none"},320)}
 
 /* tile inside التسلية panel */
