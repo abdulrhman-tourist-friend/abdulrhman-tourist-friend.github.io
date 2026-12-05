@@ -72,7 +72,7 @@ var MAP=[
  [/Khan el-Khalili/i,'/photos/1-50-khan.webp'],
  [/Ibn Tulun/i,'/photos/2-51-ibntulun.webp'],
  [/Hanging Church/i,'/photos/3-52-hanging.webp'],
- [/Pompey/i,'/photos/4-53-pompey.webp'],
+ [/Pompey/i,'/photos/9-58-pompey.webp'],
  [/Valley of the Kings/i,'/photos/5-54-valley.webp'],
  [/Dendera/i,'/photos/6-55-dendera.webp'],
  [/Catherine/i,'/photos/7-56-catherine.webp'],
