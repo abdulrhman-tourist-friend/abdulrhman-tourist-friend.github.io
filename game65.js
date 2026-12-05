@@ -1014,3 +1014,82 @@ function paint(){
 }
 setInterval(function(){try{var cu=document.getElementById("cu");if(!cu||cu.hidden)return;build()}catch(e){}},700);
 }()}catch(e){}
+
+/* safety: share my location on WhatsApp + an "I am lost" card, inside the emergency panel */
+try{!function(){
+if(window.__m2safe)return;window.__m2safe=1;
+var LK="m2lost";
+function ar(){try{return (typeof L!=="undefined"?L:(localStorage.getItem("lang")||"ar"))!=="en"}catch(e){return true}}
+function G(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function P(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function css(){
+ if(document.getElementById("m2sfc"))return;
+ var s=document.createElement("style");s.id="m2sfc";
+ s.textContent=
+ "#m2sf{margin:0 0 14px}"+
+ "#m2sf button{display:block;width:100%;margin:0 0 8px;padding:14px 16px;border-radius:14px;border:0;font:inherit;font-weight:800;font-size:15px;cursor:pointer;text-align:center}"+
+ "#m2sf .sh{background:#1f7a4d;color:#fff}"+
+ "#m2sf .ls{background:#b03a2e;color:#fff}"+
+ "#m2sf .msg{font-size:13px;line-height:1.7;margin:2px 0 10px;font-weight:700}"+
+ "#m2lost{position:fixed;inset:0;z-index:2147483600;background:#fffdf7;color:#14213d;display:none;flex-direction:column;padding:18px 16px 22px;overflow:auto}"+
+ "#m2lost.on{display:flex}"+
+ "#m2lost .x{align-self:flex-start;border:0;background:#f0e6cc;color:#14213d;border-radius:999px;width:44px;height:44px;font-size:20px;cursor:pointer;margin-bottom:6px}"+
+ "#m2lost h2{font-size:42px;line-height:1.25;margin:6px 0 0;text-align:center;font-weight:900}"+
+ "#m2lost .en{font-size:26px;line-height:1.35;margin:6px 0 0;text-align:center;font-weight:800;color:#7a2e22}"+
+ "#m2lost .sub{font-size:20px;line-height:1.5;margin:10px 0 0;text-align:center;font-weight:700}"+
+ "#m2lost .sub2{font-size:16px;line-height:1.5;margin:4px 0 0;text-align:center;color:#4a5568}"+
+ "#m2lost .hr{height:2px;background:#e6d3a3;margin:16px 0}"+
+ "#m2lost label{font-size:14px;font-weight:700;display:block;margin:0 0 6px}"+
+ "#m2lost input{width:100%;font:inherit;font-size:18px;padding:12px 14px;border-radius:12px;border:1px solid #d8c48f;background:#fff;color:#14213d}"+
+ "#m2lost .stay{font-size:30px;line-height:1.35;margin:14px 0 0;text-align:center;font-weight:900;color:#14213d;word-break:break-word}";
+ document.head.appendChild(s);
+}
+function share(){
+ var box=document.getElementById("m2sf");if(!box)return;
+ var m=box.querySelector(".msg");
+ function say(t){if(m)m.textContent=t}
+ if(!navigator.geolocation){say(ar()?"متصفحك مش بيسمح بالموقع. قول لحد جنبك يبعت مكانك على واتساب.":"Your browser does not allow location. Ask someone next to you to share your spot on WhatsApp.");return}
+ say(ar()?"بنجيب موقعك...":"Getting your location...");
+ navigator.geolocation.getCurrentPosition(function(p){
+   var la=p.coords.latitude.toFixed(6),lo=p.coords.longitude.toFixed(6);
+   var txt=(ar()?"أنا هنا ومحتاج مساعدة: ":"I am here and I need help: ")+"https://maps.google.com/?q="+la+","+lo;
+   say(ar()?"موقعك اتحدد، بنفتح واتساب...":"Location found, opening WhatsApp...");
+   try{window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank")}catch(e){}
+   setTimeout(function(){say(ar()?"لو واتساب مفتحش، اضغط الزرار تاني.":"If WhatsApp did not open, tap the button again.")},2500);
+ },function(){
+   say(ar()?"مقدرناش ناخد موقعك. اتأكد إن إذن الموقع مفتوح للمتصفح وجرب تاني.":"We could not get your location. Check the browser location permission and try again.");
+ },{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+}
+function card(){
+ var old=document.getElementById("m2lost");if(old)old.parentNode.removeChild(old);
+ var w=document.createElement("div");w.id="m2lost";
+ w.innerHTML='<button type="button" class="x">✕</button>'+
+  '<h2>'+(ar()?"أنا تايه":"I am lost")+'</h2>'+
+  '<p class="sub">'+(ar()?"ممكن تساعدني؟":"Can you help me?")+'</p>'+
+  '<p class="en">I am lost, can you help me?</p>'+
+  '<div class="hr"></div>'+
+  '<label>'+(ar()?"اسم الفندق أو العنوان":"Hotel name or address")+'</label>'+
+  '<input id="m2losti" type="text" placeholder="'+(ar()?"اكتب اسم الفندق":"Type the hotel name")+'">'+
+  '<div class="stay" id="m2lostv"></div>';
+ document.body.appendChild(w);
+ var inp=w.querySelector("#m2losti"),v=w.querySelector("#m2lostv");
+ var saved=G(LK)||"";
+ inp.value=saved;if(saved)v.textContent=saved;
+ inp.oninput=function(){P(LK,inp.value);v.textContent=inp.value};
+ w.querySelector(".x").onclick=function(){w.classList.remove("on");setTimeout(function(){if(w.parentNode)w.parentNode.removeChild(w)},200)};
+ w.classList.add("on");
+}
+function hook(){
+ var em=document.getElementById("em");if(!em||em.hidden)return;
+ var b=document.getElementById("ebody");if(!b||document.getElementById("m2sf"))return;
+ css();
+ var d=document.createElement("div");d.id="m2sf";
+ d.innerHTML='<button type="button" class="sh">'+(ar()?"📍 شارك موقعي على واتساب":"📍 Share my location on WhatsApp")+'</button>'+
+  '<button type="button" class="ls">'+(ar()?"🆘 كارت أنا تايه":"🆘 I am lost card")+'</button>'+
+  '<div class="msg"></div>';
+ b.insertBefore(d,b.firstChild);
+ d.querySelector(".sh").onclick=share;
+ d.querySelector(".ls").onclick=card;
+}
+setInterval(function(){try{hook()}catch(e){}},700);
+}()}catch(e){}
