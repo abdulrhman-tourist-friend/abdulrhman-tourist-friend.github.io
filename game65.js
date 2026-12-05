@@ -375,7 +375,7 @@ function setNear(la,lo,fromGps){
 function css(){if(document.getElementById("m2plcss"))return;var st=document.createElement("style");st.id="m2plcss";st.textContent=
 ".m2pl{display:inline-flex;align-items:center;gap:8px;margin:0 0 8px;padding:9px 16px;white-space:nowrap;border-radius:999px;border:1px solid rgba(217,178,100,.55);background:rgba(11,22,48,.06);color:#14213d;font:600 13px inherit;font-family:inherit;cursor:pointer;max-width:100%;text-align:start}"+
 ".m2pl:active{transform:scale(.98)}.m2pl b{font-weight:800;color:#8a6a1f}"+
-".m2plw{display:flex;justify-content:flex-start;width:100%;padding:0 2px;order:-1;flex:0 0 100%}"+
+".m2plw{display:flex;justify-content:flex-start;padding:0 2px;flex:0 0 auto}"+
 "#m2plov{position:fixed;inset:0;z-index:2147482600;background:rgba(6,12,28,.55);display:none;align-items:flex-end;justify-content:center}"+
 "#m2plov.on{display:flex}"+
 "#m2plov .sh{background:#0b1630;border-top:1px solid rgba(217,178,100,.35);border-radius:22px 22px 0 0;width:100%;max-width:520px;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));color:#faf4e4;font-family:inherit}"+
