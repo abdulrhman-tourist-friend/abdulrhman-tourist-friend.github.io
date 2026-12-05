@@ -583,6 +583,7 @@ fix();
  window.M2TEAM={open:open};
 }catch(e){} })();
 
+
 /* m2near: "قريب مني" sorts the places by how far they are from where you stand, with walking time and the opening hours we can actually source */
 (function(){ try{
  if(window.__m2near) return; window.__m2near=1;
@@ -760,6 +761,81 @@ fix();
      if(!any) paint(state.from.lat,state.from.lon,state.label);
    }
  }
- setInterval(ensure,1200); ensure();
+
+ /* the same button on the map screen: a pill in the map header that lists the nearest places */
+ function mapPill(){
+   var map=document.getElementById('map'); if(!map) return;
+   if(getComputedStyle(map).display==='none') return;
+   var top=document.getElementById('mtop'); if(!top) return;
+   var b=document.getElementById('m2nearMapBtn');
+   if(b&&b.parentNode===top) return;
+   if(b&&b.parentNode) b.parentNode.removeChild(b);
+   b=document.createElement('button'); b.type='button'; b.id='m2nearMapBtn';
+   b.style.cssText='margin-inline-start:auto;border:0;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800;font-family:inherit;background:#1b2a4a;color:#f6e7c1;cursor:pointer';
+   b.textContent='📍 قريب مني';
+   b.onclick=mapSheet;
+   top.appendChild(b);
+ }
+ function pickCity(render){
+   var body=document.getElementById('m2nearSheetBody'); if(!body) return;
+   body.innerHTML='';
+   var t=document.createElement('div'); t.style.cssText='font-size:12px;color:#8a8072;margin-bottom:8px'; t.textContent='مش عارفين مكانك، اختار مدينتك'; body.appendChild(t);
+   var wrap=document.createElement('div'); wrap.style.cssText='display:flex;gap:6px;flex-wrap:wrap';
+   Object.keys(CITY).forEach(function(k){
+     var c=CITY[k]; var b=document.createElement('button'); b.type='button';
+     b.style.cssText='border:1px solid #e2d6bb;background:#fff;color:#1b2a4a;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer';
+     b.textContent=c.ar; b.onclick=function(){ render(c.lat,c.lon,'وسط '+c.ar); };
+     wrap.appendChild(b);
+   });
+   body.appendChild(wrap);
+ }
+ function openPlace(p){
+   var sh=document.getElementById('m2nearSheet'); if(sh&&sh.parentNode) sh.parentNode.removeChild(sh);
+   var closeBtn=[].slice.call(document.querySelectorAll('#mtop *')).filter(function(x){return x.children.length===0&&(x.textContent||'').trim()==='✕';})[0];
+   if(closeBtn){ (closeBtn.closest('button')||closeBtn).click(); }
+   setTimeout(function(){
+     var tile=[].slice.call(document.querySelectorAll('*')).filter(function(x){return x.children.length===0&&(x.textContent||'').trim()==='أماكن سياحية';})[0];
+     if(tile){ (tile.closest('button,[role=button],div')||tile).click(); }
+     setTimeout(function(){
+       var cards=[].slice.call(document.querySelectorAll('.fi'));
+       var c=cards.filter(function(x){return (x.getAttribute('data-par')||'')===p.ar;})[0];
+       if(c) c.scrollIntoView({block:'start'});
+     },1300);
+   },300);
+ }
+ function mapSheet(){
+   var map=document.getElementById('map'); if(!map) return;
+   var old=document.getElementById('m2nearSheet');
+   if(old){ old.parentNode.removeChild(old); return; }
+   var sh=document.createElement('div'); sh.id='m2nearSheet';
+   sh.style.cssText='position:absolute;left:10px;right:10px;bottom:86px;max-height:58%;overflow:auto;background:#fffdf7;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.35);padding:12px;font-family:inherit;z-index:5;text-align:right';
+   var head=document.createElement('div'); head.style.cssText='display:flex;justify-content:space-between;align-items:center;margin-bottom:8px';
+   var tt=document.createElement('b'); tt.style.cssText='color:#1b2a4a;font-size:15px'; tt.textContent='أقرب الأماكن ليك';
+   var x=document.createElement('button'); x.type='button'; x.style.cssText='background:none;border:0;font-size:16px;color:#8a8072'; x.textContent='✕';
+   x.onclick=function(){ sh.parentNode.removeChild(sh); };
+   head.appendChild(tt); head.appendChild(x); sh.appendChild(head);
+   var body=document.createElement('div'); body.id='m2nearSheetBody'; body.style.cssText='font-size:13px;color:#6b6257'; body.textContent='بندور على مكانك...'; sh.appendChild(body);
+   map.appendChild(sh);
+   function render(lat,lon,label){
+     var list=(GEO.places||[]).map(function(p){ return {p:p,d:GEO.haversine(lat,lon,p.lat,p.lon)}; }).sort(function(a,b){return a.d-b.d;}).slice(0,8);
+     body.innerHTML='';
+     var sub=document.createElement('div'); sub.style.cssText='font-size:11.5px;color:#8a8072;margin-bottom:6px'; sub.textContent=label||'المسافات من موقعك'; body.appendChild(sub);
+     list.forEach(function(it){
+       var row=document.createElement('div');
+       row.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 2px;border-bottom:1px solid #efe6d2;cursor:pointer';
+       var nm=document.createElement('div'); nm.style.cssText='color:#2b2b2b;font-weight:700;font-size:13.5px'; nm.textContent=it.p.ar;
+       var rt=document.createElement('div'); rt.style.cssText='font-size:12px;color:#6b6257'; rt.textContent=fmtDist(it.d)+' • '+fmtWalk(it.d);
+       row.appendChild(nm); row.appendChild(rt);
+       row.onclick=function(){ openPlace(it.p); };
+       body.appendChild(row);
+     });
+   }
+   if(navigator.geolocation){
+     navigator.geolocation.getCurrentPosition(function(pos){ render(pos.coords.latitude,pos.coords.longitude,''); },function(){ pickCity(render); },{enableHighAccuracy:true,timeout:9000,maximumAge:60000});
+   } else { pickCity(render); }
+ }
+
+ function tick(){ ensure(); mapPill(); }
+ setInterval(tick,1200); tick();
  window.M2NEAR={go:go,city:function(k){ var c=CITY[k]; if(c) paint(c.lat,c.lon,'وسط '+c.ar); },clear:clear};
 }catch(e){} })();
