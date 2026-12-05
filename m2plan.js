@@ -12,10 +12,10 @@
  var KEY='m2plan';
  var CITY={cairo:'القاهرة',alex:'الإسكندرية',luxor:'الأقصر',aswan:'أسوان',qena:'قنا',sinai:'سانت كاترين',newvalley:'الواحات',siwa:'سيوة'};
  var TXT={
-  ar:{title:'خطط يومك',sub:'اختار الأماكن والوقت، وننزلها على تقويمك',date:'يوم الخطة',add:'ضيف مكان',empty:'لسه مفيش أماكن. اضغط "ضيف مكان" وابدأ.',down:'نزّل ملف التقويم',share:'شارك الخطة',clear:'فضّي الخطة',mins:'دقيقة',search:'دوّر على مكان',note:'الملف بيفتح في تقويم الموبايل أو جوجل كالندر، وفيه تنبيه قبل كل مكان بنص ساعة.',pick:'اختار مكان',end:'لحد'},
-  en:{title:'Plan your day',sub:'Pick the places and times, then add them to your calendar',date:'Day',add:'Add a place',empty:'No places yet. Tap "Add a place" to start.',down:'Download the calendar file',share:'Share the plan',clear:'Clear the plan',mins:'min',search:'Search a place',note:'The file opens in your phone calendar or Google Calendar, with a 30 minute reminder before each stop.',pick:'Pick a place',end:'till'},
-  fr:{title:'Planifiez votre journée',sub:'Choisissez les lieux et les heures, puis ajoutez-les à votre calendrier',date:'Jour',add:'Ajouter un lieu',empty:'Aucun lieu pour le moment. Touchez "Ajouter un lieu".',down:'Télécharger le fichier calendrier',share:'Partager le plan',clear:'Vider le plan',mins:'min',search:'Chercher un lieu',note:'Le fichier souvre dans le calendrier du téléphone ou Google Agenda, avec un rappel 30 minutes avant chaque étape.',pick:'Choisir un lieu',end:'jusqu à'},
-  de:{title:'Tag planen',sub:'Orte und Zeiten wählen, dann in den Kalender legen',date:'Tag',add:'Ort hinzufügen',empty:'Noch keine Orte. Tippe auf "Ort hinzufügen".',down:'Kalenderdatei laden',share:'Plan teilen',clear:'Plan leeren',mins:'Min',search:'Ort suchen',note:'Die Datei öffnet im Handy-Kalender oder Google Kalender, mit Erinnerung 30 Minuten vor jedem Stopp.',pick:'Ort wählen',end:'bis'}
+  ar:{title:'خطط يومك',sub:'اختار الأماكن والوقت، وننزلها على تقويمك',date:'التاريخ',add:'ضيف مكان',empty:'لسه مفيش أماكن. اضغط "ضيف مكان" وابدأ.',down:'نزّل ملف التقويم',share:'شارك الخطة',clear:'فضّي الخطة',mins:'دقيقة',search:'دوّر على مكان',note:'الملف بيفتح في تقويم الموبايل أو جوجل كالندر، وفيه تنبيه قبل كل مكان بنص ساعة.',pick:'اختار مكان',end:'لحد'},
+  en:{title:'Plan your day',sub:'Pick the places and times, then add them to your calendar',date:'Date',add:'Add a place',empty:'No places yet. Tap "Add a place" to start.',down:'Download the calendar file',share:'Share the plan',clear:'Clear the plan',mins:'min',search:'Search a place',note:'The file opens in your phone calendar or Google Calendar, with a 30 minute reminder before each stop.',pick:'Pick a place',end:'till'},
+  fr:{title:'Planifiez votre journée',sub:'Choisissez les lieux et les heures, puis ajoutez-les à votre calendrier',date:'Date',add:'Ajouter un lieu',empty:'Aucun lieu pour le moment. Touchez "Ajouter un lieu".',down:'Télécharger le fichier calendrier',share:'Partager le plan',clear:'Vider le plan',mins:'min',search:'Chercher un lieu',note:'Le fichier souvre dans le calendrier du téléphone ou Google Agenda, avec un rappel 30 minutes avant chaque étape.',pick:'Choisir un lieu',end:'jusqu à'},
+  de:{title:'Tag planen',sub:'Orte und Zeiten wählen, dann in den Kalender legen',date:'Datum',add:'Ort hinzufügen',empty:'Noch keine Orte. Tippe auf "Ort hinzufügen".',down:'Kalenderdatei laden',share:'Plan teilen',clear:'Plan leeren',mins:'Min',search:'Ort suchen',note:'Die Datei öffnet im Handy-Kalender oder Google Kalender, mit Erinnerung 30 Minuten vor jedem Stopp.',pick:'Ort wählen',end:'bis'}
  };
  function lang(){ try{ var k=localStorage.getItem('m2lang')||'ar'; return TXT[k]?k:'ar'; }catch(e){ return 'ar'; } }
  function T(){ return TXT[lang()]; }
@@ -176,7 +176,7 @@
        var tv=(it.t||'09:00'), th=parseInt(tv.slice(0,2),10), tmn=parseInt(tv.slice(3,5),10);
        if(isNaN(th)) th=9; if(isNaN(tmn)) tmn=0;
        var hsel=document.createElement('select');
-       hsel.style.cssText='flex:none;border:1px solid #e2d6bb;border-radius:9px;padding:5px 1px;font-family:inherit;font-size:12px;font-weight:800;color:#1b2a4a;text-align:center;background:#fdfaf1;cursor:pointer';
+       hsel.style.cssText='flex:none;min-width:46px;border:1px solid #e2d6bb;border-radius:9px;padding:5px 1px;font-family:inherit;font-size:12px;font-weight:800;color:#1b2a4a;text-align:center;background:#fdfaf1;cursor:pointer';
        for(var hh=0;hh<24;hh++){
          var ho=document.createElement('option'); ho.value=String(hh);
          if(isAr()){ var h12=hh%12; if(h12===0) h12=12; ho.textContent=ad(h12)+' '+(hh<12?'ص':'م'); }
@@ -186,7 +186,7 @@
        }
        var mlist=[0,15,30,45]; if(mlist.indexOf(tmn)<0){ mlist.push(tmn); mlist.sort(function(a,b){return a-b;}); }
        var msel=document.createElement('select');
-       msel.style.cssText='flex:none;border:1px solid #e2d6bb;border-radius:9px;padding:5px 1px;font-family:inherit;font-size:12px;font-weight:800;color:#1b2a4a;text-align:center;background:#fdfaf1;cursor:pointer';
+       msel.style.cssText='flex:none;min-width:42px;border:1px solid #e2d6bb;border-radius:9px;padding:5px 1px;font-family:inherit;font-size:12px;font-weight:800;color:#1b2a4a;text-align:center;background:#fdfaf1;cursor:pointer';
        mlist.forEach(function(mv){
          var mo=document.createElement('option'); mo.value=String(mv); mo.textContent=ad(pad(mv));
          if(mv===tmn) mo.selected=true;
