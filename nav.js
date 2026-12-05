@@ -1400,7 +1400,7 @@ fix();
      today.style.cssText='display:flex;align-items:center;gap:10px;padding:8px 4px 12px;border-bottom:1px solid #efe4cd';
      var d0=desc((dd.weather_code||[])[0]);
      today.innerHTML='<div style="font-size:26px">'+d0.i+'</div><div style="flex:1"><div style="font-weight:800;font-size:14px">'+CITIES[o.k].ar+' · '+ad(Math.round(o.d.current.temperature_2m))+'°</div>'+
-       '<div style="font-size:12px;color:#6b6257;margin-top:2px">'+d0.t+(dd.precipitation_probability_max&&dd.precipitation_probability_max[0]!==null?' · فرصة مطر '+ad(dd.precipitation_probability_max[0])+'٪':'')+'</div></div>';
+       '<div style="font-size:12px;color:#6b6257;margin-top:2px">'+d0.t+(dd.precipitation_probability_max&&dd.precipitation_probability_max[0]>0?' · فرصة مطر '+ad(dd.precipitation_probability_max[0])+'٪':'')+'</div></div>';
      bd.appendChild(today);
 
      if(dd.sunrise&&dd.sunrise[0]){
@@ -1421,7 +1421,7 @@ fix();
        var rain=(dd.precipitation_probability_max||[])[i];
        row.innerHTML='<div style="min-width:64px;font-weight:800;font-size:13px">'+name+'</div>'+
          '<div style="font-size:18px">'+d.i+'</div>'+
-         '<div style="flex:1;font-size:12px;color:#6b6257">'+d.t+(rain!==null&&rain!==undefined?' · مطر '+ad(rain)+'٪':'')+'</div>'+
+         '<div style="flex:1;font-size:12px;color:#6b6257">'+d.t+(rain?(' · مطر '+ad(rain)+'٪'):'')+'</div>'+
          '<div style="font-size:13px;font-weight:800">'+ad(Math.round(mx))+'° <span style="color:#8a8072;font-weight:600">/ '+ad(Math.round(mn))+'°</span></div>';
        bd.appendChild(row);
      });
