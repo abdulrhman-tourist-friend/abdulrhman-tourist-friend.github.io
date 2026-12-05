@@ -212,3 +212,41 @@ fix();
  },700);
  mkRow();
 }catch(e){} })();
+
+/* m2qr: a row in settings that shows the app QR so anyone can show it to someone next to them */
+(function(){ try{
+ if(window.__m2qr) return; window.__m2qr=1;
+ var Q="<svg xmlns='http://www.w3.org/2000/svg' width='238' height='238' style='display:block;border-radius:10px'><path fill='#fff' d='M0 0h37v37h-37z'/><path stroke='#1b2a4a' d='M2 2.5h7m1 0h3m5 0h2m3 0h1m4 0h7m-33 1h1m5 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h1m3 0h2m1 0h4m4 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h2m4 0h4m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h4m1 0h1m2 0h1m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m3 0h1m2 0h1m3 0h2m4 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-23 1h3m2 0h2m2 0h2m3 0h1m-24 1h1m4 0h3m1 0h2m1 0h1m1 0h3m1 0h1m2 0h4m5 0h2m-31 1h1m4 0h1m1 0h1m1 0h1m5 0h1m1 0h1m1 0h3m4 0h4m-30 1h5m2 0h1m1 0h3m1 0h1m1 0h1m3 0h1m3 0h1m2 0h1m1 0h2m-31 1h2m4 0h1m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1m4 0h1m1 0h6m-33 1h1m2 0h5m1 0h2m1 0h3m1 0h2m1 0h2m2 0h2m1 0h2m3 0h2m-33 1h1m7 0h2m1 0h1m1 0h7m1 0h3m2 0h2m1 0h4m-33 1h1m2 0h5m2 0h1m6 0h2m1 0h2m3 0h2m3 0h2m-31 1h1m2 0h1m6 0h1m1 0h1m2 0h2m1 0h1m2 0h2m1 0h1m4 0h1m1 0h1m-33 1h1m3 0h3m2 0h2m1 0h4m3 0h2m1 0h1m2 0h1m1 0h2m3 0h1m-32 1h1m1 0h2m4 0h2m4 0h2m1 0h3m2 0h1m2 0h1m2 0h4m-31 1h1m3 0h1m1 0h2m2 0h1m2 0h2m1 0h2m1 0h1m1 0h2m2 0h1m1 0h2m1 0h1m-30 1h2m3 0h1m1 0h4m1 0h4m1 0h1m1 0h1m3 0h1m1 0h4m-31 1h2m1 0h4m1 0h4m3 0h1m2 0h1m2 0h1m1 0h2m1 0h3m2 0h1m-33 1h1m2 0h1m1 0h1m1 0h1m3 0h1m2 0h1m1 0h1m1 0h2m1 0h3m3 0h3m-30 1h1m3 0h1m1 0h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m2 0h5m-32 1h1m1 0h1m1 0h2m1 0h2m2 0h1m2 0h2m1 0h1m4 0h2m1 0h1m3 0h2m-31 1h5m1 0h1m2 0h1m5 0h1m2 0h1m1 0h1m3 0h6m-22 1h2m1 0h1m2 0h1m1 0h4m4 0h1m3 0h1m1 0h1m1 0h1m-33 1h7m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m5 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m3 0h1m2 0h5m1 0h1m2 0h3m3 0h3m-31 1h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m2 0h1m1 0h1m4 0h6m-30 1h1m1 0h3m1 0h1m3 0h2m2 0h1m2 0h1m1 0h2m4 0h1m1 0h4m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h1m4 0h9m1 0h3m1 0h2m-33 1h1m5 0h1m1 0h2m4 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h4m-31 1h7m3 0h3m1 0h1m2 0h3m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1'/></svg>";
+ function ov(){
+   var o=document.getElementById('m2qrbox');
+   if(o){ o.style.display='flex'; return o; }
+   o=document.createElement('div'); o.id='m2qrbox';
+   o.style.cssText='position:fixed;inset:0;z-index:2147483001;background:rgba(20,24,38,.62);display:flex;align-items:center;justify-content:center;padding:22px';
+   var c=document.createElement('div');
+   c.style.cssText='background:#fffdf7;border-radius:18px;padding:18px 18px 14px;max-width:320px;width:100%;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.35);font-family:inherit';
+   c.innerHTML='<div style="font-weight:800;color:#1b2a4a;font-size:17px;margin-bottom:10px">رمز التطبيق</div>'
+     +'<div style="display:flex;justify-content:center">'+Q+'</div>'
+     +'<div style="margin-top:10px;color:#6b6257;font-size:13.5px;line-height:1.6">خلي اللي جنبك يصوّره بكاميرا الموبايل<br>وهيفتح على التطبيق على طول</div>'
+     +'<button type="button" style="margin-top:12px;background:#1b2a4a;color:#fff;border:0;border-radius:10px;padding:9px 22px;font-family:inherit;font-size:14px;font-weight:700">تمام</button>';
+   c.querySelector('button').onclick=function(){ o.style.display='none'; };
+   o.appendChild(c);
+   o.onclick=function(ev){ if(ev.target===o) o.style.display='none'; };
+   document.body.appendChild(o);
+   return o;
+ }
+ function row(){
+   var set=document.getElementById('m2set'); if(!set) return;
+   var w=set.querySelector('.m2w'); if(!w||w.querySelector('.m2qrrow')) return;
+   var r=document.createElement('div'); r.className='m2r m2qrrow'; r.style.cursor='pointer';
+   var ic=document.createElement('div'); ic.className='ic';
+   ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="width:22px;height:22px;display:block"><rect x="3.4" y="3.4" width="6.4" height="6.4" rx="1.2"/><rect x="14.2" y="3.4" width="6.4" height="6.4" rx="1.2"/><rect x="3.4" y="14.2" width="6.4" height="6.4" rx="1.2"/><path d="M14.2 14.2h2.6v2.6h-2.6zM18.2 18.2h2.4v2.4h-2.4z"/></svg>';
+   r.appendChild(ic);
+   var tx=document.createElement('div'); tx.className='tx';
+   var b=document.createElement('b'); b.textContent='رمز التطبيق';
+   var sp=document.createElement('span'); sp.textContent='وريه للي جنبك يدخل بيه';
+   tx.appendChild(b); tx.appendChild(sp); r.appendChild(tx);
+   r.onclick=function(){ ov(); };
+   w.appendChild(r);
+ }
+ setInterval(row,1500); row();
+}catch(e){} })();
