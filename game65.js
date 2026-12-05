@@ -368,7 +368,7 @@ function dist(a,b,c,d){var R=6371,p=Math.PI/180;var dLat=(c-a)*p,dLon=(d-b)*p;va
 var PLACE=null,KM=null,ASKED=0,NEED=0,shown="",node=null;
 
 function css(){if(document.getElementById("m2plcss"))return;var st=document.createElement("style");st.id="m2plcss";st.textContent=
-"#m2plc{position:fixed;z-index:9990;top:calc(env(safe-area-inset-top,0px) + 14px);display:none;align-items:center;gap:5px;max-width:70vw;padding:4px 9px;border-radius:999px;border:1px solid rgba(217,178,100,.6);background:rgba(11,22,48,.82);color:#f7eed8;font:700 11px/1.15 inherit;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;box-shadow:0 8px 22px rgba(4,10,24,.35);backdrop-filter:blur(6px)}"+
+"#m2plc{position:fixed;z-index:9990;top:calc(env(safe-area-inset-top,0px) + 14px);display:none;align-items:center;gap:5px;max-width:70vw;padding:4px 9px;border-radius:999px;border:1px solid rgba(217,178,100,.6);background:rgba(11,22,48,.82);color:#f7eed8;font-weight:700;font-size:11px;line-height:1.15;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;box-shadow:0 8px 22px rgba(4,10,24,.35);backdrop-filter:blur(6px)}"+
 "#m2plc.on{display:inline-flex}#m2plc svg{flex:0 0 auto;display:block}#m2plc span{overflow:hidden;text-overflow:ellipsis}"+
 "#m2plov{position:fixed;inset:0;z-index:9991;background:rgba(6,12,28,.55);display:none;align-items:flex-end;justify-content:center}"+
 "#m2plov.on{display:flex}"+
@@ -463,7 +463,7 @@ function setPlace(l,k){
  PLACE=l;KM=k;
  if(changed){render()}
 }
-try{window.__m2plSet=function(a,b){setPlace([a,0,0,null],b)}}catch(e){}
+try{window.__m2plSet=function(a,b){setPlace([a,0,0,null],b)}}catch(e){}try{window.__m2plHide=function(){ASKED=1;PLACE=null;NEED=0;shown="";render()}}catch(e){}
 function gps(){
  if(ASKED)return;ASKED=1;
  try{if(!navigator.geolocation)return;
@@ -815,4 +815,14 @@ function entry(){
 function run(){try{build();entry()}catch(e){}}
 if(document.body)run();else document.addEventListener("DOMContentLoaded",run);
 setInterval(run,1500);
+}()}catch(e){}
+/* sayyah hero fit: shorter header, full pharaoh, clear title */
+try{!function(){
+if(window.__m2hero)return;window.__m2hero=1;
+var s=document.createElement("style");s.id="m2herocss";
+s.textContent=
+"#h4head{height:154px!important;min-height:0!important;max-height:154px!important}"+
+"#h4mascot{top:8px!important;bottom:8px!important;left:4px!important;right:auto!important;width:110px!important}"+
+"#h4head #h4txt{top:38px!important}";
+document.head.appendChild(s);
 }()}catch(e){}
