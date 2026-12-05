@@ -396,11 +396,11 @@ function place(){
  var n=ensure();var top=14,left=Math.round(innerWidth/2);
  try{
   var lb=document.getElementById("m2lang4btn");
-  if(lb&&lb.getClientRects().length){var r=lb.getBoundingClientRect();var hd=document.getElementById("h4head");var hl=hd?hd.getBoundingClientRect().left:0;left=Math.round((hl+r.left)/2);top=Math.round(r.top)}
+  if(lb&&lb.getClientRects().length){var r=lb.getBoundingClientRect();left=Math.round(innerWidth-r.left+10);top=Math.round(r.top)}
   var fx=[].slice.call(document.querySelectorAll("div,section,aside")).filter(function(e){var st=getComputedStyle(e);if(st.position!=="fixed")return false;var b=e.getBoundingClientRect();return b.top<20&&b.height>60&&b.height<220&&b.width>innerWidth*0.6});
   for(var i=0;i<fx.length;i++){var t2=(fx[i].innerText||"");if(t2.length<8)continue;if(/Add to Home|الشاشة الرئيسية|تثبيت|ثبت التطبيق/.test(t2)){var bb=fx[i].getBoundingClientRect();if(bb.bottom+8>top)top=Math.round(bb.bottom+8)}}
  }catch(e){}
- n.style.top=top+"px";n.style.left=left+"px";
+ n.style.top=top+"px";n.style.left="auto";n.style.right=left+"px";
 }
 function render(){
  var n=ensure();place();
