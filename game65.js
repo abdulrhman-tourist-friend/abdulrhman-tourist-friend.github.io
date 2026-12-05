@@ -734,7 +734,7 @@ s.textContent=
 "#m2tr .sec{background:#fff;border:1px solid #ecdcb8;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}"+
 "#m2tr .sec h3{margin:0;font-size:14px;font-weight:800;color:#14213d}"+
 "#m2tr .fr{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;line-height:1.8;color:#3c4a63}"+
-"#m2tr .fr b{font-weight:800;color:#14213d;white-space:nowrap}"+
+"#m2tr .fr b{font-weight:800;color:#14213d;white-space:nowrap}"+"#m2tr .fr.w{display:block}#m2tr .fr.w b{display:block;white-space:normal;font-weight:700;margin-top:3px;color:#3c4a63}"+
 "#m2tr .lk{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}"+
 "#m2tr .lk a{flex:1;min-width:calc(50% - 8px);text-align:center;text-decoration:none;background:#14213d;color:#f6e7c1;border:1px solid #c9a227;border-radius:12px;padding:10px 8px;font-size:12.5px;font-weight:800}"+
 "#m2tr .src{font-size:11.5px;line-height:1.7;color:#7b8798}"+
@@ -775,8 +775,8 @@ function build(){
  '<div class="lk"><a href="https://enr.gov.eg" target="_blank" rel="noopener">سكة حديد مصر</a><a href="https://go-bus.com" target="_blank" rel="noopener">جوباص</a></div>'+
  '<div class="src">أسعار القطارات بعد زيادة يوليو ٢٠٢٦، وأسعار جوباص فبراير ٢٠٢٦. الحجز من الموقع الرسمي بس.</div></div>'+
  '<div class="sec"><h3>رحلات يوم واحد</h3>'+
- '<div class="fr"><span>من القاهرة</span><b>السخنة · رأس سدر · الإسماعيلية · الفيوم · وادي الحيتان</b></div>'+
- '<div class="fr"><span>من إسكندرية</span><b>رشيد · العلمين</b></div></div>'+
+ '<div class="fr w"><span>من القاهرة</span><b>السخنة · رأس سدر · الإسماعيلية · الفيوم · وادي الحيتان</b></div>'+
+ '<div class="fr w"><span>من إسكندرية</span><b>رشيد · العلمين</b></div></div>'+
  '<div class="foot">أسعار اليوم للفرد تقديرية لـ ٢٠٢٦ (سكن وأكل وتنقل)، مش أسعار رسمية. أسعار المواصلات فوق من المصادر الرسمية.</div>'+
  '</div>';
  document.body.appendChild(d);
