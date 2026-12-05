@@ -509,9 +509,520 @@ fix();
    b.onclick=chooser;
    host.insertBefore(b,host.firstChild);
  }
+try{(function(){
+if(window.__m2mus)return;window.__m2mus=1;
+var SRC='/theme.mp3',KEY='m2mute',A=null;
+function muted(){try{return localStorage.getItem(KEY)==='1'}catch(e){return false}}
+function L(){try{return localStorage.getItem('lang')==='en'?'en':'ar'}catch(e){return 'ar'}}
+function aud(){if(!A){try{A=new Audio(SRC);A.preload='auto';A.loop=true;A.volume=0;window.__m2a=A}catch(e){A=null}}return A}
+function play(a){try{var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+function fade(a,to,ms,cb){if(!a)return;var from=0;try{from=a.volume||0}catch(e){}var st=Date.now();
+ if(a.__ft){clearInterval(a.__ft);a.__ft=null}
+ a.__ft=setInterval(function(){var p=Math.min(1,(Date.now()-st)/Math.max(1,ms)),v=from+(to-from)*p;try{a.volume=Math.max(0,Math.min(1,v))}catch(e){}
+  if(p>=1){clearInterval(a.__ft);a.__ft=null;if(cb)cb()}},40)}
+function isGameOpen(){try{var g=document.getElementById('m2g'),r=document.getElementById('m2run');
+ return !!((g&&g.classList&&g.classList.contains('on'))||(r&&r.classList&&r.classList.contains('on')))}catch(e){return false}}
+window.M2MUS={
+ muted:muted,
+ gameOn:function(){if(muted())return;var a=aud();if(!a)return;try{if(a.paused){a.currentTime=0;play(a)}}catch(e){}fade(a,0.15,1400)},
+ gameOff:function(){var a=A;if(!a)return;fade(a,0,700,function(){try{a.pause();a.currentTime=0}catch(e){}})},
+ sting:function(){if(muted())return;try{var s=new Audio(SRC);s.preload='auto';s.loop=false;s.volume=0;play(s);fade(s,0.15,400);
+ setTimeout(function(){fade(s,0,900,function(){try{s.pause()}catch(e){}})},1600)}catch(e){}},
+ set:function(m){try{localStorage.setItem(KEY,m?'1':'0')}catch(e){}if(m){this.gameOff()}else if(isGameOpen()){this.gameOn()}}
+};
+/* the effects follow the same switch */
+try{var S=window.M2SFX;if(S&&!S.__mw){S.__mw=1;Object.keys(S).forEach(function(k){var f=S[k];if(typeof f!=='function'||f.__w)return;
+ var w=function(){if(muted())return;return f.apply(S,arguments)};w.__w=1;S[k]=w})}}catch(e){}
+/* music only while a game is open */
+function sync(){var on=isGameOpen();if(on){if(!window.__m2gon){window.__m2gon=1;window.M2MUS.gameOn()}}else{if(window.__m2gon){window.__m2gon=0;window.M2MUS.gameOff()}}}
+function watch(n){if(!n||n.__m2w)return;n.__m2w=1;try{new MutationObserver(sync).observe(n,{attributes:true,attributeFilter:['class']})}catch(e){}}
+function scan(){watch(document.getElementById('m2g'));watch(document.getElementById('m2run'));sync()}
+try{scan();new MutationObserver(function(){scan()}).observe(document.body,{childList:true})}catch(e){}
+/* opening sting, once, on the first tap while the opening screen is up */
+try{var st=0;var once=function(){if(st)return;var en=document.getElementById('m2entry');if(!en)return;
+ if(getComputedStyle(en).display==='none'||en.offsetHeight<2)return;st=1;try{window.M2MUS.sting()}catch(e){}};
+ document.addEventListener('pointerdown',once,true);document.addEventListener('keydown',once,true)}catch(e){}
+/* sound switch in settings, right under dark mode */
+try{var IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;display:block"><path d="M4 9.4h3.6L13 5.4v13.2L7.6 14.6H4z"/><path d="M16.4 8.6a5 5 0 0 1 0 6.8"/><path d="M18.8 6.2a8.4 8.4 0 0 1 0 11.6"/></svg>';
+ function sub(){return muted()?(L()==='en'?'Off':'مطفي'):(L()==='en'?'On':'مفعّل')}
+ function mkRow(){var set=document.getElementById('m2set');if(!set)return;var w=set.querySelector('.m2w');if(!w||w.querySelector('.m2snd'))return;
+  var rows=w.querySelectorAll('.m2r'),dark=rows[1]||rows[rows.length-1];if(!dark)return;
+  var r=document.createElement('div');r.className='m2r m2snd';r.style.cursor='pointer';
+  var ic=document.createElement('div');ic.className='ic';ic.innerHTML=IC;r.appendChild(ic);
+  var tx=document.createElement('div');tx.className='tx';var b=document.createElement('b');b.textContent=(L()==='en'?'Sound':'الصوت');
+  var sp=document.createElement('span');sp.textContent=sub();tx.appendChild(b);tx.appendChild(sp);r.appendChild(tx);
+  var sw=document.createElement('div');sw.className='m2sw'+(muted()?'':' on');sw.innerHTML='<i></i>';r.appendChild(sw);
+  r.onclick=function(){var m=!muted();window.M2MUS.set(m);if(sw.classList)sw.classList.toggle('on',!m);sp.textContent=sub()};
+  if(dark.parentNode)dark.parentNode.insertBefore(r,dark.nextSibling);else w.appendChild(r)}
+ function hook(){var set=document.getElementById('m2set');if(!set||set.__m2s)return;set.__m2s=1;
+  try{new MutationObserver(mkRow).observe(set,{childList:true,subtree:true})}catch(e){};mkRow()}
+ hook();try{new MutationObserver(hook).observe(document.body,{childList:true})}catch(e){}
+}catch(e){}
+})();}catch(e){}
+/* m2pho: real place photos, no credit line (added) */
+try{(function(){
+if(window.__m2pho)return;window.__m2pho=1;
+var MAP=[
+ [/Giza Pyramids/i,'/photos/40-giza.webp'],
+ [/Djoser/i,'/photos/47-saqqara.webp'],
+ [/Bent Pyramid/i,'/photos/37-dahshur.webp'],
+ [/Grand Egyptian Museum/i,'/photos/39-gem.webp'],
+ [/Saladin Citadel|Citadel of Cairo/i,'/photos/36-citadel.webp'],
+ [/Al-Azhar/i,'/photos/35-azhar.webp'],
+ [/Karnak/i,'/photos/42-karnak.webp'],
+ [/Luxor Temple/i,'/photos/44-luxor.webp'],
+ [/Hatshepsut/i,'/photos/41-hatshepsut.webp'],
+ [/Edfu/i,'/photos/38-edfu.webp'],
+ [/Kom Ombo/i,'/photos/43-kom.webp'],
+ [/Philae/i,'/photos/45-philae.webp'],
+ [/Abu Simbel/i,'/photos/33-abusimbel.webp'],
+ [/Bibliotheca/i,'/photos/34-alex.webp'],
+ [/Qaitbay/i,'/photos/46-qaitbay.webp'],
+ [/White Desert/i,'/photos/48-white.webp']
+];
+function L(){try{return localStorage.getItem('lang')==='en'?'en':'ar'}catch(e){return 'ar'}}
+function fix(){
+ var en=L()==='en';
+ var cards=document.querySelectorAll('.fi');
+ for(var i=0;i<cards.length;i++){
+  var c=cards[i];
+  if(c.__ph) continue;
+  var h=c.querySelector('h3');
+  if(!h) continue;
+  var t=h.textContent||'', hit=null;
+  for(var j=0;j<MAP.length;j++){ if(MAP[j][0].test(t)){hit=MAP[j][1];break} }
+  if(!hit) continue;
+  var im=c.querySelector('img');
+  if(im){ im.setAttribute('src',hit); im.removeAttribute('srcset') }
+  var cr=c.querySelector('.cr');
+  if(cr){ cr.textContent=en?'Photo of the place':'صورة المكان' }
+  c.__ph=1;
+ }
+ var notes=document.querySelectorAll('.fnote');
+ for(var n=0;n<notes.length;n++){
+  var el=notes[n];
+  if(el.__ok) continue;
+  var tx=el.textContent||'';
+  if(tx.indexOf('ويكيميديا')>=0||tx.indexOf('Wikimedia')>=0){
+   el.textContent=en?'The most famous places to visit in Egypt, my friend: pyramids, temples, ancient sites, Alexandria and the desert. Each has a photo and details. Opening hours and prices change, so check before you go.':'أشهر الأماكن السياحية في مصر يا صاحبي، من أهرامات ومعابد وآثار وأماكن في الإسكندرية والصحرا. لكل مكان صورة وتفاصيل. مواعيد الفتح والأسعار بتتغير، اتأكد منها قبل الزيارة.';
+   el.__ok=1;
+  }
+ }
+}
+try{new MutationObserver(fix).observe(document.body,{childList:true,subtree:true})}catch(e){}
+fix();
+})();}catch(e){}
+
+/* m2guest: guest entry from a link or QR with no signup, plus a deep link to a place card. Additive only: anyone with a saved name sees no change. */
+(function(){
+ try{
+  if(window.__m2guest) return; window.__m2guest=1;
+  function gp(k){try{return new URLSearchParams(location.search).get(k)}catch(e){return null}}
+  function gs(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
+  function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  if(gp('g')==='1'||gp('guest')==='1') ss('m2guest','1');
+  var guest=gs('m2guest','')==='1';
+  function hideAsk(){
+    var p=document.getElementById('pfc');
+    if(p&&p.getAttribute('data-m2off')!=='1'){p.style.display='none';p.setAttribute('data-m2off','1');}
+  }
+  function addSkip(){
+    var p=document.getElementById('pfc');
+    if(!p||p.querySelector('.m2skip')) return;
+    var b=document.createElement('button');
+    b.type='button'; b.className='m2skip';
+    b.textContent='كمّل من غير اسم';
+    b.style.cssText='display:block;margin:12px auto 2px;background:none;border:0;color:#7a6f60;font-family:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:6px 10px';
+    b.onclick=function(ev){ev.preventDefault();ev.stopPropagation();ss('m2guest','1');guest=true;hideAsk();};
+    p.appendChild(b);
+  }
+  function tick(){
+    var p=document.getElementById('pfc');
+    if(!p) return;
+    if(guest){if(!window.__m2askOpen)hideAsk();return;}
+    if(p.style.display!=='none') addSkip();
+  }
+  var n=0,iv=setInterval(function(){tick();if(++n>80)clearInterval(iv);},400);
+  tick();
+  try{new MutationObserver(function(){tick();}).observe(document.body,{childList:true,subtree:true});}catch(e){}
+  var want=gp('place');
+  if(want){
+    var tries=0;
+    var iv2=setInterval(function(){
+      tries++;
+      var els=[].slice.call(document.querySelectorAll('div,span,a,button,p'));
+      var tile=els.filter(function(x){var r=x.getBoundingClientRect();return r.width>60&&r.width<320&&(x.innerText||'').trim().indexOf('أماكن سياحية')===0;})[0];
+      if(!tile){if(tries>30)clearInterval(iv2);return;}
+      tile.click();
+      clearInterval(iv2);
+      setTimeout(function(){
+        var cards=[].slice.call(document.querySelectorAll('.fi'));
+        var hit=null;
+        if(/^\d+$/.test(String(want))){ hit=cards[parseInt(want,10)-1]||null; }
+        else{ var q=String(want).toLowerCase(); hit=cards.filter(function(c){return (c.innerText||'').toLowerCase().indexOf(q)>=0;})[0]||null; }
+        if(hit){
+          try{hit.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){try{hit.scrollIntoView();}catch(e2){}}
+          hit.style.transition='box-shadow .4s';hit.style.boxShadow='0 0 0 3px #c8a24a';
+          setTimeout(function(){hit.style.boxShadow='';},2600);
+        }
+      },900);
+    },400);
+  }
+ }catch(e){}
+})();
+
+/* m2off: offline state shown as a row in settings, nothing overlays the app */
+(function(){ try{
+ if(window.__m2off) return; window.__m2off=1;
+ var ready=false;
+ function probe(){
+   try{
+     if(!(window.caches&&caches.keys)) return;
+     caches.keys().then(function(k){
+       var mine=k.filter(function(x){return x.indexOf('sayyah-')===0;});
+       if(!mine.length){ ready=false; return; }
+       caches.open(mine[0]).then(function(c){ c.keys().then(function(a){ ready=a.length>8; paint(); }); });
+     }).catch(function(){});
+   }catch(e){}
+ }
+ function txt(){
+   if(!navigator.onLine) return ['مفيش نت دلوقتي، والتطبيق شغال من الموبايل','#d98324'];
+   if(ready) return ['محفوظ على الموبايل، بيفتح من غير نت','#2e8b57'];
+   return ['بيتحفظ على الموبايل أول مرة','#8a8072'];
+ }
+ function paint(){
+   var sp=document.getElementById('m2offTxt'), dot=document.getElementById('m2offDot');
+   if(!sp) return;
+   var t=txt(); sp.textContent=t[0]; if(dot) dot.style.background=t[1];
+ }
+ function row(){
+   var set=document.getElementById('m2set'); if(!set) return;
+   var w=set.querySelector('.m2w'); if(!w) return;
+   if(document.getElementById('m2offRow')){ paint(); return; }
+   var r=document.createElement('div'); r.id='m2offRow'; r.className='m2r';
+   var ic=document.createElement('div'); ic.className='ic';
+   ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;display:block"><path d="M3.6 8.6a12 12 0 0 1 16.8 0"/><path d="M6.6 12a8 8 0 0 1 10.8 0"/><path d="M9.6 15.4a4 4 0 0 1 4.8 0"/><circle cx="12" cy="18.6" r="1"/></svg>';
+   r.appendChild(ic);
+   var tx=document.createElement('div'); tx.className='tx';
+   var b=document.createElement('b'); b.textContent='شغال من غير نت';
+   var sp=document.createElement('span'); sp.id='m2offTxt'; sp.textContent='بيتحفظ على الموبايل أول مرة';
+   tx.appendChild(b); tx.appendChild(sp); r.appendChild(tx);
+   var dot=document.createElement('div'); dot.id='m2offDot';
+   dot.style.cssText='width:10px;height:10px;border-radius:50%;background:#8a8072;margin-right:auto';
+   r.appendChild(dot);
+   w.appendChild(r);
+   probe(); paint();
+ }
+ addEventListener('online',function(){ paint(); probe(); });
+ addEventListener('offline',paint);
+ setInterval(row,1500); row();
+ probe();
+}catch(e){} })();
+/* m2gname: a row in settings so a guest who skipped the name can add it later. Hidden for anyone who already has a name. */
+(function(){ try{
+ if(window.__m2gname) return; window.__m2gname=1;
+ function gs(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
+ function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+ function nm(){try{var p=JSON.parse(localStorage.getItem('sayyah_profile_v1')||'{}');return String(p.name||'').trim()}catch(e){return ''}}
+ function openAsk(){
+   var p=document.getElementById('pfc'); if(!p) return;
+   window.__m2askOpen=1; p.style.display=''; p.removeAttribute('data-m2off');
+   try{var i=document.getElementById('pfn'); if(i) setTimeout(function(){i.focus()},350);}catch(e){}
+ }
+ function mkRow(){
+   if(gs('m2guest','')!=='1') return;
+   if(nm()){ ss('m2guest','0'); var o=document.getElementById('m2nameRow'); if(o) o.remove(); return; }
+   var set=document.getElementById('m2set'); if(!set) return;
+   var w=set.querySelector('.m2w'); if(!w) return;
+   if(document.getElementById('m2nameRow')) return;
+   var r=document.createElement('div'); r.id='m2nameRow'; r.className='m2r'; r.style.cursor='pointer';
+   var ic=document.createElement('div'); ic.className='ic';
+   ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;display:block"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20c.9-3.6 3.7-5.4 7.2-5.4s6.3 1.8 7.2 5.4"/></svg>';
+   r.appendChild(ic);
+   var tx=document.createElement('div'); tx.className='tx';
+   var b=document.createElement('b'); b.textContent='اسمك'; tx.appendChild(b);
+   var sp=document.createElement('span'); sp.textContent='من غير اسم لحد دلوقتي'; tx.appendChild(sp);
+   r.appendChild(tx);
+   r.onclick=function(){ openAsk(); };
+   var first=w.querySelector('.m2r');
+   if(first) w.insertBefore(r,first); else w.appendChild(r);
+ }
+ setInterval(mkRow,1500);
+ setInterval(function(){
+   if(window.__m2askOpen){
+     var p=document.getElementById('pfc');
+     if(!p||getComputedStyle(p).display==='none'||p.offsetHeight<2) window.__m2askOpen=0;
+   }
+   if(gs('m2guest','')==='1'&&nm()) ss('m2guest','0');
+ },700);
+ mkRow();
+}catch(e){} })();
+
+/* m2qr: a row in settings that shows the app QR so anyone can show it to someone next to them */
+(function(){ try{
+ if(window.__m2qr) return; window.__m2qr=1;
+ var Q="<svg xmlns='http://www.w3.org/2000/svg' width='238' height='238' viewBox='0 0 37 37' style='display:block;border-radius:10px'><path fill='#fff' d='M0 0h37v37h-37z'/><path stroke='#1b2a4a' d='M2 2.5h7m1 0h3m5 0h2m3 0h1m4 0h7m-33 1h1m5 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h1m3 0h2m1 0h4m4 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h2m4 0h4m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h4m1 0h1m2 0h1m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m3 0h1m2 0h1m3 0h2m4 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-23 1h3m2 0h2m2 0h2m3 0h1m-24 1h1m4 0h3m1 0h2m1 0h1m1 0h3m1 0h1m2 0h4m5 0h2m-31 1h1m4 0h1m1 0h1m1 0h1m5 0h1m1 0h1m1 0h3m4 0h4m-30 1h5m2 0h1m1 0h3m1 0h1m1 0h1m3 0h1m3 0h1m2 0h1m1 0h2m-31 1h2m4 0h1m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1m4 0h1m1 0h6m-33 1h1m2 0h5m1 0h2m1 0h3m1 0h2m1 0h2m2 0h2m1 0h2m3 0h2m-33 1h1m7 0h2m1 0h1m1 0h7m1 0h3m2 0h2m1 0h4m-33 1h1m2 0h5m2 0h1m6 0h2m1 0h2m3 0h2m3 0h2m-31 1h1m2 0h1m6 0h1m1 0h1m2 0h2m1 0h1m2 0h2m1 0h1m4 0h1m1 0h1m-33 1h1m3 0h3m2 0h2m1 0h4m3 0h2m1 0h1m2 0h1m1 0h2m3 0h1m-32 1h1m1 0h2m4 0h2m4 0h2m1 0h3m2 0h1m2 0h1m2 0h4m-31 1h1m3 0h1m1 0h2m2 0h1m2 0h2m1 0h2m1 0h1m1 0h2m2 0h1m1 0h2m1 0h1m-30 1h2m3 0h1m1 0h4m1 0h4m1 0h1m1 0h1m3 0h1m1 0h4m-31 1h2m1 0h4m1 0h4m3 0h1m2 0h1m2 0h1m1 0h2m1 0h3m2 0h1m-33 1h1m2 0h1m1 0h1m1 0h1m3 0h1m2 0h1m1 0h1m1 0h2m1 0h3m3 0h3m-30 1h1m3 0h1m1 0h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m2 0h5m-32 1h1m1 0h1m1 0h2m1 0h2m2 0h1m2 0h2m1 0h1m4 0h2m1 0h1m3 0h2m-31 1h5m1 0h1m2 0h1m5 0h1m2 0h1m1 0h1m3 0h6m-22 1h2m1 0h1m2 0h1m1 0h4m4 0h1m3 0h1m1 0h1m1 0h1m-33 1h7m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m5 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m3 0h1m2 0h5m1 0h1m2 0h3m3 0h3m-31 1h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m2 0h1m1 0h1m4 0h6m-30 1h1m1 0h3m1 0h1m3 0h2m2 0h1m2 0h1m1 0h2m4 0h1m1 0h4m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h1m4 0h9m1 0h3m1 0h2m-33 1h1m5 0h1m1 0h2m4 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h4m-31 1h7m3 0h3m1 0h1m2 0h3m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1'/></svg>";
+ function ov(){
+   var o=document.getElementById('m2qrbox');
+   if(o){ o.style.display='flex'; return o; }
+   o=document.createElement('div'); o.id='m2qrbox';
+   o.style.cssText='position:fixed;inset:0;z-index:2147483001;background:rgba(20,24,38,.62);display:flex;align-items:center;justify-content:center;padding:22px';
+   var c=document.createElement('div');
+   c.style.cssText='background:#fffdf7;border-radius:18px;padding:18px 18px 14px;max-width:320px;width:100%;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.35);font-family:inherit';
+   c.innerHTML='<div style="font-weight:800;color:#1b2a4a;font-size:17px;margin-bottom:10px">رمز التطبيق</div>'
+     +'<div style="display:flex;justify-content:center">'+Q+'</div>'
+     +'<div style="margin-top:10px;color:#6b6257;font-size:13.5px;line-height:1.6">خلي اللي جنبك يصوّره بكاميرا الموبايل<br>وهيفتح على التطبيق على طول</div>'
+     +'<button type="button" style="margin-top:12px;background:#1b2a4a;color:#fff;border:0;border-radius:10px;padding:9px 22px;font-family:inherit;font-size:14px;font-weight:700">تمام</button>';
+   c.querySelector('button').onclick=function(){ o.style.display='none'; };
+   o.appendChild(c);
+   o.onclick=function(ev){ if(ev.target===o) o.style.display='none'; };
+   document.body.appendChild(o);
+   return o;
+ }
+ function row(){
+   var set=document.getElementById('m2set'); if(!set) return;
+   var w=set.querySelector('.m2w'); if(!w||w.querySelector('.m2qrrow')) return;
+   var r=document.createElement('div'); r.className='m2r m2qrrow'; r.style.cursor='pointer';
+   var ic=document.createElement('div'); ic.className='ic';
+   ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="width:22px;height:22px;display:block"><rect x="3.4" y="3.4" width="6.4" height="6.4" rx="1.2"/><rect x="14.2" y="3.4" width="6.4" height="6.4" rx="1.2"/><rect x="3.4" y="14.2" width="6.4" height="6.4" rx="1.2"/><path d="M14.2 14.2h2.6v2.6h-2.6zM18.2 18.2h2.4v2.4h-2.4z"/></svg>';
+   r.appendChild(ic);
+   var tx=document.createElement('div'); tx.className='tx';
+   var b=document.createElement('b'); b.textContent='رمز التطبيق';
+   var sp=document.createElement('span'); sp.textContent='وريه للي جنبك يدخل بيه';
+   tx.appendChild(b); tx.appendChild(sp); r.appendChild(tx);
+   r.onclick=function(){ ov(); };
+   w.appendChild(r);
+ }
+ setInterval(row,1500); row();
+}catch(e){} })();
+
+/* m2upd: updates from the developer, plain Arabic, saved on the phone so they still show with no connection */
+(function(){ try{
+ if(window.__m2upd) return; window.__m2upd=1;
+ var UPD=[{id:'2026-12-05',t:'تحديث جديد من عبد الرحمن هاني',s:'المطور',items:[
+   'صور حقيقية لكل الأماكن السياحية بدل الصور القديمة',
+   'أصوات وموسيقى جوّه الألعاب، وتقدر تقفلها من الإعدادات',
+   'تفتح التطبيق من غير تسجيل: زرار "كمّل من غير اسم" تحت خانة الاسم',
+   'رمز QR في الإعدادات توريه للي جنبك فيدخل التطبيق على طول',
+   'التطبيق شغال من غير نت: الأماكن والخريطة بيفتحوا أوفلاين',
+   'لينك يفتح مكان معين على طول، زي الأهرامات'
+ ]}];
+ function gs(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
+ function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+ var all=UPD;
+ try{ var c=JSON.parse(gs('m2upd_cache','null')); if(c&&c.length&&c[0].id>UPD[0].id) all=c; else ss('m2upd_cache',JSON.stringify(UPD)); }catch(e){ ss('m2upd_cache',JSON.stringify(UPD)); }
+ function seen(){ return gs('m2upd_seen',''); }
+ function unread(){ var s=seen(); return all.filter(function(u){return u.id>s;}).length; }
+ function markSeen(){ ss('m2upd_seen',all[0].id); paint(); }
+ function paint(){
+   var b=document.getElementById('m2updBadge'); if(!b) return;
+   var n=unread();
+   b.textContent=n>9?'9+':String(n);
+   b.style.display=n>0?'inline-block':'none';
+ }
+ function listHtml(){
+   var h='';
+   all.forEach(function(u){
+     h+='<div style="text-align:right;margin-bottom:14px">'
+       +'<div style="font-weight:800;color:#1b2a4a;font-size:15px">'+u.t+'</div>'
+       +'<div style="color:#9a8f7d;font-size:12px;margin:2px 0 8px">'+u.s+' · '+u.id+'</div>'
+       +'<ul style="margin:0;padding-right:18px;color:#4a4438;font-size:13.5px;line-height:1.85">';
+     u.items.forEach(function(i){ h+='<li>'+i+'</li>'; });
+     h+='</ul></div>';
+   });
+   return h;
+ }
+ function open(){
+   var o=document.getElementById('m2updbox');
+   if(o){ o.style.display='flex'; markSeen(); return; }
+   o=document.createElement('div'); o.id='m2updbox';
+   o.style.cssText='position:fixed;inset:0;z-index:2147483001;background:rgba(20,24,38,.62);display:flex;align-items:center;justify-content:center;padding:18px';
+   var c=document.createElement('div');
+   c.style.cssText='background:#fffdf7;border-radius:18px;padding:18px;max-width:340px;width:100%;max-height:78vh;overflow:auto;box-shadow:0 18px 50px rgba(0,0,0,.35);font-family:inherit';
+   c.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div style="font-weight:800;color:#1b2a4a;font-size:17px">تحديثات البرنامج</div><button type="button" style="background:none;border:0;font-size:18px;color:#8a8072;cursor:pointer">✕</button></div>'+listHtml();
+   c.querySelector('button').onclick=function(){ o.style.display='none'; };
+   o.appendChild(c);
+   o.onclick=function(ev){ if(ev.target===o) o.style.display='none'; };
+   document.body.appendChild(o);
+   markSeen();
+ }
+ function row(){
+   var set=document.getElementById('m2set'); if(!set) return;
+   var w=set.querySelector('.m2w'); if(!w) return;
+   if(document.getElementById('m2updRow')) { paint(); return; }
+   var r=document.createElement('div'); r.id='m2updRow'; r.className='m2r'; r.style.cursor='pointer';
+   var ic=document.createElement('div'); ic.className='ic';
+   ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;display:block"><path d="M6.6 9.6a5.4 5.4 0 0 1 10.8 0c0 4 1.6 5.4 1.6 5.4H5s1.6-1.4 1.6-5.4z"/><path d="M10.2 18.4a2 2 0 0 0 3.6 0"/></svg>';
+   r.appendChild(ic);
+   var tx=document.createElement('div'); tx.className='tx';
+   var b=document.createElement('b'); b.textContent='تحديثات البرنامج';
+   var sp=document.createElement('span'); sp.textContent='الجديد من عبد الرحمن هاني';
+   tx.appendChild(b); tx.appendChild(sp); r.appendChild(tx);
+   var bd=document.createElement('div'); bd.id='m2updBadge';
+   bd.style.cssText='background:#d23b3b;color:#fff;border-radius:999px;min-width:20px;height:20px;line-height:20px;text-align:center;font-size:12px;font-weight:800;padding:0 5px;margin-right:auto;display:none';
+   r.appendChild(bd);
+   r.onclick=function(){ open(); };
+   w.appendChild(r);
+   paint();
+ }
+ setInterval(row,1500); row();
+}catch(e){} })();
+
+/* m2geo: coordinates for every place, the base for nearby, offline city packs and the audio guide.
+   Source: Wikipedia/Wikimedia coordinates, free. */
+(function(){ try{
+ if(window.__m2geo) return; window.__m2geo=1;
+ var P=[
+  {k:'Giza Pyramids',ar:'أهرامات الجيزة',city:'cairo',lat:29.9761,lon:31.1328},
+  {k:'Step Pyramid of Djoser',ar:'سقارة',city:'cairo',lat:29.8711,lon:31.2167},
+  {k:'Bent Pyramid',ar:'دهشور',city:'cairo',lat:29.7903,lon:31.2092},
+  {k:'Grand Egyptian Museum',ar:'المتحف المصري الكبير',city:'cairo',lat:29.9950,lon:31.1193},
+  {k:'Saladin Citadel',ar:'قلعة صلاح الدين',city:'cairo',lat:30.0294,lon:31.2614},
+  {k:'Khan el-Khalili',ar:'خان الخليلي',city:'cairo',lat:30.0475,lon:31.2622},
+  {k:'Al-Azhar Mosque',ar:'الجامع الأزهر',city:'cairo',lat:30.0457,lon:31.2627},
+  {k:'Ibn Tulun',ar:'مسجد ابن طولون',city:'cairo',lat:30.0289,lon:31.2494},
+  {k:'Hanging Church',ar:'الكنيسة المعلقة',city:'cairo',lat:30.0054,lon:31.2301},
+  {k:'Bibliotheca Alexandrina',ar:'مكتبة الإسكندرية',city:'alex',lat:31.2089,lon:29.9092},
+  {k:'Qaitbay',ar:'قلعة قايتباي',city:'alex',lat:31.2130,lon:29.8852},
+  {k:'Pompey',ar:'عمود السواري',city:'alex',lat:31.1825,lon:29.8964},
+  {k:'Karnak',ar:'معبد الكرنك',city:'luxor',lat:25.7183,lon:32.6583},
+  {k:'Luxor Temple',ar:'معبد الأقصر',city:'luxor',lat:25.7000,lon:32.6392},
+  {k:'Valley of the Kings',ar:'وادي الملوك',city:'luxor',lat:25.7408,lon:32.6022},
+  {k:'Hatshepsut',ar:'معبد حتشبسوت',city:'luxor',lat:25.7383,lon:32.6066},
+  {k:'Edfu',ar:'معبد إدفو',city:'aswan',lat:24.9778,lon:32.8733},
+  {k:'Kom Ombo',ar:'معبد كوم أمبو',city:'aswan',lat:24.4519,lon:32.9281},
+  {k:'Philae',ar:'معبد فيلة',city:'aswan',lat:24.0208,lon:32.8894},
+  {k:'Abu Simbel',ar:'أبو سمبل',city:'aswan',lat:22.3369,lon:31.6256},
+  {k:'Dendera',ar:'معبد دندرة',city:'qena',lat:26.1417,lon:32.6703},
+  {k:'Catherine',ar:'دير سانت كاترين',city:'sinai',lat:28.5556,lon:33.9761},
+  {k:'White Desert',ar:'الصحراء البيضاء',city:'newvalley',lat:27.2773,lon:28.2004},
+  {k:'Shali',ar:'قلعة شالي',city:'siwa',lat:29.2013,lon:25.5191}
+ ];
+ function norm(s){ return (s||'').replace(/[\u0640]/g,'').toLowerCase(); }
+ function find(txt){ var t=norm(txt); for(var i=0;i<P.length;i++){ if(t.indexOf(norm(P[i].k))>=0) return P[i]; } return null; }
+ function haversine(a,b,c,d){ var R=6371000,r=Math.PI/180; var dLat=(c-a)*r,dLon=(d-b)*r; var s=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(dLon/2)*Math.sin(dLon/2); return 2*R*Math.asin(Math.sqrt(s)); }
+ function tag(){
+   var cards=document.querySelectorAll('.fi');
+   for(var i=0;i<cards.length;i++){
+     var c=cards[i]; if(c.getAttribute('data-lat')) continue;
+     var p=find(c.innerText||''); if(!p) continue;
+     c.setAttribute('data-lat',p.lat); c.setAttribute('data-lon',p.lon); c.setAttribute('data-city',p.city); c.setAttribute('data-par',p.ar);
+   }
+ }
+ try{ new MutationObserver(tag).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+ setInterval(tag,1200); tag();
+ window.M2GEO={places:P,find:find,haversine:haversine,tag:tag};
+}catch(e){} })();
+
+/* m2pack: offline city packs and the offline city map, drawn from OpenStreetMap tiles at build time */
+(function(){ try{
+ if(window.__m2pack) return; window.__m2pack=1;
+ var CITY={cairo:'القاهرة والجيزة',luxor:'الأقصر',alex:'الإسكندرية'};
+ function gs(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
+ function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+ function packs(){try{return JSON.parse(gs('m2packs','{}'))||{}}catch(e){return {}}}
+ function save(c,o){var p=packs();p[c]=o;ss('m2packs',JSON.stringify(p));}
+ function has(c){var p=packs();return !!(p[c]&&p[c].img);}
+ function esc(s){return String(s||'').replace(/</g,'&lt;');}
+ function overlay(html){
+   var o=document.getElementById('m2packbox'); if(o) o.remove();
+   o=document.createElement('div'); o.id='m2packbox';
+   o.style.cssText='position:fixed;inset:0;z-index:2147483001;background:rgba(20,24,38,.62);display:flex;align-items:center;justify-content:center;padding:16px';
+   var c=document.createElement('div');
+   c.style.cssText='background:#fffdf7;border-radius:18px;padding:16px;max-width:360px;width:100%;max-height:84vh;overflow:auto;box-shadow:0 18px 50px rgba(0,0,0,.35);font-family:inherit';
+   c.innerHTML=html;
+   o.appendChild(c);
+   o.onclick=function(ev){ if(ev.target===o) o.remove(); };
+   document.body.appendChild(o);
+   return c;
+ }
+ function download(city,bar,cb){
+   var url='maps-'+city+'.js?t='+Date.now();
+   if(!window.fetch){ var s=document.createElement('script'); s.src=url; s.onload=function(){cb(!!(window.M2MAPS&&window.M2MAPS[city]))}; s.onerror=function(){cb(false)}; document.head.appendChild(s); return; }
+   fetch(url).then(function(r){
+     if(!r.ok) throw new Error('net');
+     var total=+(r.headers.get('content-length')||0);
+     if(!r.body||!r.body.getReader){ return r.text(); }
+     var rd=r.body.getReader(), got=0, chunks=[];
+     return (function pump(){
+       return rd.read().then(function(x){
+         if(x.done){ var all=new Uint8Array(got),i=0; chunks.forEach(function(ch){all.set(ch,i);i+=ch.length;});
+           return new TextDecoder().decode(all); }
+         chunks.push(x.value); got+=x.value.length;
+         if(total&&bar) bar(Math.min(95,Math.round(got/total*100)));
+         return pump();
+       });
+     })();
+   }).then(function(txt){
+     try{ (0,eval)(txt); }catch(e){}
+     var ok=!!(window.M2MAPS&&window.M2MAPS[city]);
+     if(ok){ var m=window.M2MAPS[city]; save(city,{img:m.img,z:m.z,x0:m.x0,y0:m.y0,px:m.px,at:Date.now()}); }
+     cb(ok);
+   }).catch(function(){ cb(false); });
+ }
+ function pins(city,map){
+   var P=(window.M2GEO&&window.M2GEO.places)||[];
+   var out=[];
+   var n=Math.pow(2,map.z), size=map.px;
+   P.filter(function(p){return p.city===city;}).forEach(function(p){
+     var wx=(p.lon+180)/360*n;
+     var wy=(1-Math.log(Math.tan(Math.PI/180*p.lat)+1/Math.cos(Math.PI/180*p.lat))/Math.PI)/2*n;
+     var x=(wx-map.x0)*(size/8), y=(wy-map.y0)*(size/8);
+     if(x>=0&&y>=0&&x<=size&&y<=size) out.push({x:Math.round(x/size*1000)/10,y:Math.round(y/size*1000)/10,ar:p.ar});
+   });
+   return out;
+ }
+ function showMap(city){
+   var p=packs()[city]; if(!p||!p.img) return;
+   var ps=pins(city,p).map(function(q){return '<div style="position:absolute;left:'+q.x+'%;top:'+q.y+'%;transform:translate(-50%,-100%);text-align:center"><div style="width:12px;height:12px;border-radius:50%;background:#c8a24a;border:2px solid #1b2a4a;margin:0 auto"></div><div style="font-size:10px;color:#1b2a4a;background:rgba(255,253,247,.86);border-radius:6px;padding:1px 4px;margin-top:2px;white-space:nowrap">'+esc(q.ar)+'</div></div>';}).join('');
+   var c=overlay('<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div style="font-weight:800;color:#1b2a4a">خريطة '+CITY[city]+'</div><button id="m2mapx" type="button" style="background:none;border:0;font-size:18px;color:#8a8072">✕</button></div>'
+     +'<div style="position:relative;border-radius:12px;overflow:hidden;border:1px solid #e6dcc6"><img src="'+p.img+'" style="display:block;width:100%">'+ps+'</div>'
+     +'<div style="font-size:11.5px;color:#8a8072;margin-top:6px;text-align:center">الخريطة محفوظة على الموبايل، بتفتح من غير نت</div>');
+   c.querySelector('#m2mapx').onclick=function(){ document.getElementById('m2packbox').remove(); };
+ }
+ function chooser(){
+   var p=packs();
+   var rows=Object.keys(CITY).map(function(c){
+     var done=!!(p[c]&&p[c].img);
+     return '<div data-c="'+c+'" style="display:flex;align-items:center;gap:10px;border:1px solid #e6dcc6;border-radius:12px;padding:10px 12px;margin-bottom:8px">'
+       +'<div style="flex:1"><div style="font-weight:700;color:#1b2a4a;font-size:14px">'+CITY[c]+'</div>'
+       +'<div class="st" style="font-size:12px;color:'+(done?'#2e8b57':'#8a8072')+'">'+(done?'متاح أوفلاين ✓':'مش محفوظ')+'</div></div>'
+       +'<button type="button" class="dl" style="background:'+(done?'#eef3ee':'#1b2a4a')+';color:'+(done?'#2e8b57':'#fff')+';border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-size:13px;font-weight:700">'+(done?'افتح':'تحميل')+'</button></div>';
+   }).join('');
+   var c=overlay('<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div style="font-weight:800;color:#1b2a4a;font-size:16px">خريطة المدينة أوفلاين</div><button id="m2pkx" type="button" style="background:none;border:0;font-size:18px;color:#8a8072">✕</button></div>'
+     +'<div style="font-size:12.5px;color:#6b6257;margin-bottom:10px;line-height:1.6">نزّل المدينة مرة واحدة، وبعدها الأماكن والخريطة بيفتحوا من غير نت.</div>'+rows);
+   c.querySelector('#m2pkx').onclick=function(){ document.getElementById('m2packbox').remove(); };
+   [].slice.call(c.querySelectorAll('[data-c]')).forEach(function(row){
+     var city=row.getAttribute('data-c');
+     var btn=row.querySelector('.dl'), st=row.querySelector('.st');
+     btn.onclick=function(){
+       if(has(city)){ showMap(city); return; }
+       btn.disabled=true; btn.textContent='بيتحمّل';
+       var bar=document.createElement('div'); bar.style.cssText='height:6px;border-radius:4px;background:#eee3cd;margin-top:8px;overflow:hidden';
+       var fill=document.createElement('div'); fill.style.cssText='height:100%;width:0;background:#c8a24a;transition:width .25s'; bar.appendChild(fill);
+       row.appendChild(bar);
+       download(city,function(pct){ fill.style.width=pct+'%'; },function(ok){
+         bar.remove(); btn.disabled=false;
+         if(ok){ st.textContent='متاح أوفلاين ✓'; st.style.color='#2e8b57'; btn.textContent='افتح'; btn.style.background='#eef3ee'; btn.style.color='#2e8b57'; showMap(city); }
+         else { st.textContent='التحميل ما كملش، جرّب تاني'; st.style.color='#c0392b'; btn.textContent='تحميل'; btn.disabled=false; }
+       });
+     };
+   });
+ }
+ function btn(){
+   var pl=document.getElementById('pl'); if(!pl) return;
+   if(pl.querySelector('.m2packb')) return;
+   var host=pl.querySelector('#plbody')||pl.querySelector('.plw')||pl;
+   var b=document.createElement('div'); b.className='m2packb';
+   b.style.cssText='margin:8px 12px;background:#f3ecdd;border:1px solid #e6dcc6;border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;cursor:pointer';
+   b.innerHTML='<div style="font-size:20px">🗺</div><div style="flex:1"><div style="font-weight:700;color:#1b2a4a;font-size:14px">خريطة المدينة أوفلاين</div><div style="font-size:12px;color:#8a8072">نزّل المدينة وافتحها من غير نت</div></div>';
+   b.onclick=chooser;
+   host.insertBefore(b,host.firstChild);
+ }
  setInterval(btn,1200); btn();
  window.M2PACK={chooser:chooser,show:showMap,has:has};
 }catch(e){} })();
+
 
 /* m2team: the long team list folded into one row, "تيم السيوف", so settings stays short */
 (function(){ try{
@@ -541,7 +1052,7 @@ fix();
    o=document.createElement('div'); o.id='m2teambox';
    o.style.cssText='position:fixed;inset:0;z-index:2147483001;background:rgba(20,24,38,.62);display:flex;align-items:center;justify-content:center;padding:16px';
    var c=document.createElement('div');
-   c.style.cssText='background:#fffdf7;border-radius:18px;padding:16px 16px 6px;max-width:340px;width:100%;max-height:82vh;overflow:auto;box-shadow:0 18px 50px rgba(0,0,0,.35);font-family:inherit;text-align:right';
+   c.style.cssText='background:#fffdf7;border-radius:18px;padding:16px 16px 6px;max-width:340px;width:100%;max-height:78vh;overflow:auto;box-shadow:0 18px 50px rgba(0,0,0,.35);font-family:inherit;text-align:right';
    c.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><div style="font-weight:800;color:#1b2a4a;font-size:17px">تيم السيوف</div><button type="button" style="background:none;border:0;font-size:18px;color:#8a8072">✕</button></div>'
      +'<div style="color:#6b6257;font-size:12.5px;margin-bottom:12px">'+head.join(' · ')+'</div>'
      +'<ol style="list-style:none;margin:0;padding:0">'+li+'</ol>';
