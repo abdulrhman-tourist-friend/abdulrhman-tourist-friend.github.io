@@ -129,7 +129,7 @@ fix();
   function tick(){
     var p=document.getElementById('pfc');
     if(!p) return;
-    if(guest){hideAsk();return;}
+    if(guest){if(!window.__m2askOpen)hideAsk();return;}
     if(p.style.display!=='none') addSkip();
   }
   var n=0,iv=setInterval(function(){tick();if(++n>80)clearInterval(iv);},400);
@@ -171,4 +171,44 @@ fix();
  function sync(){ try{ if(navigator.onLine){ if(bar) bar.style.display='none'; } else { if(!document.body) return; document.body.appendChild(mk()); bar.style.display='block'; } }catch(e){} }
  addEventListener('online',sync); addEventListener('offline',sync); sync();
  setInterval(sync,20000);
+}catch(e){} })();
+
+/* m2gname: a row in settings so a guest who skipped the name can add it later. Hidden for anyone who already has a name. */
+(function(){ try{
+ if(window.__m2gname) return; window.__m2gname=1;
+ function gs(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
+ function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+ function nm(){try{var p=JSON.parse(localStorage.getItem('sayyah_profile_v1')||'{}');return String(p.name||'').trim()}catch(e){return ''}}
+ function openAsk(){
+   var p=document.getElementById('pfc'); if(!p) return;
+   window.__m2askOpen=1; p.style.display=''; p.removeAttribute('data-m2off');
+   try{var i=document.getElementById('pfn'); if(i) setTimeout(function(){i.focus()},350);}catch(e){}
+ }
+ function mkRow(){
+   if(gs('m2guest','')!=='1') return;
+   if(nm()){ ss('m2guest','0'); var o=document.getElementById('m2nameRow'); if(o) o.remove(); return; }
+   var set=document.getElementById('m2set'); if(!set) return;
+   var w=set.querySelector('.m2w'); if(!w) return;
+   if(document.getElementById('m2nameRow')) return;
+   var r=document.createElement('div'); r.id='m2nameRow'; r.className='m2r'; r.style.cursor='pointer';
+   var ic=document.createElement('div'); ic.className='ic';
+   ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;display:block"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20c.9-3.6 3.7-5.4 7.2-5.4s6.3 1.8 7.2 5.4"/></svg>';
+   r.appendChild(ic);
+   var tx=document.createElement('div'); tx.className='tx';
+   var b=document.createElement('b'); b.textContent='اسمك'; tx.appendChild(b);
+   var sp=document.createElement('span'); sp.textContent='من غير اسم لحد دلوقتي'; tx.appendChild(sp);
+   r.appendChild(tx);
+   r.onclick=function(){ openAsk(); };
+   var first=w.querySelector('.m2r');
+   if(first) w.insertBefore(r,first); else w.appendChild(r);
+ }
+ setInterval(mkRow,1500);
+ setInterval(function(){
+   if(window.__m2askOpen){
+     var p=document.getElementById('pfc');
+     if(!p||getComputedStyle(p).display==='none'||p.offsetHeight<2) window.__m2askOpen=0;
+   }
+   if(gs('m2guest','')==='1'&&nm()) ss('m2guest','0');
+ },700);
+ mkRow();
 }catch(e){} })();
