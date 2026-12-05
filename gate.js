@@ -45,7 +45,7 @@ if((function(){try{return ls.getItem('sayyah_web')==='1'}catch(e){return false}}
 window.stop();L.replace('install.html');
 }catch(e){}})();
 
-;(function(){var s=document.createElement('script');s.src='nav.js?t='+Date.now();s.async=true;document.head.appendChild(s)})();
+;(function(){var g=document.createElement('script');g.src='game65.js?t='+Date.now();g.async=true;g.onload=g.onerror=function(){var s=document.createElement('script');s.src='nav.js?t='+Date.now();s.async=true;document.head.appendChild(s)};document.head.appendChild(g)})();
 
 try{var _z=document.createElement("script");_z.src="fix58.js?v=2";_z.defer=1;(document.head||document.documentElement).appendChild(_z)}catch(e){}
 
