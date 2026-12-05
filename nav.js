@@ -846,3 +846,155 @@ fix();
  setInterval(tick,1200); tick();
  window.M2NEAR={go:go,city:function(k){ var c=CITY[k]; if(c) paint(c.lat,c.lon,'وسط '+c.ar); },clear:clear};
 }catch(e){} })();
+
+/* m2guide: audio guide at Giza. Eight stops, distance watched every 10 seconds, progress kept on the phone.
+   The Arabic script is written for his own voice later; until then the phone reads it out. */
+(function(){ try{
+ if(window.__m2guide) return; window.__m2guide=1;
+
+ var STOPS=[
+  {k:'khufu',ar:'الهرم الأكبر',lat:29.9792,lon:31.1342,
+   en:'The Great Pyramid of Khufu. Built around 2560 BC, it stood as the tallest building on earth for more than three thousand years, and it is the only one of the seven wonders still standing.',
+   d:'أهلاً بيك في الهرم الأكبر، هرم خوفو. اتبنى حوالي سنة ٢٥٦٠ قبل الميلاد، وكان أطول مبنى في الدنيا لمدة تزيد على تلات آلاف سنة. ده الوحيد اللي فضل من عجايب الدنيا السبع.'},
+  {k:'khafre',ar:'الهرم الأوسط',lat:29.9760,lon:31.1308,
+   en:'The pyramid of Khafre, Khufu son. It looks taller than its neighbour because it still carries part of its original limestone casing at the top.',
+   d:'ده هرم خفرع، ابن خوفو. بيبان أطول من اللي جنبه لأنه لسه محتفظ بجزء من الكسوة الأصلية بتاعته في القمة.'},
+  {k:'menkaure',ar:'الهرم الأصغر',lat:29.9724,lon:31.1281,
+   en:'The pyramid of Menkaure, the smallest of the three. Its lower courses were once faced with red granite brought from Aswan, hundreds of kilometres up the Nile.',
+   d:'ده هرم منقرع، أصغر التلاتة. الجزء السفلي منه كان متكسّي بالجرانيت الأحمر اللي جاي من أسوان، على بعد مئات الكيلومترات من هنا.'},
+  {k:'sphinx',ar:'أبو الهول',lat:29.9753,lon:31.1376,
+   en:'The Sphinx, carved from a single block of limestone, with the body of a lion and the head of a king. It has been guarding the plateau for about four and a half thousand years.',
+   d:'ده أبو الهول، منحوت من كتلة حجر جيري واحدة، جسم أسد وراس ملك. قاعد بيحرس الهضبة من حوالي أربعة آلاف وخمسميت سنة.'},
+  {k:'valley',ar:'معبد الوادي',lat:29.9742,lon:31.1380,
+   en:'The valley temple of Khafre. Here the king was purified before his body was carried up to the pyramid, and this is where the Sphinx was found buried in sand.',
+   d:'ده معبد الوادي بتاع خفرع. هنا كان الملك بيتطهّر قبل ما جسده يطلع للهرم، ومن هنا كمان طلع أبو الهول مدفون في الرمل.'},
+  {k:'queens',ar:'أهرامات الملكات',lat:29.9770,lon:31.1290,
+   en:'The smaller pyramids of the queens. Wives and mothers of the kings were buried here, close to the king they belonged to in life.',
+   d:'دي أهرامات الملكات. زوجات الملوك وأمهاتهم كانوا بيتدفنوا هنا، جنب الملك اللي كانوا معاه في حياته.'},
+  {k:'panorama',ar:'نقطة البانوراما',lat:29.9700,lon:31.1260,
+   en:'The panorama point. From here all three pyramids line up in one view, which is why every photograph of Giza is taken from somewhere near this spot.',
+   d:'دي نقطة البانوراما. من هنا التلات أهرامات بيطلعوا في كادر واحد، وعشان كده كل صور الجيزة بتتصور من حوالين المكان ده.'},
+  {k:'boat',ar:'متحف مركب خوفو',lat:29.9800,lon:31.1330,
+   en:'The boat museum. A cedar boat buried beside the Great Pyramid was found in pieces and rebuilt; it was meant to carry the king across the sky.',
+   d:'ده متحف مركب خوفو. مركب من خشب الأرز كان مدفون جنب الهرم الأكبر، اتلقي مقطّع واتركّب تاني. المركب ده كان المفروض يعدّي الملك في السما.'}
+ ];
+
+ var KEY='m2guide_giza', state={done:{},watch:null,last:null,open:false};
+ function load(){ try{ state.done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ state.done={}; } }
+ function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state.done)); }catch(e){} }
+ function hav(a,b,c,d){ var R=6371000,r=Math.PI/180; var dLat=(c-a)*r,dLon=(d-b)*r; var s=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(dLon/2)*Math.sin(dLon/2); return 2*R*Math.asin(Math.sqrt(s)); }
+ function ad(n){ return String(n).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+ function speak(txt,lang){
+   try{
+     if(!window.speechSynthesis) return false;
+     window.speechSynthesis.cancel();
+     var u=new SpeechSynthesisUtterance(txt);
+     u.lang=lang||'ar-EG'; u.rate=0.95;
+     window.speechSynthesis.speak(u);
+     return true;
+   }catch(e){ return false; }
+ }
+
+ function panel(){
+   var o=document.getElementById('m2gbox');
+   if(o){ o.style.display='flex'; state.open=true; return o; }
+   o=document.createElement('div'); o.id='m2gbox';
+   o.style.cssText='position:fixed;inset:0;z-index:2147483400;background:#0f1626;display:flex;flex-direction:column;font-family:inherit;color:#f3ead8';
+   var head=document.createElement('div');
+   head.style.cssText='display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(246,231,193,.18)';
+   var tt=document.createElement('div');
+   tt.innerHTML='<div style="font-weight:800;font-size:16px;color:#f6e7c1">دليل الجيزة الصوتي</div><div style="font-size:11.5px;color:#b9ae97;margin-top:2px">٨ وقفات · بيمشي معاك</div>';
+   var x=document.createElement('button'); x.type='button'; x.textContent='✕';
+   x.style.cssText='background:none;border:0;color:#f6e7c1;font-size:20px;cursor:pointer';
+   x.onclick=function(){ o.style.display='none'; state.open=false; };
+   head.appendChild(tt); head.appendChild(x); o.appendChild(head);
+   var bar=document.createElement('div'); bar.id='m2gbar';
+   bar.style.cssText='padding:10px 16px;font-size:12px;color:#b9ae97;border-bottom:1px solid rgba(246,231,193,.12)';
+   bar.textContent='بنحدد مكانك...';
+   o.appendChild(bar);
+   var list=document.createElement('div'); list.id='m2glist';
+   list.style.cssText='flex:1;overflow:auto;padding:8px 12px 20px';
+   o.appendChild(list);
+   document.body.appendChild(o);
+   state.open=true;
+   render();
+   startWatch();
+   return o;
+ }
+
+ function render(){
+   var list=document.getElementById('m2glist'); if(!list) return;
+   list.innerHTML='';
+   STOPS.forEach(function(s,i){
+     var done=!!state.done[s.k];
+     var dist=state.last?hav(state.last.lat,state.last.lon,s.lat,s.lon):null;
+     var row=document.createElement('div');
+     row.style.cssText='display:flex;align-items:center;gap:10px;padding:11px 8px;border-bottom:1px solid rgba(246,231,193,.12)';
+     var num=document.createElement('div');
+     num.textContent=ad(i+1);
+     num.style.cssText='min-width:22px;font-weight:800;color:#c9a227;font-size:13px';
+     var mid=document.createElement('div'); mid.style.cssText='flex:1';
+     var nm=document.createElement('div'); nm.textContent=s.ar; nm.style.cssText='font-weight:700;font-size:14px';
+     var sub=document.createElement('div');
+     sub.textContent=(done?'سمعتها · ':'')+(dist!==null?(dist<950?ad(Math.round(dist/10)*10)+' م':ad((dist/1000).toFixed(1)).replace('.','٫')+' كم'):'المسافة مش معروفة');
+     sub.style.cssText='font-size:11.5px;color:#b9ae97;margin-top:2px';
+     mid.appendChild(nm); mid.appendChild(sub);
+     var play=document.createElement('button'); play.type='button'; play.textContent='▶';
+     play.style.cssText='border:0;border-radius:999px;width:34px;height:34px;background:#c9a227;color:#0f1626;font-weight:800;font-size:13px;cursor:pointer';
+     play.onclick=function(){ playStop(s); };
+     row.appendChild(num); row.appendChild(mid); row.appendChild(play);
+     list.appendChild(row);
+   });
+ }
+
+ function playStop(s){
+   state.done[s.k]=1; save();
+   speak(s.d,'ar-EG');
+   var bar=document.getElementById('m2gbar');
+   if(bar) bar.textContent='بيشتغل: '+s.ar+' · لو مش سامع الصوت، النص مكتوب تحت';
+   var t=document.getElementById('m2gtext');
+   if(!t){
+     t=document.createElement('div'); t.id='m2gtext';
+     t.style.cssText='padding:12px 16px;font-size:13px;line-height:1.7;color:#e8ddc6;background:rgba(246,231,193,.07)';
+     var box=document.getElementById('m2gbox');
+     if(box) box.appendChild(t);
+   }
+   t.textContent=s.d;
+   render();
+ }
+
+ function startWatch(){
+   if(state.watch||!navigator.geolocation) return;
+   state.watch=navigator.geolocation.watchPosition(function(pos){
+     state.last={lat:pos.coords.latitude,lon:pos.coords.longitude};
+     var bar=document.getElementById('m2gbar');
+     var near=null,best=1e9;
+     STOPS.forEach(function(s){ var d=hav(state.last.lat,state.last.lon,s.lat,s.lon); if(d<best){best=d;near=s;} });
+     if(bar) bar.textContent='أقرب وقفة: '+near.ar+' · '+ad(Math.round(best))+' متر';
+     render();
+     if(best<=70&&!state.done[near.k]){ playStop(near); }
+   },function(){
+     var bar=document.getElementById('m2gbar');
+     if(bar) bar.textContent='مش قادرين نحدد مكانك. افتح الموقع من الإعدادات وارجع.';
+   },{enableHighAccuracy:true,maximumAge:8000,timeout:15000});
+   setTimeout(function(){ if(state.watch){ navigator.geolocation.clearWatch(state.watch); state.watch=null; } },1800000);
+ }
+
+ function cardButton(){
+   var cards=document.querySelectorAll('.fi');
+   for(var i=0;i<cards.length;i++){
+     var c=cards[i];
+     if((c.getAttribute('data-par')||'').indexOf('أهرامات الجيزة')<0) continue;
+     if(c.querySelector('.m2gbtn')) return;
+     var b=document.createElement('button'); b.type='button'; b.className='m2gbtn';
+     b.textContent='🎧 دليل صوتي للجيزة';
+     b.style.cssText='margin:8px 0 4px;border:0;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;font-family:inherit;background:#1b2a4a;color:#f6e7c1;cursor:pointer';
+     b.onclick=panel;
+     var fb=c.querySelector('.fb')||c;
+     fb.appendChild(b);
+   }
+ }
+ load();
+ setInterval(cardButton,1500); cardButton();
+ window.M2GUIDE={open:panel,stops:STOPS};
+}catch(e){} })();
