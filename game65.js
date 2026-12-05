@@ -618,7 +618,7 @@ document.head.appendChild(s)}
 
 function price(){var p=P[SEL];return CUR===0?p[3]:p[1]}
 function render(){
- var i,l="",st=CUR===0?4:2,ss=CUR===0?5:3;
+ var i,l="",st=CUR===0?3:1,ss=CUR===0?4:2;
  for(i=0;i<P.length;i++){
   var p=P[i];
   l+='<div class="tr'+(i===SEL?' sel':'')+'" data-i="'+i+'"><div><span class="tn">'+p[0]+'</span><span class="ts">طالب '+ar(p[ss])+' جنيه</span></div><div class="tp">'+ar(p[st])+' <small>جنيه</small></div></div>';
