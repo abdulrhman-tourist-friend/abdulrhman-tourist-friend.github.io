@@ -584,6 +584,7 @@ fix();
 }catch(e){} })();
 
 
+
 /* m2near: "قريب مني" sorts the places by how far they are from where you stand, with walking time and the opening hours we can actually source */
 (function(){ try{
  if(window.__m2near) return; window.__m2near=1;
@@ -620,7 +621,7 @@ fix();
    var min=Math.max(1,Math.round(m/80));
    if(min===1) return 'دقيقة مشي';
    if(min===2) return 'دقيقتين مشي';
-   if(min>90) return ad(Math.round(min/60))+' ساعات مشي';
+   if(min>60) return 'أحسن تروح بعربية';
    return ad(min)+' دقايق مشي';
  }
  function clock(){
