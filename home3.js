@@ -206,7 +206,22 @@ try{(function(){var EMO=/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\
    for(var i=0;i<hits.length;i++){ hits[i].nodeValue=hits[i].nodeValue.replace(/[0-9]/g,function(d){return AD.charAt(+d)}); }
  }
  function watch(el){ if(!el||el.__m2adw) return; el.__m2adw=1; try{ new MutationObserver(function(){conv(el)}).observe(el,{childList:true,subtree:true,characterData:true}); }catch(e){} conv(el); }
- var t=0,iv=setInterval(function(){
+  try{
+  var CP=CanvasRenderingContext2D.prototype,FT=CP.fillText;
+  CP.fillText=function(txt){
+   try{
+    if(typeof txt==='string'&&/[0-9]/.test(txt)&&isAr()){
+     var cv=this.canvas;
+     if(cv&&cv.parentElement&&(cv.closest('#m2run')||cv.closest('#m2g'))){
+      txt=txt.replace(/[0-9]/g,function(d){return AD.charAt(+d)});
+      arguments[0]=txt;
+     }
+    }
+   }catch(e){}
+   return FT.apply(this,arguments);
+  };
+ }catch(e){}
+var t=0,iv=setInterval(function(){
    var r=document.getElementById('m2run'),g=document.getElementById('m2g');
    if(r) watch(r); if(g) watch(g);
    if(++t>1200) clearInterval(iv);
