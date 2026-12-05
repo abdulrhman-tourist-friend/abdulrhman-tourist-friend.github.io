@@ -24,6 +24,7 @@ function css(){if(document.getElementById("m2f64css"))return;
  "#m2prSheet .p64r{display:flex;justify-content:space-between;gap:10px;font-size:13px;line-height:1.9;color:#4a4437}"+
  "#m2prSheet .p64r span:last-child{font-weight:800;color:#1b2a4a;white-space:nowrap}"+
  "#m2prSheet .p64warn{background:#fff4f2;border:1px solid #f3d3cd;border-radius:16px;padding:12px 14px;margin:12px 0 10px;font-size:13px;line-height:1.75;color:#7d2a1e}"+
+ "#atbody .m2f64p{display:block;margin:8px 0 0;padding:6px 9px;border-radius:10px;background:#fdf9ee;border:1px solid #f0e6cc;color:#6b6257;font-size:12.5px;line-height:1.7;font-family:inherit}"+
  "#m2prSheet .p64f{text-align:center;font-size:12px;color:#8a8072;line-height:1.7}";
  (document.head||document.documentElement).appendChild(s)}
 function sheet(){
@@ -77,7 +78,31 @@ function btn(){
  if(anchor&&anchor.parentNode===tl)tl.insertBefore(b,anchor.nextSibling);
  else tl.insertBefore(b,tl.firstChild);
 }
-function run(){css();btn()}
+function injectCards(){
+ var cs=document.querySelectorAll("#atbody .fi");
+ for(var i=0;i<cs.length;i++){
+  var c=cs[i];
+  if(c.getAttribute("data-f64")==="1")continue;
+  var h3=c.querySelector("h3");
+  var t=((h3?h3.textContent:"")+" "+(c.getAttribute("data-par")||"")).toLowerCase();
+  var idx=-1,note=false;
+  if(t.indexOf("grand egyptian")>=0){note=true}
+  else if(t.indexOf("giza pyramids")>=0||t.indexOf("sphinx")>=0)idx=0;
+  else if(t.indexOf("karnak")>=0||t.indexOf("الكرنك")>=0)idx=1;
+  else if(t.indexOf("valley of the kings")>=0||t.indexOf("وادي الملوك")>=0)idx=2;
+  else if(t.indexOf("luxor temple")>=0||t.indexOf("معبد الأقصر")>=0)idx=4;
+  else if(t.indexOf("philae")>=0||t.indexOf("فيلة")>=0)idx=5;
+  else if(t.indexOf("kom ombo")>=0||t.indexOf("كوم أمبو")>=0)idx=6;
+  if(idx<0&&!note)continue;
+  c.setAttribute("data-f64","1");
+  var fb=c.querySelector(".fb")||c;
+  var d=document.createElement("div");d.className="m2f64p";
+  if(note){d.textContent="🎟️ سعر التذكرة مش مؤكد، اتأكد من الموقع الرسمي قبل ما تروح."}
+  else{var p=P[idx];d.textContent="🎟️ أجانب "+ar(p.fa)+" جنيه · مصريين "+ar(p.ea)+" جنيه (طالب "+ar(p.fs)+" / "+ar(p.es)+")"}
+  fb.appendChild(d);
+ }
+}
+function run(){css();btn();injectCards()}
 setInterval(run,800);
 if(document.body)run();else document.addEventListener("DOMContentLoaded",run);
 }catch(e){}})();
