@@ -827,7 +827,7 @@ s.textContent=
 "#h4head #h4bar{margin:5px 0 5px auto!important}"+
 "#m2lang4btn{top:8px!important;height:30px!important}"+
 "#m2wxBar{display:none!important}"+
-"#m2wxchip{position:absolute;top:8px;right:122px;z-index:6;display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 9px;border-radius:999px;background:rgba(255,255,255,.88);border:1px solid rgba(201,162,74,.55);color:#14213d;font-weight:800;font-size:11px;white-space:nowrap;box-shadow:0 4px 12px rgba(20,33,61,.14);cursor:pointer;max-width:150px;overflow:hidden}"+
+"#m2wxchip{position:absolute;top:8px;right:122px;z-index:6;display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 9px;border-radius:999px;background:rgba(255,255,255,.88);border:1px solid rgba(201,162,74,.55);color:#14213d;font-weight:800;font-size:11px;white-space:nowrap;box-shadow:0 4px 12px rgba(20,33,61,.14);cursor:default;max-width:150px;overflow:hidden}"+
 "#m2wxchip .v{overflow:hidden;text-overflow:ellipsis}"+
 "#h4cards{grid-template-columns:1fr 1fr!important;gap:8px!important}"+
 ".h4card small,.h4card .ds,.h4card p{display:none!important}"+
@@ -848,7 +848,6 @@ function chip(){
  var c=document.getElementById("m2wxchip");
  if(!c){c=document.createElement("button");c.id="m2wxchip";c.type="button";
   c.innerHTML='<span id="m2wxi"></span><span class="v" id="m2wxv"></span>';
-  c.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();week()},true);
   h.appendChild(c)}
  var ic=document.getElementById("m2wxi"),v=document.getElementById("m2wxv");
  var top=document.getElementById("m2wxTop"),ico=document.getElementById("m2wxIcon");
