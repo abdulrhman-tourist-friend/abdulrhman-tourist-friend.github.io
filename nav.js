@@ -49,52 +49,56 @@ try{var IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
  hook();try{new MutationObserver(hook).observe(document.body,{childList:true})}catch(e){}
 }catch(e){}
 })();}catch(e){}
-/* m2pho: real place photos with no credit line (added) */
+/* m2pho: real place photos, no credit line (added) */
 try{(function(){
 if(window.__m2pho)return;window.__m2pho=1;
-var P={
- giza:'/photos/40-giza.webp',
- saqqara:'/photos/47-saqqara.webp',
- dahshur:'/photos/37-dahshur.webp',
- gem:'/photos/39-gem.webp',
- citadel:'/photos/36-citadel.webp',
- azhar:'/photos/35-azhar.webp',
- karnak:'/photos/42-karnak.webp',
- luxor:'/photos/44-luxor.webp',
- hatshepsut:'/photos/41-hatshepsut.webp',
- edfu:'/photos/38-edfu.webp',
- kom:'/photos/43-kom.webp',
- philae:'/photos/45-philae.webp',
- abusimbel:'/photos/33-abusimbel.webp',
- alex:'/photos/34-alex.webp',
- qaitbay:'/photos/46-qaitbay.webp',
- white:'/photos/48-white.webp'
-};
-window.ATIMG=window.ATIMG||{};
-for(var k in P){window.ATIMG[k]=P[k]}
+var MAP=[
+ [/Giza Pyramids/i,'/photos/40-giza.webp'],
+ [/Djoser/i,'/photos/47-saqqara.webp'],
+ [/Bent Pyramid/i,'/photos/37-dahshur.webp'],
+ [/Grand Egyptian Museum/i,'/photos/39-gem.webp'],
+ [/Saladin Citadel|Citadel of Cairo/i,'/photos/36-citadel.webp'],
+ [/Al-Azhar/i,'/photos/35-azhar.webp'],
+ [/Karnak/i,'/photos/42-karnak.webp'],
+ [/Luxor Temple/i,'/photos/44-luxor.webp'],
+ [/Hatshepsut/i,'/photos/41-hatshepsut.webp'],
+ [/Edfu/i,'/photos/38-edfu.webp'],
+ [/Kom Ombo/i,'/photos/43-kom.webp'],
+ [/Philae/i,'/photos/45-philae.webp'],
+ [/Abu Simbel/i,'/photos/33-abusimbel.webp'],
+ [/Bibliotheca/i,'/photos/34-alex.webp'],
+ [/Qaitbay/i,'/photos/46-qaitbay.webp'],
+ [/White Desert/i,'/photos/48-white.webp']
+];
 function L(){try{return localStorage.getItem('lang')==='en'?'en':'ar'}catch(e){return 'ar'}}
-function neutral(){
+function fix(){
  var en=L()==='en';
  var cards=document.querySelectorAll('.fi');
  for(var i=0;i<cards.length;i++){
-  var c=cards[i], im=c.querySelector('img');
-  if(!im) continue;
-  var src=im.getAttribute('src')||'';
-  if(src.indexOf('/photos/')<0) continue;
+  var c=cards[i];
+  if(c.__ph) continue;
+  var h=c.querySelector('h3');
+  if(!h) continue;
+  var t=h.textContent||'', hit=null;
+  for(var j=0;j<MAP.length;j++){ if(MAP[j][0].test(t)){hit=MAP[j][1];break} }
+  if(!hit) continue;
+  var im=c.querySelector('img');
+  if(im){ im.setAttribute('src',hit); im.removeAttribute('srcset') }
   var cr=c.querySelector('.cr');
-  if(cr&&!cr.__ok){cr.textContent=en?'Photo of the place':'صورة المكان';cr.__ok=1}
+  if(cr){ cr.textContent=en?'Photo of the place':'صورة المكان' }
+  c.__ph=1;
  }
  var notes=document.querySelectorAll('.fnote');
- for(var j=0;j<notes.length;j++){
-  var n=notes[j];
-  if(n.__ok) continue;
-  var t=n.textContent||'';
-  if(t.indexOf('ويكيميديا')>=0||t.indexOf('Wikimedia')>=0){
-   n.textContent=en?'The most famous places to visit in Egypt, my friend: pyramids, temples, ancient sites, Alexandria and the desert. Each has a photo and details. Opening hours and prices change, so check before you go.':'أشهر الأماكن السياحية في مصر يا صاحبي، من أهرامات ومعابد وآثار وأماكن في الإسكندرية والصحرا. لكل مكان صورة وتفاصيل. مواعيد الفتح والأسعار بتتغير، اتأكد منها قبل الزيارة.';
-   n.__ok=1;
+ for(var n=0;n<notes.length;n++){
+  var el=notes[n];
+  if(el.__ok) continue;
+  var tx=el.textContent||'';
+  if(tx.indexOf('ويكيميديا')>=0||tx.indexOf('Wikimedia')>=0){
+   el.textContent=en?'The most famous places to visit in Egypt, my friend: pyramids, temples, ancient sites, Alexandria and the desert. Each has a photo and details. Opening hours and prices change, so check before you go.':'أشهر الأماكن السياحية في مصر يا صاحبي، من أهرامات ومعابد وآثار وأماكن في الإسكندرية والصحرا. لكل مكان صورة وتفاصيل. مواعيد الفتح والأسعار بتتغير، اتأكد منها قبل الزيارة.';
+   el.__ok=1;
   }
  }
 }
-try{new MutationObserver(neutral).observe(document.body,{childList:true,subtree:true})}catch(e){}
-neutral();
+try{new MutationObserver(fix).observe(document.body,{childList:true,subtree:true})}catch(e){}
+fix();
 })();}catch(e){}
