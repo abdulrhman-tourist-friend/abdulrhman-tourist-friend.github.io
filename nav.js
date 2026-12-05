@@ -403,3 +403,112 @@ fix();
  setInterval(tag,1200); tag();
  window.M2GEO={places:P,find:find,haversine:haversine,tag:tag};
 }catch(e){} })();
+
+/* m2pack: offline city packs and the offline city map, drawn from OpenStreetMap tiles at build time */
+(function(){ try{
+ if(window.__m2pack) return; window.__m2pack=1;
+ var CITY={cairo:'القاهرة والجيزة',luxor:'الأقصر',alex:'الإسكندرية'};
+ function gs(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
+ function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+ function packs(){try{return JSON.parse(gs('m2packs','{}'))||{}}catch(e){return {}}}
+ function save(c,o){var p=packs();p[c]=o;ss('m2packs',JSON.stringify(p));}
+ function has(c){var p=packs();return !!(p[c]&&p[c].img);}
+ function esc(s){return String(s||'').replace(/</g,'&lt;');}
+ function overlay(html){
+   var o=document.getElementById('m2packbox'); if(o) o.remove();
+   o=document.createElement('div'); o.id='m2packbox';
+   o.style.cssText='position:fixed;inset:0;z-index:2147483001;background:rgba(20,24,38,.62);display:flex;align-items:center;justify-content:center;padding:16px';
+   var c=document.createElement('div');
+   c.style.cssText='background:#fffdf7;border-radius:18px;padding:16px;max-width:360px;width:100%;max-height:84vh;overflow:auto;box-shadow:0 18px 50px rgba(0,0,0,.35);font-family:inherit';
+   c.innerHTML=html;
+   o.appendChild(c);
+   o.onclick=function(ev){ if(ev.target===o) o.remove(); };
+   document.body.appendChild(o);
+   return c;
+ }
+ function download(city,bar,cb){
+   var url='maps-'+city+'.js?t='+Date.now();
+   if(!window.fetch){ var s=document.createElement('script'); s.src=url; s.onload=function(){cb(!!(window.M2MAPS&&window.M2MAPS[city]))}; s.onerror=function(){cb(false)}; document.head.appendChild(s); return; }
+   fetch(url).then(function(r){
+     if(!r.ok) throw new Error('net');
+     var total=+(r.headers.get('content-length')||0);
+     if(!r.body||!r.body.getReader){ return r.text(); }
+     var rd=r.body.getReader(), got=0, chunks=[];
+     return (function pump(){
+       return rd.read().then(function(x){
+         if(x.done){ var all=new Uint8Array(got),i=0; chunks.forEach(function(ch){all.set(ch,i);i+=ch.length;});
+           return new TextDecoder().decode(all); }
+         chunks.push(x.value); got+=x.value.length;
+         if(total&&bar) bar(Math.min(95,Math.round(got/total*100)));
+         return pump();
+       });
+     })();
+   }).then(function(txt){
+     try{ (0,eval)(txt); }catch(e){}
+     var ok=!!(window.M2MAPS&&window.M2MAPS[city]);
+     if(ok){ var m=window.M2MAPS[city]; save(city,{img:m.img,z:m.z,x0:m.x0,y0:m.y0,px:m.px,at:Date.now()}); }
+     cb(ok);
+   }).catch(function(){ cb(false); });
+ }
+ function pins(city,map){
+   var P=(window.M2GEO&&window.M2GEO.places)||[];
+   var out=[];
+   var n=Math.pow(2,map.z), size=map.px;
+   P.filter(function(p){return p.city===city;}).forEach(function(p){
+     var wx=(p.lon+180)/360*n;
+     var wy=(1-Math.log(Math.tan(Math.PI/180*p.lat)+1/Math.cos(Math.PI/180*p.lat))/Math.PI)/2*n;
+     var x=(wx-map.x0)*(size/8), y=(wy-map.y0)*(size/8);
+     if(x>=0&&y>=0&&x<=size&&y<=size) out.push({x:Math.round(x/size*1000)/10,y:Math.round(y/size*1000)/10,ar:p.ar});
+   });
+   return out;
+ }
+ function showMap(city){
+   var p=packs()[city]; if(!p||!p.img) return;
+   var ps=pins(city,p).map(function(q){return '<div style="position:absolute;left:'+q.x+'%;top:'+q.y+'%;transform:translate(-50%,-100%);text-align:center"><div style="width:12px;height:12px;border-radius:50%;background:#c8a24a;border:2px solid #1b2a4a;margin:0 auto"></div><div style="font-size:10px;color:#1b2a4a;background:rgba(255,253,247,.86);border-radius:6px;padding:1px 4px;margin-top:2px;white-space:nowrap">'+esc(q.ar)+'</div></div>';}).join('');
+   var c=overlay('<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div style="font-weight:800;color:#1b2a4a">خريطة '+CITY[city]+'</div><button id="m2mapx" type="button" style="background:none;border:0;font-size:18px;color:#8a8072">✕</button></div>'
+     +'<div style="position:relative;border-radius:12px;overflow:hidden;border:1px solid #e6dcc6"><img src="'+p.img+'" style="display:block;width:100%">'+ps+'</div>'
+     +'<div style="font-size:11.5px;color:#8a8072;margin-top:6px;text-align:center">الخريطة محفوظة على الموبايل، بتفتح من غير نت</div>');
+   c.querySelector('#m2mapx').onclick=function(){ document.getElementById('m2packbox').remove(); };
+ }
+ function chooser(){
+   var p=packs();
+   var rows=Object.keys(CITY).map(function(c){
+     var done=!!(p[c]&&p[c].img);
+     return '<div data-c="'+c+'" style="display:flex;align-items:center;gap:10px;border:1px solid #e6dcc6;border-radius:12px;padding:10px 12px;margin-bottom:8px">'
+       +'<div style="flex:1"><div style="font-weight:700;color:#1b2a4a;font-size:14px">'+CITY[c]+'</div>'
+       +'<div class="st" style="font-size:12px;color:'+(done?'#2e8b57':'#8a8072')+'">'+(done?'متاح أوفلاين ✓':'مش محفوظ')+'</div></div>'
+       +'<button type="button" class="dl" style="background:'+(done?'#eef3ee':'#1b2a4a')+';color:'+(done?'#2e8b57':'#fff')+';border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-size:13px;font-weight:700">'+(done?'افتح':'تحميل')+'</button></div>';
+   }).join('');
+   var c=overlay('<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div style="font-weight:800;color:#1b2a4a;font-size:16px">خريطة المدينة أوفلاين</div><button id="m2pkx" type="button" style="background:none;border:0;font-size:18px;color:#8a8072">✕</button></div>'
+     +'<div style="font-size:12.5px;color:#6b6257;margin-bottom:10px;line-height:1.6">نزّل المدينة مرة واحدة، وبعدها الأماكن والخريطة بيفتحوا من غير نت.</div>'+rows);
+   c.querySelector('#m2pkx').onclick=function(){ document.getElementById('m2packbox').remove(); };
+   [].slice.call(c.querySelectorAll('[data-c]')).forEach(function(row){
+     var city=row.getAttribute('data-c');
+     var btn=row.querySelector('.dl'), st=row.querySelector('.st');
+     btn.onclick=function(){
+       if(has(city)){ showMap(city); return; }
+       btn.disabled=true; btn.textContent='بيتحمّل';
+       var bar=document.createElement('div'); bar.style.cssText='height:6px;border-radius:4px;background:#eee3cd;margin-top:8px;overflow:hidden';
+       var fill=document.createElement('div'); fill.style.cssText='height:100%;width:0;background:#c8a24a;transition:width .25s'; bar.appendChild(fill);
+       row.appendChild(bar);
+       download(city,function(pct){ fill.style.width=pct+'%'; },function(ok){
+         bar.remove(); btn.disabled=false;
+         if(ok){ st.textContent='متاح أوفلاين ✓'; st.style.color='#2e8b57'; btn.textContent='افتح'; btn.style.background='#eef3ee'; btn.style.color='#2e8b57'; showMap(city); }
+         else { st.textContent='التحميل ما كملش، جرّب تاني'; st.style.color='#c0392b'; btn.textContent='تحميل'; btn.disabled=false; }
+       });
+     };
+   });
+ }
+ function btn(){
+   var pl=document.getElementById('pl'); if(!pl) return;
+   if(pl.querySelector('.m2packb')) return;
+   var host=pl.querySelector('#plbody')||pl.querySelector('.plw')||pl;
+   var b=document.createElement('div'); b.className='m2packb';
+   b.style.cssText='margin:8px 12px;background:#f3ecdd;border:1px solid #e6dcc6;border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;cursor:pointer';
+   b.innerHTML='<div style="font-size:20px">🗺</div><div style="flex:1"><div style="font-weight:700;color:#1b2a4a;font-size:14px">خريطة المدينة أوفلاين</div><div style="font-size:12px;color:#8a8072">نزّل المدينة وافتحها من غير نت</div></div>';
+   b.onclick=chooser;
+   host.insertBefore(b,host.firstChild);
+ }
+ setInterval(btn,1200); btn();
+ window.M2PACK={chooser:chooser,show:showMap,has:has};
+}catch(e){} })();
