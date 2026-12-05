@@ -27,8 +27,8 @@ window.PLACES_GIZA=[
    "en": "The site is walkable; do not take the first camel or horse offer, and if you ride, agree the full price and route before mounting. Going inside the pyramid is optional, the passage is tight and stuffy."
   },
   "cost": {
-   "ar": "دخول الهضبة 700 جنيه، الهرم الأكبر من جوه 1500، خفرع أو منكاورع 280 (أسعار ديسمبر 2025، راجع قبل ما تروح)",
-   "en": "Plateau entry LE700, inside the Great Pyramid LE1500, Khafre or Menkaure LE280 (December 2025 prices, check before you go)"
+   "ar": "دخول الهضبة 700 جنيه، الهرم الأكبر من جوه 1500، خفرع أو منكاورع 280 لو كانت فاتحة (أسعار ديسمبر 2025، راجع قبل ما تروح)",
+   "en": "Plateau entry LE700, inside the Great Pyramid LE1500, Khafre or Menkaure LE280 if open (December 2025 prices, check before you go)"
   },
   "src": "https://en.wikipedia.org/wiki/Giza_pyramid_complex and https://en.wikivoyage.org/wiki/Cairo/Giza",
   "sure": true,
@@ -57,8 +57,8 @@ window.PLACES_GIZA=[
    "en": "Early morning, and give it its own day"
   },
   "tip": {
-   "ar": "متحشوش مع الأهرامات في نفس اليوم لو تقدر، ومتفوتش قاعة توت عنخ آمون حتى لو زهقت، هي خلاصة المتحف.",
-   "en": "Do not cram it into the same day as the Pyramids if you can help it, and never skip the Tutankhamun hall even when tired; it is the museum's soul."
+   "ar": "التذكرة بموعد: يوم وساعة محددين، وبتحجزها أونلاين من tickets.gem.eg قبلها. متحشوش مع الأهرامات في نفس اليوم لو تقدر، ومتفوتش قاعة توت عنخ آمون حتى لو زهقت، هي خلاصة المتحف.",
+   "en": "Tickets are date and time slot, booked online in advance at tickets.gem.eg. Do not cram it into the same day as the Pyramids if you can help it, and never skip the Tutankhamun hall even when tired; it is the museum's soul."
   },
   "cost": {
    "ar": "1590 جنيه (سعر أبريل 2026، راجع قبل ما تروح)",
@@ -511,8 +511,8 @@ window.PLACES_MATROUH=[
    "en": "Central Siwa town"
   },
   "what": {
-   "ar": "مدينة سيوة الأصلية، اتأسست في أول القرن الـ13 وفضلت السكن الرئيسي لحد العشرينات. من ساعتها وهي أطلال كرسبي، بس حوائطها وأبوابها وبيوتها ومسجد من القرن الـ19 لسه واقفين، وممراتها الضيقة مشهد مختلف عن أي مكان في مصر.",
-   "en": "Siwa's original town, founded in the early 13th century and the main settlement until the 1920s. It stands today as salt-and-mud ruins, with walls, gates, houses and a 19th-century mosque, its narrow alleys unlike anywhere else in Egypt."
+   "ar": "قلعة شالي اتبنت حوالي سنة ١٢٠٣ على تل صخري في نص واحة سيوة، بأهل أجرومي اللي سكنوا هناك، وبنوها بالكرشيف: ملح وطين وجذوع نخيل. القلعة اتهجرت بعد مطرة غزيرة استمرت تلات أيام سنة ١٩٢٦، وفضل منها جامع واحد بس اتصلّح ولسه شغال. الأطلال لسه واقفة حوالي خمس أدوار فوق البلد الجديد، وبتتضاء بالليل.",
+   "en": "Shali Fortress was built around 1203 on a rock hill in the middle of Siwa Oasis by the Agurmi families, from kershef: salt, mud and palm trunks. It was abandoned after three days of heavy rain in 1926; one mosque was repaired and still works. The ruins stand about five storeys above the new town and are lit at night."
   },
   "time": {
    "ar": "ساعة",
@@ -530,7 +530,7 @@ window.PLACES_MATROUH=[
    "ar": "الدخول مجاني (سعر يونيو 2020، راجع قبل ما تروح)",
    "en": "Free entry (June 2020 listing, check before you go)"
   },
-  "src": "https://en.wikivoyage.org/wiki/Siwa",
+  "src": "https://ar.wikipedia.org/wiki/قلعة_شالي and https://en.wikipedia.org/wiki/Siwa_Oasis",
   "sure": true,
   "updated": "2026-12"
  },
