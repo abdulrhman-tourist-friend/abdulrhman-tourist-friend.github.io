@@ -1038,12 +1038,38 @@ fix();
      document.body.removeChild(t); return !!ok;
    }catch(e){ return false; }
  }
+ function shareSheet(text,url){
+   var old=document.getElementById('m2shbox');
+   if(old&&old.parentNode) old.parentNode.removeChild(old);
+   var w=document.createElement('div'); w.id='m2shbox';
+   w.style.cssText='position:fixed;inset:0;z-index:2147483600;background:rgba(15,22,38,.55);display:flex;align-items:flex-end';
+   var c=document.createElement('div');
+   c.style.cssText='background:#fffdf7;color:#1b2a4a;width:100%;border-radius:18px 18px 0 0;padding:16px 16px 18px;font-family:inherit';
+   var t=document.createElement('div'); t.textContent='انسخ اللينك وابعته لأي حد';
+   t.style.cssText='font-weight:800;font-size:15px;margin-bottom:10px';
+   var ta=document.createElement('textarea'); ta.value=text+'\n'+url; ta.readOnly=true;
+   ta.style.cssText='width:100%;height:96px;border:1px solid #e2d6bb;border-radius:12px;padding:10px;font-family:inherit;font-size:13px;line-height:1.6;background:#fff;color:#1b2a4a;resize:none;box-sizing:border-box';
+   var row=document.createElement('div'); row.style.cssText='display:flex;gap:8px;margin-top:10px';
+   var b1=pill(document.createElement('button'),'انسخ'); b1.style.flex='1';
+   var b2=pill(document.createElement('button'),'قفل'); b2.style.flex='1';
+   function close(){ if(w.parentNode) w.parentNode.removeChild(w); }
+   b1.onclick=function(){ ta.focus(); ta.select(); var ok=fallback(ta.value); toast(ok?'اتنسخ':'علّم على النص وانسخه'); if(ok) close(); };
+   b2.onclick=close;
+   row.appendChild(b1); row.appendChild(b2);
+   c.appendChild(t); c.appendChild(ta); c.appendChild(row); w.appendChild(c);
+   w.onclick=function(e){ if(e.target===w) close(); };
+   document.body.appendChild(w);
+   setTimeout(function(){ try{ ta.focus(); ta.select(); }catch(e){} },150);
+ }
  function share(o){
    var text=o.text||'', title=o.title||'', url=o.url||HOME;
    try{
      if(navigator.share){ navigator.share({title:title,text:text,url:url}).catch(function(){}); return; }
    }catch(e){}
-   copy(text+'\n'+url,function(ok){ toast(ok?'اتنسخ، ابعته لأي حد':'مش عارفين ننسخ اللينك'); });
+   copy(text+'\n'+url,function(ok){
+     if(ok){ toast('اتنسخ، ابعته لأي حد'); return; }
+     shareSheet(text,url);
+   });
  }
 
  /* ---------- the place cards ---------- */
