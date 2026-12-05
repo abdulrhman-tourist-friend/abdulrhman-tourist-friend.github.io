@@ -913,3 +913,104 @@ function run(){try{css();chip();sub();embed();link();arfix()}catch(e){}}
 if(document.body)run();else document.addEventListener("DOMContentLoaded",run);
 setInterval(run,1500);
 }()}catch(e){}
+
+/* money: multi currency + tip + cash or card, inside the Egyptian currency panel */
+try{!function(){
+if(window.__m2mny)return;window.__m2mny=1;
+var CUR=[["USD","دولار أمريكي","US dollar"],["EUR","يورو","Euro"],["GBP","جنيه إسترليني","Pound"],["SAR","ريال سعودي","Saudi riyal"],["AED","درهم إماراتي","UAE dirham"],["KWD","دينار كويتي","Kuwaiti dinar"],["TRY","ليرة تركية","Turkish lira"],["RUB","روبل روسي","Russian ruble"]];
+var KEY="m2fx4",cur="USD",egpIn="",tipIn="",tipAmt="",busy=false;
+function ar(){try{return (typeof L!=="undefined"?L:(localStorage.getItem("lang")||"ar"))!=="en"}catch(e){return true}}
+function G(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function P(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function ad(n){var s=String(n);if(!ar())return s;return s.replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]})}
+function nm(x){var v=parseFloat(String(x).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[^0-9.]/g,""));return isFinite(v)?v:0}
+function fmt(v){if(!isFinite(v))return "-";var r=v>=100?Math.round(v):Math.round(v*100)/100;return ad(r)}
+function cname(c){for(var i=0;i<CUR.length;i++)if(CUR[i][0]===c)return ar()?CUR[i][1]:CUR[i][2];return c}
+function cache(){try{var o=JSON.parse(G(KEY)||"null");if(o&&o.r&&o.r.USD&&o.ts)return o}catch(e){}return null}
+function stamp(o){try{var d=new Date(o.ts);var dd=ar()?["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"]:null;if(ar())return ad(d.getDate())+" "+dd[d.getMonth()]+" "+ad(d.getFullYear());return d.toLocaleDateString("en-GB")}catch(e){return "-"}}
+function load(cb){
+ var c=cache();
+ if(c&&Date.now()-c.ts<6*60*60*1000){cb(c);return}
+ if(busy){cb(c);return}
+ busy=true;
+ try{
+  fetch("https://open.er-api.com/v6/latest/EGP",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+    busy=false;
+    if(j&&j.rates&&j.rates.USD){var o={ts:Date.now(),r:j.rates};P(KEY,JSON.stringify(o));cb(o)}
+    else cb(cache());
+  }).catch(function(){busy=false;cb(cache())});
+ }catch(e){busy=false;cb(c)}
+}
+function rate(o,c){if(!o||!o.r)return 0;var x=o.r[c];return x>0?1/x:0}
+function css(){
+ if(document.getElementById("m2mcx"))return;
+ var s=document.createElement("style");s.id="m2mcx";
+ s.textContent="#m2mx{color:inherit;border:1px solid rgba(128,128,128,.35);border-radius:14px;padding:12px 14px;margin:0 0 12px}"+
+ "#m2mx h3{font-size:15px;font-weight:800;margin:0 0 8px}"+
+ "#m2mx .row{display:flex;gap:8px;align-items:flex-end}"+
+ "#m2mx .row>label{flex:1;min-width:0;display:block;font-size:13px}"+
+ "#m2mx label{font-size:13px}"+
+ "#m2mx input,#m2mx select{font:inherit;width:100%;margin-top:4px;padding:9px 10px;border-radius:10px;border:1px solid rgba(128,128,128,.45);background:transparent;color:inherit}"+
+ "#m2mx .chips{display:flex;gap:6px;margin:8px 0}"+
+ "#m2mx .chips button{flex:1;padding:9px 0;border-radius:10px;border:1px solid rgba(128,128,128,.45);background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}"+
+ "#m2mx .rate{font-size:13.5px;font-weight:700;margin:0 0 8px}"+
+ "#m2mx .note{font-size:11.5px;opacity:.75;margin:8px 0 0;line-height:1.6}"+
+ "#m2mx p{margin:6px 0;font-size:13.5px;line-height:1.7}";
+ document.head.appendChild(s);
+}
+function build(){
+ var body=document.getElementById("cubody");if(!body||document.getElementById("m2mx"))return;
+ css();
+ var fxb=body.querySelector(".fxb"),fxc=body.querySelector(".fxc");
+ if(fxb)fxb.style.display="none";if(fxc)fxc.style.display="none";
+ var w=document.createElement("div");w.id="m2mx";
+ var opts="";
+ for(var i=0;i<CUR.length;i++)opts+='<option value="'+CUR[i][0]+'"'+(CUR[i][0]===cur?" selected":"")+">"+CUR[i][ar()?1:2]+"</option>";
+ w.innerHTML=
+  '<h3>'+(ar()?"تحويل العملات":"Currency")+'</h3>'+
+  '<div class="rate" id="m2mrate"></div>'+
+  '<div class="row"><label>'+(ar()?"جنيه مصري":"Egyptian pounds")+'<input id="m2meg" inputmode="decimal" placeholder="0"></label>'+
+  '<label><select id="m2mcur">'+opts+'</select><input id="m2mfor" inputmode="decimal" placeholder="0"></label></div>'+
+  '<div class="note" id="m2mfxnote"></div>'+
+  '<h3 style="margin-top:14px">'+(ar()?"حاسبة البقشيش":"Tip calculator")+'</h3>'+
+  '<label style="display:block;font-size:13px">'+(ar()?"مبلغ الفاتورة":"Bill amount")+'<input id="m2mbill" inputmode="decimal" placeholder="0"></label>'+
+  '<div class="chips"><button type="button" data-p="5">'+ad(5)+'٪</button><button type="button" data-p="10">'+ad(10)+'٪</button><button type="button" data-p="15">'+ad(15)+'٪</button></div>'+
+  '<label style="display:block;font-size:13px">'+(ar()?"مبلغ البقشيش":"Tip amount")+'<input id="m2mtipamt" inputmode="decimal" placeholder="0"></label>'+
+  '<p id="m2mtipout" style="font-weight:700"></p>'+
+  '<div class="note">'+(ar()?"البقشيش مش إجباري، وهو تقدير على الخدمة. لو مش مرتاح للمبلغ، متدفعوش.":"A tip is not compulsory, it is a thank you for good service. If you are not comfortable, you do not have to pay it.")+'</div>'+
+  '<h3 style="margin-top:14px">'+(ar()?"كاش ولا كارت":"Cash or card")+'</h3>'+
+  '<p>'+(ar()?"خد كاش معاك للتاكسي والميكروباص والأسواق الشعبية والبقشيش وحمامات الأماكن السياحية والتذاكر الصغيرة.":"Carry cash for taxis, microbuses, street markets, tips, toilets at sites and small tickets.")+'</p>'+
+  '<p>'+(ar()?"الكارت مقبول في المطاعم الكبيرة والمولات والفنادق والمتاحف، بس خلي معاك كاش احتياطي لأن في أماكن مازالت كاش بس.":"Cards work at big restaurants, malls, hotels and museums, but keep some cash because plenty of places are still cash only.")+'</p>';
+ body.insertBefore(w,body.firstChild);
+ var eg=w.querySelector("#m2meg"),fo=w.querySelector("#m2mfor"),sel=w.querySelector("#m2mcur"),bill=w.querySelector("#m2mbill"),ta=w.querySelector("#m2mtipamt");
+ sel.onchange=function(){cur=sel.value;egpIn="";fo.value="";if(eg.value)eg.oninput();paint()};
+ eg.oninput=function(){egpIn=eg.value;var o=cache(),r=rate(o,cur);var v=nm(eg.value);fo.value=v>0&&r>0?fmt(v*r):"";paint()};
+ fo.oninput=function(){var o=cache(),r=rate(o,cur);var v=nm(fo.value);eg.value=v>0&&r>0?fmt(v/r):"";egpIn=eg.value;paint()};
+ var cs=w.querySelectorAll(".chips button");
+ for(var k=0;k<cs.length;k++)cs[k].onclick=function(){var p=+this.getAttribute("data-p"),b=nm(bill.value);if(b>0){ta.value=fmt(b*p/100)}tipOut()};
+ bill.oninput=tipOut;ta.oninput=tipOut;
+ function tipOut(){
+   var b=nm(bill.value),t=nm(ta.value),out=w.querySelector("#m2mtipout");
+   if(b<=0&&t<=0){out.textContent="";return}
+   var s="";
+   if(b>0&&t>0)s=(ar()?"الإجمالي ":"Total ")+fmt(b+t)+(ar()?" جنيه":" EGP");
+   else if(b>0)s=(ar()?"٥٪ = ":"5% = ")+fmt(b*.05)+(ar()?" · ١٠٪ = ":" · 10% = ")+fmt(b*.1)+(ar()?" · ١٥٪ = ":" · 15% = ")+fmt(b*.15);
+   out.textContent=s;
+ }
+ paint();
+ load(function(){paint()});
+}
+function paint(){
+ var w=document.getElementById("m2mx");if(!w)return;
+ var o=cache(),line=w.querySelector("#m2mrate"),nt=w.querySelector("#m2mfxnote");
+ var r=rate(o,cur);
+ if(line){
+  if(r>0)line.textContent=(ar()?"١ ":"1 ")+cname(cur)+(ar()?" = ":" = ")+fmt(r)+(ar()?" جنيه":" EGP");
+  else line.textContent=ar()?"السعر مش متاح دلوقتي":"Rate not available now";
+ }
+ if(nt)nt.textContent=o?(ar()?"آخر تحديث ":"Updated ")+stamp(o)+(ar()?" · سعر مرجعي بيتغير كل يوم، مش سعر البنك.":" · A reference rate that changes daily, not a bank rate."):(ar()?"محتاج نت مرة واحدة عشان نجيب السعر":"Needs a connection once to fetch the rate");
+ var eg=w.querySelector("#m2meg"),fo=w.querySelector("#m2mfor");
+ if(eg&&fo&&egpIn){var v=nm(egpIn);fo.value=v>0&&r>0?fmt(v*r):""}
+}
+setInterval(function(){try{var cu=document.getElementById("cu");if(!cu||cu.hidden)return;build()}catch(e){}},700);
+}()}catch(e){}
