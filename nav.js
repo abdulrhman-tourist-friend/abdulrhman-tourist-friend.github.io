@@ -49,3 +49,52 @@ try{var IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
  hook();try{new MutationObserver(hook).observe(document.body,{childList:true})}catch(e){}
 }catch(e){}
 })();}catch(e){}
+/* m2pho: real place photos with no credit line (added) */
+try{(function(){
+if(window.__m2pho)return;window.__m2pho=1;
+var P={
+ giza:'/photos/40-giza.webp',
+ saqqara:'/photos/47-saqqara.webp',
+ dahshur:'/photos/37-dahshur.webp',
+ gem:'/photos/39-gem.webp',
+ citadel:'/photos/36-citadel.webp',
+ azhar:'/photos/35-azhar.webp',
+ karnak:'/photos/42-karnak.webp',
+ luxor:'/photos/44-luxor.webp',
+ hatshepsut:'/photos/41-hatshepsut.webp',
+ edfu:'/photos/38-edfu.webp',
+ kom:'/photos/43-kom.webp',
+ philae:'/photos/45-philae.webp',
+ abusimbel:'/photos/33-abusimbel.webp',
+ alex:'/photos/34-alex.webp',
+ qaitbay:'/photos/46-qaitbay.webp',
+ white:'/photos/48-white.webp'
+};
+window.ATIMG=window.ATIMG||{};
+for(var k in P){window.ATIMG[k]=P[k]}
+function L(){try{return localStorage.getItem('lang')==='en'?'en':'ar'}catch(e){return 'ar'}}
+function neutral(){
+ var en=L()==='en';
+ var cards=document.querySelectorAll('.fi');
+ for(var i=0;i<cards.length;i++){
+  var c=cards[i], im=c.querySelector('img');
+  if(!im) continue;
+  var src=im.getAttribute('src')||'';
+  if(src.indexOf('/photos/')<0) continue;
+  var cr=c.querySelector('.cr');
+  if(cr&&!cr.__ok){cr.textContent=en?'Photo of the place':'صورة المكان';cr.__ok=1}
+ }
+ var notes=document.querySelectorAll('.fnote');
+ for(var j=0;j<notes.length;j++){
+  var n=notes[j];
+  if(n.__ok) continue;
+  var t=n.textContent||'';
+  if(t.indexOf('ويكيميديا')>=0||t.indexOf('Wikimedia')>=0){
+   n.textContent=en?'The most famous places to visit in Egypt, my friend: pyramids, temples, ancient sites, Alexandria and the desert. Each has a photo and details. Opening hours and prices change, so check before you go.':'أشهر الأماكن السياحية في مصر يا صاحبي، من أهرامات ومعابد وآثار وأماكن في الإسكندرية والصحرا. لكل مكان صورة وتفاصيل. مواعيد الفتح والأسعار بتتغير، اتأكد منها قبل الزيارة.';
+   n.__ok=1;
+  }
+ }
+}
+try{new MutationObserver(neutral).observe(document.body,{childList:true,subtree:true})}catch(e){}
+neutral();
+})();}catch(e){}
