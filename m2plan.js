@@ -63,7 +63,18 @@
      L.push('END:VEVENT');
    });
    L.push('END:VCALENDAR');
-   return L.join('\r\n')+'\r\n';
+   return L.map(foldLine).join('\r\n')+'\r\n';
+ }
+ function foldLine(l){
+   var out=[], cur='', n=0;
+   for(var i=0;i<l.length;i++){
+     var ch=l.charAt(i), b=0;
+     try{ b=encodeURIComponent(ch).replace(/%[0-9A-F]{2}/g,'x').length; }catch(e){ b=1; }
+     if(n+b>73){ out.push(cur); cur=' '+ch; n=1+b; }
+     else { cur+=ch; n+=b; }
+   }
+   out.push(cur);
+   return out.join('\r\n');
  }
  function fname(st){ return 'plan-'+(st.date||'day')+'.ics'; }
  function needItems(st){ if(st.items&&st.items.length) return true; alert(isAr()?'حدد الأماكن الأول':(lang()==='fr'?'Choisissez d abord les lieux':'Wähle zuerst die Orte')); return false; }
