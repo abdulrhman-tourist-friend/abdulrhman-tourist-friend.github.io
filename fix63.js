@@ -3,6 +3,8 @@ if(window.__f63)return;window.__f63=1;
 var LBL={ar:"الجديد في التطبيق",en:"What's new in the app",fr:"Nouveaut\u00e9s de l'app",de:"Neu in der App"};
 var TTL={ar:"الجديد في التطبيق",en:"\u0627\u0644\u062c\u062f\u064a\u062f \u0641\u064a \u0627\u0644\u062a\u0637\u0628\u064a\u0642",fr:"\u0627\u0644\u062c\u062f\u064a\u062f \u0641\u064a \u0627\u0644\u062a\u0637\u0628\u064a\u0642",de:"\u0627\u0644\u062c\u062f\u064a\u062f \u0641\u064a \u0627\u0644\u062a\u0637\u0628\u064a\u0642"};
 var BACK={ar:"رجوع",en:"Back",fr:"Retour",de:"Zur\u00fcck"};
+var CLOSE={ar:"قفل",en:"Close",fr:"Fermer",de:"Schlie\u00dfen"};
+var LOCPROF={ar:"ملفي الشخصي",en:"My profile",fr:"Mon profil",de:"Mein Profil"};
 var ABOUT=["عن التطبيق","About the app","About","\u00c0 propos","\u00dcber die App"];
 var PROF=["ملفي الشخصي","اسمك وبروفايلك","My profile","My Profile","Mon profil","Mein Profil","Profil"];
 var ITEMS=[
@@ -31,6 +33,8 @@ function css(){if(document.getElementById("m2f63css"))return;
  "#m2updSheet .u63n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:8px;background:#f6efdc;color:#a9861f;font-size:12px;font-weight:800;margin-left:6px}"+
  "#m2updSheet .u63f{margin-top:6px;text-align:center;font-size:12px;color:#8a8072}"+
  "#pfm{z-index:2147482600!important}"+
+ "#pfc{position:relative!important}"+
+ "#m2f63x{position:absolute!important;top:8px!important;left:8px!important;width:30px!important;height:30px!important;min-height:30px!important;padding:0!important;border:0!important;border-radius:10px!important;background:#f0ead9!important;color:#6f6656!important;font-size:15px!important;line-height:1!important;font-family:inherit!important;cursor:pointer!important;display:flex!important;align-items:center!important;justify-content:center!important;box-shadow:none!important}"+
  "#m2updRow .u63dot{width:8px;height:8px;border-radius:50%;background:#c9a227;flex:none;margin-inline-start:auto}";
  (document.head||document.documentElement).appendChild(s)}
 function sheet(){
@@ -108,7 +112,34 @@ function guard(){
   m.hidden=true;m.style.display="none";
  }
 }
-function run(){css();addRow();wireProf();guard()}
+function closeDlg(){
+ var m=document.getElementById("pfm"),c=document.getElementById("pfc");
+ if(c){c.style.display="none";c.setAttribute("data-m2off","1")}
+ if(m){m.hidden=true;m.style.display="none"}
+ window.__f63open=0;window.__f61open=0;window.__m2askOpen=0;
+}
+function addClose(){
+ var c=document.getElementById("pfc");if(!c)return;
+ var b=document.getElementById("m2f63x");
+ if(!b){
+  b=document.createElement("button");b.id="m2f63x";b.type="button";b.textContent="\u2715";
+  b.onclick=function(ev){if(ev&&ev.preventDefault)ev.preventDefault();if(ev&&ev.stopPropagation)ev.stopPropagation();closeDlg()};
+  c.appendChild(b);
+ }
+ var lb=CLOSE[lang()]||CLOSE.ar;
+ if(b.getAttribute("aria-label")!==lb)b.setAttribute("aria-label",lb);
+}
+function dedupe(){
+ var rs=rows();if(!rs)return;
+ var ms=[];
+ for(var i=0;i<rs.length;i++){if(PROF.indexOf(labelOf(rs[i]))>=0)ms.push(rs[i])}
+ if(ms.length<2)return;
+ var want=LOCPROF[lang()]||LOCPROF.ar,keep=null;
+ for(var j=0;j<ms.length;j++){if(labelOf(ms[j])===want){keep=ms[j];break}}
+ if(!keep)keep=ms[0];
+ for(var k=0;k<ms.length;k++){if(ms[k]!==keep){ms[k].style.display="none";if(ms[k].parentNode)ms[k].parentNode.removeChild(ms[k])}}
+}
+function run(){css();dedupe();addRow();wireProf();addClose();guard()}
 setInterval(run,700);
 if(document.body)run();else document.addEventListener("DOMContentLoaded",run);
 document.addEventListener("click",function(){setTimeout(run,80)},true);
