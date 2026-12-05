@@ -24,6 +24,8 @@ function css(){if(document.getElementById("m2f64css"))return;
  "#m2prSheet .p64r{display:flex;justify-content:space-between;gap:10px;font-size:13px;line-height:1.9;color:#4a4437}"+
  "#m2prSheet .p64r span:last-child{font-weight:800;color:#1b2a4a;white-space:nowrap}"+
  "#m2prSheet .p64warn{background:#fff4f2;border:1px solid #f3d3cd;border-radius:16px;padding:12px 14px;margin:12px 0 10px;font-size:13px;line-height:1.75;color:#7d2a1e}"+
+ "#m2planBar2{display:none!important}"+
+ "#tools{padding-bottom:96px!important}"+
  "#pfm:not([data-m2ok]){display:none!important}"+
  "#atbody .m2f64p{display:block;margin:8px 0 0;padding:6px 9px;border-radius:10px;background:#fdf9ee;border:1px solid #f0e6cc;color:#6b6257;font-size:12.5px;line-height:1.7;font-family:inherit}"+
  "#m2prSheet .p64f{text-align:center;font-size:12px;color:#8a8072;line-height:1.7}";
