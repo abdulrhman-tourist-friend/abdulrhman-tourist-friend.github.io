@@ -1008,11 +1008,23 @@ fix();
  function write(a){ try{ localStorage.setItem('sayyah_favs',JSON.stringify(a)); }catch(e){} }
  function idx(a,n){ for(var i=0;i<a.length;i++){ if(norm(a[i].t||a[i].title)===n) return i; } return -1; }
  function has(n){ return idx(read(),norm(n))>=0; }
- function toggle(n,s){
+ function toggle(n,s,k){
    n=norm(n); if(!n) return false;
    var a=read(), i=idx(a,n);
    if(i>=0){ a.splice(i,1); write(a); return false; }
-   a.unshift({t:n,s:String(s||'').slice(0,120),at:Date.now()}); write(a); return true;
+   a.unshift({t:n,s:String(s||'').slice(0,120),k:String(k||''),at:Date.now()}); write(a); return true;
+ }
+ function slugOf(c){
+   try{
+     var im=c.querySelector('img');
+     var src=im?(im.getAttribute('src')||''):'';
+     var b=src.split('?')[0].split('/').pop().replace(/\.webp$/,'').replace(/\.jpg$/,'').replace(/\.png$/,'');
+     return b||'';
+   }catch(e){ return ''; }
+ }
+ function linkFor(c){
+   var k=slugOf(c);
+   return HOME+'#p='+(k||encodeURIComponent(titleOf(c)));
  }
  function toast(m){
    var e=document.getElementById('m2toast');
@@ -1059,7 +1071,7 @@ fix();
    c.appendChild(t); c.appendChild(ta); c.appendChild(row); w.appendChild(c);
    w.onclick=function(e){ if(e.target===w) close(); };
    document.body.appendChild(w);
-   setTimeout(function(){ try{ ta.focus(); ta.select(); }catch(e){} },150);
+   setTimeout(function(){ try{ ta.scrollTop=0; ta.focus(); ta.setSelectionRange(0,0); }catch(e){} },150);
  }
  function share(o){
    var text=o.text||'', title=o.title||'', url=o.url||HOME;
@@ -1123,10 +1135,10 @@ fix();
    save.className='m2f2save';
    var sh=pill(document.createElement('button'),'🔗 شارك');
    save.onclick=function(){
-     var on=toggle(titleOf(c),cityOf(c));
+     var on=toggle(titleOf(c),cityOf(c),slugOf(c));
      paint(c); toast(on?'اتضاف للمفضلة':'اتشال من المفضلة');
    };
-   sh.onclick=function(){ share({title:titleOf(c),text:shareText(c),url:HOME+'#p='+encodeURIComponent(titleOf(c))}); };
+   sh.onclick=function(){ share({title:titleOf(c),text:shareText(c),url:linkFor(c)}); };
    row.appendChild(save); row.appendChild(sh);
    var cr=fb.querySelector('.cr');
    if(cr&&cr.nextSibling) fb.insertBefore(row,cr.nextSibling); else fb.appendChild(row);
@@ -1170,12 +1182,14 @@ fix();
    favRows().forEach(function(row){
      if(row.querySelector('.m2fs')) return;
      var o=rowText(row);
+     var stored=read().filter(function(x){ return norm(x.t||x.title)===norm(o.t); })[0];
+     var link=stored&&stored.k? (HOME+'#p='+stored.k) : (HOME+'#p='+encodeURIComponent(o.t));
      var b=document.createElement('button'); b.type='button'; b.className='m2fs';
      b.textContent='🔗';
      b.style.cssText='border:1px solid #e2d6bb;background:#fffdf7;color:#1b2a4a;border-radius:999px;width:34px;height:34px;font-size:14px;font-family:inherit;cursor:pointer;margin-inline-start:6px';
      b.onclick=function(ev){
        if(ev&&ev.stopPropagation) ev.stopPropagation();
-       share({title:o.t,text:(o.t+(o.s?'\n'+o.s:'')+'\nمن صاحبي المصري، دليلك في مصر'),url:HOME+'#p='+encodeURIComponent(o.t)});
+       share({title:o.t,text:(o.t+(o.s?'\n'+o.s:'')+'\nمن صاحبي المصري، دليلك في مصر'),url:link});
      };
      var rm=row.querySelector('.m2rm');
      if(rm&&rm.parentNode===row) row.insertBefore(b,rm); else row.appendChild(b);
@@ -1199,7 +1213,7 @@ fix();
    };
    clickTile();
    setTimeout(function(){
-     var c=cards().filter(function(x){ return titleOf(x)===name||(x.getAttribute('data-par')||'')===name; })[0];
+     var c=cards().filter(function(x){ return titleOf(x)===name||(x.getAttribute('data-par')||'')===name||slugOf(x)===name; })[0];
      if(!c) return;
      c.scrollIntoView({block:'center'});
      c.style.transition='box-shadow .4s';
