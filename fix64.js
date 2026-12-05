@@ -1,0 +1,83 @@
+(function(){try{
+if(window.__f64)return;window.__f64=1;
+var P=[
+ {n:"الأهرامات وهضبة الجيزة",fa:700,fs:350,ea:60,es:30},
+ {n:"معبد الكرنك",fa:600,fs:300,ea:40,es:20},
+ {n:"وادي الملوك",fa:750,fs:375,ea:60,es:30},
+ {n:"المتحف المصري في التحرير",fa:550,fs:275,ea:30,es:10},
+ {n:"معبد الأقصر",fa:500,fs:250,ea:40,es:20},
+ {n:"معبد فيلة",fa:550,fs:275,ea:40,es:20},
+ {n:"معبد كوم أمبو",fa:450,fs:225,ea:40,es:20}
+];
+function ar(x){var d="٠١٢٣٤٥٦٧٨٩";return String(x).replace(/[0-9]/g,function(c){return d[+c]})}
+function css(){if(document.getElementById("m2f64css"))return;
+ var s=document.createElement("style");s.id="m2f64css";
+ s.textContent=
+ "#m2prSheet{position:fixed;inset:0;z-index:2147483000;background:#faf7f0;color:#1b2a4a;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:inherit;direction:rtl}"+
+ "#m2prSheet.show{display:block}"+
+ "#m2prSheet .p64h{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;background:#faf7f0;padding:14px 14px 12px;border-bottom:1px solid #ece5d7}"+
+ "#m2prSheet .p64b{border:0;background:#f0ead9;color:#1b2a4a;width:34px;height:34px;border-radius:12px;font-size:17px;line-height:1;cursor:pointer;flex:none}"+
+ "#m2prSheet .p64t{font-size:17px;font-weight:800;margin:0}"+
+ "#m2prSheet .p64w{padding:14px 14px 30px}"+
+ "#m2prSheet .p64c{background:#fff;border:1px solid #ece5d7;border-radius:16px;padding:12px 14px;margin-bottom:10px}"+
+ "#m2prSheet .p64c b{display:block;font-size:14.5px;font-weight:800;margin-bottom:8px}"+
+ "#m2prSheet .p64r{display:flex;justify-content:space-between;gap:10px;font-size:13px;line-height:1.9;color:#4a4437}"+
+ "#m2prSheet .p64r span:last-child{font-weight:800;color:#1b2a4a;white-space:nowrap}"+
+ "#m2prSheet .p64warn{background:#fff4f2;border:1px solid #f3d3cd;border-radius:16px;padding:12px 14px;margin:12px 0 10px;font-size:13px;line-height:1.75;color:#7d2a1e}"+
+ "#m2prSheet .p64f{text-align:center;font-size:12px;color:#8a8072;line-height:1.7}";
+ (document.head||document.documentElement).appendChild(s)}
+function sheet(){
+ var d=document.getElementById("m2prSheet");if(d)return d;
+ d=document.createElement("div");d.id="m2prSheet";d.dir="rtl";
+ var h=document.createElement("div");h.className="p64h";
+ var b=document.createElement("button");b.className="p64b";b.type="button";b.textContent="‹";b.onclick=function(){d.classList.remove("show")};
+ var t=document.createElement("div");t.className="p64t";t.textContent="أسعار التذاكر الرسمية";
+ h.appendChild(b);h.appendChild(t);
+ var w=document.createElement("div");w.className="p64w";
+ for(var i=0;i<P.length;i++){
+  var c=document.createElement("div");c.className="p64c";
+  var bb=document.createElement("b");bb.textContent=P[i].n;c.appendChild(bb);
+  c.appendChild(row("أجانب",ar(P[i].fa)+" جنيه","طالب "+ar(P[i].fs)));
+  c.appendChild(row("مصريين",ar(P[i].ea)+" جنيه","طالب "+ar(P[i].es)));
+  w.appendChild(c);
+ }
+ var wn=document.createElement("div");wn.className="p64warn";
+ wn.textContent="لو حد بره الشباك بيبيعلك تذكرة بأكتر من السعر ده، ده نصب. التذكرة من الشباك الرسمي أو الموقع الرسمي بس، وبلاش تدفع لحد على الطريق.";
+ w.appendChild(wn);
+ var f=document.createElement("div");f.className="p64f";
+ f.textContent="الأسعار بالجنيه المصري، وآخر تحديث ٥ ديسمبر ٢٠٢٦. الأسعار بتتغير، اتأكد قبل ما تروح.";
+ w.appendChild(f);
+ d.appendChild(h);d.appendChild(w);document.body.appendChild(d);
+ return d;
+}
+function row(k,v,s){
+ var r=document.createElement("div");r.className="p64r";
+ var a=document.createElement("span");a.textContent=k;
+ var z=document.createElement("span");z.textContent=v+(s?" · "+s:"");
+ r.appendChild(a);r.appendChild(z);return r;
+}
+function open(){var d=sheet();d.classList.add("show");d.scrollTop=0}
+function btn(){
+ var tl=document.getElementById("tools");
+ if(!tl||document.getElementById("m2prBtn"))return;
+ var src=document.getElementById("plb");
+ if(!src)return;
+ var b=src.cloneNode(true);
+ b.id="m2prBtn";
+ b.removeAttribute("data-q");b.removeAttribute("data-k");b.removeAttribute("data-id");
+ b.onclick=function(ev){if(ev&&ev.preventDefault)ev.preventDefault();open()};
+ var t=b.querySelector("b")||b;
+ var label="🎟️ أسعار التذاكر الرسمية";
+ if(b.children.length&&b.children[0]&&b.children[0].tagName==="SPAN"){b.children[0].textContent="🎟️"}
+ b.textContent="";
+ var sp=document.createElement("span");sp.textContent="🎟️";
+ var tx=document.createElement("b");tx.textContent="أسعار التذاكر الرسمية";
+ b.appendChild(sp);b.appendChild(tx);
+ var anchor=document.getElementById("m2planBar2");
+ if(anchor&&anchor.parentNode===tl)tl.insertBefore(b,anchor.nextSibling);
+ else tl.insertBefore(b,tl.firstChild);
+}
+function run(){css();btn()}
+setInterval(run,800);
+if(document.body)run();else document.addEventListener("DOMContentLoaded",run);
+}catch(e){}})();
