@@ -128,7 +128,19 @@ function allowOpen(ev){
   r=r.parentElement;
  }
 }
-function run(){css();btn();injectCards()}
+function run(){css();btn();pinBtn();injectCards()}
+function pinBtn(){
+ var tl=document.getElementById("tools"),b=document.getElementById("m2prBtn");
+ if(!tl||!b)return;
+ var r=tl.getBoundingClientRect();
+ var open=getComputedStyle(tl).display!=="none"&&r.width>120&&r.height>200&&r.left>-40&&r.left<window.innerWidth*0.6;
+ b.style.position="fixed";
+ b.style.left="12px";b.style.right="12px";b.style.width="auto";
+ b.style.bottom="78px";b.style.zIndex="2147482500";
+ b.style.boxShadow="0 8px 22px rgba(20,33,61,.38)";
+ b.style.display=open?"flex":"none";
+}
+
 document.addEventListener("click",allowOpen,true);
 setInterval(run,800);
 if(document.body)run();else document.addEventListener("DOMContentLoaded",run);
