@@ -189,7 +189,7 @@
        });
        sel.onchange=function(){ var s=load(); s.items[i].dur=parseInt(sel.value,10)||90; save(s); paintList(); };
        var cityEl=document.createElement('div'); cityEl.textContent=CITY[it.city]||'';
-       var endEl=document.createElement('div'); endEl.textContent=tt.end+' '+endTime(it);
+       var endEl=document.createElement('div'); endEl.textContent='→ '+endTime(it); endEl.style.cssText='white-space:nowrap';
        sub.appendChild(sel); sub.appendChild(cityEl); sub.appendChild(endEl);
        mid.appendChild(nm); mid.appendChild(sub);
        var ops=document.createElement('div'); ops.style.cssText='display:flex;flex-direction:column;gap:2px;flex:none';
