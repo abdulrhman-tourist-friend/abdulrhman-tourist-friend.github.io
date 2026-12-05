@@ -24,6 +24,7 @@ function css(){if(document.getElementById("m2f64css"))return;
  "#m2prSheet .p64r{display:flex;justify-content:space-between;gap:10px;font-size:13px;line-height:1.9;color:#4a4437}"+
  "#m2prSheet .p64r span:last-child{font-weight:800;color:#1b2a4a;white-space:nowrap}"+
  "#m2prSheet .p64warn{background:#fff4f2;border:1px solid #f3d3cd;border-radius:16px;padding:12px 14px;margin:12px 0 10px;font-size:13px;line-height:1.75;color:#7d2a1e}"+
+ "#pfm:not([data-m2ok]){display:none!important}"+
  "#atbody .m2f64p{display:block;margin:8px 0 0;padding:6px 9px;border-radius:10px;background:#fdf9ee;border:1px solid #f0e6cc;color:#6b6257;font-size:12.5px;line-height:1.7;font-family:inherit}"+
  "#m2prSheet .p64f{text-align:center;font-size:12px;color:#8a8072;line-height:1.7}";
  (document.head||document.documentElement).appendChild(s)}
@@ -110,7 +111,25 @@ function injectCards(){
   fb.appendChild(d);
  }
 }
+function allowOpen(ev){
+ var n=ev.target;
+ for(var i=0;i<5&&n&&n!==document.body;i++){
+  if(n.id==="m2f63x"){var m0=document.getElementById("pfm");if(m0)m0.removeAttribute("data-m2ok");return}
+  if(n.id==="m2set"||n.id==="m2nameRow"){var m1=document.getElementById("pfm");if(m1)m1.setAttribute("data-m2ok","1");return}
+  n=n.parentElement;
+ }
+ var r=ev.target;
+ for(var j=0;j<4&&r&&r!==document.body;j++){
+  if(r.classList&&r.classList.contains("m2r")){
+   var b=r.querySelector(".tx b");var s=b?b.textContent.trim():"";
+   if(/ملفي الشخصي|My profile|Mon profil|Mein Profil/.test(s)){var m2=document.getElementById("pfm");if(m2)m2.setAttribute("data-m2ok","1")}
+   return;
+  }
+  r=r.parentElement;
+ }
+}
 function run(){css();btn();injectCards()}
+document.addEventListener("click",allowOpen,true);
 setInterval(run,800);
 if(document.body)run();else document.addEventListener("DOMContentLoaded",run);
 }catch(e){}})();
