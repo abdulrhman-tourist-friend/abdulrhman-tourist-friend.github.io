@@ -51,3 +51,5 @@ try{var _z=document.createElement("script");_z.src="fix58.js?v=2";_z.defer=1;(do
 try{var _t58=document.createElement("script");_t58.src="team58.js?v=1";_t58.defer=1;(document.head||document.documentElement).appendChild(_t58)}catch(e){}
 
 try{var _f59=document.createElement("script");_f59.src="fix59.js?v=1";_f59.defer=1;(document.head||document.documentElement).appendChild(_f59)}catch(e){}
+
+try{var _f60=document.createElement("script");_f60.src="fix60.js?v=1";_f60.defer=1;(document.head||document.documentElement).appendChild(_f60)}catch(e){}
