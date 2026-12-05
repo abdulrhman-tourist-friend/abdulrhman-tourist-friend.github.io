@@ -816,13 +816,3 @@ function run(){try{build();entry()}catch(e){}}
 if(document.body)run();else document.addEventListener("DOMContentLoaded",run);
 setInterval(run,1500);
 }()}catch(e){}
-/* sayyah hero fit: shorter header, full pharaoh, clear title */
-try{!function(){
-if(window.__m2hero)return;window.__m2hero=1;
-var s=document.createElement("style");s.id="m2herocss";
-s.textContent=
-"#h4head{height:154px!important;min-height:0!important;max-height:154px!important}"+
-"#h4mascot{top:8px!important;bottom:8px!important;left:4px!important;right:auto!important;width:110px!important}"+
-"#h4head #h4txt{top:38px!important}";
-document.head.appendChild(s);
-}()}catch(e){}
