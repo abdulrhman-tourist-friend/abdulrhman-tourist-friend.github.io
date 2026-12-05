@@ -560,8 +560,8 @@ QAadd([
 "en": "Where is Grand Egyptian Museum?"
 },
 "a": {
-"ar": "المتحف المصري الكبير في الجيزة، على بعد حوالي ٢ كم من أهرامات الجيزة. فيه أكتر من ١٠٠ ألف قطعة أثرية، منها مجموعة توت عنخ آمون كاملة. راجع مواعيده وتذاكره من الموقع الرسمي قبل ما تروح.",
-"en": "The Grand Egyptian Museum is in Giza, about 2 km from the Giza pyramids. It holds over 100,000 artefacts, including the complete Tutankhamun collection. Check hours and tickets on the official site before you go."
+"ar": "المتحف المصري الكبير في الجيزة، على بعد حوالي ٢ كم من أهرامات الجيزة. فيه أكتر من ١٠٠ ألف قطعة أثرية، منها مجموعة توت عنخ آمون كاملة. التذكرة بموعد: يوم وساعة محددين، وبتحجزها أونلاين من tickets.gem.eg.",
+"en": "The Grand Egyptian Museum is in Giza, about 2 km from the Giza pyramids. It holds over 100,000 artefacts, including the complete Tutankhamun collection. Check hours and tickets on the official site before you go. Tickets are date and time slot, booked online in advance at tickets.gem.eg."
 },
 "k": [
 "المتحف المصري الكبير",
