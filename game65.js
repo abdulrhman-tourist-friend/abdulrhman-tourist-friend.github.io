@@ -381,7 +381,7 @@ document.head.appendChild(st)}
 
 function homeVisible(){try{var h=document.getElementById("home4");if(!h)return false;var st=getComputedStyle(h);if(st.display==="none"||st.visibility==="hidden"||parseFloat(st.opacity||"1")<0.05)return false;return !!h.getClientRects().length}catch(e){return false}}
 function overlayOpen(){
- var ids=["map","m2rc","m2run","home4"];
+ var ids=["map","m2rc","m2run","m2sheet","m2f","home4"];
  for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(!e)continue;var s=getComputedStyle(e);if(s.display==="none"||s.visibility==="hidden")continue;if(parseFloat(s.opacity||"1")<0.05)continue;if(!e.getClientRects().length)continue;if(e.getBoundingClientRect().height<200)continue;
   if(ids[i]==="home4")continue;
   return true}
