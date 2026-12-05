@@ -585,6 +585,7 @@ fix();
 
 
 
+
 /* m2near: "قريب مني" sorts the places by how far they are from where you stand, with walking time and the opening hours we can actually source */
 (function(){ try{
  if(window.__m2near) return; window.__m2near=1;
@@ -595,7 +596,12 @@ fix();
   'Giza Pyramids':{o:'07:00',c:'17:00'},
   'Grand Egyptian Museum':{o:'08:30',c:'19:00',n:'الجاليريهات ٩ص لـ ٦م، والسبت والأربع لـ ٩م'},
   'Karnak':{c:'17:00'},
-  'Saladin Citadel':{c:'17:00'}
+  'Saladin Citadel':{c:'17:00'},
+  'Step Pyramid of Djoser':{c:'16:00'},
+  'Hatshepsut':{c:'17:00'},
+  'Dendera':{c:'17:00'},
+  'Valley of the Kings':{c:'17:00'},
+  'Philae':{c:'16:00'}
  };
 
  var CITY={
