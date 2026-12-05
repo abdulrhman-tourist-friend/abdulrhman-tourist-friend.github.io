@@ -1,6 +1,13 @@
 /* m2plan: خطط يومك. تبني خطة يومك من أماكن التطبيق وتنزلها ملف تقويم .ics */
 (function(){ try{
  if(window.__m2plan) return; window.__m2plan=1;
+ try{
+   if(!document.getElementById('m2planCss')){
+     var st=document.createElement('style'); st.id='m2planCss';
+     st.textContent='.m2planTime::-webkit-calendar-picker-indicator{display:none!important;opacity:0;width:0;margin:0}.m2planTime::-webkit-datetime-edit{padding:0}';
+     (document.head||document.documentElement).appendChild(st);
+   }
+ }catch(e){}
 
  var KEY='m2plan';
  var CITY={cairo:'القاهرة',alex:'الإسكندرية',luxor:'الأقصر',aswan:'أسوان',qena:'قنا',sinai:'سانت كاترين',newvalley:'الواحات',siwa:'سيوة'};
@@ -165,8 +172,8 @@
        var row=document.createElement('div');
        row.setAttribute('data-m2keep','1');
        row.style.cssText='display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e6dbc6;border-radius:12px;padding:9px 10px;margin-bottom:7px';
-       var tm=document.createElement('input'); tm.type='time'; tm.value=it.t||'09:00';
-       tm.style.cssText='flex:0 0 92px;width:92px;border:1px solid #e2d6bb;border-radius:9px;padding:6px 2px;font-family:inherit;font-size:12px;font-weight:800;color:#1b2a4a;text-align:center;background:#fdfaf1';
+       var tm=document.createElement('input'); tm.type='time'; tm.className='m2planTime'; tm.value=it.t||'09:00';
+       tm.style.cssText='flex:0 0 96px;width:96px;border:1px solid #e2d6bb;border-radius:9px;padding:6px 2px;font-family:inherit;font-size:12px;font-weight:800;color:#1b2a4a;text-align:center;background:#fdfaf1';
        tm.onchange=function(){ var s=load(); s.items[i].t=tm.value; save(s); paintList(); };
        var mid=document.createElement('div'); mid.style.cssText='flex:1;min-width:0';
        var nm=document.createElement('div'); nm.textContent=it.ar;
