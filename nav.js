@@ -1169,8 +1169,18 @@ fix();
    var lines=a.map(function(x,i){ return (i+1)+'. '+(x.t||x.title||''); });
    share({title:'المفضلة',text:'المفضلة بتاعتي في مصر:\n'+lines.join('\n')+'\nمن صاحبي المصري',url:HOME});
  }
+ function favCss(){
+   if(document.getElementById('m2favcss')) return;
+   var st=document.createElement('style'); st.id='m2favcss';
+   st.textContent='#m2fav .m2n{align-items:center}'+
+     '#m2fav .m2n>div:nth-of-type(2){flex:1;min-width:0}'+
+     '#m2fav .m2n>div:nth-of-type(2) b{display:block;line-height:1.5}'+
+     '#m2fav .m2rm{width:34px;height:34px;min-width:34px;border:1px solid #f0dfd9;background:#fffdf7;color:#a33a2a;border-radius:999px;font-size:14px;line-height:1;padding:0;margin:0;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center}';
+   (document.head||document.documentElement).appendChild(st);
+ }
  function decorateFav(){
    var box=document.getElementById('m2fav'); if(!box) return;
+   favCss();
    var head=box.querySelector('.m2h');
    if(head&&!box.querySelector('.m2flist')){
      var bar=document.createElement('div'); bar.className='m2flist';
@@ -1192,6 +1202,13 @@ fix();
        share({title:o.t,text:(o.t+(o.s?'\n'+o.s:'')+'\nمن صاحبي المصري، دليلك في مصر'),url:link});
      };
      var rm=row.querySelector('.m2rm');
+     if(rm){
+       if((rm.textContent||'').trim()!=='\u2715'){
+         rm.textContent='\u2715';
+         rm.setAttribute('aria-label','\u0634\u064a\u0644');
+         rm.title='\u0634\u064a\u0644';
+       }
+     }
      if(rm&&rm.parentNode===row) row.insertBefore(b,rm); else row.appendChild(b);
      row.style.cursor='pointer';
      row.addEventListener('click',function(ev){
@@ -1239,6 +1256,200 @@ fix();
      try{ new MutationObserver(function(){ decorateFav(); }).observe(box,{childList:true,subtree:true}); }catch(e){}
    }
    fromHash();
+ }
+ boot();
+}catch(e){} })();
+/* m2wx: the weather on the home screen, seven days, and it keeps working offline with the last reading */
+(function(){ try{
+ if(window.__m2wx) return; window.__m2wx=1;
+
+ var CITIES={
+  cairo:{ar:'القاهرة',lat:30.0444,lon:31.2357},
+  alex:{ar:'الإسكندرية',lat:31.2001,lon:29.9187},
+  luxor:{ar:'الأقصر',lat:25.6872,lon:32.6396},
+  aswan:{ar:'أسوان',lat:24.0889,lon:32.8998},
+  qena:{ar:'قنا',lat:26.1551,lon:32.7160},
+  sinai:{ar:'سانت كاترين',lat:28.5556,lon:33.9761},
+  newvalley:{ar:'الواحات',lat:25.5173,lon:29.4666},
+  siwa:{ar:'سيوة',lat:29.2032,lon:25.5195}
+ };
+ var DAYS=['الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'];
+ var CKEY='m2wx_city', CACHE='m2wx_cache', FRESH=30*60*1000;
+
+ function ad(n){ return String(n).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+ function city(){ var k=null; try{ k=localStorage.getItem(CKEY); }catch(e){} return CITIES[k]?k:'cairo'; }
+ function setCity(k){ try{ localStorage.setItem(CKEY,k); }catch(e){} }
+ function desc(c){
+   c=parseInt(c,10);
+   if(c===0) return {t:'صافي',i:'☀️'};
+   if(c===1) return {t:'صافي معظم الوقت',i:'🌤️'};
+   if(c===2) return {t:'غيوم متفرقة',i:'⛅'};
+   if(c===3) return {t:'غايم',i:'☁️'};
+   if(c===45||c===48) return {t:'شبورة',i:'🌫️'};
+   if(c>=51&&c<=57) return {t:'رذاذ',i:'🌦️'};
+   if(c>=61&&c<=67) return {t:'مطر',i:'🌧️'};
+   if(c>=71&&c<=77) return {t:'تلج',i:'🌨️'};
+   if(c>=80&&c<=82) return {t:'مطر متقطع',i:'🌧️'};
+   if(c>=85&&c<=86) return {t:'تلج متقطع',i:'🌨️'};
+   if(c>=95) return {t:'رعد',i:'⛈️'};
+   return {t:'الجو متقلب',i:'🌥️'};
+ }
+ function readCache(){
+   try{
+     var o=JSON.parse(localStorage.getItem(CACHE)||'null');
+     if(o&&o.d&&o.d.current) return o;
+   }catch(e){}
+   return null;
+ }
+ function writeCache(o){ try{ localStorage.setItem(CACHE,JSON.stringify(o)); }catch(e){} }
+
+ function fetchWx(cb){
+   var k=city(), c=CITIES[k], cached=readCache();
+   if(cached&&cached.k===k&&(Date.now()-cached.at)<FRESH){ cb(cached,false); return; }
+   var url='https://api.open-meteo.com/v1/forecast?latitude='+c.lat+'&longitude='+c.lon+
+     '&current=temperature_2m,weather_code,relative_humidity_2m,wind_speed_10m'+
+     '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset'+
+     '&timezone=Africa%2FCairo&forecast_days=7';
+   try{
+     fetch(url).then(function(r){ return r.json(); }).then(function(d){
+       if(!d||!d.current) throw new Error('bad');
+       var o={k:k,at:Date.now(),d:d};
+       writeCache(o); cb(o,true);
+     }).catch(function(){ cb(cached&&cached.k===k?cached:null,false); });
+   }catch(e){ cb(cached&&cached.k===k?cached:null,false); }
+ }
+
+ /* ---------- the strip on the home screen ---------- */
+ function bar(){
+   var host=document.getElementById('h4in'); if(!host) return null;
+   var cards=document.getElementById('h4cards');
+   var b=document.getElementById('m2wxBar');
+   if(b) return b;
+   b=document.createElement('div'); b.id='m2wxBar';
+   b.style.cssText='margin:10px 16px 2px;display:flex;align-items:center;gap:10px;background:#fffdf7;border:1px solid #e2d6bb;border-radius:14px;padding:9px 12px;font-family:inherit;cursor:pointer';
+   b.innerHTML='<div id="m2wxIcon" style="font-size:20px;line-height:1">…</div>'+
+     '<div style="flex:1;min-width:0">'+
+       '<div id="m2wxTop" style="font-weight:800;font-size:13.5px;color:#1b2a4a">بنقرا الجو…</div>'+
+       '<div id="m2wxSub" style="font-size:11.5px;color:#6b6257;margin-top:1px"></div>'+
+     '</div>'+
+     '<div style="font-size:11px;color:#8a8072;white-space:nowrap">٧ أيام ‹</div>';
+   b.onclick=function(){ sheet(); };
+   if(cards&&cards.parentNode===host) host.insertBefore(b,cards.nextSibling);
+   else host.appendChild(b);
+   return b;
+ }
+ function paint(o){
+   var b=bar(); if(!b) return;
+   var icon=document.getElementById('m2wxIcon'), top=document.getElementById('m2wxTop'), sub=document.getElementById('m2wxSub');
+   if(!o||!o.d||!o.d.current){
+     if(icon) icon.textContent='🌥️';
+     if(top) top.textContent='الجو مش متاح دلوقتي';
+     if(sub) sub.textContent='محتاج نت مرة واحدة عشان نجيب الدرجة';
+     return;
+   }
+   var c=o.d.current, dd=o.d.daily||{}, d=desc(c.weather_code);
+   var max=dd.temperature_2m_max?dd.temperature_2m_max[0]:null;
+   var min=dd.temperature_2m_min?dd.temperature_2m_min[0]:null;
+   if(icon) icon.textContent=d.i;
+   if(top) top.textContent=CITIES[o.k].ar+' · '+ad(Math.round(c.temperature_2m))+'°';
+   var line=d.t;
+   if(max!==null&&min!==null) line+=' · النهاردة '+ad(Math.round(max))+'° / '+ad(Math.round(min))+'°';
+   if(sub) sub.textContent=line;
+ }
+
+ /* ---------- the seven day sheet ---------- */
+ function sheet(){
+   var old=document.getElementById('m2wxSheet');
+   if(old&&old.parentNode) old.parentNode.removeChild(old);
+   var w=document.createElement('div'); w.id='m2wxSheet';
+   w.style.cssText='position:fixed;inset:0;z-index:2147483500;background:rgba(15,22,38,.55);display:flex;align-items:flex-end;font-family:inherit';
+   var c=document.createElement('div');
+   c.style.cssText='background:#fffdf7;color:#1b2a4a;width:100%;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 14px 18px';
+   var head=document.createElement('div');
+   head.style.cssText='display:flex;align-items:center;justify-content:space-between;margin-bottom:8px';
+   var t=document.createElement('div'); t.textContent='الجو في مصر'; t.style.cssText='font-weight:800;font-size:16px';
+   var x=document.createElement('button'); x.type='button'; x.textContent='✕';
+   x.style.cssText='background:#f2e9d6;border:0;border-radius:999px;width:32px;height:32px;font-size:16px;color:#1b2a4a;cursor:pointer';
+   x.onclick=function(){ if(w.parentNode) w.parentNode.removeChild(w); };
+   head.appendChild(t); head.appendChild(x); c.appendChild(head);
+
+   var chips=document.createElement('div');
+   chips.style.cssText='display:flex;gap:6px;overflow:auto;padding-bottom:10px;margin-bottom:6px;border-bottom:1px solid #efe4cd';
+   Object.keys(CITIES).forEach(function(k){
+     var b=document.createElement('button'); b.type='button'; b.textContent=CITIES[k].ar;
+     var on=k===city();
+     b.style.cssText='border:1px solid '+(on?'#c9a227':'#e2d6bb')+';background:'+(on?'#c9a227':'#fff')+';color:'+(on?'#0f1626':'#1b2a4a')+';border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap';
+     b.onclick=function(){ setCity(k); if(w.parentNode) w.parentNode.removeChild(w); refresh(); sheet(); };
+     chips.appendChild(b);
+   });
+   c.appendChild(chips);
+
+   var body=document.createElement('div'); body.id='m2wxBody';
+   body.innerHTML='<div style="padding:18px 4px;color:#6b6257;font-size:13px">بنقرا الجو…</div>';
+   c.appendChild(body);
+   w.appendChild(c);
+   w.onclick=function(e){ if(e.target===w&&w.parentNode) w.parentNode.removeChild(w); };
+   document.body.appendChild(w);
+
+   fetchWx(function(o){
+     var bd=document.getElementById('m2wxBody'); if(!bd) return;
+     if(!o||!o.d||!o.d.daily){ bd.innerHTML='<div style="padding:18px 4px;color:#6b6257;font-size:13px">مش قادرين نجيب الجو دلوقتي. جرّب لما يكون فيه نت.</div>'; return; }
+     bd.innerHTML='';
+     var dd=o.d.daily, times=dd.time||[];
+     var today=document.createElement('div');
+     today.style.cssText='display:flex;align-items:center;gap:10px;padding:8px 4px 12px;border-bottom:1px solid #efe4cd';
+     var d0=desc((dd.weather_code||[])[0]);
+     today.innerHTML='<div style="font-size:26px">'+d0.i+'</div><div style="flex:1"><div style="font-weight:800;font-size:14px">'+CITIES[o.k].ar+' · '+ad(Math.round(o.d.current.temperature_2m))+'°</div>'+
+       '<div style="font-size:12px;color:#6b6257;margin-top:2px">'+d0.t+(dd.precipitation_probability_max&&dd.precipitation_probability_max[0]!==null?' · فرصة مطر '+ad(dd.precipitation_probability_max[0])+'٪':'')+'</div></div>';
+     bd.appendChild(today);
+
+     if(dd.sunrise&&dd.sunrise[0]){
+       var sr=dd.sunrise[0].slice(11,16), ss=dd.sunset[0].slice(11,16);
+       var line=document.createElement('div');
+       line.style.cssText='font-size:12px;color:#6b6257;padding:8px 4px 6px;border-bottom:1px solid #efe4cd';
+       line.textContent='الشروق '+clockAr(sr)+' · الغروب '+clockAr(ss);
+       bd.appendChild(line);
+     }
+
+     times.forEach(function(iso,i){
+       var d=desc((dd.weather_code||[])[i]);
+       var row=document.createElement('div');
+       row.style.cssText='display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid #f4ecda';
+       var dt=new Date(iso+'T12:00:00');
+       var name=i===0?'النهاردة':(i===1?'بكرة':DAYS[dt.getDay()]);
+       var mx=(dd.temperature_2m_max||[])[i], mn=(dd.temperature_2m_min||[])[i];
+       var rain=(dd.precipitation_probability_max||[])[i];
+       row.innerHTML='<div style="min-width:64px;font-weight:800;font-size:13px">'+name+'</div>'+
+         '<div style="font-size:18px">'+d.i+'</div>'+
+         '<div style="flex:1;font-size:12px;color:#6b6257">'+d.t+(rain!==null&&rain!==undefined?' · مطر '+ad(rain)+'٪':'')+'</div>'+
+         '<div style="font-size:13px;font-weight:800">'+ad(Math.round(mx))+'° <span style="color:#8a8072;font-weight:600">/ '+ad(Math.round(mn))+'°</span></div>';
+       bd.appendChild(row);
+     });
+
+     var foot=document.createElement('div');
+     foot.style.cssText='font-size:10.5px;color:#a89c88;padding:10px 4px 0;text-align:center';
+     foot.textContent='بيانات الطقس من Open-Meteo';
+     bd.appendChild(foot);
+   });
+ }
+ function clockAr(hhmm){
+   var a=String(hhmm).split(':'), h=parseInt(a[0],10), m=parseInt(a[1]||'0',10);
+   var h12=h%12; if(h12===0) h12=12;
+   var s=ad(h12); if(m) s+=':'+ad(m<10?'0'+m:m);
+   return s+(h<12?'ص':'م');
+ }
+
+ function refresh(){
+   bar();
+   fetchWx(function(o){ paint(o); });
+ }
+ function boot(){
+   refresh();
+   setInterval(function(){
+     var b=document.getElementById('m2wxBar');
+     if(!b||!b.parentNode) refresh();
+   },2000);
+   setInterval(function(){ fetchWx(function(o){ paint(o); }); },15*60*1000);
  }
  boot();
 }catch(e){} })();
