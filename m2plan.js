@@ -162,7 +162,7 @@
        nm.style.cssText='font-weight:800;font-size:13px;color:#1b2a4a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
        var sub=document.createElement('div');
        sub.textContent=(CITY[it.city]||'')+' · '+ad(it.dur||90)+' '+tt.mins+' · '+tt.end+' '+endTime(it);
-       sub.style.cssText='font-size:10.5px;color:#8a8072;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
+       sub.style.cssText='font-size:10.5px;color:#8a8072;margin-top:2px;line-height:1.5';
        mid.appendChild(nm); mid.appendChild(sub);
        var ops=document.createElement('div'); ops.style.cssText='display:flex;flex-direction:column;gap:2px';
        var up=document.createElement('button'); up.type='button'; up.textContent='↑';
@@ -229,6 +229,7 @@
  }
 
  window.__m2planOpen=open;
+ window.__m2planIcs=function(){ return buildIcs(load()); };
 
  /* ---------- the row in settings, and a thin bar on home ---------- */
  function settingsRow(){
