@@ -998,3 +998,207 @@ fix();
  setInterval(cardButton,1500); cardButton();
  window.M2GUIDE={open:panel,stops:STOPS};
 }catch(e){} })();
+/* m2fav2: one tap to save a place, and share a place or the whole favourites list */
+(function(){ try{
+ if(window.__m2fav2) return; window.__m2fav2=1;
+ var HOME='https://abdulrhman-tourist-friend.github.io/';
+
+ function norm(t){ return String(t||'').trim().slice(0,60); }
+ function read(){ try{ var a=JSON.parse(localStorage.getItem('sayyah_favs')||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+ function write(a){ try{ localStorage.setItem('sayyah_favs',JSON.stringify(a)); }catch(e){} }
+ function idx(a,n){ for(var i=0;i<a.length;i++){ if(norm(a[i].t||a[i].title)===n) return i; } return -1; }
+ function has(n){ return idx(read(),norm(n))>=0; }
+ function toggle(n,s){
+   n=norm(n); if(!n) return false;
+   var a=read(), i=idx(a,n);
+   if(i>=0){ a.splice(i,1); write(a); return false; }
+   a.unshift({t:n,s:String(s||'').slice(0,120),at:Date.now()}); write(a); return true;
+ }
+ function toast(m){
+   var e=document.getElementById('m2toast');
+   if(!e){ e=document.createElement('div'); e.id='m2toast'; document.body.appendChild(e); }
+   e.textContent=m; e.classList.add('on');
+   clearTimeout(e.__h); e.__h=setTimeout(function(){ e.classList.remove('on'); },1900);
+ }
+ function copy(txt,cb){
+   try{
+     if(navigator.clipboard&&navigator.clipboard.writeText){
+       navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ cb(fallback(txt)); });
+       return;
+     }
+   }catch(e){}
+   cb(fallback(txt));
+ }
+ function fallback(txt){
+   try{
+     var t=document.createElement('textarea'); t.value=txt;
+     t.style.cssText='position:fixed;opacity:0;left:-9999px;top:0';
+     document.body.appendChild(t); t.select();
+     var ok=document.execCommand('copy');
+     document.body.removeChild(t); return !!ok;
+   }catch(e){ return false; }
+ }
+ function share(o){
+   var text=o.text||'', title=o.title||'', url=o.url||HOME;
+   try{
+     if(navigator.share){ navigator.share({title:title,text:text,url:url}).catch(function(){}); return; }
+   }catch(e){}
+   copy(text+'\n'+url,function(ok){ toast(ok?'اتنسخ، ابعته لأي حد':'مش عارفين ننسخ اللينك'); });
+ }
+
+ /* ---------- the place cards ---------- */
+ function cards(){ return [].slice.call(document.querySelectorAll('.fi')); }
+ function titleOf(c){
+   var h=c.querySelector('h3');
+   var t=h?(h.textContent||''):'';
+   t=t.replace(/\s*\([^)]*\)\s*$/,'').trim();
+   if(!t) t=c.getAttribute('data-par')||'';
+   return t.trim();
+ }
+ function cityOf(c){
+   var g=c.querySelector('.tg');
+   var t=g?(g.textContent||''):'';
+   return t.replace(/[📍\s]+/g,' ').trim();
+ }
+ function blurbOf(c){
+   var p=c.querySelector('p');
+   var t=p?(p.textContent||'').trim():'';
+   if(!t) return '';
+   var cut=t.indexOf('، ');
+   if(cut>40&&cut<110) return t.slice(0,cut+1);
+   if(t.length>110) return t.slice(0,108)+'…';
+   return t;
+ }
+ function shareText(c){
+   var t=titleOf(c), b=blurbOf(c);
+   var s=t;
+   if(b) s+='\n'+b;
+   s+='\nمن صاحبي المصري، دليلك في مصر';
+   return s;
+ }
+ function pill(b,txt){
+   b.type='button'; b.textContent=txt;
+   b.style.cssText='border:1px solid #e2d6bb;background:#fffdf7;color:#1b2a4a;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer';
+   return b;
+ }
+ function paint(c){
+   var b=c.querySelector('.m2f2save'); if(!b) return;
+   var on=has(titleOf(c));
+   b.textContent=on?'⭐ محفوظ':'⭐ احفظ';
+   b.style.cssText='border:1px solid '+(on?'#c9a227':'#e2d6bb')+';background:'+(on?'#c9a227':'#fffdf7')+';color:'+(on?'#0f1626':'#1b2a4a')+';border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer';
+ }
+ function rowFor(c){
+   var fb=c.querySelector('.fb')||c;
+   var old=fb.querySelector('.m2f2row');
+   if(old) return old;
+   var row=document.createElement('div'); row.className='m2f2row';
+   row.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 4px';
+   var save=pill(document.createElement('button'),'⭐ احفظ');
+   save.className='m2f2save';
+   var sh=pill(document.createElement('button'),'🔗 شارك');
+   save.onclick=function(){
+     var on=toggle(titleOf(c),cityOf(c));
+     paint(c); toast(on?'اتضاف للمفضلة':'اتشال من المفضلة');
+   };
+   sh.onclick=function(){ share({title:titleOf(c),text:shareText(c),url:HOME+'#p='+encodeURIComponent(titleOf(c))}); };
+   row.appendChild(save); row.appendChild(sh);
+   var cr=fb.querySelector('.cr');
+   if(cr&&cr.nextSibling) fb.insertBefore(row,cr.nextSibling); else fb.appendChild(row);
+   return row;
+ }
+ function decorateCards(){
+   cards().forEach(function(c){
+     try{
+       if(!c.getAttribute('data-fav')) c.setAttribute('data-fav','1');
+       rowFor(c); paint(c);
+     }catch(e){}
+   });
+ }
+
+ /* ---------- the favourites screen ---------- */
+ function favRows(){
+   var box=document.getElementById('m2fav');
+   if(!box) return [];
+   return [].slice.call(box.querySelectorAll('.m2n'));
+ }
+ function rowText(row){
+   var b=row.querySelector('b'), p=row.querySelector('p');
+   return {t:b?(b.textContent||'').trim():'', s:p?(p.textContent||'').trim():''};
+ }
+ function shareList(){
+   var a=read();
+   if(!a.length){ toast('المفضلة فاضية لسه'); return; }
+   var lines=a.map(function(x,i){ return (i+1)+'. '+(x.t||x.title||''); });
+   share({title:'المفضلة',text:'المفضلة بتاعتي في مصر:\n'+lines.join('\n')+'\nمن صاحبي المصري',url:HOME});
+ }
+ function decorateFav(){
+   var box=document.getElementById('m2fav'); if(!box) return;
+   var head=box.querySelector('.m2h');
+   if(head&&!box.querySelector('.m2flist')){
+     var bar=document.createElement('div'); bar.className='m2flist';
+     bar.style.cssText='padding:10px 18px 2px;display:flex;justify-content:flex-end';
+     var b=pill(document.createElement('button'),'🔗 شارك القايمة');
+     b.onclick=shareList;
+     bar.appendChild(b); head.insertAdjacentElement('afterend',bar);
+   }
+   favRows().forEach(function(row){
+     if(row.querySelector('.m2fs')) return;
+     var o=rowText(row);
+     var b=document.createElement('button'); b.type='button'; b.className='m2fs';
+     b.textContent='🔗';
+     b.style.cssText='border:1px solid #e2d6bb;background:#fffdf7;color:#1b2a4a;border-radius:999px;width:34px;height:34px;font-size:14px;font-family:inherit;cursor:pointer;margin-inline-start:6px';
+     b.onclick=function(ev){
+       if(ev&&ev.stopPropagation) ev.stopPropagation();
+       share({title:o.t,text:(o.t+(o.s?'\n'+o.s:'')+'\nمن صاحبي المصري، دليلك في مصر'),url:HOME+'#p='+encodeURIComponent(o.t)});
+     };
+     var rm=row.querySelector('.m2rm');
+     if(rm&&rm.parentNode===row) row.insertBefore(b,rm); else row.appendChild(b);
+     row.style.cursor='pointer';
+     row.addEventListener('click',function(ev){
+       if(ev.target&&ev.target.closest&&ev.target.closest('.m2rm,.m2fs')) return;
+       openPlace(o.t);
+     });
+   });
+ }
+
+ /* ---------- jump to a place from a shared link or a favourites row ---------- */
+ function openPlace(name){
+   if(!name) return;
+   var box=document.getElementById('m2fav'); if(box) box.classList.remove('show');
+   var tile=[].slice.call(document.querySelectorAll('*')).filter(function(x){
+     return x.children.length===0&&(x.textContent||'').trim()==='أماكن سياحية';
+   })[0];
+   var clickTile=function(){
+     if(tile){ (tile.closest('button,[role=button],div')||tile).click(); }
+   };
+   clickTile();
+   setTimeout(function(){
+     var c=cards().filter(function(x){ return titleOf(x)===name||(x.getAttribute('data-par')||'')===name; })[0];
+     if(!c) return;
+     c.scrollIntoView({block:'center'});
+     c.style.transition='box-shadow .4s';
+     c.style.boxShadow='0 0 0 3px #c9a227';
+     setTimeout(function(){ c.style.boxShadow=''; },2200);
+   },1400);
+ }
+ function fromHash(){
+   var h=location.hash||'';
+   if(h.indexOf('#p=')!==0) return;
+   var n='';
+   try{ n=decodeURIComponent(h.slice(3)); }catch(e){ n=h.slice(3); }
+   if(!n) return;
+   setTimeout(function(){ openPlace(n); },900);
+ }
+
+ function boot(){
+   decorateCards();
+   decorateFav();
+   setInterval(function(){ decorateCards(); decorateFav(); },1500);
+   var box=document.getElementById('m2fav');
+   if(box&&window.MutationObserver){
+     try{ new MutationObserver(function(){ decorateFav(); }).observe(box,{childList:true,subtree:true}); }catch(e){}
+   }
+   fromHash();
+ }
+ boot();
+}catch(e){} })();
