@@ -102,3 +102,61 @@ function fix(){
 try{new MutationObserver(fix).observe(document.body,{childList:true,subtree:true})}catch(e){}
 fix();
 })();}catch(e){}
+
+/* m2guest: guest entry from a link or QR with no signup, plus a deep link to a place card. Additive only: anyone with a saved name sees no change. */
+(function(){
+ try{
+  if(window.__m2guest) return; window.__m2guest=1;
+  function gp(k){try{return new URLSearchParams(location.search).get(k)}catch(e){return null}}
+  function gs(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
+  function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  if(gp('g')==='1'||gp('guest')==='1') ss('m2guest','1');
+  var guest=gs('m2guest','')==='1';
+  function hideAsk(){
+    var p=document.getElementById('pfc');
+    if(p&&p.getAttribute('data-m2off')!=='1'){p.style.display='none';p.setAttribute('data-m2off','1');}
+  }
+  function addSkip(){
+    var p=document.getElementById('pfc');
+    if(!p||p.querySelector('.m2skip')) return;
+    var b=document.createElement('button');
+    b.type='button'; b.className='m2skip';
+    b.textContent='كمّل من غير اسم';
+    b.style.cssText='display:block;margin:12px auto 2px;background:none;border:0;color:#7a6f60;font-family:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:6px 10px';
+    b.onclick=function(ev){ev.preventDefault();ev.stopPropagation();ss('m2guest','1');guest=true;hideAsk();};
+    p.appendChild(b);
+  }
+  function tick(){
+    var p=document.getElementById('pfc');
+    if(!p) return;
+    if(guest){hideAsk();return;}
+    if(p.style.display!=='none') addSkip();
+  }
+  var n=0,iv=setInterval(function(){tick();if(++n>80)clearInterval(iv);},400);
+  tick();
+  try{new MutationObserver(function(){tick();}).observe(document.body,{childList:true,subtree:true});}catch(e){}
+  var want=gp('place');
+  if(want){
+    var tries=0;
+    var iv2=setInterval(function(){
+      tries++;
+      var els=[].slice.call(document.querySelectorAll('div,span,a,button,p'));
+      var tile=els.filter(function(x){var r=x.getBoundingClientRect();return r.width>60&&r.width<320&&(x.innerText||'').trim().indexOf('أماكن سياحية')===0;})[0];
+      if(!tile){if(tries>30)clearInterval(iv2);return;}
+      tile.click();
+      clearInterval(iv2);
+      setTimeout(function(){
+        var cards=[].slice.call(document.querySelectorAll('.fi'));
+        var hit=null;
+        if(/^\d+$/.test(String(want))){ hit=cards[parseInt(want,10)-1]||null; }
+        else{ var q=String(want).toLowerCase(); hit=cards.filter(function(c){return (c.innerText||'').toLowerCase().indexOf(q)>=0;})[0]||null; }
+        if(hit){
+          try{hit.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){try{hit.scrollIntoView();}catch(e2){}}
+          hit.style.transition='box-shadow .4s';hit.style.boxShadow='0 0 0 3px #c8a24a';
+          setTimeout(function(){hit.style.boxShadow='';},2600);
+        }
+      },900);
+    },400);
+  }
+ }catch(e){}
+})();
