@@ -827,8 +827,8 @@ s.textContent=
 "#h4head #h4bar{margin:5px 0 5px auto!important}"+
 "#m2lang4btn{top:8px!important;height:30px!important}"+
 "#m2wxBar{display:none!important}"+
-"#m2wxchip{position:absolute;top:8px;right:122px;z-index:6;display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 9px;border-radius:999px;background:rgba(255,255,255,.88);border:1px solid rgba(201,162,74,.55);color:#14213d;font-weight:800;font-size:11px;white-space:nowrap;box-shadow:0 4px 12px rgba(20,33,61,.14);cursor:default;max-width:150px;overflow:hidden}"+
-"#m2wxchip .v{overflow:hidden;text-overflow:ellipsis}"+
+"#m2wxchip{position:absolute;top:8px;right:122px;z-index:6;display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 9px;border-radius:999px;background:rgba(255,255,255,.88);border:1px solid rgba(201,162,74,.55);color:#14213d;font-weight:800;font-size:11px;white-space:nowrap;box-shadow:0 4px 12px rgba(20,33,61,.14);cursor:pointer;max-width:150px;overflow:hidden}"+
+"#m2wxchip .v{overflow:hidden;text-overflow:ellipsis}"+"#m2wxchip .ch{color:#8a6a1f;font-size:13px;line-height:1;margin:0 -1px 0 1px;font-weight:900}"+
 "#h4cards{grid-template-columns:1fr 1fr!important;gap:8px!important}"+
 ".h4card small,.h4card .ds,.h4card p{display:none!important}"+
 "#h4em{padding:6px 8px!important;border-radius:12px!important;align-items:center!important;min-height:0!important;flex-wrap:nowrap!important;gap:6px!important}"+"#h4em>.ic{width:18px!important;min-width:18px!important}"+"#h4em>span:nth-child(3){display:none!important}"+"#h4em>span:nth-child(2){min-width:0!important;white-space:nowrap!important}"+"#h4sp{flex:0 0 auto!important}"+"#h4comp{margin-top:auto!important}"+
@@ -847,8 +847,10 @@ function chip(){
  var h=document.getElementById("h4head");if(!h)return;
  var c=document.getElementById("m2wxchip");
  if(!c){c=document.createElement("button");c.id="m2wxchip";c.type="button";
-  c.innerHTML='<span id="m2wxi"></span><span class="v" id="m2wxv"></span>';
+  c.setAttribute("aria-label","توقعات الجو ٧ أيام");
+  c.innerHTML='<span id="m2wxi"></span><span class="v" id="m2wxv"></span><span class="ch">\u2039</span>';
   h.appendChild(c)}
+ if(!c.__wxb){c.__wxb=1;c.onclick=function(e){try{e.preventDefault();e.stopPropagation()}catch(x){}openWx()}}
  var ic=document.getElementById("m2wxi"),v=document.getElementById("m2wxv");
  var top=document.getElementById("m2wxTop"),ico=document.getElementById("m2wxIcon");
  var t=top?(top.textContent||"").trim():"";
@@ -862,6 +864,9 @@ function week(){
   var bs=wx.querySelectorAll("button");
   for(var i=0;i<bs.length;i++){var t=(bs[i].textContent||"");if(t.indexOf("أيام")>=0){bs[i].click();return}}
  }catch(e){}
+}
+function openWx(){
+ try{var b=document.getElementById("m2wxBar");if(b){b.click();return}}catch(e){}
 }
 function sub(){
  var b=document.getElementById("m2trbtn");if(!b)return;
