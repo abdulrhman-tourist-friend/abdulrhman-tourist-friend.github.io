@@ -178,7 +178,9 @@
        tm.onchange=function(){ var s=load(); s.items[i].t=tm.value; save(s); paintList(); };
        var nm=document.createElement('div'); nm.textContent=it.ar;
        nm.style.cssText='flex:1;min-width:0;font-weight:800;font-size:13px;color:#1b2a4a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
-       l1.appendChild(tm); l1.appendChild(nm);
+       var cityTop=document.createElement('div'); cityTop.textContent=CITY[it.city]||'';
+       cityTop.style.cssText='flex:none;font-size:9.5px;color:#a89c88;white-space:nowrap';
+       l1.appendChild(tm); l1.appendChild(nm); l1.appendChild(cityTop);
 
        var l2=document.createElement('div'); l2.style.cssText='display:flex;align-items:center;gap:6px;margin-top:6px;font-size:10.5px;color:#8a8072;flex-wrap:wrap';
        var sel=document.createElement('select');
@@ -189,7 +191,7 @@
          sel.appendChild(o);
        });
        sel.onchange=function(){ var s=load(); s.items[i].dur=parseInt(sel.value,10)||90; save(s); paintList(); };
-       var cityEl=document.createElement('div'); cityEl.textContent=CITY[it.city]||'';
+
        var endEl=document.createElement('div'); endEl.textContent='→ '+endTime(it); endEl.style.cssText='white-space:nowrap;font-weight:800;color:#6b6257';
        var sp=document.createElement('div'); sp.style.cssText='flex:1';
        var ops=document.createElement('div'); ops.style.cssText='display:flex;gap:3px;flex:none';
@@ -203,7 +205,7 @@
        rm.style.cssText='border:0;background:#f7e3e3;border-radius:7px;width:24px;height:22px;font-size:10px;color:#a33;cursor:pointer;line-height:1;padding:0';
        rm.onclick=function(){ var s=load(); s.items.splice(i,1); save(s); paintList(); };
        ops.appendChild(up); ops.appendChild(dn); ops.appendChild(rm);
-       l2.appendChild(sel); l2.appendChild(cityEl); l2.appendChild(endEl); l2.appendChild(sp); l2.appendChild(ops);
+       l2.appendChild(sel); l2.appendChild(sp); l2.appendChild(endEl); l2.appendChild(ops);
 
        row.appendChild(l1); row.appendChild(l2);
        list.appendChild(row);
