@@ -20,7 +20,9 @@
     { id: "saqqara", name: "سقارة",          gov: "الجيزة",    lat: 29.8711, lng: 31.2166, sec: 259, audio: "audio/story-03.ogg" },
     { id: "dahshur", name: "دهشور",          gov: "الجيزة",    lat: 29.8078, lng: 31.2292, sec: 244, audio: "audio/story-04.ogg" },
     { id: "maidum",  name: "ميدوم",          gov: "بني سويف",  lat: 29.3872, lng: 31.1703, sec: 236, audio: "audio/story-05.ogg" },
-    { id: "karnak",  name: "معابد الكرنك",   gov: "الأقصر",    lat: 25.7188, lng: 32.6573, sec: 261, audio: "audio/story-06.ogg" }
+    { id: "karnak",  name: "معابد الكرنك",   gov: "الأقصر",    lat: 25.7188, lng: 32.6573, sec: 261, audio: "audio/story-06.ogg" },
+    { id: "luxor",   name: "معبد الأقصر",    gov: "الأقصر",    lat: 25.6990, lng: 32.6390, sec: 241, audio: "audio/story-07.ogg" },
+    { id: "valley",  name: "وادي الملوك",    gov: "الأقصر",    lat: 25.7402, lng: 32.6014, sec: 248, audio: "audio/story-08.ogg" }
   ];
   var TARGET = 300;
 

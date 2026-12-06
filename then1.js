@@ -240,4 +240,4 @@
   setTimeout(chip, 1500);
   setInterval(function () { try { chip(); } catch (e) {} }, 3000);
 })();
-(function(){try{var s2=document.createElement("script");s2.src="then2.js?v=1";document.body.appendChild(s2);}catch(e){}})();
+(function(){try{var s2=document.createElement("script");s2.src="then2.js?v=2";document.body.appendChild(s2);}catch(e){}})();
