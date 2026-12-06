@@ -86,6 +86,11 @@
       for (var j = 0; j < names.length; j++) {
         var n = norm(names[j]), sc = 0;
         if (n.length >= 4 && nq.indexOf(" " + n + " ") >= 0) sc += 3;
+        var wn = n.split(" ");
+        for (var t = wn.length; t >= 1; t--) {
+          var ph = wn.slice(0, t).join(" ");
+          if (ph.length >= 5 && nq.indexOf(" " + ph + " ") >= 0) { sc += 3; break; }
+        }
         for (var k = 0; k < qw.length; k++) if (n.indexOf(qw[k]) >= 0) sc++;
         if (sc > bestScore) { bestScore = sc; best = p; }
       }
