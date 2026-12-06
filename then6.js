@@ -143,7 +143,6 @@ window.M2_PHOTO_IDX={"تمثالا ممنون":{"n":6,"g":"الأقصر"},"ال�
     var old = atb.querySelectorAll(".fi");
     if (!old.length) return false;
     if (document.getElementById("m2at300")) return true;
-    done = true;
     host = el("div");
     host.id = "m2at300";
     var bar = el("div"); bar.id = "m2atbar";
@@ -154,7 +153,7 @@ window.M2_PHOTO_IDX={"تمثالا ممنون":{"n":6,"g":"الأقصر"},"ال�
     cnt.id = "m2atcnt";
     bar.appendChild(cnt);
     host.appendChild(bar);
-    atb.insertBefore(host, old[0]);
+    try { atb.insertBefore(host, old[0]); } catch (e2) { atb.insertBefore(host, atb.firstChild); }
 
     var used = {}, groups = {};
     for (var i = 0; i < old.length; i++) {
@@ -199,6 +198,7 @@ window.M2_PHOTO_IDX={"تمثالا ممنون":{"n":6,"g":"الأقصر"},"ال�
       sections.push({ h: hd, g: names[k] });
     }
     try { cnt.textContent = ar(host.querySelectorAll(".fi").length) + " مكان في " + ar(names.length) + " محافظة"; } catch (e) {}
+    done = true;
     return true;
   }
   function toggleNear(btn) {
@@ -238,10 +238,10 @@ window.M2_PHOTO_IDX={"تمثالا ممنون":{"n":6,"g":"الأقصر"},"ال�
     var t = setInterval(function () {
       tries++;
       try { if (build()) { clearInterval(t); } } catch (e) { }
-      if (tries > 60) clearInterval(t);
+      if (tries > 120) clearInterval(t);
     }, 500);
     try {
-      var mo = new MutationObserver(function () { try { if (!done) build(); } catch (e) { } });
+      var mo = new MutationObserver(function () { try { if (!document.getElementById("m2at300")) build(); } catch (e) { } });
       mo.observe(document.body, { childList: true, subtree: true });
     } catch (e) { }
   }
