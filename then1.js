@@ -4,6 +4,8 @@
   window.__m2then = 1;
 
   function AR() { try { return (typeof L !== "undefined" ? L : (localStorage.getItem("lang") || "ar")) !== "en"; } catch (e) { return true; } }
+  // صورة خانة «مصر زمان» في الرئيسية: حط رابط الصورة هنا وخلاص
+  var TILE_IMG = "";
   var AD = "٠١٢٣٤٥٦٧٨٩";
   function ad(n) { return String(n).replace(/[0-9]/g, function (d) { return AD[+d]; }); }
 
@@ -206,6 +208,16 @@
       if (lb) lb.textContent = "مصر زمان";
       var ic = t.querySelector(".ic");
       if (ic) ic.innerHTML = '<span style="font-size:20px;line-height:1">🏺</span>';
+      var TI = window.M2_THEN_TILE_IMG || TILE_IMG;
+      if (TI) {
+        t.style.backgroundImage = 'linear-gradient(180deg,rgba(11,22,48,.10),rgba(11,22,48,.72)),url("' + TI + '")';
+        t.style.backgroundSize = "cover,cover";
+        t.style.backgroundPosition = "center,center";
+        t.style.backgroundRepeat = "no-repeat";
+        t.style.color = "#f7eed8";
+        if (ic) ic.style.display = "none";
+        if (lb) { lb.style.color = "#f7eed8"; lb.style.textShadow = "0 1px 6px rgba(0,0,0,.55)"; }
+      }
       t.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); openList(); }, true);
       orig.insertAdjacentElement("afterend", t);
       orig.style.display = "none";
@@ -228,3 +240,4 @@
   setTimeout(chip, 1500);
   setInterval(function () { try { chip(); } catch (e) {} }, 3000);
 })();
+(function(){try{var s2=document.createElement("script");s2.src="then2.js?v=1";document.body.appendChild(s2);}catch(e){}})();
