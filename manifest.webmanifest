@@ -4,6 +4,7 @@
   "description": "My Egyptian Friend - a friendly travel companion for Egypt",
   "lang": "ar",
   "dir": "rtl",
+  "id": "./",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
