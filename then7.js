@@ -9,7 +9,7 @@
     st.id = "m2chatfix";
     st.textContent =
       "#chat .msg .bub, #chat .msg .bub p, #chat .msg .bub div, #chat .msg .bub span{text-align:right !important;text-align-last:right !important}" +
-      "#chat{padding-bottom:170px !important}" +
+      "#chat{padding-bottom:250px !important}" +
       "#chat .msg.bot .bub{padding-bottom:16px !important}";
     (document.head || document.documentElement).appendChild(st);
   } catch (e) {}
@@ -263,7 +263,7 @@
           if (!ok) {
             paint(b, plan);
             dropUpd();
-            setTimeout(function () { try { b.scrollIntoView({ block: "end" }); } catch (e) {} }, 80);
+            setTimeout(function () { try { b.scrollIntoView({ block: "end" }); window.scrollBy(0, 170); } catch (e) {} }, 120);
             try { if (window.HOME4 && window.HOME4.hide) window.HOME4.hide(); } catch (e) {}
             try { document.body.classList.remove("h4on"); } catch (e) {}
           }
