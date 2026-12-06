@@ -119,8 +119,11 @@
 
   var camStream = null, cur = null, watchId = null;
 
+  var camTok = 0;
   function stopCam() {
+    camTok++;
     try { if (camStream) { camStream.getTracks().forEach(function (t) { t.stop(); }); camStream = null; } } catch (e) {}
+    try { var v0 = document.getElementById("m2vid"); if (v0) { v0.pause(); v0.srcObject = null; } } catch (e) {}
     try { if (watchId != null && navigator.geolocation) { navigator.geolocation.clearWatch(watchId); watchId = null; } } catch (e) {}
   }
 
@@ -170,12 +173,20 @@
 
     stopCam();
     var vid = d.querySelector("#m2vid"), nock = d.querySelector("#m2nock");
+    var myTok = camTok;
     if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-      navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false })
-        .then(function (st) {
-          camStream = st; vid.srcObject = st; vid.style.display = "block"; nock.style.display = "none";
-        })
-        .catch(function () { vid.style.display = "none"; nock.style.display = "block"; });
+      setTimeout(function () {
+        if (myTok !== camTok) return;
+        try {
+          navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false })
+            .then(function (st) {
+              if (myTok !== camTok) { try { st.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} return; }
+              camStream = st; vid.srcObject = st; vid.style.display = "block"; nock.style.display = "none";
+              try { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+            })
+            .catch(function () { if (myTok === camTok) { vid.style.display = "none"; nock.style.display = "block"; } });
+        } catch (e) { vid.style.display = "none"; nock.style.display = "block"; }
+      }, 120);
     } else { vid.style.display = "none"; nock.style.display = "block"; }
 
     if (navigator.geolocation) {
