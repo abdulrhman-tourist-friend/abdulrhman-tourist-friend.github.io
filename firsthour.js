@@ -325,7 +325,17 @@
     if (!host) return false;
     var want = isEn() ? "The first hour after landing" : "أول ساعة بعد الهبوط";
     var b = document.getElementById("m2fhB");
-    if (b) { if (b.textContent !== want) b.textContent = want; return true; }
+    var g0 = document.getElementById("m2fhG");
+    if (b) {
+      if (b.textContent !== want) b.textContent = want;
+      try {
+        if (!g0 || host.firstElementChild !== g0 || g0.nextElementSibling !== b) {
+          host.insertBefore(b, host.firstChild);
+          if (g0) host.insertBefore(g0, host.firstChild);
+        }
+      } catch (e) {}
+      return true;
+    }
     try {
       var g = document.createElement("div");
       g.className = "tg"; g.id = "m2fhG";
@@ -344,7 +354,7 @@
     tile();
     panel();
     setTimeout(function () { tile(); panel(); }, 1500);
-    setInterval(function () { try { tile(); } catch (e) {} try { panel(); } catch (e) {} }, 4000);
+    setInterval(function () { try { tile(); } catch (e) {} try { panel(); } catch (e) {} }, 1200);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
