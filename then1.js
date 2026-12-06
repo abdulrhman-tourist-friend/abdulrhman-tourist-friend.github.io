@@ -256,3 +256,4 @@
 (function(){try{var p5=document.createElement("script");p5.src="phototime.js?v=1";p5.onload=function(){try{var s5=document.createElement("script");s5.src="then5.js?v=1";document.body.appendChild(s5);}catch(e){}};document.body.appendChild(p5);}catch(e){}})();
 (function(){try{var a3=document.createElement("script");a3.src="places-300.js?v=3";a3.onload=function(){try{var s6=document.createElement("script");s6.src="then6.js?v=9";document.body.appendChild(s6);}catch(e){}};document.body.appendChild(a3);}catch(e){}})();
 (function(){try{var s7=document.createElement("script");s7.src="then7.js?v=12";document.body.appendChild(s7);}catch(e){}})();
+(function(){try{var s8=document.createElement("script");s8.src="firsthour.js?v=1";document.body.appendChild(s8);}catch(e){}})();
