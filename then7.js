@@ -282,7 +282,7 @@
         plan.list.forEach(function (p) {
           var bt = document.createElement("button");
           chipStyle(bt);
-          bt.textContent = "\uD83D\uDCCD " + (plan.en ? (p.en || p.ar) : p.ar);
+          bt.innerHTML = '<svg viewBox="0 0 24 24" width="13" height="13" style="vertical-align:-2px;margin-left:2px" aria-hidden="true"><path d="M12 2c-3.9 0-7 3.1-7 7 0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="#c9a24a"/></svg><span style="margin-right:5px">' + (plan.en ? (p.en || p.ar) : p.ar) + '</span>';
           bt.onclick = function () { openPlace(plan.en ? (p.ar || p.en) : p.ar); };
           wrap.appendChild(bt);
         });
@@ -340,7 +340,7 @@
     plan.list.forEach(function (p) {
       var bt = document.createElement("button");
       chipStyle(bt);
-      bt.textContent = "\uD83D\uDCCD " + (plan.en ? (p.en || p.ar) : p.ar);
+      bt.innerHTML = '<svg viewBox="0 0 24 24" width="13" height="13" style="vertical-align:-2px;margin-left:2px" aria-hidden="true"><path d="M12 2c-3.9 0-7 3.1-7 7 0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="#c9a24a"/></svg><span style="margin-right:5px">' + (plan.en ? (p.en || p.ar) : p.ar) + '</span>';
       bt.onclick = function () { openPlace(plan.en ? (p.ar || p.en) : p.ar); };
       wrap.appendChild(bt);
     });
