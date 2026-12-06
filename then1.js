@@ -177,9 +177,16 @@
           '<span class="t2">صورة من سنة ' + ad(p.year) + " · " + p.src + "</span></span></button>";
       }
       w.innerHTML = '<div id="m2th"><b>🏺 مصر زمان</b><button id="m2tx" type="button" aria-label="قفل">✕</button></div>' +
-        '<div id="m2tl"><p style="font-size:12.5px;opacity:.8;margin:0 0 12px;line-height:1.7">قف في المكان، افتح الكاميرا، وشوف المكان كان شكله إيه زمان. حرّك السلايدر عشان تقارن.</p>' + items + '</div>';
+        '<div id="m2tl"><p style="font-size:12.5px;opacity:.8;margin:0 0 12px;line-height:1.7">قف في المكان، افتح الكاميرا، وشوف المكان كان شكله إيه زمان. حرّك السلايدر عشان تقارن.</p>' + items +
+        '<button id="m2tplan" type="button" style="margin:14px 0 0;width:100%;padding:12px;border-radius:12px;border:1px solid rgba(217,178,100,.35);background:rgba(255,255,255,.05);color:inherit;font:inherit;font-weight:700;cursor:pointer">📋 خطط وبرامج</button></div>';
       document.body.appendChild(w);
       w.querySelector("#m2tx").onclick = function () { w.hidden = true; stopCam(); };
+      var pb = w.querySelector("#m2tplan");
+      if (pb) pb.onclick = function () {
+        w.hidden = true;
+        var tr = document.getElementById("h4cTr");
+        if (tr) tr.click();
+      };
       var bs = w.querySelectorAll(".m2ti");
       for (var k = 0; k < bs.length; k++) {
         bs[k].onclick = function () { openDetail(P[+this.getAttribute("data-i")]); };
@@ -188,8 +195,28 @@
     w.hidden = false;
   }
 
+  function swapTile() {
+    var cards = document.getElementById("h4cards");
+    var orig = document.getElementById("h4cTr");
+    if (!cards || !orig || document.getElementById("h4cThen")) return !!document.getElementById("h4cThen");
+    try {
+      var t = orig.cloneNode(true);
+      t.id = "h4cThen";
+      var lb = t.querySelector(".lb");
+      if (lb) lb.textContent = "مصر زمان";
+      var ic = t.querySelector(".ic");
+      if (ic) ic.innerHTML = '<span style="font-size:20px;line-height:1">🏺</span>';
+      t.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); openList(); }, true);
+      orig.insertAdjacentElement("afterend", t);
+      orig.style.display = "none";
+      orig.setAttribute("aria-hidden", "true");
+    } catch (e) {}
+    return true;
+  }
+
   function chip() {
     css();
+    if (swapTile()) { var c0 = document.getElementById("m2tchip"); if (c0) c0.style.display = "none"; return; }
     if (document.getElementById("m2tchip")) return;
     var b = el("button", { id: "m2tchip", type: "button" }, "🏺 مصر زمان");
     b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); openList(); };
