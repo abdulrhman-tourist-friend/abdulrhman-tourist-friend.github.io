@@ -1,0 +1,22 @@
+name: sync
+on:
+  push:
+    paths:
+      - '.github/workflows/*m2then*'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: rename
+        run: |
+          git mv 1-then4.js then4.js
+          git mv 2-photos.json photos.json
+          rm -f .github/workflows/*m2then*.yml
+          git config user.name "abdulrhman-tourist-friend"
+          git config user.email "wegoog510@gmail.com"
+          git add -A
+          git commit -m "تحديث من المطور عبد الرحمن هاني"
+          git push origin HEAD:refs/heads/main
