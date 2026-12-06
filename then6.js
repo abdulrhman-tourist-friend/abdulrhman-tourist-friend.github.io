@@ -2,6 +2,10 @@ window.M2_PHOTO_THUMB={"تمثالا ممنون":{"u":"https://thumb.wikimedia.o
 window.M2_PHOTO_IDX={"تمثالا ممنون":{"n":6,"g":"الأقصر"},"الهرم الأكبر":{"n":78,"g":"الجيزة"},"حصن بابليون":{"n":9,"g":"القاهرة"},"دندرة":{"n":31,"g":"قنا"},"معبد الكرنك":{"n":211,"g":"الأقصر"},"أبيدوس":{"n":33,"g":"سوهاج"},"كلابشة":{"n":24,"g":"أسوان"},"أون":{"n":9,"g":"القاهرة"},"سرابيوم":{"n":13,"g":"الإسكندرية"},"مسجد السلطان حسن":{"n":4,"g":"القاهرة"},"قلعة صلاح الدين الأيوبي":{"n":7,"g":"القاهرة"},"مسجد محمد علي":{"n":16,"g":"القاهرة"},"أبو الهول":{"n":38,"g":"الجيزة"},"معبد الأقصر":{"n":171,"g":"الأقصر"},"معبد بيت الوالي":{"n":1,"g":"أسوان"},"أبو سمبل":{"n":54,"g":"أسوان"},"معبد إدفو":{"n":62,"g":"أسوان"},"منف":{"n":6,"g":"الجيزة"},"سقارة":{"n":34,"g":"الجيزة"},"معبد الدر":{"n":2,"g":"أسوان"},"أهرامات الجيزة":{"n":102,"g":"الجيزة"},"مدينة هابو":{"n":75,"g":"الأقصر"},"معبد فيلة":{"n":97,"g":"أسوان"},"إسنا":{"n":8,"g":"الأقصر"},"معبد الرامسيوم":{"n":46,"g":"الأقصر"},"أبو صير (البدرشين)":{"n":7,"g":"الجيزة"},"معبد كوم أمبو":{"n":149,"g":"أسوان"},"الدير البحري":{"n":37,"g":"الأقصر"},"جزيرة الفنتين":{"n":4,"g":"أسوان"},"مقابر بني حسن":{"n":8,"g":"المنيا"},"المدامود":{"n":1,"g":"الأقصر"},"معبد المحرقة":{"n":3,"g":"أسوان"},"هرم زوسر":{"n":12,"g":"الجيزة"},"مدينة طيبة الجنائزية":{"n":8,"g":"الأقصر"},"وادي الملوك":{"n":20,"g":"الأقصر"},"الجامع الأزهر":{"n":5,"g":"القاهرة"},"خان الخليلي":{"n":5,"g":"القاهرة"},"وادي السبوع":{"n":2,"g":"أسوان"},"المتحف المصري":{"n":13,"g":"القاهرة"},"الكاتبة نبوية موسى":{"n":1,"g":""},"تل العمارنة":{"n":6,"g":"المنيا"},"تل بسطة":{"n":3,"g":"الشرقية"},"دهشور":{"n":5,"g":"الجيزة"},"قلعة قايتباي":{"n":15,"g":"الإسكندرية"},"دير سانت كاترين":{"n":6,"g":"جنوب سيناء"},"معبد جرف حسين":{"n":1,"g":"أسوان"},"مسجد أحمد بن طولون":{"n":1,"g":"القاهرة"},"قصر إبريم":{"n":1,"g":"أسوان"},"واحة سيوة ومعبد آمون":{"n":7,"g":"مطروح"},"كابوريا - panoramio":{"n":1,"g":"الإسكندرية"},"كورنيش سوهاج - نادي التجديف - panoramio":{"n":1,"g":"سوهاج"},"شارع عبد الرؤوف من شرفة 02":{"n":1,"g":""}};
 (function () {
   if (window.__m2p3) return; window.__m2p3 = 1;
+
+  function fhEn() { return (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0; }
+  function storyOf(p) { var en = fhEn(); return (en && p.se) ? p.se : (p.s || ""); }
+  function titleOf(p) { var en = fhEn(); return (en && p.te) ? p.te : (p.ar || p.en || ""); }
   var AR = "٠١٢٣٤٥٦٧٨٩";
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
   function el(t, c, k) { var e = document.createElement(t); if (c) e.className = c; if (k != null) e.textContent = k; return e; }
@@ -93,7 +97,7 @@ window.M2_PHOTO_IDX={"تمثالا ممنون":{"n":6,"g":"الأقصر"},"ال�
       im.src = thumb; im.alt = p.ar; im.loading = "lazy"; im.decoding = "async";
       im.onerror = function () { try { imw.parentNode.removeChild(imw); } catch (e) {} };
       imw.appendChild(im);
-      var bd = el("div", "m2npbd", (tv.y ? ar(tv.y) : "قديمة") + " · صورة تاريخية");
+      var bd = el("div", "m2npbd", fhEn() ? (tv.y ? tv.y : "old") + " · historical photo" : (tv.y ? ar(tv.y) : "قديمة") + " · صورة تاريخية");
       try { bd.style.setProperty("color", "#f7eed8", "important"); bd.style.setProperty("background", "#0b1630", "important"); bd.style.setProperty("opacity", "1", "important"); } catch (e) {}
       imw.appendChild(bd);
       c.appendChild(imw);
@@ -101,26 +105,29 @@ window.M2_PHOTO_IDX={"تمثالا ممنون":{"n":6,"g":"الأقصر"},"ال�
       var ic = el("div", "m2npi", catIcon(p.c));
       c.appendChild(ic);
     }
-    var h = el("h3", null, p.ar);
+    var h = el("h3", null, titleOf(p));
     c.appendChild(h);
-    var meta = el("div", "m2npm", "📍 " + p.g + (p.c ? " · " + p.c : ""));
+    var meta = el("div", "m2npm");
+    meta.innerHTML = '<svg viewBox="0 0 24 24" width="12" height="12" style="vertical-align:-2px;margin-left:3px" aria-hidden="true"><path d="M12 2c-3.9 0-7 3.1-7 7 0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="#c9a24a"/></svg><span></span>';
+    meta.querySelector("span").textContent = p.g + (p.c ? " \u00b7 " + p.c : "");
     c.appendChild(meta);
-    if (p.s) {
-      var s = el("div", "m2nps clip", p.s);
+    var storyTxt = storyOf(p);
+    if (storyTxt) {
+      var s = el("div", "m2nps clip", storyTxt);
       c.appendChild(s);
       if (p.w > 45) {
-        var b = el("button", "m2npt", "اقرأ المزيد");
+        var b = el("button", "m2npt", fhEn() ? "Read more" : "اقرأ المزيد");
         b.onclick = function () {
           var open = !s.classList.contains("clip");
           s.classList.toggle("clip");
-          b.textContent = open ? "اقرأ المزيد" : "اقرأ أقل";
+          b.textContent = open ? (fhEn() ? "Read more" : "اقرأ المزيد") : (fhEn() ? "Read less" : "اقرأ أقل");
         };
         c.appendChild(b);
       }
     }
     var pq = photoQuery(p.ar, p.g);
     if (pq) {
-      var pb = el("button", "m2npmu", "🏺 شوف صور المكان زمان (" + ar(pq.n) + " صورة)");
+      var pb = el("button", "m2npmu", fhEn() ? "See old photos of this place (" + pq.n + ")" : "🏺 شوف صور المكان زمان (" + ar(pq.n) + " صورة)");
       pb.onclick = function () {
         try { if (window.M2_MUSEUM_SEARCH) window.M2_MUSEUM_SEARCH(pq.q); } catch (e) {}
       };
@@ -128,7 +135,7 @@ window.M2_PHOTO_IDX={"تمثالا ممنون":{"n":6,"g":"الأقصر"},"ال�
     }
     if (p.sr && p.sr.length) {
       var src = el("div", "m2npsrc");
-      src.appendChild(document.createTextNode("المصادر: "));
+      src.appendChild(document.createTextNode(fhEn() ? "Sources: " : "المصادر: "));
       for (var i = 0; i < Math.min(3, p.sr.length); i++) {
         var a = el("a", null, "[" + ar(i + 1) + "]");
         a.href = p.sr[i]; a.target = "_blank"; a.rel = "noopener";
