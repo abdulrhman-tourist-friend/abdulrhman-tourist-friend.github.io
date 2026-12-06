@@ -8,6 +8,17 @@
   var TILE_IMG = "";
   var AD = "٠١٢٣٤٥٦٧٨٩";
   function ad(n) { return String(n).replace(/[0-9]/g, function (d) { return AD[+d]; }); }
+  /* تاريخ الصورة: سنة، أو «حوالي ...» لو تقديري، أو «تاريخ غير معروف» لو مش موجود */
+  function dl(p) {
+    var y = (p && p.year);
+    if (typeof y === "string" && y.replace(/\s/g, "")) {
+      if (/[٠-٩]/.test(y)) return y;
+      return /[0-9]/.test(y) ? ad(y) : y;
+    }
+    if (y == null || y === "" || isNaN(+y) || +y === 0) return "تاريخ غير معروف";
+    if (p.approx || p.approxYear) return "حوالي " + ad(+y);
+    return ad(+y);
+  }
 
   var P = [
     {
@@ -127,14 +138,14 @@
       };
     }
     d.hidden = false;
-    d.querySelector("#m2tdt").textContent = p.name + " · " + ad(p.year);
+    d.querySelector("#m2tdt").textContent = p.name + " · " + dl(p);
     var old = d.querySelector("#m2old");
     old.style.opacity = "0.55";
     d.querySelector("#m2sl").value = "55";
     old.src = p.img;
     d.querySelector("#m2tip").textContent = p.tip;
     d.querySelector("#m2meta").innerHTML =
-      "الصورة: " + p.src + " · " + p.lic + " · " + ad(p.year) +
+      "الصورة: " + p.src + " · " + p.lic + " · " + dl(p) +
       (p.by ? " · " + p.by : "") + ' · <a href="' + p.url + '" target="_blank" rel="noopener">المصدر</a>';
     var hint = d.querySelector("#m2hint");
     hint.textContent = "بندور على موقعك…";
@@ -176,7 +187,7 @@
         items += '<button class="m2ti" type="button" data-i="' + i + '">' +
           '<img src="' + p.img + '" alt="" loading="lazy">' +
           '<span><span class="t1">' + p.name + "</span>" +
-          '<span class="t2">صورة من سنة ' + ad(p.year) + " · " + p.src + "</span></span></button>";
+          '<span class="t2">' + dl(p) + " · " + p.src + "</span></span></button>";
       }
       w.innerHTML = '<div id="m2th"><b>🏺 مصر زمان</b><button id="m2tx" type="button" aria-label="قفل">✕</button></div>' +
         '<div id="m2tl"><p style="font-size:12.5px;opacity:.8;margin:0 0 12px;line-height:1.7">قف في المكان، افتح الكاميرا، وشوف المكان كان شكله إيه زمان. حرّك السلايدر عشان تقارن.</p>' + items +
@@ -240,5 +251,5 @@
   setTimeout(chip, 1500);
   setInterval(function () { try { chip(); } catch (e) {} }, 3000);
 })();
-(function(){try{var s2=document.createElement("script");s2.src="then2.js?v=2";document.body.appendChild(s2);}catch(e){}})();
-(function(){try{var s3=document.createElement("script");s3.src="then3.js?v=1";document.body.appendChild(s3);}catch(e){}})();
+(function(){try{var s2=document.createElement("script");s2.src="then2.js?v=1";document.body.appendChild(s2);}catch(e){}})();
+(function(){try{var s3=document.createElement("script");s3.src="then3.js?v=2";document.body.appendChild(s3);}catch(e){}})();
