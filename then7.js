@@ -104,9 +104,16 @@
 
   function line(p, en) {
     var s = String(p.s || "").replace(/\s+/g, " ").trim();
-    var first = s.split(/[.،]\s/)[0] || s;
-    if (first.length > 105) first = first.slice(0, 103).replace(/\s+\S*$/, "") + "…";
-    return first;
+    if (!s) return "";
+    // first complete sentence only (period / question / exclamation / newline), never split on the Arabic comma
+    var m = s.match(/^[^.?!]{12,}?[.?!]/);
+    var out = m ? m[0] : s;
+    if (!m && out.length > 150) {
+      var cut = out.slice(0, 150);
+      var sp = cut.lastIndexOf(" ");
+      out = (sp > 90 ? cut.slice(0, sp) : cut) + "…";
+    }
+    return out.trim();
   }
   function isEn(q) { var t = String(q || ""); return (t.match(/[a-zA-Z]/g) || []).length > (t.match(/[\u0600-\u06FF]/g) || []).length; }
 
@@ -200,45 +207,77 @@
     return true;
   }
 
-  function grab(q) {
-    var plan = null;
-    try { plan = build(q); } catch (e) { plan = null; }
-    if (!plan) return false;
-    return render(plan, q);
+  var synth = 0;
+  function swapIn(plan) {
+    var tries = 0;
+    var t = setInterval(function () {
+      tries++;
+      try {
+        var bs = document.querySelectorAll("#chat .msg.bot .bub");
+        var b = bs[bs.length - 1];
+        if (b && b.textContent.length > 3) {
+          if (b.getAttribute("data-m2plan") !== "1") {
+            b.setAttribute("data-m2plan", "1");
+            try { if (window.HOME4 && window.HOME4.hide) window.HOME4.hide(); } catch (e) {}
+            try { document.body.classList.remove("h4on"); } catch (e) {}
+            b.textContent = plan.text;
+            var wrap = document.createElement("div");
+            wrap.style.marginTop = "10px";
+            plan.list.forEach(function (p) {
+              var bt = document.createElement("button");
+              chipStyle(bt);
+              bt.textContent = "\uD83D\uDCCD " + (plan.en ? (p.en || p.ar) : p.ar);
+              bt.onclick = function () { openPlace(plan.en ? (p.ar || p.en) : p.ar); };
+              wrap.appendChild(bt);
+            });
+            b.appendChild(wrap);
+          } else if (b.textContent.indexOf(plan.text.slice(0, 30)) < 0) {
+            b.textContent = plan.text;
+          }
+        }
+      } catch (e) {}
+      if (tries > 45) clearInterval(t);
+    }, 200);
   }
 
-  window.__m2dayplanStep = 1;
+  function dropUpd() {
+    try {
+      var u = document.getElementById("upd");
+      if (u) { u.hidden = true; u.style.display = "none"; u.style.bottom = "-9999px"; }
+    } catch (e) {}
+  }
+  document.addEventListener("input", function (ev) {
+    try { var t = ev.target; if (t && t.id === "h4q") dropUpd(); } catch (e) {}
+  }, true);
+
+  // passive: the app answers exactly as it always does (screen switch, scroll, everything),
+  // then the data plan takes the place of the generic text
+  function watch(v) {
+    var plan = null;
+    try { plan = build(v); } catch (e) { plan = null; }
+    if (!plan) return;
+    setTimeout(function () { swapIn(plan); }, 250);
+  }
   document.addEventListener("keydown", function (ev) {
     try {
       if (ev.key !== "Enter") return;
       var t = ev.target;
       if (!t || t.id !== "h4q") return;
       var v = String(t.value || "").trim();
-      if (!v) return;
-      if (!build(v)) return;
-      ev.preventDefault(); ev.stopImmediatePropagation();
-      t.value = "";
-      grab(v);
+      if (v) watch(v);
     } catch (e) {}
-  }, true);
-
-  window.__m2dayplanStep = 2;
+  }, false);
   document.addEventListener("click", function (ev) {
     try {
       var t = ev.target;
       var btn = t && t.closest ? t.closest("#h4send") : null;
       if (!btn) return;
       var q = document.getElementById("h4q");
-      if (!q) return;
-      var v = String(q.value || "").trim();
-      if (!v || !build(v)) return;
-      ev.preventDefault(); ev.stopImmediatePropagation();
-      q.value = "";
-      grab(v);
+      var v = q ? String(q.value || "").trim() : "";
+      if (v) watch(v);
     } catch (e) {}
-  }, true);
+  }, false);
 
-  window.__m2dayplanStep = 3;
   window.__m2dayplanReached = 1;
   window.M2_PLAN_DEBUG = function (q) {
     var st = {};
