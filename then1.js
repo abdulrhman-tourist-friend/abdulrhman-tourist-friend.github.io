@@ -205,6 +205,57 @@
     return names[Math.round(((b % 360) / 45)) % 8];
   }
 
+  function hav(a, b, c, d) {
+    var R = 6371, t = Math.PI / 180;
+    var dLat = (c - a) * t, dLon = (d - b) * t;
+    var x = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a * t) * Math.cos(c * t) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * R * Math.asin(Math.sqrt(x));
+  }
+  function nearestP(la, lo) {
+    var best = null, bd = 1e9;
+    for (var i = 0; i < P.length; i++) {
+      var p = P[i];
+      if (typeof p.lat !== "number" || typeof p.lon !== "number") continue;
+      var d = hav(la, lo, p.lat, p.lon);
+      if (d < bd) { bd = d; best = p; }
+    }
+    return best ? { p: best, d: bd } : null;
+  }
+  function nearBtn(box, p, label, extra) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.style.cssText = "display:inline-block;margin:0 6px 8px 0;padding:8px 12px;border-radius:16px;border:1px solid rgba(217,178,100,.45);background:rgba(217,178,100,.12);color:inherit;font:inherit;cursor:pointer;text-align:start";
+    b.innerHTML = "<b>" + label + "</b>" + (extra ? '<span style="opacity:.75;font-size:12px"> · ' + extra + "</span>" : "");
+    b.onclick = function (e) { e.preventDefault(); openDetail(p); };
+    box.appendChild(b);
+  }
+  function nearStrip(w) {
+    var box = w.querySelector("#m2tnear");
+    if (!box) return;
+    function famous() {
+      box.innerHTML = "";
+      var t = document.createElement("div");
+      t.style.cssText = "font-size:12.5px;font-weight:700;opacity:.85;margin:0 0 6px";
+      t.textContent = T("أشهر صور تاريخية", "Famous old photos");
+      box.appendChild(t);
+      for (var i = 0; i < P.length; i++) nearBtn(box, P[i], nm(P[i]), dl(P[i]));
+    }
+    if (!navigator.geolocation) { famous(); return; }
+    var done = false;
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      if (done) return; done = true;
+      var n = nearestP(pos.coords.latitude, pos.coords.longitude);
+      box.innerHTML = "";
+      if (!n) { famous(); return; }
+      var t = document.createElement("div");
+      t.style.cssText = "font-size:12.5px;font-weight:700;opacity:.85;margin:0 0 6px";
+      t.textContent = n.d <= 50 ? T("صور قديمة للمكان اللي جنبك", "Old photos of the place near you") : T("أقرب صور تاريخية ليك", "The closest old photos to you");
+      box.appendChild(t);
+      nearBtn(box, n.p, nm(n.p), T("أقدم صورة ", "oldest photo ") + dl(n.p));
+    }, function () { if (!done) { done = true; famous(); } }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 });
+    setTimeout(function () { if (!done) { done = true; famous(); } }, 9000);
+  }
+
   function openList() {
     css();
     var w = document.getElementById("m2tw");
@@ -219,7 +270,7 @@
           '<span class="t2">' + dl(p) + " · " + sc(p) + "</span></span></button>";
       }
       w.innerHTML = '<div id="m2th"><b>' + T("🏺 مصر زمان", "🏺 Old Egypt") + '</b><button id="m2tx" type="button" aria-label="قفل">✕</button></div>' +
-        '<div id="m2tl"><button id="m2tmu" type="button" style="margin:0 0 12px;width:100%;padding:12px;border-radius:12px;border:1px solid rgba(217,178,100,.45);background:rgba(217,178,100,.12);color:inherit;font:inherit;font-weight:700;cursor:pointer">🖼️ ' + T("متحف الصور", "Photo museum") + ' ‹</button>' + '<p style="font-size:12.5px;opacity:.8;margin:0 0 12px;line-height:1.7">' + T("قف في المكان، افتح الكاميرا، وشوف المكان كان شكله إيه زمان. حرّك السلايدر عشان تقارن.", "Stand at the spot, open the camera, and see what the place looked like long ago. Move the slider to compare.") + '</p>' + items +
+        '<div id="m2tl"><div id="m2tnear" style="margin:0 0 10px"></div><button id="m2tmu" type="button" style="margin:0 0 12px;width:100%;padding:12px;border-radius:12px;border:1px solid rgba(217,178,100,.45);background:rgba(217,178,100,.12);color:inherit;font:inherit;font-weight:700;cursor:pointer">🖼️ ' + T("متحف الصور", "Photo museum") + ' ‹</button>' + '<p style="font-size:12.5px;opacity:.8;margin:0 0 12px;line-height:1.7">' + T("قف في المكان، افتح الكاميرا، وشوف المكان كان شكله إيه زمان. حرّك السلايدر عشان تقارن.", "Stand at the spot, open the camera, and see what the place looked like long ago. Move the slider to compare.") + '</p>' + items +
         '<button id="m2tplan" type="button" style="margin:14px 0 0;width:100%;padding:12px;border-radius:12px;border:1px solid rgba(217,178,100,.35);background:rgba(255,255,255,.05);color:inherit;font:inherit;font-weight:700;cursor:pointer">📋 ' + T("خطط وبرامج", "Plans and programs") + '</button></div>';
       document.body.appendChild(w);
       w.querySelector("#m2tx").onclick = function () { w.hidden = true; stopCam(); };
@@ -240,6 +291,7 @@
         bs[k].onclick = function () { openDetail(P[+this.getAttribute("data-i")]); };
       }
     }
+    try { nearStrip(w); } catch (e) {}
     w.hidden = false;
   }
 
@@ -291,5 +343,5 @@
 (function(){try{var p5=document.createElement("script");p5.src="phototime.js?v=1";p5.onload=function(){try{var s5=document.createElement("script");s5.src="then5.js?v=2";document.body.appendChild(s5);}catch(e){}};document.body.appendChild(p5);}catch(e){}})();
 (function(){try{var a3=document.createElement("script");a3.src="places-300.js?v=4";a3.onload=function(){try{var s6=document.createElement("script");s6.src="then6.js?v=10";document.body.appendChild(s6);}catch(e){}};document.body.appendChild(a3);}catch(e){}})();
 (function(){try{var s7=document.createElement("script");s7.src="then7.js?v=12";document.body.appendChild(s7);}catch(e){}})();
-(function(){try{var s8=document.createElement("script");s8.src="firsthour.js?v=2";document.body.appendChild(s8);}catch(e){}})();
+(function(){try{var s8=document.createElement("script");s8.src="firsthour.js?v=3";document.body.appendChild(s8);}catch(e){}})();
 (function(){try{var s9=document.createElement("script");s9.src="enfix.js?v=7";document.body.appendChild(s9);}catch(e){}})();

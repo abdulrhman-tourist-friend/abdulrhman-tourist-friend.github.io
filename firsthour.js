@@ -297,6 +297,7 @@
   window.M2_FIRST_HOUR = open;
 
   function tile() {
+    return true; // أول ساعة بقت جوه «معلومات مفيدة»
     var host = document.getElementById("h4cards");
     var ref = document.getElementById("h4cMu") || document.getElementById("h4cThen") || document.getElementById("h4cTr");
     if (!host || !ref) return false;
@@ -319,10 +320,31 @@
     } catch (e) {}
     return true;
   }
+  function panel() {
+    var host = document.getElementById("tools");
+    if (!host) return false;
+    var want = isEn() ? "The first hour after landing" : "أول ساعة بعد الهبوط";
+    var b = document.getElementById("m2fhB");
+    if (b) { if (b.textContent !== want) b.textContent = want; return true; }
+    try {
+      var g = document.createElement("div");
+      g.className = "tg"; g.id = "m2fhG";
+      g.setAttribute("data-ar", "🕐 أول ساعة");
+      g.setAttribute("data-en", "🕐 First hour");
+      g.textContent = isEn() ? "🕐 First hour" : "🕐 أول ساعة";
+      b = document.createElement("button");
+      b.type = "button"; b.id = "m2fhB"; b.textContent = want;
+      b.addEventListener("click", function (e) { e.preventDefault(); try { open(); } catch (x) {} }, true);
+      host.insertBefore(b, host.firstChild);
+      host.insertBefore(g, host.firstChild);
+    } catch (e) {}
+    return true;
+  }
   function boot() {
     tile();
-    setTimeout(tile, 1500);
-    setInterval(function () { try { tile(); } catch (e) {} }, 4000);
+    panel();
+    setTimeout(function () { tile(); panel(); }, 1500);
+    setInterval(function () { try { tile(); } catch (e) {} try { panel(); } catch (e) {} }, 4000);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

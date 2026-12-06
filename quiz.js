@@ -29,7 +29,7 @@ function lvlNow(){var p=PR();return Math.max(1,Math.min(50,p?(p.level||1):1))}
 function owned(id){var p=PR();return !!p&&p.cards.indexOf(id)>-1}
 function cimg(c){return (c[0]/5)+'-card-'+c[1]+'.webp'}
 function poolOf(level){var Q=window.QZ4||{};return level<=15?['easy',Q.easy||[],1,15]:level<=35?['medium',Q.medium||[],16,35]:['hard',Q.hard||[],36,50]}
-/* Pools are sorted easiest to hardest. The draw window slides with the level inside its tier. Unseen first inside the window. */
+/* الأسئلة مرتبة من الأسهل للأصعب، والنافذة بتتحرك مع المستوى، واللي لسه متشافتش بييجي الأول. */
 function pick5(level){var p=poolOf(level),name=p[0],arr=p[1],n=arr.length;if(!n)return [];var s=st();s.seen=s.seen||{};var seen=s.seen[name]||[];
  var f=p[3]>p[2]?(level-p[2])/(p[3]-p[2]):0,w=Math.min(n,Math.max(QPL*3,Math.ceil(n*0.25))),start=Math.round(f*(n-w)),win=[],i;
  for(i=start;i<start+w;i++)win.push(i);

@@ -28,7 +28,7 @@ function open(){var a=ld();a.forEach(function(x){x.r=1});sv(a);document.body.cla
 function add(id,t,b,a){var l=ld();if(l.some(function(x){return x.id===id}))return false;l.unshift({id:id,t:t,b:b,a:a||null,ts:Date.now(),r:0});sv(l);badge();if(!pn.hidden){var l2=ld();l2[0].r=1;sv(l2);draw();badge()}return true}
 bt.onclick=open;document.getElementById('bellx').onclick=function(){pn.hidden=true;badge()};
 window.BELL={add:add,open:open};
-/* local reminders: simple and honest, no tracking off the phone */
+/* تنبيهات محلية على الجهاز، من غير تتبع */
 var m=meta(),now=Date.now();m.opens=(m.opens||0)+1;var last=m.last||0;m.last=now;
 add('welcome',{ar:'أهلاً بيك في صاحبي المصري 👋',en:'Welcome to My Egyptian Friend 👋'},{ar:'هنا هتلاقي أي جديد. جرب تدوس على القايمة وشوف الأماكن والأكل والتاريخ.',en:'New things will show up here. Open the menu and look around: places, food and history.'});
 if(m.opens>=2)add('quiz1',{ar:'🏺 تحدي التاريخ جاهز',en:'🏺 The history quiz is ready'},{ar:'100 مستوى وصاحبك الفرعون بيرقص لما تجاوب صح. تعالى جرب نفسك!',en:'100 levels, and the pharaoh dances when you get it right. Come test yourself!'},{k:'quiz',l:{ar:'العب دلوقتي',en:'Play now'}});
