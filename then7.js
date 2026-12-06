@@ -21,6 +21,7 @@
       .replace(/[\u064B-\u0652\u0640]/g, "")
       .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
       .replace(/[٠-٩]/g, function (d) { return String(AR.indexOf(d)); })
+      .replace(/[\u061F\u060C\u061B\u00AB\u00BB\u2018\u2019\u201C\u201D]/g, " ")
       .replace(/[^a-z0-9\u0600-\u06FF ]/g, " ").replace(/\s+/g, " ").trim();
   }
   function stripAl(w) { return w.length > 4 && w.indexOf("ال") === 0 ? w.slice(2) : w; }
@@ -72,6 +73,51 @@
     if (m) return { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 }[m[1]];
     if (/\b(day plan|itinerary|plan)\b/.test(s) && /(ايه|what|how)/.test(s)) return 2;
     return 0;
+  }
+
+  function findPlace(q) {
+    var nq = " " + norm(q) + " ", qw = nq.split(" ").map(stripAl).filter(function (w) { return w.length >= 4; });
+    var best = null, bestScore = 0;
+    for (var i = 0; i < places().length; i++) {
+      var p = places()[i];
+      var names = [p.ar, p.en].filter(Boolean);
+      for (var j = 0; j < names.length; j++) {
+        var n = norm(names[j]), sc = 0;
+        if (n.length >= 4 && nq.indexOf(" " + n + " ") >= 0) sc += 3;
+        for (var k = 0; k < qw.length; k++) if (n.indexOf(qw[k]) >= 0) sc++;
+        if (sc > bestScore) { bestScore = sc; best = p; }
+      }
+    }
+    return bestScore >= 1 ? best : null;
+  }
+  function isTimeQ(q) {
+    var s = norm(q);
+    return /(احسن وقت|افضل وقت|وقت اصور|وقت التصوير|اصور امتي|امتي اصور|تصوير|best time|photograph)/.test(s);
+  }
+  function isAboutQ(q) {
+    var s = norm(q);
+    return /(احكيلي|قوليلي|قولي عن|كلمني عن|عايز اعرف|معلومات عن|حكايه|ايه حكايه|tell me about)/.test(s);
+  }
+  function timeAnswer(p) {
+    var d = new Date(), t = null;
+    try {
+      var PT = window.PHOTO_TIMES || (typeof PHOTO_TIMES !== "undefined" ? PHOTO_TIMES : null);
+      if (PT && PT.day) t = PT.day(p.la, p.lo, d.getFullYear(), d.getMonth() + 1, d.getDate());
+    } catch (e) { t = null; }
+    if (!t) return null;
+    var w = t.bestDaylightWindow || t.bestWindow;
+    var txt = "بص يا صاحبي، أحسن وقت تصور " + p.ar + " النهارده:\n";
+    txt += "• من " + ar(w[0]) + " لـ " + ar(w[1]) + "، ده وقت الساعة الدهبية: الشمس واطية والنور دافي والصور بتطلع حلوة.\n";
+    txt += "• الشروق " + ar(t.sunrise) + "، الغروب " + ar(t.sunset) + "، والزوال " + ar(t.noon) + " وهو أوحش وقت لأن الشمس فوق دماغك.\n";
+    txt += "• قف والشمس تيجي من ناحية " + ar(t.standBearing) + " درجة تقريباً عشان وش المكان ينوّر.\n";
+    txt += "دوس على الزرار تحت يفتحلك صفحة المكان وكل حكايته.";
+    return { text: txt, list: [p], en: false };
+  }
+  function aboutAnswer(p) {
+    var s = String(p.s || "").trim();
+    if (!s) return null;
+    var txt = p.ar + " (" + (p.c || "مكان") + " في " + (p.g || "مصر") + "):\n" + s;
+    return { text: txt, list: [p], en: false };
   }
 
   function isPlanQ(q) {
@@ -130,7 +176,12 @@
 
   function build(q) {
     if (!places().length) return null;
-    if (!isPlanQ(q)) return null;
+    if (!isPlanQ(q)) {
+      var pp = findPlace(q);
+      if (pp && isTimeQ(q)) return timeAnswer(pp);
+      if (pp && isAboutQ(q)) return aboutAnswer(pp);
+      return null;
+    }
     var d = days(q); if (!d) d = 2;
     var gov = govMatch(q); if (!gov) return null;
     var list = pick(gov, d); if (list.length < 2) return null;
@@ -235,6 +286,8 @@
     try { var t = ev.target; if (t && t.id === "h4q") dropUpd(); } catch (e) {}
   }, true);
 
+  window.M2_ASK_DEBUG = build;
+  window.M2_DBG = { fp: findPlace, tq: isTimeQ, pq: isPlanQ, ta: timeAnswer, nm: norm };
   function paint(b, plan) {
     b.setAttribute("data-m2plan", "1");
     b.textContent = plan.text;
