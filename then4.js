@@ -1,6 +1,6 @@
 (function () {
   if (window.__m2mu) return; window.__m2mu = 1;
-  var PHOTOS_V = 6, CHUNK = 80;
+  var PHOTOS_V = 7, CHUNK = 80;
   var AR = "٠١٢٣٤٥٦٧٨٩";
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
   function el(t, a, k) {
@@ -93,7 +93,7 @@
   var state = { q: "", gov: "all", near: false, old: false };
 
   function map(a) {
-    return { id: a[0], ar: a[1], en: a[2], gov: a[3] || "غير محدد", lat: a[4], lon: a[5], y: a[6] || 0, approx: !!a[7], era: a[8] || "", lic: a[9] || "", art: a[10] || "", credit: a[11] || "", page: a[12] || "", img: a[13] || "", thumb: a[14] || a[13] || "", tar: a[15] || "" };
+    return { id: a[0], ar: a[1], en: a[2], gov: a[3] || "غير محدد", lat: a[4], lon: a[5], y: a[6] || 0, approx: !!a[7], era: a[8] || "", lic: a[9] || "", art: a[10] || "", credit: a[11] || "", page: a[12] || "", img: a[13] || "", thumb: a[14] || a[13] || "", tar: a[15] || "", crop: (a[16] && a[16].length === 4) ? a[16] : null };
   }
   function oldOf(p) { return p.y >= 1839 && p.y <= 1880; }
 
@@ -225,12 +225,26 @@
       }
     }
   }
+
+  function applyCrop(im, box, c, mode, maxH) {
+    function go() {
+      var nw = im.naturalWidth, nh = im.naturalHeight; if (!nw || !nh) return;
+      var cw0 = (c[2] - c[0]) * nw, ch0 = (c[3] - c[1]) * nh; if (cw0 < 4 || ch0 < 4) return;
+      var bw = box.clientWidth, bh = box.clientHeight, sc;
+      if (mode === "fit") { sc = Math.min(bw / cw0, maxH / ch0); bw = cw0 * sc; bh = ch0 * sc; box.style.width = bw + "px"; box.style.height = bh + "px"; }
+      else { sc = Math.max(bw / cw0, bh / ch0); }
+      im.style.cssText = "position:absolute;max-width:none;max-height:none;object-fit:fill;width:" + (nw * sc) + "px;height:" + (nh * sc) + "px;left:" + (-(c[0] * nw * sc) + (bw - cw0 * sc) / 2) + "px;top:" + (-(c[1] * nh * sc) + (bh - ch0 * sc) / 2) + "px";
+    }
+    box.style.position = "relative"; box.style.overflow = "hidden";
+    if (im.complete && im.naturalWidth) go(); else im.addEventListener("load", go);
+  }
   function row(p) {
     var r = el("button", { cls: "m2mur", type: "button" });
     var ph = el("div", { cls: "ph" });
     var im = el("img", { src: p.thumb, alt: p.ar, loading: "lazy", decoding: "async" });
     im.onerror = function () { if (im.src !== p.img && p.img) im.src = p.img; };
     ph.appendChild(im);
+    if (p.crop) applyCrop(im, ph, p.crop, "cover");
     r.appendChild(ph);
     var tx = el("div", { cls: "tx" });
     tx.appendChild(el("div", { cls: "nm" }, p.ar || p.tar || ""));
@@ -297,9 +311,18 @@
     detail.appendChild(meta);
     detail.hidden = false;
     var big = el("img", { src: p.img, alt: p.ar });
-    big.onload = function () { if (wrap.firstChild && wrap.firstChild.className === "ld") wrap.innerHTML = ""; wrap.appendChild(big); };
+    function put() {
+      wrap.innerHTML = "";
+      if (p.crop) {
+        var cb = el("div", { cls: "cb" });
+        cb.style.cssText = "width:" + Math.max(120, wrap.clientWidth - 20) + "px;height:" + Math.max(120, wrap.clientHeight) + "px;border-radius:10px";
+        cb.appendChild(big); wrap.appendChild(cb);
+        applyCrop(big, cb, p.crop, "fit", Math.max(120, wrap.clientHeight));
+      } else wrap.appendChild(big);
+    }
+    big.onload = function () { if (!big.parentNode) put(); };
     big.onerror = function () { wrap.innerHTML = ""; wrap.appendChild(el("div", { cls: "ld" }, "الصورة مش متاحة دلوقتي.")); };
-    if (big.complete && big.naturalWidth) { wrap.innerHTML = ""; wrap.appendChild(big); }
+    if (big.complete && big.naturalWidth) put();
   }
   function toggleNear() {
     if (state.near) { state.near = false; nearBtn.className = ""; render(); return; }
