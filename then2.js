@@ -15,12 +15,12 @@
      كل جولة: { id, name, gov, lat, lng, audio } — audio مسار الملف جوّه الريبو.
      لو audio فاضي، الجولة بتظهر بحالة «الصوت قريب». */
   var TOURS = [
-    { id: "giza",    name: "أهرامات الجيزة", gov: "الجيزة",    lat: 29.9792, lng: 31.1342, sec: 257, audio: "audio/story-01.ogg" },
-    { id: "sphinx",  name: "أبو الهول",      gov: "الجيزة",    lat: 29.9753, lng: 31.1376, sec: 240, audio: "audio/story-02.ogg" },
-    { id: "saqqara", name: "سقارة",          gov: "الجيزة",    lat: 29.8711, lng: 31.2166, sec: 259, audio: "audio/story-03.ogg" },
+    { id: "giza",    name: "أهرامات الجيزة", gov: "الجيزة",    lat: 29.9792, lng: 31.1342, sec: 257, audio: "audio/story-01.ogg", site: "audio/site-01.ogg" },
+    { id: "sphinx",  name: "أبو الهول",      gov: "الجيزة",    lat: 29.9753, lng: 31.1376, sec: 240, audio: "audio/story-02.ogg", site: "audio/site-02.ogg" },
+    { id: "saqqara", name: "سقارة",          gov: "الجيزة",    lat: 29.8711, lng: 31.2166, sec: 259, audio: "audio/story-03.ogg", site: "audio/site-03.ogg" },
     { id: "dahshur", name: "دهشور",          gov: "الجيزة",    lat: 29.8078, lng: 31.2292, sec: 244, audio: "audio/story-04.ogg" },
     { id: "maidum",  name: "ميدوم",          gov: "بني سويف",  lat: 29.3872, lng: 31.1703, sec: 236, audio: "audio/story-05.ogg" },
-    { id: "karnak",  name: "معابد الكرنك",   gov: "الأقصر",    lat: 25.7188, lng: 32.6573, sec: 261, audio: "audio/story-06.ogg" },
+    { id: "karnak",  name: "معابد الكرنك",   gov: "الأقصر",    lat: 25.7188, lng: 32.6573, sec: 261, audio: "audio/story-06.ogg", site: "audio/site-04.ogg" },
     { id: "luxor",   name: "معبد الأقصر",    gov: "الأقصر",    lat: 25.6990, lng: 32.6390, sec: 241, audio: "audio/story-07.ogg" },
     { id: "valley",  name: "وادي الملوك",    gov: "الأقصر",    lat: 25.7402, lng: 32.6014, sec: 248, audio: "audio/story-08.ogg" }
   ];
@@ -68,7 +68,10 @@
       "#m2tempty .e3{font-size:12.5px;line-height:1.8;color:rgba(247,238,216,.85)}" +
       "#m2tpl{flex:0 0 auto;position:absolute;left:0;right:0;bottom:0;padding:12px 14px calc(env(safe-area-inset-bottom,0px) + 78px);background:#08101f;border-top:1px solid rgba(217,178,100,.3);box-shadow:0 -10px 24px rgba(0,0,0,.5)}" +
       "#m2tpl[hidden]{display:none}" +
-      "#m2tpt{font-size:13px;font-weight:800;margin-bottom:8px;color:#f7eed8}" +
+      "#m2tpt{font-size:13px;font-weight:800;margin-bottom:6px;color:#f7eed8}"+
+      "#m2tsw{display:flex;gap:7px;margin-bottom:8px}"+
+      ".m2tsb{flex:0 0 auto;border:1px solid rgba(217,178,100,.4);background:transparent;color:#f7eed8;border-radius:999px;padding:5px 11px;font:inherit;font-size:11.5px;cursor:pointer;opacity:.75}"+
+      ".m2tsb.on{background:#d9b264;color:#0b1630;font-weight:800;opacity:1}" +
       "#m2tpr{display:flex;align-items:center;gap:10px}" +
       "#m2tpb{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:0;background:#d9b264;color:#0b1630;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center}" +
       "#m2tpbar{flex:1;height:6px;border-radius:999px;background:rgba(247,238,216,.2);position:relative;cursor:pointer}" +
@@ -114,8 +117,8 @@
       rs[i].onclick = function () {
         var t = TOURS[+this.getAttribute("data-i")];
         if (!t) return;
-        if (!t.audio) { toast("الصوت لسه جاي"); return; }
-        play(t);
+        if (!t.audio && !t.site) { toast("الصوت لسه جاي"); return; }
+        play(t, "story");
       };
     }
   }
@@ -125,16 +128,27 @@
     if (p) { var old = p.textContent; p.textContent = msg; setTimeout(function () { p.textContent = old; }, 1600); }
   }
 
-  function play(t) {
+  function play(t, which) {
     var pl = document.getElementById("m2tpl");
     var ti = document.getElementById("m2tpt");
     if (!pl || !AU) return;
     pl.hidden = false;
     ti.textContent = t.name;
-    if (cur && cur.id === t.id) { toggle(); return; }
+    var sw = document.getElementById("m2tsw");
+    if (sw) {
+      if (t.site) {
+        sw.innerHTML = '<button class="m2tsb' + (which === "site" ? "" : " on") + '" type="button" data-k="story">القصة</button>' +
+          '<button class="m2tsb' + (which === "site" ? " on" : "") + '" type="button" data-k="site">صوت المكان</button>';
+        var bs = sw.querySelectorAll(".m2tsb");
+        for (var i = 0; i < bs.length; i++) bs[i].onclick = function () { play(cur, this.getAttribute("data-k")); };
+      } else sw.innerHTML = "";
+    }
+    var src = (which === "site" && t.site) ? t.site : t.audio;
+    if (!src) { toast("الصوت لسه جاي"); return; }
+    if (cur && cur.id === t.id && AU.getAttribute("src") === src && !AU.paused) { AU.pause(); return; }
     cur = t;
-    AU.src = t.audio;
-    AU.currentTime = 0;
+    if (AU.getAttribute("src") === src) { AU.currentTime = 0; }
+    else AU.src = src;
     var pr = AU.play();
     if (pr && pr.catch) pr.catch(function () { toast("الصوت مش متاح"); });
   }
@@ -175,6 +189,7 @@
       var pl = el("div", { id: "m2tpl" });
       pl.hidden = true;
       pl.appendChild(el("div", { id: "m2tpt" }, ""));
+      pl.appendChild(el("div", { id: "m2tsw" }));
       var pr = el("div", { id: "m2tpr" });
       var btn = el("button", { id: "m2tpb", type: "button" }, "▶");
       btn.onclick = toggle;
