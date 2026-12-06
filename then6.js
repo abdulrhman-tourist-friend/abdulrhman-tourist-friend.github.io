@@ -21,7 +21,7 @@ window.M2_PHOTO_IDX={"تمثالا ممنون":{"n":6,"g":"الأقصر"},"ال�
     ".m2atg span{font-size:11px;color:#8b7a55}" +
     ".m2np{background:#fffdf7!important;border:1px solid #ece5d7!important;border-radius:14px!important;padding:12px 13px!important;margin:0 0 10px!important}" +
     ".m2np .m2npim{width:100%;height:132px;border-radius:10px;overflow:hidden;background:#f4ecd8;margin-bottom:9px}" +
-    ".m2np .m2npbd{position:absolute;bottom:6px;left:6px;background:rgba(11,22,48,.82);color:#f4e6bf;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:8px;letter-spacing:.2px}" +
+    ".m2np .m2npbd{position:absolute;bottom:8px;right:8px;background:#0b1630;color:#f7eed8;font-size:11px;font-weight:800;padding:4px 9px;border-radius:9px;box-shadow:0 2px 8px rgba(0,0,0,.45)}" +
     ".m2np .m2npim{position:relative}" +
     ".m2np .m2npim img{width:100%;height:100%;object-fit:cover;display:block}" +
     ".m2np .m2npi{width:38px;height:38px;border-radius:11px;background:#f4ecd8;color:#8a6a12;display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:8px}" +
