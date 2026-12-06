@@ -1,0 +1,121 @@
+/* enfix.js — يجعل واجهة إنجليزي إنجليزي بالكامل */
+(function () {
+  if (window.__m2enfix) return; window.__m2enfix = 1;
+
+  var GOV = {
+    "الأقصر":"Luxor","الإسكندرية":"Alexandria","القاهرة":"Cairo","أسوان":"Aswan","الجيزة":"Giza",
+    "جنوب سيناء":"South Sinai","شمال سيناء":"North Sinai","الإسماعيلية":"Ismailia","البحر الأحمر":"Red Sea",
+    "المنيا":"Minya","بورسعيد":"Port Said","سوهاج":"Sohag","قنا":"Qena","مطروح":"Matruh","أسيوط":"Asyut",
+    "السويس":"Suez","الدقهلية":"Dakahlia","الغربية":"Gharbia","الشرقية":"Sharqia","دمياط":"Damietta",
+    "الوادي الجديد":"New Valley","البحيرة":"Beheira","الفيوم":"Fayoum","القليوبية":"Qalyubia",
+    "بني سويف":"Beni Suef","كفر الشيخ":"Kafr El Sheikh","مصر عام":"Egypt (general)",
+    "محافظة غير محددة":"Unknown governorate","غير محدد":"Unknown"
+  };
+  var CAT = {
+    "هرم":"pyramid","معبد":"temple","موقع":"site","مقبرة":"tomb","متحف":"museum","قلعة":"fortress",
+    "مسجد":"mosque","كنيسة":"church","قصر":"palace","مدينة":"city","بحيرة":"lake","جزيرة":"island",
+    "واحة":"oasis","دير":"monastery","شارع":"street","سوق":"market","متحف":"museum","تمثال":"statue",
+    "معابد":"temples","مقابر":"tombs","أهرامات":"pyramids","منطقة":"area","حي":"district"
+  };
+  var UI = {
+    "قريب مني":"Near me","الأقرب ليا":"Nearest to me","الأقرب ليك":"Nearest to you",
+    "أسعار التذاكر الرسمية":"Official ticket prices","كل المحافظات":"All governorates",
+    "أقدم الصور":"Oldest photos","احفظ":"Save","شارك":"Share","دليل صوتي":"Audio guide",
+    "أحسن وقت للتصوير":"Best time to shoot","متحف الصور":"Photo museum","مصر زمان":"Old Egypt",
+    "حاسبة السعر العادل":"Fair price calculator","مسافر جوه مصر؟":"Travelling inside Egypt?",
+    "المواصلات والأسعار وحاسبة السعر العادل":"Transport, prices and the fair price calculator",
+    "حدّد مكانك":"Set your location","المواصفات":"Details","الرئيسية":"Home","المفضلة":"Favorites",
+    "الخريطة":"Map","المترجم":"Translator","الإعدادات":"Settings","دوّر على مكان أو محافظة...":"Search a place or governorate...",
+    "بنجهز باقي الصور...":"Loading more photos...","مفيش نتايج":"No results",
+    "مفيش إذن للموقع، بنرتب بالمحافظة":"No location permission, sorting by governorate",
+    "اقرأ المزيد":"Read more","اقرأ أقل":"Read less","المصادر":"Sources",
+    "ضيف التطبيق على شاشتك":"Add the app to your home screen",
+    "واشتغل من غير نت":"and it works without internet",
+    "آيفون: زرار المشاركة ← إضافة إلى الشاشة الرئيسية":"iPhone: Share button then Add to Home Screen",
+    "أندرويد: القائمة ⋮ ← تثبيت التطبيق":"Android: menu ⋮ then Install app"
+  };
+  var RE = [
+    [/^من\s+(\S+)\s+لـ\s*(\S+)\s+الصبح$/, function (m) { return "From " + m[1] + " to " + m[2] + " AM"; }],
+    [/^من\s+(\S+)\s+لـ\s*(\S+)\s+(الصبح|الضهر|العصر|بالليل)$/, function (m) { return "From " + m[1] + " to " + m[2] + " " + (m[3] === "بالليل" ? "PM" : "AM"); }],
+    [/^الشروق\s+(\S+)\s+الصبح\s+·\s+الغروب\s+(\S+)\s+(الصبح|العصر|بالليل)$/, function (m) { return "Sunrise " + m[1] + " AM · Sunset " + m[2] + " " + (m[3] === "الصبح" ? "AM" : "PM"); }],
+    [/^(\S+)\s+مكان$/, function (m) { return m[1] + " places"; }],
+    [/^(\S+)\s+مكان في\s+(\S+)\s+محافظة$/, function (m) { return m[1] + " places in " + m[2] + " governorates"; }],
+    [/^(\S+)\s+صورة$/, function (m) { return m[1] + " photos"; }],
+    [/^عقد\s+(\S+)$/, function (m) { return m[1] + "s"; }],
+    [/^تاريخ غير معروف$/, function () { return "Unknown date"; }],
+    [/^حوالي\s+(\S+)$/, function (m) { return "c." + m[1]; }],
+    [/^([^·]+)\s+·\s+([^·]+)$/, function (m) {
+      var a = m[1].trim(), b = m[2].trim();
+      return (GOV[a] || a) + " · " + (CAT[b] || b);
+    }],
+    [/^\[(\S+)\]$/, function (m) { return "[" + m[1] + "]"; }]
+  ];
+
+  var AR_D = "٠١٢٣٤٥٦٧٨٩";
+  function west(s) { return String(s).replace(/[٠-٩]/g, function (c) { return String(AR_D.indexOf(c)); }); }
+  function isEn() { return (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0; }
+
+  function titleEn(ar) {
+    var P = window.M2_PLACES || [];
+    for (var i = 0; i < P.length; i++) if (P[i].ar === ar && P[i].te) return P[i].te;
+    return null;
+  }
+
+  function fixNode(n) {
+    if (n.nodeType !== 3) return;
+    var raw = n.nodeValue;
+    if (!raw) return;
+    var t = raw.trim();
+    if (!t) return;
+    var out = null;
+    if (UI[t]) out = UI[t];
+    if (!out) {
+      for (var i = 0; i < RE.length; i++) {
+        var m = t.match(RE[i][0]);
+        if (m) { out = RE[i][1](m); break; }
+      }
+    }
+    if (!out && GOV[t]) out = GOV[t];
+    if (!out && CAT[t]) out = CAT[t];
+    if (!out) {
+      var te = titleEn(t);
+      if (te) out = te;
+    }
+    if (out == null) return;
+    out = west(out);
+    n.nodeValue = raw.replace(t, out);
+  }
+
+  var SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1 };
+  function walk(root) {
+    if (!root) return;
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentNode;
+        if (!p || SKIP[p.tagName]) return NodeFilter.FILTER_REJECT;
+        if (p.closest && p.closest(".m2nps,.m2npt,[data-noen]")) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var arr = [];
+    while (tw.nextNode()) arr.push(tw.currentNode);
+    for (var i = 0; i < arr.length; i++) { try { fixNode(arr[i]); } catch (e) {} }
+  }
+
+  var pending = null;
+  function schedule() {
+    if (!isEn()) return;
+    if (pending) return;
+    pending = setTimeout(function () { pending = null; try { walk(document.body); } catch (e) {} }, 120);
+  }
+
+  function boot() {
+    if (!isEn()) return;
+    schedule();
+    try {
+      new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, characterData: true });
+    } catch (e) {}
+    setInterval(schedule, 1500);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();
