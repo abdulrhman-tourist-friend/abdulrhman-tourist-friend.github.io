@@ -24,7 +24,8 @@ window.M2_PHOTO_IDX={"تمثالا ممنون":{"n":6,"g":"الأقصر"},"ال�
     ".m2np .m2npm{font-size:11.5px;color:#8b7a55;margin-bottom:8px}" +
     ".m2np .m2nps{font-size:13px;line-height:1.95;color:#3c3323;white-space:pre-wrap}" +
     ".m2np .m2nps.clip{max-height:5.9em;overflow:hidden}" +
-    ".m2np .m2npt{margin-top:6px;border:0;background:transparent;color:#8a6a12;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;padding:0}" +
+    ".m2np .m2npt{display:block;width:100%;text-align:right;margin-top:8px;border:0;background:transparent;color:#8a6a12;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;padding:0}" +
+    ".m2np .m2npmu{display:block;width:100%;text-align:center;margin-top:10px;border:1px solid #c9a227;background:#fdf3d8;color:#6b5210;border-radius:10px;padding:9px 10px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}" +
     ".m2np .m2npsrc{margin-top:8px;font-size:11px;color:#8b7a55;line-height:1.8}" +
     ".m2np .m2npsrc a{color:#8a6a12;text-decoration:none;margin-left:8px}";
   var style = document.createElement("style"); style.textContent = CSS; document.head.appendChild(style);
@@ -99,7 +100,7 @@ window.M2_PHOTO_IDX={"تمثالا ممنون":{"n":6,"g":"الأقصر"},"ال�
     }
     var pq = photoQuery(p.ar, p.g);
     if (pq) {
-      var pb = el("button", "m2npt", "🏺 " + ar(pq.n) + " صورة قديمة للمكان");
+      var pb = el("button", "m2npmu", "🏺 شوف صور المكان زمان (" + ar(pq.n) + " صورة)");
       pb.onclick = function () {
         try { if (window.M2_MUSEUM_SEARCH) window.M2_MUSEUM_SEARCH(pq.q); } catch (e) {}
       };
