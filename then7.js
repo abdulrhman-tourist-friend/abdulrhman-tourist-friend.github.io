@@ -208,6 +208,22 @@
   }
 
   var synth = 0;
+  function dropUpd() {
+    ["upd", "m2a2h"].forEach(function (id) {
+      try {
+        var u = document.getElementById(id);
+        if (u) {
+          u.hidden = true;
+          u.style.setProperty("display", "none", "important");
+          u.style.setProperty("bottom", "-9999px", "important");
+        }
+      } catch (e) {}
+    });
+  }
+  document.addEventListener("input", function (ev) {
+    try { var t = ev.target; if (t && t.id === "h4q") dropUpd(); } catch (e) {}
+  }, true);
+
   function paint(b, plan) {
     b.setAttribute("data-m2plan", "1");
     b.textContent = plan.text;
@@ -235,6 +251,7 @@
           var ok = mine && b.textContent.indexOf(plan.text.slice(0, 25)) === 0;
           if (!ok) {
             paint(b, plan);
+            dropUpd();
             try { if (window.HOME4 && window.HOME4.hide) window.HOME4.hide(); } catch (e) {}
             try { document.body.classList.remove("h4on"); } catch (e) {}
           }
