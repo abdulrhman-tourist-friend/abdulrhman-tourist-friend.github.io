@@ -1,0 +1,254 @@
+/* then7.js — خطة أيام من بيانات الأماكن الـ٣٠٠ (محلي بالكامل، بدون أي سيرفر) */
+(function () {
+  window.__m2dayplanEntered = (window.__m2dayplanEntered || 0) + 1;
+  if (window.__m2dayplan) return; window.__m2dayplan = 1;
+
+  var AR = "٠١٢٣٤٥٦٧٨٩";
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  function norm(s) {
+    return String(s == null ? "" : s).toLowerCase()
+      .replace(/[\u064B-\u0652\u0640]/g, "")
+      .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
+      .replace(/[٠-٩]/g, function (d) { return String(AR.indexOf(d)); })
+      .replace(/[^a-z0-9\u0600-\u06FF ]/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function stripAl(w) { return w.length > 4 && w.indexOf("ال") === 0 ? w.slice(2) : w; }
+
+  var CITY = {
+    "الاقصر": ["الاقصر", "اقصر", "luxor"], "القاهره": ["القاهره", "قاهره", "cairo"],
+    "الجيزه": ["الجيزه", "جيزه", "giza"], "اسوان": ["اسوان", "aswan"],
+    "الاسكندريه": ["الاسكندريه", "اسكندريه", "alexandria"],
+    "البحر الاحمر": ["البحر الاحمر", "الغردقه", "غردقه", "hurghada", "red sea"],
+    "جنوب سيناء": ["جنوب سيناء", "شرم الشيخ", "شرم", "sharm", "south sinai", "دهب", "dahab"],
+    "مطروح": ["مطروح", "مرسي مطروح", "matrouh", "marsa matruh", "سيوه", "siwa"],
+    "الفيوم": ["الفيوم", "فيوم", "fayoum", "fayum"], "المنيا": ["المنيا", "منيا", "minya"],
+    "اسيوط": ["اسيوط", "asyut", "assiut"], "سوهاج": ["سوهاج", "sohag", "suhag"],
+    "قنا": ["قنا", "qena"], "بني سويف": ["بني سويف", "beni sweif", "beni suef"],
+    "الشرقيه": ["الشرقيه", "sharqia", "sharkia"], "الغربيه": ["الغربيه", "gharbia"],
+    "الدقهليه": ["الدقهليه", "dakahlia"], "كفر الشيخ": ["كفر الشيخ", "kafr el sheikh", "kafr elsheikh"],
+    "البحيره": ["البحيره", "beheira"], "المنوفيه": ["المنوفيه", "menoufia", "monufia"],
+    "القليوبيه": ["القليوبيه", "qalyubia", "kalyobia"], "الاسماعيليه": ["الاسماعيليه", "ismailia"],
+    "بورسعيد": ["بورسعيد", "port said"], "السويس": ["السويس", "suez"],
+    "الوادي الجديد": ["الوادي الجديد", "new valley", "الخارجه", "kharga", "الداخله"],
+    "شمال سيناء": ["شمال سيناء", "north sinai", "العريش"]
+  };
+
+  function places() { return window.M2_PLACES || []; }
+  function govMatch(q) {
+    var nq = " " + norm(q) + " ", gs = {}, i, k, a, best = null, bestLen = 0;
+    for (i = 0; i < places().length; i++) gs[places()[i].g] = 1;
+    for (k in CITY) {
+      if (!gs[k] && !CITY[k]) continue;
+      var al = CITY[k];
+      for (i = 0; i < al.length; i++) {
+        a = norm(al[i]);
+        if (!a) continue;
+        if (nq.indexOf(" " + a + " ") > -1 || nq.indexOf(" " + a) > -1) {
+          if (a.length > bestLen) { bestLen = a.length; best = k; }
+        }
+      }
+    }
+    if (best) { for (var g in gs) if (norm(g) === best) return g; }
+    return null;
+  }
+
+  var NUMW = { "يوم واحد": 1, "يومين": 2, "تلات ايام": 3, "ثلاثه ايام": 3, "تلاته ايام": 3, "اربع ايام": 4, "اربعه ايام": 4, "خمسه ايام": 5, "خمس ايام": 5, "اسبوع": 5, "يوم": 1, "ايام": 2, "ليالي": 2, "ليله": 1 };
+  function days(q) {
+    var s = norm(q), m = s.match(/(\d+)\s*(يوم|ايام|ليله|ليالي|days?|nights?)/);
+    if (m) return Math.max(1, Math.min(6, parseInt(m[1], 10)));
+    for (var k in NUMW) if (s.indexOf(k) > -1) return NUMW[k];
+    m = s.match(/\b(one|two|three|four|five|six)\s+days?\b/);
+    if (m) return { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 }[m[1]];
+    if (/\b(day plan|itinerary|plan)\b/.test(s) && /(ايه|what|how)/.test(s)) return 2;
+    return 0;
+  }
+
+  function isPlanQ(q) {
+    var s = norm(q);
+    if (!s) return false;
+    var want = /(اعمل ايه|أعمل ايه|اعمل ايه|خطه|برنامج|جدول|ارتب|انظم|ازور|اروح|أروح|روحه|زياره|رحلة|رحله|اقضي|يومين|ايام|يوم|plan|itinerary|things to do|what should i|visit|see in|days? in)/.test(s);
+    if (!want) return false;
+    if (/(مطعم|اكل|فنادق|فندق|تذاكر|سعر|اسعار|مواصلات|قطار|طيران|فين اكل|restaurant|hotel|price|ticket|transport|food)/.test(s) && !/(خطه|برنامج|يومين|ايام|plan|itinerary)/.test(s)) return false;
+    return true;
+  }
+
+  function km(a, b, c, d) {
+    var R = 6371, r = Math.PI / 180, dLa = (c - a) * r, dLo = (d - b) * r;
+    var x = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(a * r) * Math.cos(c * r) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
+    return 2 * R * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+  }
+  var TIER = { A: 3, B: 2, C: 1 };
+  function pick(gov, d) {
+    var pool = places().filter(function (p) { return p.g === gov; });
+    pool.sort(function (a, b) {
+      var t = (TIER[b.t] || 0) - (TIER[a.t] || 0);
+      if (t) return t;
+      return (b.w || 0) - (a.w || 0);
+    });
+    var take = Math.min(pool.length, Math.max(2, d * 4));
+    var chosen = pool.slice(0, take);
+    if (!chosen.length) return [];
+    var anchor = chosen[0];
+    for (var a2 = 0; a2 < chosen.length; a2++) if ((chosen[a2].w || 0) > (anchor.w || 0)) anchor = chosen[a2];
+    var order = [anchor], rest = chosen.filter(function (x) { return x !== anchor; });
+    while (rest.length) {
+      var last = order[order.length - 1], bi = 0, bd = 1e9;
+      for (var i = 0; i < rest.length; i++) {
+        var dd = km(last.la, last.lo, rest[i].la, rest[i].lo);
+        if (dd < bd) { bd = dd; bi = i; }
+      }
+      order.push(rest.splice(bi, 1)[0]);
+    }
+    return order;
+  }
+
+  function line(p, en) {
+    var s = String(p.s || "").replace(/\s+/g, " ").trim();
+    var first = s.split(/[.،]\s/)[0] || s;
+    if (first.length > 105) first = first.slice(0, 103).replace(/\s+\S*$/, "") + "…";
+    return first;
+  }
+  function isEn(q) { var t = String(q || ""); return (t.match(/[a-zA-Z]/g) || []).length > (t.match(/[\u0600-\u06FF]/g) || []).length; }
+
+  function build(q) {
+    if (!places().length) return null;
+    if (!isPlanQ(q)) return null;
+    var d = days(q); if (!d) d = 2;
+    var gov = govMatch(q); if (!gov) return null;
+    var list = pick(gov, d); if (list.length < 2) return null;
+    var en = isEn(q);
+    var per = Math.ceil(list.length / d);
+    var out = [], i, day, k;
+    out.push(en
+      ? "🗺️ A " + d + "-day plan for " + gov + " — " + ar(list.length) + " places from my list, grouped so you do not run around:"
+      : "🗺️ خطة " + ar(d) + (d === 2 ? " يوم" : " أيام") + " في " + gov + " — " + ar(list.length) + " أماكن من اللي عندي، مرتبة جغرافياً عشان مش تلفف على الفاضي:");
+    for (day = 0; day < d; day++) {
+      var part = list.slice(day * per, day * per + per);
+      if (!part.length) break;
+      out.push("");
+      var DN = ["الأول", "التاني", "التالت", "الرابع", "الخامس", "السادس"];
+      out.push(en ? "📅 Day " + ar(day + 1) : "📅 اليوم " + (DN[day] || ar(day + 1)));
+      for (k = 0; k < part.length; k++) {
+        var p = part[k];
+        var slot = k < Math.ceil(part.length / 2) ? (en ? "Morning" : "الصبح") : (en ? "Afternoon" : "بعد الضهر");
+        out.push("• " + slot + ": " + (en ? (p.en || p.ar) : p.ar) + " (" + p.c + ") — " + line(p, en));
+      }
+    }
+    out.push("");
+    out.push(en
+      ? "Tap any place below to open its page and full story. Every place page also has a \"best time to photograph\" card."
+      : "دوس على أي مكان تحت يفتحلك صفحته وقصته كاملة، وفي كل صفحة زرار «أحسن وقت للتصوير».");
+    return { text: out.join("\n"), list: list, en: en, gov: gov, d: d };
+  }
+
+  function chipStyle(b) {
+    b.type = "button";
+    b.style.cssText = "display:inline-block;margin:5px 5px 0 0;padding:7px 11px;border:1px solid #d9c48b;border-radius:14px;background:#fffdf7;color:#3a2c10;font:inherit;font-size:13px;cursor:pointer";
+  }
+  function openPlace(name) {
+    try {
+      var q = document.getElementById("h4q");
+      if (q) { var s = q.closest(".on"); if (s) s.classList.remove("on"); }
+    } catch (e) {}
+    var btn = document.getElementById("atb");
+    if (btn) { try { btn.click(); } catch (e) {} }
+    var n = 0, t = setInterval(function () {
+      n++;
+      var hs = document.querySelectorAll("#atbody .fi h3, #atbody .fi b, #atbody .m2np h3");
+      for (var i = 0; i < hs.length; i++) {
+        if (hs[i].textContent.indexOf(name) > -1) {
+          clearInterval(t);
+          var card = hs[i].closest(".fi") || hs[i];
+          card.scrollIntoView({ block: "center" });
+          card.style.transition = "box-shadow .3s";
+          card.style.boxShadow = "0 0 0 3px #c9a24a";
+          setTimeout(function () { try { card.style.boxShadow = ""; } catch (e) {} }, 2200);
+          return;
+        }
+      }
+      if (n > 24) clearInterval(t);
+    }, 250);
+  }
+
+  function render(plan, q) {
+    var ok = false;
+    try {
+      if (typeof window.add === "function") {
+        try { window.add("me", String(q)); } catch (e) {}
+        window.add("bot", plan.text, { id: "x-m2plan" }, true);
+        ok = true;
+      }
+    } catch (e) { ok = false; }
+    if (!ok) return false;
+    setTimeout(function () {
+      try {
+        var bs = document.querySelectorAll("#chat .msg.bot .bub");
+        var b = bs[bs.length - 1];
+        if (!b) return;
+        var wrap = document.createElement("div");
+        wrap.style.marginTop = "10px";
+        plan.list.forEach(function (p) {
+          var bt = document.createElement("button");
+          chipStyle(bt);
+          bt.textContent = "\uD83D\uDCCD " + (plan.en ? (p.en || p.ar) : p.ar);
+          bt.onclick = function () { openPlace(plan.en ? (p.ar || p.en) : p.ar); };
+          wrap.appendChild(bt);
+        });
+        b.appendChild(wrap);
+      } catch (e) {}
+    }, 60);
+    return true;
+  }
+
+  function grab(q) {
+    var plan = null;
+    try { plan = build(q); } catch (e) { plan = null; }
+    if (!plan) return false;
+    return render(plan, q);
+  }
+
+  window.__m2dayplanStep = 1;
+  document.addEventListener("keydown", function (ev) {
+    try {
+      if (ev.key !== "Enter") return;
+      var t = ev.target;
+      if (!t || t.id !== "h4q") return;
+      var v = String(t.value || "").trim();
+      if (!v) return;
+      if (!build(v)) return;
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      t.value = "";
+      grab(v);
+    } catch (e) {}
+  }, true);
+
+  window.__m2dayplanStep = 2;
+  document.addEventListener("click", function (ev) {
+    try {
+      var t = ev.target;
+      var btn = t && t.closest ? t.closest("#h4send") : null;
+      if (!btn) return;
+      var q = document.getElementById("h4q");
+      if (!q) return;
+      var v = String(q.value || "").trim();
+      if (!v || !build(v)) return;
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      q.value = "";
+      grab(v);
+    } catch (e) {}
+  }, true);
+
+  window.__m2dayplanStep = 3;
+  window.__m2dayplanReached = 1;
+  window.M2_PLAN_DEBUG = function (q) {
+    var st = {};
+    try { st.planq = isPlanQ(q); } catch (e) { st.planqErr = String(e); }
+    try { st.days = days(q); } catch (e) { st.daysErr = String(e); }
+    try { st.gov = govMatch(q); } catch (e) { st.govErr = String(e); }
+    try { st.norm = norm(q); } catch (e) {}
+    var plan = null;
+    try { plan = build(q); } catch (e) { st.buildErr = String(e); }
+    if (plan) { st.n = plan.list.length; st.names = plan.list.map(function (p) { return p.ar; }); }
+    return st;
+  };
+})();
