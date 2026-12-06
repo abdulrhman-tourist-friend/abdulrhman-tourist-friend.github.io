@@ -208,6 +208,21 @@
   }
 
   var synth = 0;
+  function paint(b, plan) {
+    b.setAttribute("data-m2plan", "1");
+    b.textContent = plan.text;
+    var wrap = document.createElement("div");
+    wrap.style.marginTop = "10px";
+    plan.list.forEach(function (p) {
+      var bt = document.createElement("button");
+      chipStyle(bt);
+      bt.textContent = "\uD83D\uDCCD " + (plan.en ? (p.en || p.ar) : p.ar);
+      bt.onclick = function () { openPlace(plan.en ? (p.ar || p.en) : p.ar); };
+      wrap.appendChild(bt);
+    });
+    b.appendChild(wrap);
+  }
+
   function swapIn(plan) {
     var tries = 0;
     var t = setInterval(function () {
@@ -215,39 +230,48 @@
       try {
         var bs = document.querySelectorAll("#chat .msg.bot .bub");
         var b = bs[bs.length - 1];
-        if (b && b.textContent.length > 3) {
-          if (b.getAttribute("data-m2plan") !== "1") {
-            b.setAttribute("data-m2plan", "1");
+        if (b) {
+          var mine = b.getAttribute("data-m2plan") === "1";
+          var ok = mine && b.textContent.indexOf(plan.text.slice(0, 25)) === 0;
+          if (!ok) {
+            paint(b, plan);
             try { if (window.HOME4 && window.HOME4.hide) window.HOME4.hide(); } catch (e) {}
             try { document.body.classList.remove("h4on"); } catch (e) {}
-            b.textContent = plan.text;
-            var wrap = document.createElement("div");
-            wrap.style.marginTop = "10px";
-            plan.list.forEach(function (p) {
-              var bt = document.createElement("button");
-              chipStyle(bt);
-              bt.textContent = "\uD83D\uDCCD " + (plan.en ? (p.en || p.ar) : p.ar);
-              bt.onclick = function () { openPlace(plan.en ? (p.ar || p.en) : p.ar); };
-              wrap.appendChild(bt);
-            });
-            b.appendChild(wrap);
-          } else if (b.textContent.indexOf(plan.text.slice(0, 30)) < 0) {
-            b.textContent = plan.text;
           }
         }
       } catch (e) {}
-      if (tries > 45) clearInterval(t);
+      if (tries > 50) clearInterval(t);
     }, 200);
   }
 
-  function dropUpd() {
-    try {
-      var u = document.getElementById("upd");
-      if (u) { u.hidden = true; u.style.display = "none"; u.style.bottom = "-9999px"; }
-    } catch (e) {}
+  var lastSent = "";
+  function watch(v) {
+    var now = Date.now();
+    if (v === lastSent && now - (watch._t || 0) < 1500) return;
+    watch._t = now; lastSent = v;
+    var plan = null;
+    try { plan = build(v); } catch (e) { plan = null; }
+    if (!plan) return;
+    swapIn(plan);
   }
-  document.addEventListener("input", function (ev) {
-    try { var t = ev.target; if (t && t.id === "h4q") dropUpd(); } catch (e) {}
+  document.addEventListener("keydown", function (ev) {
+    try {
+      if (ev.key !== "Enter") return;
+      var t = ev.target;
+      if (!t || t.id !== "h4q") return;
+      var v = String(t.value || "").trim();
+      if (v) setTimeout(function () { watch(v); }, 30);
+    } catch (e) {}
+  }, true);
+  document.addEventListener("click", function (ev) {
+    try {
+      var t = ev.target;
+      var btn = t && t.closest ? t.closest("#h4send") : null;
+      if (!btn) return;
+      var q = document.getElementById("h4q");
+      var v = q ? String(q.value || "").trim() : "";
+      if (v) setTimeout(function () { watch(v); }, 30);
+    } catch (e) {}
   }, true);
 
   // passive: the app answers exactly as it always does (screen switch, scroll, everything),
