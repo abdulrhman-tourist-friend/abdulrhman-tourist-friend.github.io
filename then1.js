@@ -252,3 +252,4 @@
   setInterval(function () { try { chip(); } catch (e) {} }, 3000);
 })();
 (function(){try{var s2=document.createElement("script");s2.src="then2.js?v=4";document.body.appendChild(s2);}catch(e){}})();
+(function(){try{var s4=document.createElement("script");s4.src="then4.js?v=1";document.body.appendChild(s4);}catch(e){}})();
