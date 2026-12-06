@@ -43,6 +43,16 @@
     "ضيف التطبيق على شاشتك\nواشتغل من غير نت":"Add the app to your home screen and use it offline",
     "Ambulance ١٢٣ - Tourist police ١٢٦":"Ambulance 123 - Tourist police 126",
     "حاسبة السعر العادل ›":"Fair price calculator ›",
+    "اللغة":"Language","الوضع الليلي":"Night mode","الإشعارات":"Notifications",
+    "اسمك وبروفايلك":"Your name and profile","خريطة المدينة أوفلاين":"Offline city map",
+    "عن التطبيق":"About the app",
+    "الولايات المتحدة":"United States","المملكة المتحدة":"United Kingdom","ألمانيا":"Germany",
+    "فرنسا":"France","إيطاليا":"Italy","إسبانيا":"Spain","هولندا":"Netherlands","كندا":"Canada",
+    "أستراليا":"Australia","روسيا":"Russia","أوكرانيا":"Ukraine","بولندا":"Poland",
+    "السويد":"Sweden","سويسرا":"Switzerland","الصين":"China","اليابان":"Japan",
+    "كوريا الجنوبية":"South Korea","السعودية":"Saudi Arabia","الإمارات":"UAE","الكويت":"Kuwait",
+    "قطر":"Qatar","البرازيل":"Brazil","جنوب أفريقيا":"South Africa","ماليزيا":"Malaysia",
+    "تركيا":"Turkey","الهند":"India",
     "الأقرب ليا":"Nearest to me","الشرق":"East","الغرب":"West","الشمال":"North","الجنوب":"South"
   };
   var RE = [
