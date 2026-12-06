@@ -15,7 +15,9 @@
   } catch (e) {}
 
   var AR = "٠١٢٣٤٥٦٧٨٩";
-  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  function ar(n) {
+    return String(n).replace(/(^|[^0-9])0(?=[0-9])/g, "$1").replace(/[0-9]/g, function (d) { return AR[+d]; });
+  }
   function norm(s) {
     return String(s == null ? "" : s).toLowerCase()
       .replace(/[\u064B-\u0652\u0640]/g, "")
@@ -107,7 +109,7 @@
     if (!t) return null;
     var w = t.bestDaylightWindow || t.bestWindow;
     var txt = "بص يا صاحبي، أحسن وقت تصور " + p.ar + " النهارده:\n";
-    txt += "• من " + ar(w[0]) + " لـ " + ar(w[1]) + "، ده وقت الساعة الدهبية: الشمس واطية والنور دافي والصور بتطلع حلوة.\n";
+    txt += "• من " + ar(w[0]) + " لـ " + ar(w[1]) + "، ده وقت الساعة الذهبية: الشمس واطية والنور دافي والصور بتطلع حلوة.\n";
     txt += "• الشروق " + ar(t.sunrise) + "، الغروب " + ar(t.sunset) + "، والزوال " + ar(t.noon) + " وهو أوحش وقت لأن الشمس فوق دماغك.\n";
     txt += "• قف والشمس تيجي من ناحية " + ar(t.standBearing) + " درجة تقريباً عشان وش المكان ينوّر.\n";
     txt += "دوس على الزرار تحت يفتحلك صفحة المكان وكل حكايته.";
@@ -270,6 +272,24 @@
   }
 
   var synth = 0;
+  function scrollEnd() {
+    try {
+      var c = document.getElementById("chat");
+      if (c) c.scrollTop = c.scrollHeight;
+      var se = document.scrollingElement || document.documentElement;
+      if (se) se.scrollTop = se.scrollHeight;
+      window.scrollTo(0, document.documentElement.scrollHeight);
+    } catch (e) {}
+  }
+  function watchChat() {
+    try {
+      var c = document.getElementById("chat");
+      if (!c || !window.MutationObserver || c.__m2watch) return;
+      c.__m2watch = 1;
+      new MutationObserver(function () { setTimeout(scrollEnd, 150); setTimeout(scrollEnd, 500); }).observe(c, { childList: true, subtree: true });
+    } catch (e) {}
+  }
+
   function dropUpd() {
     ["upd", "m2a2h"].forEach(function (id) {
       try {
@@ -283,8 +303,11 @@
     });
   }
   document.addEventListener("input", function (ev) {
-    try { var t = ev.target; if (t && t.id === "h4q") dropUpd(); } catch (e) {}
+    try { var t = ev.target; if (t && t.id === "h4q") { dropUpd(); watchChat(); } } catch (e) {}
   }, true);
+  watchChat();
+  setTimeout(watchChat, 1500);
+  setInterval(watchChat, 3000);
 
   window.M2_ASK_DEBUG = build;
   window.M2_DBG = { fp: findPlace, tq: isTimeQ, pq: isPlanQ, ta: timeAnswer, nm: norm };
