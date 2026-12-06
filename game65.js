@@ -382,7 +382,7 @@ document.head.appendChild(st)}
 function homeVisible(){try{var h=document.getElementById("home4");if(!h)return false;var st=getComputedStyle(h);if(st.display==="none"||st.visibility==="hidden"||parseFloat(st.opacity||"1")<0.05)return false;return !!h.getClientRects().length}catch(e){return false}}
 function overlayOpen(){
  try{if(document.body&&document.body.classList&&document.body.classList.contains("drawer"))return true}catch(e){}
- var ids=["map","m2rc","m2run","m2sheet","m2f","home4"];
+ var ids=["map","m2rc","m2run","m2sheet","m2f","home4","cu"];
  for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(!e)continue;var s=getComputedStyle(e);if(s.display==="none"||s.visibility==="hidden")continue;if(parseFloat(s.opacity||"1")<0.05)continue;if(!e.getClientRects().length)continue;if(e.getBoundingClientRect().height<200)continue;
   if(ids[i]==="home4")continue;
   return true}
@@ -945,7 +945,8 @@ function rate(o,c){if(!o||!o.r)return 0;var x=o.r[c];return x>0?1/x:0}
 function css(){
  if(document.getElementById("m2mcx"))return;
  var s=document.createElement("style");s.id="m2mcx";
- s.textContent="#m2mx{color:inherit;border:1px solid rgba(128,128,128,.35);border-radius:14px;padding:12px 14px;margin:0 0 12px}"+
+ s.textContent="body:has(#m2mx) #m2plc{display:none!important}"+
+ "#m2mx{color:inherit;border:1px solid rgba(128,128,128,.35);border-radius:14px;padding:12px 14px;margin:0 0 12px}"+
  "#m2mx h3{font-size:15px;font-weight:800;margin:0 0 8px}"+
  "#m2mx .row{display:flex;gap:8px;align-items:flex-end}"+
  "#m2mx .row>label{flex:1;min-width:0;display:block;font-size:13px}"+
@@ -982,10 +983,11 @@ function build(){
   '<p>'+(ar()?"خد كاش معاك للتاكسي والميكروباص والأسواق الشعبية والبقشيش وحمامات الأماكن السياحية والتذاكر الصغيرة.":"Carry cash for taxis, microbuses, street markets, tips, toilets at sites and small tickets.")+'</p>'+
   '<p>'+(ar()?"الكارت مقبول في المطاعم الكبيرة والمولات والفنادق والمتاحف، بس خلي معاك كاش احتياطي لأن في أماكن مازالت كاش بس.":"Cards work at big restaurants, malls, hotels and museums, but keep some cash because plenty of places are still cash only.")+'</p>';
  body.insertBefore(w,body.firstChild);
+ var pc0=document.getElementById("m2plc");if(pc0){pc0.classList.remove("on");try{var mo0=new MutationObserver(function(){if(!document.getElementById("m2mx")){mo0.disconnect();return}if(pc0.classList.contains("on"))pc0.classList.remove("on")});mo0.observe(pc0,{attributes:true,attributeFilter:["class"]})}catch(e){}}
  var eg=w.querySelector("#m2meg"),fo=w.querySelector("#m2mfor"),sel=w.querySelector("#m2mcur"),bill=w.querySelector("#m2mbill"),ta=w.querySelector("#m2mtipamt");
  sel.onchange=function(){cur=sel.value;egpIn="";fo.value="";if(eg.value)eg.oninput();paint()};
- eg.oninput=function(){egpIn=eg.value;var o=cache(),r=rate(o,cur);var v=nm(eg.value);fo.value=v>0&&r>0?fmt(v*r):"";paint()};
- fo.oninput=function(){var o=cache(),r=rate(o,cur);var v=nm(fo.value);eg.value=v>0&&r>0?fmt(v/r):"";egpIn=eg.value;paint()};
+ eg.oninput=function(){egpIn=eg.value;var o=cache(),r=rate(o,cur);var v=nm(eg.value);fo.value=v>0&&r>0?fmt(v/r):"";paint()};
+ fo.oninput=function(){var o=cache(),r=rate(o,cur);var v=nm(fo.value);eg.value=v>0&&r>0?fmt(v*r):"";egpIn=eg.value;paint()};
  var cs=w.querySelectorAll(".chips button");
  for(var k=0;k<cs.length;k++)cs[k].onclick=function(){var p=+this.getAttribute("data-p"),b=nm(bill.value);if(b>0){ta.value=fmt(b*p/100)}tipOut()};
  bill.oninput=tipOut;ta.oninput=tipOut;
