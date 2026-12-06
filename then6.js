@@ -94,6 +94,7 @@ window.M2_PHOTO_IDX={"تمثالا ممنون":{"n":6,"g":"الأقصر"},"ال�
       im.onerror = function () { try { imw.parentNode.removeChild(imw); } catch (e) {} };
       imw.appendChild(im);
       var bd = el("div", "m2npbd", (tv.y ? ar(tv.y) : "قديمة") + " · صورة تاريخية");
+      try { bd.style.setProperty("color", "#f7eed8", "important"); bd.style.setProperty("background", "#0b1630", "important"); bd.style.setProperty("opacity", "1", "important"); } catch (e) {}
       imw.appendChild(bd);
       c.appendChild(imw);
     } else {
