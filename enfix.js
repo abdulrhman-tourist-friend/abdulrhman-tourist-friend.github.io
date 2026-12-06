@@ -54,7 +54,8 @@
     }],
     [/^\[(\S+)\]$/, function (m) { return "[" + m[1] + "]"; }],
     [/^أجانب\s+(\S+)\s+جنيه\s+·\s+مصريين\s+(\S+)\s+جنيه\s*\(طالب\s+(\S+)\s*\/\s*(\S+)\)$/, function (m) { return "Foreigners EGP " + m[1] + " · Egyptians EGP " + m[2] + " (student " + m[3] + " / " + m[4] + ")"; }],
-    [/^دليل صوتي ل(.+)$/, function (m) { return "Audio guide for " + (GOV[m[1]] || m[1]); }],
+    [/^دليل صوتي ل(.+)$/, function (m) { var g = m[1].replace(/^ل/, ""); return "Audio guide for " + (GOV[g] || g); }],
+    [/^أحسن وقت تصوّر بيه (.+) النهارده$/, function (m) { var p = m[1].trim(); var te = titleEn(p) || p; return "Best time to shoot " + te + " today"; }],
     [/^مصريين\s+(\S+)\s+جنيه$/, function (m) { return "Egyptians EGP " + m[1]; }],
     [/^أجانب\s+(\S+)\s+جنيه$/, function (m) { return "Foreigners EGP " + m[1]; }]
   ];
@@ -64,8 +65,14 @@
   function isEn() { return (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0; }
 
   function titleEn(ar) {
-    var P = window.M2_PLACES || [];
-    for (var i = 0; i < P.length; i++) if (P[i].ar === ar && P[i].te) return P[i].te;
+    var P = window.M2_PLACES || [], i;
+    for (i = 0; i < P.length; i++) if (P[i].ar === ar && P[i].te) return P[i].te;
+    var best = null, bl = 0;
+    for (i = 0; i < P.length; i++) {
+      if (!P[i].ar || !P[i].te) continue;
+      if (P[i].ar.length > 3 && ar.indexOf(P[i].ar) >= 0 && P[i].ar.length > bl) { best = P[i]; bl = P[i].ar.length; }
+    }
+    if (best) return ar.replace(best.ar, best.te);
     return null;
   }
 
@@ -75,6 +82,8 @@
     if (!raw) return;
     var t = raw.trim();
     if (!t) return;
+    var bm = t.match(/^\[([٠-٩0-9]+)\]$/);
+    if (bm) { n.nodeValue = raw.replace(t, "[" + west(bm[1]) + "]"); return; }
     var prefix = "";
     var core = t;
     var pm = t.match(/^([^\u0600-\u06FF\w]+)\s*(.+)$/);
