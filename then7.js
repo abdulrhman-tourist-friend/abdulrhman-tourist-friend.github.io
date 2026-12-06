@@ -218,7 +218,7 @@
       for (k = 0; k < part.length; k++) {
         var p = part[k];
         var slot = k < Math.ceil(part.length / 2) ? (en ? "Morning" : "الصبح") : (en ? "Afternoon" : "بعد الضهر");
-        out.push("• " + slot + ": " + (en ? (p.en || p.ar) + " (" + catEn(p.c) + ", " + govEn(p.g) + ")" : p.ar + " (" + p.c + ") — " + line(p, en)));
+        out.push("• " + slot + ": " + (en ? (p.en || p.ar) + " (" + catEn(p.c) + ")" : p.ar + " (" + p.c + ") — " + line(p, en)));
       }
     }
     out.push("");
