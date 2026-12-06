@@ -1096,4 +1096,4 @@ function hook(){
 setInterval(function(){try{hook()}catch(e){}},700);
 }()}catch(e){}
 
-try{if(!document.getElementById("m2thenjs")){var s=document.createElement("script");s.id="m2thenjs";s.src="then1.js?v=3";s.defer=true;document.head.appendChild(s)}}catch(e){}
+try{if(!document.getElementById("m2thenjs")){var s=document.createElement("script");s.id="m2thenjs";s.src="then1.js?v=4";s.defer=true;document.head.appendChild(s)}}catch(e){}
