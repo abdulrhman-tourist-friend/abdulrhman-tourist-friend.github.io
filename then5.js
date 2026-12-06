@@ -1,13 +1,15 @@
 (function () {
   if (window.__m2pt) return; window.__m2pt = 1;
   var AR = "٠١٢٣٤٥٦٧٨٩";
-  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  function en(){return document.documentElement.lang==="en";}
+  function ar(n) { return en()?String(n):String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
   function dirOf(b) {
     var d = ((Math.round(b) % 360) + 360) % 360;
     var names = ["الشمال", "شمال شرق", "الشرق", "جنوب شرق", "الجنوب", "جنوب غرب", "الغرب", "شمال غرب"];
-    return names[Math.round(d / 45) % 8];
+    return (en()?["north","northeast","east","southeast","south","southwest","west","northwest"]:names)[Math.round(d / 45) % 8];
   }
   function period(h) {
+    if(en())return h<12?"AM":"PM";
     if (h < 5) return "بالليل";
     if (h < 12) return "الصبح";
     if (h < 16) return "الضهر";
@@ -21,6 +23,7 @@
   }
   function span(w) {
     if (!w) return "";
+    if(en())return "From "+clock(w[0])+" to "+clock(w[1]);
     var p1 = period(+String(w[0]).split(":")[0]), p2 = period(+String(w[1]).split(":")[0]);
     if (p1 === p2) return "من " + hm(w[0]) + " لـ" + hm(w[1]) + " " + p1;
     return "من " + clock(w[0]) + " لـ" + clock(w[1]);
@@ -42,7 +45,9 @@
 
   function build(fi) {
     if (!window.PHOTO_TIMES) return;
-    if (fi.querySelector(".m2ptc")) return;
+    var prev=fi.querySelector(".m2ptc"), lang=en()?"en":"ar";
+    if(prev && prev.getAttribute("data-lang")===lang)return;
+    if(prev)prev.remove();
     var la = parseFloat(fi.getAttribute("data-lat")), lo = parseFloat(fi.getAttribute("data-lon"));
     if (isNaN(la) || isNaN(lo)) return;
     var now = new Date();
@@ -55,7 +60,18 @@
       var a = r.goldenAM, b = r.goldenPM;
       alt = (r.sunAltNoon != null && r.sunAltNoon < 0) ? null : (r.best === "am" ? b : a);
     }
-    var box = el("div", "m2ptc");
+    var box = el("div", "m2ptc");box.setAttribute("data-lang",lang);
+    if(en()){
+      box.style.direction="ltr";box.style.textAlign="left";
+      box.appendChild(el("div","h","Best time to shoot"));
+      var im=fi.querySelector("img"),nm=im?im.alt:"this place";
+      if(/[\u0600-\u06ff]/.test(nm))nm="this place";
+      if(w){box.appendChild(el("div","b","Best light for "+nm+" today"));box.appendChild(el("div","w",span(w)));box.appendChild(el("div","b","The sunlight comes from the "+dirOf(r.standBearing)+". Stand to the "+dirOf(r.standBearing)+" with your camera facing the place."));}
+      else if(alt)box.appendChild(el("div","b","No good light window during opening hours today. Nearest alternative: "+span(alt)));
+      else box.appendChild(el("div","b","No good sunlight window for this place today."));
+      box.appendChild(el("div","n","Sunrise "+clock(r.sunrise)+" · Sunset "+clock(r.sunset)));
+      fi.appendChild(box);return;
+    }
     box.appendChild(el("div", "h", "📷 أحسن وقت للتصوير"));
     if (w) {
       var line = el("div", "b");

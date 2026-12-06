@@ -182,7 +182,7 @@
     for (i = 0; i < items.length; i++) if (match(items[i])) list.push(items[i]);
     entries = [];
     if (!list.length) { head.textContent = "مفيش نتايج"; return; }
-    head.textContent = ar(list.length) + " صورة" + (state.q ? " في البحث" : "");
+    head.textContent = String(list.length) + " صورة" + (state.q ? " في البحث" : "");
     if (state.near && geo) {
       for (i = 0; i < list.length; i++) {
         var p = list[i];
@@ -250,7 +250,7 @@
       if (e.g != null) {
         var h = el("div", { cls: "m2mug" });
         h.appendChild(el("div", null, e.g));
-        h.appendChild(el("span", null, ar(e.c) + " صورة"));
+        h.appendChild(el("span", null, String(e.c) + " صورة"));
         frag.appendChild(h);
       } else frag.appendChild(row(e.p));
     }
