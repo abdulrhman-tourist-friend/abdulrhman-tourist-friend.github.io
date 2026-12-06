@@ -32,7 +32,11 @@
     "ضيف التطبيق على شاشتك":"Add the app to your home screen",
     "واشتغل من غير نت":"and it works without internet",
     "آيفون: زرار المشاركة ← إضافة إلى الشاشة الرئيسية":"iPhone: Share button then Add to Home Screen",
-    "أندرويد: القائمة ⋮ ← تثبيت التطبيق":"Android: menu ⋮ then Install app"
+    "أندرويد: القائمة ⋮ ← تثبيت التطبيق":"Android: menu ⋮ then Install app",
+    "سعر التذكرة مش مؤكد، اتأكد من الموقع الرسمي قبل ما تروح.":"Ticket price not confirmed, check the official site before you go.",
+    "دليل صوتي":"Audio guide","أحسن وقت للتصوير":"Best time to shoot",
+    "أسعار التذاكر الرسمية":"Official ticket prices","قريب مني":"Near me",
+    "الأقرب ليا":"Nearest to me","الشرق":"East","الغرب":"West","الشمال":"North","الجنوب":"South"
   };
   var RE = [
     [/^من\s+(\S+)\s+لـ\s*(\S+)\s+الصبح$/, function (m) { return "From " + m[1] + " to " + m[2] + " AM"; }],
@@ -48,7 +52,11 @@
       var a = m[1].trim(), b = m[2].trim();
       return (GOV[a] || a) + " · " + (CAT[b] || b);
     }],
-    [/^\[(\S+)\]$/, function (m) { return "[" + m[1] + "]"; }]
+    [/^\[(\S+)\]$/, function (m) { return "[" + m[1] + "]"; }],
+    [/^أجانب\s+(\S+)\s+جنيه\s+·\s+مصريين\s+(\S+)\s+جنيه\s*\(طالب\s+(\S+)\s*\/\s*(\S+)\)$/, function (m) { return "Foreigners EGP " + m[1] + " · Egyptians EGP " + m[2] + " (student " + m[3] + " / " + m[4] + ")"; }],
+    [/^دليل صوتي ل(.+)$/, function (m) { return "Audio guide for " + (GOV[m[1]] || m[1]); }],
+    [/^مصريين\s+(\S+)\s+جنيه$/, function (m) { return "Egyptians EGP " + m[1]; }],
+    [/^أجانب\s+(\S+)\s+جنيه$/, function (m) { return "Foreigners EGP " + m[1]; }]
   ];
 
   var AR_D = "٠١٢٣٤٥٦٧٨٩";
@@ -67,19 +75,28 @@
     if (!raw) return;
     var t = raw.trim();
     if (!t) return;
+    var prefix = "";
+    var core = t;
+    var pm = t.match(/^([^\u0600-\u06FF\w]+)\s*(.+)$/);
+    if (pm) { prefix = pm[1]; core = pm[2].trim(); }
     var out = null;
     if (UI[t]) out = UI[t];
+    else if (UI[core]) out = prefix + " " + UI[core];
     if (!out) {
       for (var i = 0; i < RE.length; i++) {
-        var m = t.match(RE[i][0]);
-        if (m) { out = RE[i][1](m); break; }
+        var m = core.match(RE[i][0]);
+        if (m) { out = prefix + " " + RE[i][1](m); break; }
       }
     }
-    if (!out && GOV[t]) out = GOV[t];
-    if (!out && CAT[t]) out = CAT[t];
+    if (!out && GOV[core]) out = prefix + " " + GOV[core];
+    if (!out && CAT[core]) out = prefix + " " + CAT[core];
     if (!out) {
-      var te = titleEn(t);
-      if (te) out = te;
+      var te = titleEn(core);
+      if (!te) {
+        var base = core.replace(/\s*\([^)]*\)\s*$/, "").trim();
+        if (base && base !== core) te = titleEn(base);
+      }
+      if (te) out = prefix + " " + te;
     }
     if (out == null) return;
     out = west(out);
@@ -110,7 +127,6 @@
   }
 
   function boot() {
-    if (!isEn()) return;
     schedule();
     try {
       new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, characterData: true });
