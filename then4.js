@@ -1,6 +1,6 @@
 (function () {
   if (window.__m2mu) return; window.__m2mu = 1;
-  var PHOTOS_V = 4, CHUNK = 80;
+  var PHOTOS_V = 5, CHUNK = 80;
   var AR = "٠١٢٣٤٥٦٧٨٩";
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
   function el(t, a, k) {
@@ -93,7 +93,7 @@
   var state = { q: "", gov: "all", near: false, old: false };
 
   function map(a) {
-    return { id: a[0], ar: a[1], en: a[2], gov: a[3] || "غير محدد", lat: a[4], lon: a[5], y: a[6] || 0, approx: !!a[7], era: a[8] || "", lic: a[9] || "", art: a[10] || "", credit: a[11] || "", page: a[12] || "", img: a[13] || "", thumb: a[14] || a[13] || "" };
+    return { id: a[0], ar: a[1], en: a[2], gov: a[3] || "غير محدد", lat: a[4], lon: a[5], y: a[6] || 0, approx: !!a[7], era: a[8] || "", lic: a[9] || "", art: a[10] || "", credit: a[11] || "", page: a[12] || "", img: a[13] || "", thumb: a[14] || a[13] || "", tar: a[15] || "" };
   }
   function oldOf(p) { return p.y >= 1839 && p.y <= 1880; }
 
@@ -229,7 +229,7 @@
     ph.appendChild(im);
     r.appendChild(ph);
     var tx = el("div", { cls: "tx" });
-    tx.appendChild(el("div", { cls: "nm" }, p.ar));
+    tx.appendChild(el("div", { cls: "nm" }, p.ar || p.tar || ""));
     var d = dateTxt(p);
     if (state.near && p._km != null) d += " · " + (p._km < 1 ? "أقل من كيلو" : ar(p._km) + " كم");
     tx.appendChild(el("div", { cls: "dt" }, d));
