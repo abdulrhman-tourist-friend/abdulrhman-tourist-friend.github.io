@@ -1,0 +1,37 @@
+name: sync
+on:
+  push:
+    paths:
+      - '.github/workflows/*m2then*'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: write
+        run: |
+          printf '%s' 'Y29uc3QgQz0nc2F5eWFoLXYxNTgnOwpjb25zdCBQSD1bJzMzLWFidXNpbWJlbCcsJzM0LWFsZXgnLCczNS1hemhhcicsJzM2LWNpdGFkZWwnLCczNy1kYWhzaHVyJywnMzgtZWRmdScsJzM5LWdlbScsJzQwLWdpemEnLCc0MS1oYXRzaGVwc3V0JywnNDIta2FybmFrJywnNDMta29tJywnNDQtbHV4b3InLCc0NS1waGlsYWUnLCc0Ni1xYWl0YmF5JywnNDctc2FxcWFyYScsJzQ4LXdoaXRlJ10ubWFwKGZ1bmN0aW9uKG4pe3JldHVybiAnLi9waG90b3MvJytuKycud2VicCd9KTsKY29uc3QgRj1bJy4vJywnLi9pbmRleC5odG1sJywnLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCcsJy4vaW5zdGFsbC5odG1sJywnLi9nYXRlLmpzJywnLi9uYXYuanMnLCcuL2dhbWU2NS5qcycsJy4vdGVhbTU4LmpzJywnLi9maXg1OS5qcycsJy4vZml4NjAuanMnLCcuL2ZpeDYxLmpzJywnLi9maXg2Mi5qcycsJy4vZml4NjMuanMnLCcuL2ZpeDY0LmpzJywnLi9tYXRjaGVyMi5qcycsJy4vaWNvbi0xOTIucG5nJywnLi9pY29uLTUxMi5wbmcnLCcuL2ljb24tbWFza2FibGUtNTEyLnBuZyddLmNvbmNhdChQSCk7CnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignaW5zdGFsbCcsZT0+e2Uud2FpdFVudGlsKGNhY2hlcy5vcGVuKEMpLnRoZW4oYz0+UHJvbWlzZS5hbGxTZXR0bGVkKEYubWFwKHU9PmZldGNoKHUse2NhY2hlOidyZWxvYWQnfSkudGhlbihyPT57aWYoIXIub2spdGhyb3cgbmV3IEVycm9yKHUpO3JldHVybiBjLnB1dCh1LHIpfSkpKSkudGhlbigoKT0+c2VsZi5za2lwV2FpdGluZygpKSl9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdtZXNzYWdlJyxlPT57aWYoZS5kYXRhPT09J3NraXAnKXNlbGYuc2tpcFdhaXRpbmcoKX0pOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2FjdGl2YXRlJyxlPT57ZS53YWl0VW50aWwoY2FjaGVzLmtleXMoKS50aGVuKGs9PlByb21pc2UuYWxsKGsuZmlsdGVyKHg9PnghPT1DKS5tYXAoeD0+Y2FjaGVzLmRlbGV0ZSh4KSkpKS50aGVuKCgpPT5zZWxmLmNsaWVudHMuY2xhaW0oKSkpfSk7CnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignZmV0Y2gnLGU9Pntjb25zdCBxPWUucmVxdWVzdDtpZihxLm1ldGhvZCE9PSdHRVQnKXJldHVybjtjb25zdCB1PW5ldyBVUkwocS51cmwpO2lmKHUub3JpZ2luIT09bG9jYXRpb24ub3JpZ2luKXJldHVybjsKY29uc3QgZnJlc2g9cS5tb2RlPT09J25hdmlnYXRlJ3x8L1wuKGh0bWw/fGpzfGNzc3xqc29ufHdlYm1hbmlmZXN0KSQvLnRlc3QodS5wYXRobmFtZSl8fHUucGF0aG5hbWUuZW5kc1dpdGgoJy8nKTsKY29uc3Qga2VlcD0hdS5zZWFyY2hQYXJhbXMuaGFzKCd0Jyk7CmUucmVzcG9uZFdpdGgoKGZyZXNoP2ZldGNoKHEse2NhY2hlOiduby1j' >> /tmp/m0.b64
+          printf '%s' 'YWNoZSd9KTpmZXRjaChxKSkudGhlbihyPT57aWYoci5vayYma2VlcCl7Y29uc3QgYz1yLmNsb25lKCk7Y2FjaGVzLm9wZW4oQykudGhlbih4PT54LnB1dChxLGMpKX1yZXR1cm4gcn0pLmNhdGNoKCgpPT5jYWNoZXMubWF0Y2gocSx7aWdub3JlU2VhcmNoOnRydWV9KS50aGVuKHI9PnJ8fChxLm1vZGU9PT0nbmF2aWdhdGUnP2NhY2hlcy5tYXRjaCgnLi9pbmRleC5odG1sJyk6bnVsbCkpLnRoZW4ocj0+cnx8UmVzcG9uc2UuZXJyb3IoKSkpKSB9KTsK' >> /tmp/m0.b64
+          base64 -d /tmp/m0.b64 > sw.js
+          node --check sw.js
+          for f in audio/*-ar.ogg; do
+            [ -e "$f" ] || continue
+            n=$(basename "$f" | sed 's/^.*story-\([0-9][0-9]\)-ar\.ogg$/\1/')
+            mv -f "$f" "audio/story-$n.ogg"
+          done
+          for f in audio/*-en.ogg; do
+            [ -e "$f" ] || continue
+            n=$(basename "$f" | sed 's/^.*story-\([0-9][0-9]\)-en\.ogg$/\1/')
+            case "$f" in audio/story-$n-en.ogg) continue;; esac
+            mv -f "$f" "audio/story-$n-en.ogg"
+          done
+          true
+          sed -i 's/then1\.js?v=[0-9][0-9]*/then1.js?v=54/' game65.js
+          rm -f .github/workflows/*m2then*.yml
+          git config user.name "abdulrhman-tourist-friend"
+          git config user.email "wegoog510@gmail.com"
+          git add -A
+          git commit -m "تحديث من المطور عبد الرحمن هاني"
+          git push origin HEAD:refs/heads/main
