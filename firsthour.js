@@ -328,6 +328,8 @@
     var g0 = document.getElementById("m2fhG");
     if (b) {
       if (b.textContent !== want) b.textContent = want;
+      b.style.order = -2;
+      if (g0) g0.style.order = -3;
       try {
         if (!g0 || host.firstElementChild !== g0 || g0.nextElementSibling !== b) {
           host.insertBefore(b, host.firstChild);
@@ -342,8 +344,10 @@
       g.setAttribute("data-ar", "🕐 أول ساعة");
       g.setAttribute("data-en", "🕐 First hour");
       g.textContent = isEn() ? "🕐 First hour" : "🕐 أول ساعة";
+      g.style.order = -3;
       b = document.createElement("button");
       b.type = "button"; b.id = "m2fhB"; b.textContent = want;
+      b.style.order = -2;
       b.addEventListener("click", function (e) { e.preventDefault(); try { open(); } catch (x) {} }, true);
       host.insertBefore(b, host.firstChild);
       host.insertBefore(g, host.firstChild);
