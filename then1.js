@@ -1,0 +1,203 @@
+/* مصر زمان — صور تاريخية فوق كاميرا الزائر */
+(function () {
+  if (window.__m2then) return;
+  window.__m2then = 1;
+
+  function AR() { try { return (typeof L !== "undefined" ? L : (localStorage.getItem("lang") || "ar")) !== "en"; } catch (e) { return true; } }
+  var AD = "٠١٢٣٤٥٦٧٨٩";
+  function ad(n) { return String(n).replace(/[0-9]/g, function (d) { return AD[+d]; }); }
+
+  var P = [
+    {
+      id: 1, name: "هرم خوفو", year: 1860, img: "then/1.jpg",
+      src: "مكتبة الكونجرس الأمريكية", lic: "ملك عام", by: "مصور غير معروف",
+      lat: 29.9822, lon: 31.1345, brg: 195,
+      url: "https://commons.wikimedia.org/wiki/File:Cairo._Great_Pyramid_of_Cheops_LCCN92501064.jpg",
+      tip: "الصورة من السهل الشمالي، والهرم قدامك بالكامل."
+    },
+    {
+      id: 2, name: "أبو الهول", year: 1904, img: "then/2.jpg",
+      src: "ويكيميديا كومنز", lic: "ملك عام", by: "فسيفولود أوليانوف",
+      lat: 29.9753, lon: 31.1383, brg: 285,
+      url: "https://commons.wikimedia.org/wiki/File:Sphinx_(Ulyanov,_1904).jpg",
+      tip: "قف شرق أبو الهول وشوفه من ناحية وشه، وهرم خوفو وراه."
+    },
+    {
+      id: 3, name: "الكرنك", year: 1870, img: "then/3.jpg",
+      src: "متحف المتروبوليتان", lic: "رخصة عامة CC0", by: "أدولف براون",
+      lat: 25.7186, lon: 32.6573, brg: 90,
+      url: "https://commons.wikimedia.org/wiki/File:Haute-Egypt,_Salle_Hypostyle_%C3%A0_Karnak_MET_DT10693.jpg",
+      tip: "جوه قاعة الأعمدة الكبيرة، امشي مع المحور وشوف الأعمدة حواليك."
+    },
+    {
+      id: 4, name: "معبد الأقصر", year: 1875, img: "then/4.jpg",
+      src: "المتحف المصري بتورينو", lic: "رخصة عامة CC0", by: "أنطونيو بيتو",
+      lat: 25.6990, lon: 32.6390, brg: 100,
+      url: "https://commons.wikimedia.org/wiki/File:Theban_region,_Luxor_temple,_19th_century_pictures,_1870-1888,_photo_17_of_37_-_Archivio_fotografico_Museo_Egizio,_Turin_INV22_006.jpg",
+      tip: "جوه المعبد عند صف الأعمدة، نفس الوضع اللي في الصورة."
+    },
+    {
+      id: 5, name: "أبو سمبل", year: 1875, img: "then/5.jpg",
+      src: "المتحف المصري بتورينو", lic: "رخصة عامة CC0", by: "أنطونيو بيتو",
+      lat: 22.3372, lon: 31.6258, brg: 90,
+      url: "https://commons.wikimedia.org/wiki/File:Nubia,_Temples_of_Abu_Simbel,_Pictures,_1870-1888,_photo_5_of_7_-_Archivio_fotografico_Museo_Egizio,_Turin_INV23_011.jpg",
+      tip: "قف قدام الواجهة على المسافة اللي تخلي التماثيل الأربعة في الكادر."
+    }
+  ];
+
+  function css() {
+    if (document.getElementById("m2tcss")) return;
+    var s = document.createElement("style");
+    s.id = "m2tcss";
+    s.textContent =
+      "#m2tchip{position:fixed;z-index:9985;left:12px;bottom:84px;display:flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;border:1px solid rgba(217,178,100,.65);background:rgba(11,22,48,.9);color:#f7eed8;font:inherit;font-weight:800;font-size:12.5px;cursor:pointer;box-shadow:0 8px 22px rgba(4,10,24,.35)}" +
+      "#m2tw{position:fixed;inset:0;z-index:9993;background:#0b1630;color:#f7eed8;display:flex;flex-direction:column;font-family:inherit}" +
+      "#m2tw[hidden]{display:none}" +
+      "#m2th{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px 12px;border-bottom:1px solid rgba(217,178,100,.25)}" +
+      "#m2th b{font-size:16px}" +
+      "#m2tx{background:transparent;border:0;color:#f7eed8;font-size:22px;line-height:1;cursor:pointer;padding:4px 6px}" +
+      "#m2tl{flex:1;overflow:auto;padding:12px 12px 24px}" +
+      ".m2ti{display:flex;gap:10px;align-items:center;width:100%;text-align:right;background:rgba(255,255,255,.05);border:1px solid rgba(217,178,100,.28);border-radius:14px;padding:9px;margin:0 0 9px;color:inherit;font:inherit;cursor:pointer}" +
+      ".m2ti img{width:74px;height:56px;object-fit:cover;border-radius:9px;flex:0 0 auto}" +
+      ".m2ti .t1{font-weight:800;font-size:14px;display:block}" +
+      ".m2ti .t2{font-size:11.5px;opacity:.75;display:block;margin-top:3px}" +
+      "#m2td{position:fixed;inset:0;z-index:9994;background:#08101f;color:#f7eed8;display:flex;flex-direction:column}" +
+      "#m2td[hidden]{display:none}" +
+      "#m2tdh{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px}" +
+      "#m2tdh b{font-size:15px}" +
+      "#m2bck{background:transparent;border:0;color:#f7eed8;font-size:20px;cursor:pointer;padding:4px 8px}" +
+      "#m2stage{position:relative;flex:1;min-height:0;background:#0f1a30;overflow:hidden}" +
+      "#m2vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0f1a30}" +
+      "#m2old{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transition:opacity .12s linear;pointer-events:none}" +
+      "#m2nock{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:11.5px;opacity:.85;padding:0 16px}" +
+      "#m2ctl{padding:10px 14px calc(env(safe-area-inset-bottom,0px) + 12px);border-top:1px solid rgba(217,178,100,.22)}" +
+      "#m2sl{width:100%;accent-color:#d9b264}" +
+      "#m2meta{font-size:11px;opacity:.8;margin:8px 0 0;line-height:1.6}" +
+      "#m2meta a{color:#d9b264;text-decoration:none}" +
+      "#m2hint{font-size:12.5px;font-weight:700;margin:0 0 8px;color:#d9b264}" +
+      "#m2tip{font-size:11.5px;opacity:.8;margin:6px 0 0;line-height:1.6}";
+    document.head.appendChild(s);
+  }
+
+  function el(tag, attrs, html) {
+    var e = document.createElement(tag);
+    if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+
+  var camStream = null, cur = null, watchId = null;
+
+  function stopCam() {
+    try { if (camStream) { camStream.getTracks().forEach(function (t) { t.stop(); }); camStream = null; } } catch (e) {}
+    try { if (watchId != null && navigator.geolocation) { navigator.geolocation.clearWatch(watchId); watchId = null; } } catch (e) {}
+  }
+
+  function dist(a, b, c, d) {
+    var R = 6371000, t = Math.PI / 180;
+    var dLat = (c - a) * t, dLon = (d - b) * t;
+    var x = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a * t) * Math.cos(c * t) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * R * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+  }
+
+  function openDetail(p) {
+    css();
+    cur = p;
+    var d = document.getElementById("m2td");
+    if (!d) {
+      d = el("div", { id: "m2td" });
+      d.innerHTML =
+        '<div id="m2tdh"><b id="m2tdt"></b><button id="m2bck" type="button" aria-label="رجوع">→</button></div>' +
+        '<div id="m2stage"><video id="m2vid" playsinline muted autoplay></video>' +
+        '<img id="m2old" alt="">' +
+        '<div id="m2nock">الكاميرا مش متاحة هنا. بتشتغل من الموبايل وانت واقف في المكان.</div></div>' +
+        '<div id="m2ctl">' +
+        '<p id="m2hint"></p>' +
+        '<input id="m2sl" type="range" min="0" max="100" value="55" aria-label="نسبة الصورة القديمة">' +
+        '<p id="m2tip"></p>' +
+        '<p id="m2meta"></p></div>';
+      document.body.appendChild(d);
+      d.querySelector("#m2bck").onclick = function () { d.hidden = true; stopCam(); };
+      var sl = d.querySelector("#m2sl");
+      sl.oninput = function () {
+        var v = +sl.value;
+        d.querySelector("#m2old").style.opacity = String(v / 100);
+      };
+    }
+    d.hidden = false;
+    d.querySelector("#m2tdt").textContent = p.name + " · " + ad(p.year);
+    var old = d.querySelector("#m2old");
+    old.style.opacity = "0.55";
+    d.querySelector("#m2sl").value = "55";
+    old.src = p.img;
+    d.querySelector("#m2tip").textContent = p.tip;
+    d.querySelector("#m2meta").innerHTML =
+      "الصورة: " + p.src + " · " + p.lic + " · " + ad(p.year) +
+      (p.by ? " · " + p.by : "") + ' · <a href="' + p.url + '" target="_blank" rel="noopener">المصدر</a>';
+    var hint = d.querySelector("#m2hint");
+    hint.textContent = "بندور على موقعك…";
+
+    stopCam();
+    var vid = d.querySelector("#m2vid"), nock = d.querySelector("#m2nock");
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false })
+        .then(function (st) {
+          camStream = st; vid.srcObject = st; vid.style.display = "block"; nock.style.display = "none";
+        })
+        .catch(function () { vid.style.display = "none"; nock.style.display = "block"; });
+    } else { vid.style.display = "none"; nock.style.display = "block"; }
+
+    if (navigator.geolocation) {
+      watchId = navigator.geolocation.watchPosition(function (pos) {
+        var m = dist(pos.coords.latitude, pos.coords.longitude, p.lat, p.lon);
+        if (m < 120) hint.textContent = "إنت واقف في المكان الصح ✓ بص في اتجاه " + brgName(p.brg);
+        else hint.textContent = "إنت بعيد " + ad(Math.round(m)) + " متر. اقرب من المكان ولف في اتجاه " + brgName(p.brg);
+      }, function () {
+        hint.textContent = "الموقع مش متاح. افتح الموقع في الموبايل وشوف اتجاه " + brgName(p.brg);
+      }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 12000 });
+    } else hint.textContent = "الموقع مش متاح هنا. الاتجاه التقريبي " + brgName(p.brg);
+  }
+
+  function brgName(b) {
+    var names = ["الشمال", "الشمال الشرقي", "الشرق", "الجنوب الشرقي", "الجنوب", "الجنوب الغربي", "الغرب", "الشمال الغربي"];
+    return names[Math.round(((b % 360) / 45)) % 8];
+  }
+
+  function openList() {
+    css();
+    var w = document.getElementById("m2tw");
+    if (!w) {
+      w = el("div", { id: "m2tw", hidden: "" });
+      var items = "";
+      for (var i = 0; i < P.length; i++) {
+        var p = P[i];
+        items += '<button class="m2ti" type="button" data-i="' + i + '">' +
+          '<img src="' + p.img + '" alt="" loading="lazy">' +
+          '<span><span class="t1">' + p.name + "</span>" +
+          '<span class="t2">صورة من سنة ' + ad(p.year) + " · " + p.src + "</span></span></button>";
+      }
+      w.innerHTML = '<div id="m2th"><b>🏺 مصر زمان</b><button id="m2tx" type="button" aria-label="قفل">✕</button></div>' +
+        '<div id="m2tl"><p style="font-size:12.5px;opacity:.8;margin:0 0 12px;line-height:1.7">قف في المكان، افتح الكاميرا، وشوف المكان كان شكله إيه زمان. حرّك السلايدر عشان تقارن.</p>' + items + '</div>';
+      document.body.appendChild(w);
+      w.querySelector("#m2tx").onclick = function () { w.hidden = true; stopCam(); };
+      var bs = w.querySelectorAll(".m2ti");
+      for (var k = 0; k < bs.length; k++) {
+        bs[k].onclick = function () { openDetail(P[+this.getAttribute("data-i")]); };
+      }
+    }
+    w.hidden = false;
+  }
+
+  function chip() {
+    css();
+    if (document.getElementById("m2tchip")) return;
+    var b = el("button", { id: "m2tchip", type: "button" }, "🏺 مصر زمان");
+    b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); openList(); };
+    document.body.appendChild(b);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", chip);
+  else chip();
+  setTimeout(chip, 1500);
+  setInterval(function () { try { chip(); } catch (e) {} }, 3000);
+})();
