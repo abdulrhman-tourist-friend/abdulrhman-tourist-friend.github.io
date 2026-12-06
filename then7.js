@@ -100,7 +100,12 @@
     var s = norm(q);
     return /(احكيلي|قوليلي|قولي عن|كلمني عن|عايز اعرف|معلومات عن|حكايه|ايه حكايه|tell me about)/.test(s);
   }
-  function timeAnswer(p) {
+  var CATEN = { "موقع": "site", "معبد": "temple", "هرم": "pyramid", "مقبرة": "tomb", "متحف": "museum" };
+  var GOVEN = { "الجيزة": "Giza", "الأقصر": "Luxor", "أسوان": "Aswan", "القاهرة": "Cairo", "الإسكندرية": "Alexandria", "المنيا": "Minya", "سوهاج": "Sohag", "قنا": "Qena", "أسيوط": "Asyut", "الفيوم": "Fayoum", "بني سويف": "Beni Suef", "البحر الأحمر": "Red Sea", "جنوب سيناء": "South Sinai", "شمال سيناء": "North Sinai", "مطروح": "Matrouh", "الوادي الجديد": "New Valley", "البحيرة": "Beheira", "الشرقية": "Sharqia", "الغربية": "Gharbia", "المنوفية": "Menoufia", "القليوبية": "Qalyubia", "الدقهلية": "Dakahlia", "كفر الشيخ": "Kafr El Sheikh", "دمياط": "Damietta", "بورسعيد": "Port Said", "الإسماعيلية": "Ismailia", "السويس": "Suez" };
+  function catEn(c) { return CATEN[c] || "place"; }
+  function govEn(g) { return GOVEN[g] || g || "Egypt"; }
+
+  function timeAnswer(p, en) {
     var d = new Date(), t = null;
     try {
       var PT = window.PHOTO_TIMES || (typeof PHOTO_TIMES !== "undefined" ? PHOTO_TIMES : null);
@@ -108,6 +113,14 @@
     } catch (e) { t = null; }
     if (!t) return null;
     var w = t.bestDaylightWindow || t.bestWindow;
+    if (en) {
+      var et = "Best light for " + (p.en || p.ar) + " today:\n";
+      et += "• " + w[0] + " to " + w[1] + ", the golden hour: the sun sits low and the light is warm.\n";
+      et += "• Sunrise " + t.sunrise + ", sunset " + t.sunset + ", noon " + t.noon + " (the worst light of the day).\n";
+      et += "• Stand so the sun hits from about " + t.standBearing + " degrees so the facade is lit.\n";
+      et += "Tap the button below to open the place page.";
+      return { text: et, list: [p], en: true };
+    }
     var txt = "بص يا صاحبي، أحسن وقت تصور " + p.ar + " النهارده:\n";
     txt += "• من " + ar(w[0]) + " لـ " + ar(w[1]) + "، ده وقت الساعة الذهبية: الشمس واطية والنور دافي والصور بتطلع حلوة.\n";
     txt += "• الشروق " + ar(t.sunrise) + "، الغروب " + ar(t.sunset) + "، والزوال " + ar(t.noon) + " وهو أوحش وقت لأن الشمس فوق دماغك.\n";
@@ -115,8 +128,11 @@
     txt += "دوس على الزرار تحت يفتحلك صفحة المكان وكل حكايته.";
     return { text: txt, list: [p], en: false };
   }
-  function aboutAnswer(p) {
+  function aboutAnswer(p, en) {
     var s = String(p.s || "").trim();
+    if (en) {
+      return { text: (p.en || p.ar) + " is a " + catEn(p.c) + " in " + govEn(p.g) + ". Tap the button below for its page: the full story, photos and the best time to shoot it.", list: [p], en: true };
+    }
     if (!s) return null;
     var txt = p.ar + " (" + (p.c || "مكان") + " في " + (p.g || "مصر") + "):\n" + s;
     return { text: txt, list: [p], en: false };
@@ -179,9 +195,9 @@
   function build(q) {
     if (!places().length) return null;
     if (!isPlanQ(q)) {
-      var pp = findPlace(q);
-      if (pp && isTimeQ(q)) return timeAnswer(pp);
-      if (pp && isAboutQ(q)) return aboutAnswer(pp);
+      var pp = findPlace(q), en0 = isEn(q);
+      if (pp && isTimeQ(q)) return timeAnswer(pp, en0);
+      if (pp && isAboutQ(q)) return aboutAnswer(pp, en0);
       return null;
     }
     var d = days(q); if (!d) d = 2;
@@ -191,23 +207,23 @@
     var per = Math.ceil(list.length / d);
     var out = [], i, day, k;
     out.push(en
-      ? "🗺️ A " + d + "-day plan for " + gov + " — " + ar(list.length) + " places from my list, grouped so you do not run around:"
+      ? "🗺️ A " + d + "-day plan for " + govEn(gov) + " — " + list.length + " places from my list, grouped so you do not run around:"
       : "🗺️ خطة " + ar(d) + (d === 2 ? " يوم" : " أيام") + " في " + gov + " — " + ar(list.length) + " أماكن من اللي عندي، مرتبة جغرافياً عشان مش تلفف على الفاضي:");
     for (day = 0; day < d; day++) {
       var part = list.slice(day * per, day * per + per);
       if (!part.length) break;
       out.push("");
       var DN = ["الأول", "التاني", "التالت", "الرابع", "الخامس", "السادس"];
-      out.push(en ? "📅 Day " + ar(day + 1) : "📅 اليوم " + (DN[day] || ar(day + 1)));
+      out.push(en ? "📅 Day " + (day + 1) : "📅 اليوم " + (DN[day] || ar(day + 1)));
       for (k = 0; k < part.length; k++) {
         var p = part[k];
         var slot = k < Math.ceil(part.length / 2) ? (en ? "Morning" : "الصبح") : (en ? "Afternoon" : "بعد الضهر");
-        out.push("• " + slot + ": " + (en ? (p.en || p.ar) : p.ar) + " (" + p.c + ") — " + line(p, en));
+        out.push("• " + slot + ": " + (en ? (p.en || p.ar) + " (" + catEn(p.c) + ", " + govEn(p.g) + ")" : p.ar + " (" + p.c + ") — " + line(p, en)));
       }
     }
     out.push("");
     out.push(en
-      ? "Tap any place below to open its page and full story. Every place page also has a \"best time to photograph\" card."
+      ? "Tap any place below to open its page: photos, the full story (in Arabic) and its best time to photograph."
       : "دوس على أي مكان تحت يفتحلك صفحته وقصته كاملة، وفي كل صفحة زرار «أحسن وقت للتصوير».");
     return { text: out.join("\n"), list: list, en: en, gov: gov, d: d };
   }
