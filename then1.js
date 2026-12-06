@@ -46,9 +46,9 @@
   ];
 
   function css() {
-    if (document.getElementById("m2tcss")) return;
+    if (document.getElementById("m2thencss")) return;
     var s = document.createElement("style");
-    s.id = "m2tcss";
+    s.id = "m2thencss";
     s.textContent =
       "#m2tchip{position:fixed;z-index:9985;left:12px;bottom:84px;display:flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;border:1px solid rgba(217,178,100,.65);background:rgba(11,22,48,.9);color:#f7eed8;font:inherit;font-weight:800;font-size:12.5px;cursor:pointer;box-shadow:0 8px 22px rgba(4,10,24,.35)}" +
       "#m2tw{position:fixed;inset:0;z-index:9993;background:#0b1630;color:#f7eed8;display:flex;flex-direction:column;font-family:inherit}" +
