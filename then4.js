@@ -1,6 +1,6 @@
 (function () {
   if (window.__m2mu) return; window.__m2mu = 1;
-  var PHOTOS_V = 5, CHUNK = 80;
+  var PHOTOS_V = 6, CHUNK = 80;
   var AR = "٠١٢٣٤٥٦٧٨٩";
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
   function el(t, a, k) {
@@ -140,6 +140,8 @@
       m[g]++;
     }
     out.sort(function (a, b) { return m[b] - m[a]; });
+    var gi = out.indexOf("مصر عام");
+    if (gi > -1) { out.splice(gi, 1); out.push("مصر عام"); }
     return out;
   }
   function chipsRender() {
@@ -197,6 +199,8 @@
         byGov[g].push(list[i]);
       }
       order.sort(function (a, b) { return byGov[b].length - byGov[a].length; });
+      var gi2 = order.indexOf("مصر عام");
+      if (gi2 > -1) { order.splice(gi2, 1); order.push("مصر عام"); }
       for (i = 0; i < order.length; i++) {
         var arr = byGov[order[i]].sort(groupOrder);
         entries.push({ g: order[i], c: arr.length });
