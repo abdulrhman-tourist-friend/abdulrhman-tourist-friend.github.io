@@ -219,10 +219,16 @@
           '<span class="t2">' + dl(p) + " · " + sc(p) + "</span></span></button>";
       }
       w.innerHTML = '<div id="m2th"><b>' + T("🏺 مصر زمان", "🏺 Old Egypt") + '</b><button id="m2tx" type="button" aria-label="قفل">✕</button></div>' +
-        '<div id="m2tl"><p style="font-size:12.5px;opacity:.8;margin:0 0 12px;line-height:1.7">' + T("قف في المكان، افتح الكاميرا، وشوف المكان كان شكله إيه زمان. حرّك السلايدر عشان تقارن.", "Stand at the spot, open the camera, and see what the place looked like long ago. Move the slider to compare.") + '</p>' + items +
+        '<div id="m2tl"><button id="m2tmu" type="button" style="margin:0 0 12px;width:100%;padding:12px;border-radius:12px;border:1px solid rgba(217,178,100,.45);background:rgba(217,178,100,.12);color:inherit;font:inherit;font-weight:700;cursor:pointer">🖼️ ' + T("متحف الصور", "Photo museum") + ' ‹</button>' + '<p style="font-size:12.5px;opacity:.8;margin:0 0 12px;line-height:1.7">' + T("قف في المكان، افتح الكاميرا، وشوف المكان كان شكله إيه زمان. حرّك السلايدر عشان تقارن.", "Stand at the spot, open the camera, and see what the place looked like long ago. Move the slider to compare.") + '</p>' + items +
         '<button id="m2tplan" type="button" style="margin:14px 0 0;width:100%;padding:12px;border-radius:12px;border:1px solid rgba(217,178,100,.35);background:rgba(255,255,255,.05);color:inherit;font:inherit;font-weight:700;cursor:pointer">📋 ' + T("خطط وبرامج", "Plans and programs") + '</button></div>';
       document.body.appendChild(w);
       w.querySelector("#m2tx").onclick = function () { w.hidden = true; stopCam(); };
+      var mb = w.querySelector("#m2tmu");
+      if (mb) mb.onclick = function () {
+        w.hidden = true;
+        try { stopCam(); } catch (e) {}
+        try { if (window.M2_MUSEUM_OPEN) window.M2_MUSEUM_OPEN(); } catch (e) {}
+      };
       var pb = w.querySelector("#m2tplan");
       if (pb) pb.onclick = function () {
         w.hidden = true;
@@ -281,7 +287,7 @@
   setInterval(function () { try { chip(); } catch (e) {} }, 3000);
 })();
 (function(){try{var s2=document.createElement("script");s2.src="then2.js?v=4";document.body.appendChild(s2);}catch(e){}})();
-(function(){try{var s4=document.createElement("script");s4.src="then4.js?v=12";document.body.appendChild(s4);}catch(e){}})();
+(function(){try{var s4=document.createElement("script");s4.src="then4.js?v=13";document.body.appendChild(s4);}catch(e){}})();
 (function(){try{var p5=document.createElement("script");p5.src="phototime.js?v=1";p5.onload=function(){try{var s5=document.createElement("script");s5.src="then5.js?v=2";document.body.appendChild(s5);}catch(e){}};document.body.appendChild(p5);}catch(e){}})();
 (function(){try{var a3=document.createElement("script");a3.src="places-300.js?v=4";a3.onload=function(){try{var s6=document.createElement("script");s6.src="then6.js?v=10";document.body.appendChild(s6);}catch(e){}};document.body.appendChild(a3);}catch(e){}})();
 (function(){try{var s7=document.createElement("script");s7.src="then7.js?v=12";document.body.appendChild(s7);}catch(e){}})();

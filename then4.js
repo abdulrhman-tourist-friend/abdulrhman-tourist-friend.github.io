@@ -396,6 +396,7 @@
 
   // home tile
   function tile() {
+    return true; // المتحف بقى جوه «مصر زمان»
     var host = document.getElementById("h4cards");
     var ref = document.getElementById("h4cThen") || document.getElementById("h4cTr");
     if (!host || !ref) return false;
