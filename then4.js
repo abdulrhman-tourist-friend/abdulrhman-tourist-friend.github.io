@@ -182,7 +182,7 @@
     for (i = 0; i < items.length; i++) if (match(items[i])) list.push(items[i]);
     entries = [];
     if (!list.length) { head.textContent = "مفيش نتايج"; return; }
-    head.textContent = String(list.length) + " صورة" + (state.q ? " في البحث" : "");
+    head.textContent = ar(list.length) + " صورة" + (state.q ? " في البحث" : "");
     if (state.near && geo) {
       for (i = 0; i < list.length; i++) {
         var p = list[i];
@@ -230,7 +230,7 @@
     function go() {
       var nw = im.naturalWidth, nh = im.naturalHeight; if (!nw || !nh) return;
       var cw0 = (c[2] - c[0]) * nw, ch0 = (c[3] - c[1]) * nh; if (cw0 < 4 || ch0 < 4) return;
-      var bw = box.clientWidth, bh = box.clientHeight, sc;
+      var bw = box.clientWidth || parseFloat(box.style.width) || 84, bh = box.clientHeight || parseFloat(box.style.height) || 60, sc;
       if (mode === "fit") { sc = Math.min(bw / cw0, maxH / ch0); bw = cw0 * sc; bh = ch0 * sc; box.style.width = bw + "px"; box.style.height = bh + "px"; }
       else { sc = Math.max(bw / cw0, bh / ch0); }
       im.style.cssText = "position:absolute;max-width:none;max-height:none;object-fit:fill;width:" + (nw * sc) + "px;height:" + (nh * sc) + "px;left:" + (-(c[0] * nw * sc) + (bw - cw0 * sc) / 2) + "px;top:" + (-(c[1] * nh * sc) + (bh - ch0 * sc) / 2) + "px";
@@ -264,7 +264,7 @@
       if (e.g != null) {
         var h = el("div", { cls: "m2mug" });
         h.appendChild(el("div", null, e.g));
-        h.appendChild(el("span", null, String(e.c) + " صورة"));
+        h.appendChild(el("span", null, ar(e.c) + " صورة"));
         frag.appendChild(h);
       } else frag.appendChild(row(e.p));
     }

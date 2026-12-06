@@ -76,7 +76,7 @@
     [/^الشروق\s+(\S+)\s+الصبح\s+·\s+الغروب\s+(\S+)\s+(الصبح|العصر|بالليل)$/, function (m) { return "Sunrise " + m[1] + " AM · Sunset " + m[2] + " " + (m[3] === "الصبح" ? "AM" : "PM"); }],
     [/^(\S+)\s+مكان$/, function (m) { return m[1] + " places"; }],
     [/^(\S+)\s+مكان في\s+(\S+)\s+محافظة$/, function (m) { return m[1] + " places in " + m[2] + " governorates"; }],
-    [/^(\S+)\s+صورة$/, function (m) { return m[1] + " photos"; }],
+    [/^(\S+)\s+صورة$/, function (m) { return west(m[1]) + " photos"; }],
     [/^عقد\s+(\S+)$/, function (m) { return m[1] + "s"; }],
     [/^تاريخ غير معروف$/, function () { return "Unknown date"; }],
     [/^حوالي\s+(\S+)$/, function (m) { return "c." + m[1]; }],
@@ -234,7 +234,7 @@
       if (te) out = prefix + " " + te;
     }
     if(out==null && /^[٠-٩0-9:.° -]+$/.test(t))out=west(t);
-    if(out==null && /^أقدم الصور \([٠-٩0-9]+\)$/.test(t))out=t.replace("أقدم الصور","Oldest photos");
+    if(out==null && /^أقدم الصور \([٠-٩0-9]+\)$/.test(t))out=west(t.replace("أقدم الصور","Oldest photos"));
     if (out == null) return;
     out = west(out).trim();
     setText(n,raw,raw.replace(t,out));
