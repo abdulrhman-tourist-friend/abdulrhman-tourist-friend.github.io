@@ -1012,7 +1012,7 @@ function paint(){
  }
  if(nt)nt.textContent=o?(ar()?"آخر تحديث ":"Updated ")+stamp(o)+(ar()?" · سعر مرجعي بيتغير كل يوم، مش سعر البنك.":" · A reference rate that changes daily, not a bank rate."):(ar()?"محتاج نت مرة واحدة عشان نجيب السعر":"Needs a connection once to fetch the rate");
  var eg=w.querySelector("#m2meg"),fo=w.querySelector("#m2mfor");
- if(eg&&fo&&egpIn){var v=nm(egpIn);fo.value=v>0&&r>0?fmt(v*r):""}
+ if(eg&&fo&&egpIn){var v=nm(egpIn);fo.value=v>0&&r>0?fmt(v/r):""}
 }
 setInterval(function(){try{var cu=document.getElementById("cu");if(!cu||cu.hidden)return;build()}catch(e){}},700);
 }()}catch(e){}
