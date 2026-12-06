@@ -167,7 +167,7 @@
       var h = el("div", { id: "m2th2" });
       var back = el("button", { id: "m2tb2", type: "button" }, "→");
       back.onclick = function () { w.hidden = true; if (AU) AU.pause(); var sh = document.getElementById("m2sheet"); if (sh) sh.style.display = ""; };
-      h.appendChild(back); h.appendChild(el("div", { id: "m2tt2" }, "الجولات الصوتية"));
+      h.appendChild(back); h.appendChild(el("div", { id: "m2tt2" }, "جولة صوتية بالـGPS"));
       var sr = el("div", { id: "m2tsearch" });
       sr.appendChild(el("span", { id: "m2tqi" }, "🔎"));
       var q = el("input", { id: "m2tq", type: "search", placeholder: "دوّر على مكان أو محافظة…", autocomplete: "off" });
@@ -256,7 +256,7 @@
       b.id = "m2tours";
       var w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT, null, false), n;
       while ((n = w.nextNode())) {
-        if (n.nodeValue && n.nodeValue.trim().length > 1) { n.nodeValue = "الجولات الصوتية"; break; }
+        if (n.nodeValue && n.nodeValue.trim().length > 1) { n.nodeValue = (document.documentElement.lang || "").indexOf("en") === 0 ? "GPS audio tour" : "جولة صوتية بالـGPS"; break; }
       }
       var w2 = document.createTreeWalker(b, NodeFilter.SHOW_TEXT, null, false), n2;
       while ((n2 = w2.nextNode())) {
@@ -283,4 +283,5 @@
   setTimeout(boot, 4000);
   setInterval(function () { try { boot(); } catch (e) {} }, 3000);
   setInterval(function () { try { injectSheet(); } catch (e) {} }, 400);
+  window.M2_TOURS_OPEN = open;
 })();

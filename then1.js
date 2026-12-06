@@ -318,6 +318,14 @@
       }
       t.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); openList(); }, true);
       orig.insertAdjacentElement("afterend", t);
+      var t2 = orig.cloneNode(true);
+      t2.id = "h4cTour";
+      var lb2 = t2.querySelector(".lb");
+      if (lb2) lb2.textContent = T("جولة صوتية بالـGPS", "GPS audio tour");
+      var ic2 = t2.querySelector(".ic");
+      if (ic2) ic2.innerHTML = '<span style="font-size:20px;line-height:1">🎧</span>';
+      t2.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); try { if (window.M2_TOURS_OPEN) window.M2_TOURS_OPEN(); } catch (x) {} }, true);
+      t.insertAdjacentElement("afterend", t2);
       orig.style.display = "none";
       orig.setAttribute("aria-hidden", "true");
     } catch (e) {}
@@ -338,7 +346,7 @@
   setTimeout(chip, 1500);
   setInterval(function () { try { chip(); } catch (e) {} }, 3000);
 })();
-(function(){try{var s2=document.createElement("script");s2.src="then2.js?v=4";document.body.appendChild(s2);}catch(e){}})();
+(function(){try{var s2=document.createElement("script");s2.src="then2.js?v=5";document.body.appendChild(s2);}catch(e){}})();
 (function(){try{var s4=document.createElement("script");s4.src="then4.js?v=13";document.body.appendChild(s4);}catch(e){}})();
 (function(){try{var p5=document.createElement("script");p5.src="phototime.js?v=1";p5.onload=function(){try{var s5=document.createElement("script");s5.src="then5.js?v=2";document.body.appendChild(s5);}catch(e){}};document.body.appendChild(p5);}catch(e){}})();
 (function(){try{var a3=document.createElement("script");a3.src="places-300.js?v=4";a3.onload=function(){try{var s6=document.createElement("script");s6.src="then6.js?v=10";document.body.appendChild(s6);}catch(e){}};document.body.appendChild(a3);}catch(e){}})();

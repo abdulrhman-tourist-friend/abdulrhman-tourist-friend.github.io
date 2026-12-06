@@ -57,7 +57,7 @@ function stop(){if(watch!=null&&navigator.geolocation){navigator.geolocation.cle
 function play(i){var p=PL[i];if(!p)return;var t="en"===C()?1:0;cur=i;var stt=ov.querySelector("#m2tst");if(stt)stt.textContent=L(a.np)+p.n[t];var ok=SP(p.t[t]);warned=!ok;show(i)}function show(i){var p=PL[i];if(!p||!ov)return;var t="en"===C()?1:0,sb=ov.querySelector("#m2tstory");if(!sb)return;sb.innerHTML="<b>"+F(p.n[t])+"</b>"+(warned?"<div class=\"m2twarn on\">"+F(L(a.voice))+"</div>":"")+"<p>"+F(p.t[t])+"</p>";sb.classList.add("on");try{sb.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}}
 var bt=document.createElement("button");bt.id="m2tour";bt.type="button";bt.style.display="none";bt.onclick=open;
 function mount(){if(!document.body)return setTimeout(mount,40);document.body.appendChild(bt);inject()}
-function inject(){try{if(document.getElementById("m2trow"))return;var bs=document.querySelectorAll("button.m2lo");for(var i=0;i<bs.length;i++){var x=bs[i].textContent||"";if(x.indexOf("سر الكنز")>=0||/treasure/i.test(x)){var b=bs[i].cloneNode(true);b.id="m2trow";b.textContent="en"===C()?"GPS audio tour":"جولة صوتية بالـGPS";b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();try{var sh=document.getElementById("m2sheet");if(sh){sh.classList.remove("show");sh.style.display="none"}}catch(q){}open()},true);bs[i].parentNode.appendChild(b);return}}}catch(e){}}
+function inject(){return;try{if(document.getElementById("m2trow"))return;var bs=document.querySelectorAll("button.m2lo");for(var i=0;i<bs.length;i++){var x=bs[i].textContent||"";if(x.indexOf("سر الكنز")>=0||/treasure/i.test(x)){var b=bs[i].cloneNode(true);b.id="m2trow";b.textContent="en"===C()?"GPS audio tour":"جولة صوتية بالـGPS";b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();try{var sh=document.getElementById("m2sheet");if(sh){sh.classList.remove("show");sh.style.display="none"}}catch(q){}open()},true);bs[i].parentNode.appendChild(b);return}}}catch(e){}}
 function watchMenu(){try{var mo=new MutationObserver(function(){if(document.getElementById("m2trow"))return;clearTimeout(watchMenu.t);watchMenu.t=setTimeout(inject,250)});mo.observe(document.body,{childList:true,subtree:true})}catch(e){}}
 try{if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()}}}catch(e){}mount();watchMenu();
 }()}catch(e){}
@@ -1096,4 +1096,4 @@ function hook(){
 setInterval(function(){try{hook()}catch(e){}},700);
 }()}catch(e){}
 
-try{if(!document.getElementById("m2thenjs")){var s=document.createElement("script");s.id="m2thenjs";s.src="then1.js?v=56";s.defer=true;document.head.appendChild(s)}}catch(e){}
+try{if(!document.getElementById("m2thenjs")){var s=document.createElement("script");s.id="m2thenjs";s.src="then1.js?v=57";s.defer=true;document.head.appendChild(s)}}catch(e){}
