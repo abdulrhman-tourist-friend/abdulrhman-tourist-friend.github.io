@@ -322,7 +322,8 @@
     body.scrollTop = 0;
   }
   var loading = false, loaded = false;
-  function afterLoad() { if (ready && loaded) { chipsRender(); render(); } }
+  var pendQ0 = null;
+  function afterLoad() { if (ready && loaded) { chipsRender(); render(); if (pendQ) { state.q = pendQ; if (qBox) qBox.value = pendQ; pendQ = null; render(); } } }
   function failMsg() {
     if (!ready) return;
     body.innerHTML = "";
@@ -356,6 +357,14 @@
     return true;
   }
   window.M2_MUSEUM_OPEN = openMuseum;
+  var pendQ = null;
+  window.M2_MUSEUM_SEARCH = function (q) {
+    openMuseum();
+    if (qBox) qBox.value = q;
+    state.q = q || ""; state.gov = "all"; state.old = false; state.near = false;
+    if (loaded) { chipsRender(); render(); body.scrollTop = 0; }
+    else pendQ = q;
+  };
   window.M2_MUSEUM_DATA = function (arr) { items = (arr || []).map(map); loaded = true; if (!ready) { build(); ready = true; } chipsRender(); render(); };
 
   // home tile

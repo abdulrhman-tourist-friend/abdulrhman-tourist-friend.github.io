@@ -1,3 +1,4 @@
+window.M2_PHOTO_IDX={"تمثالا ممنون":{"n":6,"g":"الأقصر"},"الهرم الأكبر":{"n":78,"g":"الجيزة"},"حصن بابليون":{"n":9,"g":"القاهرة"},"دندرة":{"n":31,"g":"قنا"},"معبد الكرنك":{"n":211,"g":"الأقصر"},"أبيدوس":{"n":33,"g":"سوهاج"},"كلابشة":{"n":24,"g":"أسوان"},"أون":{"n":9,"g":"القاهرة"},"سرابيوم":{"n":13,"g":"الإسكندرية"},"مسجد السلطان حسن":{"n":4,"g":"القاهرة"},"قلعة صلاح الدين الأيوبي":{"n":7,"g":"القاهرة"},"مسجد محمد علي":{"n":16,"g":"القاهرة"},"أبو الهول":{"n":38,"g":"الجيزة"},"معبد الأقصر":{"n":171,"g":"الأقصر"},"معبد بيت الوالي":{"n":1,"g":"أسوان"},"أبو سمبل":{"n":54,"g":"أسوان"},"معبد إدفو":{"n":62,"g":"أسوان"},"منف":{"n":6,"g":"الجيزة"},"سقارة":{"n":34,"g":"الجيزة"},"معبد الدر":{"n":2,"g":"أسوان"},"أهرامات الجيزة":{"n":102,"g":"الجيزة"},"مدينة هابو":{"n":75,"g":"الأقصر"},"معبد فيلة":{"n":97,"g":"أسوان"},"إسنا":{"n":8,"g":"الأقصر"},"معبد الرامسيوم":{"n":46,"g":"الأقصر"},"أبو صير (البدرشين)":{"n":7,"g":"الجيزة"},"معبد كوم أمبو":{"n":149,"g":"أسوان"},"الدير البحري":{"n":37,"g":"الأقصر"},"جزيرة الفنتين":{"n":4,"g":"أسوان"},"مقابر بني حسن":{"n":8,"g":"المنيا"},"المدامود":{"n":1,"g":"الأقصر"},"معبد المحرقة":{"n":3,"g":"أسوان"},"هرم زوسر":{"n":12,"g":"الجيزة"},"مدينة طيبة الجنائزية":{"n":8,"g":"الأقصر"},"وادي الملوك":{"n":20,"g":"الأقصر"},"الجامع الأزهر":{"n":5,"g":"القاهرة"},"خان الخليلي":{"n":5,"g":"القاهرة"},"وادي السبوع":{"n":2,"g":"أسوان"},"المتحف المصري":{"n":13,"g":"القاهرة"},"الكاتبة نبوية موسى":{"n":1,"g":""},"تل العمارنة":{"n":6,"g":"المنيا"},"تل بسطة":{"n":3,"g":"الشرقية"},"دهشور":{"n":5,"g":"الجيزة"},"قلعة قايتباي":{"n":15,"g":"الإسكندرية"},"دير سانت كاترين":{"n":6,"g":"جنوب سيناء"},"معبد جرف حسين":{"n":1,"g":"أسوان"},"مسجد أحمد بن طولون":{"n":1,"g":"القاهرة"},"قصر إبريم":{"n":1,"g":"أسوان"},"واحة سيوة ومعبد آمون":{"n":7,"g":"مطروح"},"كابوريا - panoramio":{"n":1,"g":"الإسكندرية"},"كورنيش سوهاج - نادي التجديف - panoramio":{"n":1,"g":"سوهاج"},"شارع عبد الرؤوف من شرفة 02":{"n":1,"g":""}};
 (function () {
   if (window.__m2p3) return; window.__m2p3 = 1;
   var AR = "٠١٢٣٤٥٦٧٨٩";
@@ -18,6 +19,7 @@
     ".m2atg b{font-size:14px;color:#8a6a12}" +
     ".m2atg span{font-size:11px;color:#8b7a55}" +
     ".m2np{background:#fffdf7!important;border:1px solid #ece5d7!important;border-radius:14px!important;padding:12px 13px!important;margin:0 0 10px!important}" +
+    ".m2np .m2npi{width:38px;height:38px;border-radius:11px;background:#f4ecd8;color:#8a6a12;display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:8px}" +
     ".m2np h3{margin:0 0 4px!important;font-size:15px!important;color:#1b2a4a!important;font-weight:800!important}" +
     ".m2np .m2npm{font-size:11.5px;color:#8b7a55;margin-bottom:8px}" +
     ".m2np .m2nps{font-size:13px;line-height:1.95;color:#3c3323;white-space:pre-wrap}" +
@@ -52,12 +54,32 @@
     }
     return best;
   }
+  function photoQuery(name, gov) {
+    var idx = window.M2_PHOTO_IDX; if (!idx) return null;
+    var n = nm(name); if (!n || n.length < 3) return null;
+    var best = null, bg = nm(gov || "");
+    for (var k in idx) {
+      var kn = nm(k); if (!kn) continue;
+      if (kn === n || kn.indexOf(n) >= 0 || n.indexOf(kn) >= 0) {
+        var sameGov = bg && idx[k].g && nm(idx[k].g) === bg;
+        var score = idx[k].n + (sameGov ? 1000 : 0);
+        if (!best || score > best.s) best = { q: k, n: idx[k].n, s: score };
+      }
+    }
+    return best;
+  }
+  function catIcon(c) {
+    var m = { "هرم": "▲", "معبد": "🏛", "مقبرة": "⚱", "متحف": "🖼", "قلعة": "🏰", "مسجد": "🕌", "كنيسة": "⛪", "موقع": "📍", "مدينة": "🏙", "دير": "✝", "تمثال": "🗿", "واحة": "🌴", "محمية": "🌿", "بحيرة": "💧", "قصر": "🏛" };
+    return m[c] || "🏛";
+  }
   function newCard(p) {
     var c = el("div", "fi m2np");
     c.setAttribute("data-lat", p.la);
     c.setAttribute("data-lon", p.lo);
     c.setAttribute("data-par", p.ar);
     c.setAttribute("data-city", p.g);
+    var ic = el("div", "m2npi", catIcon(p.c));
+    c.appendChild(ic);
     var h = el("h3", null, p.ar);
     c.appendChild(h);
     var meta = el("div", "m2npm", "📍 " + p.g + (p.c ? " · " + p.c : ""));
@@ -74,6 +96,14 @@
         };
         c.appendChild(b);
       }
+    }
+    var pq = photoQuery(p.ar, p.g);
+    if (pq) {
+      var pb = el("button", "m2npt", "🏺 " + ar(pq.n) + " صورة قديمة للمكان");
+      pb.onclick = function () {
+        try { if (window.M2_MUSEUM_SEARCH) window.M2_MUSEUM_SEARCH(pq.q); } catch (e) {}
+      };
+      c.appendChild(pb);
     }
     if (p.sr && p.sr.length) {
       var src = el("div", "m2npsrc");
