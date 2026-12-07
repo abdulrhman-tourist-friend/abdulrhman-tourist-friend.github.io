@@ -170,12 +170,33 @@
       "}" + "@media (max-width:700px){#m2tchip{display:none!important}}";
     (document.head || document.documentElement).appendChild(s);
   }
+  function nuke() {
+    try {
+      if (!("serviceWorker" in navigator)) return;
+      var K = "m2clean4";
+      navigator.serviceWorker.getRegistrations().then(function (rs) {
+        var any = false;
+        for (var i = 0; i < rs.length; i++) { any = true; try { rs[i].unregister(); } catch (e) {} }
+        var done = function () {
+          if (any && !sessionStorage.getItem(K)) {
+            try { sessionStorage.setItem(K, "1"); location.reload(); } catch (e) {}
+          }
+        };
+        if (window.caches && caches.keys) {
+          caches.keys().then(function (ks) {
+            Promise.all(ks.map(function (k) { return caches.delete(k); })).then(done).catch(done);
+          }).catch(done);
+        } else { done(); }
+      }).catch(function () {});
+    } catch (e) {}
+  }
   var pending = null;
   function schedule() {
     if (pending) return;
     pending = setTimeout(function () { pending = null; try { walk(); } catch (e) {} }, 120);
   }
   function boot() {
+    try { nuke(); } catch (e) {}
     loadLang();
     schedule();
     try { new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}
