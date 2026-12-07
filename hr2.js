@@ -38,7 +38,9 @@
       out.push(CU[p] ? t("cu." + CU[p]) : (ar ? p : (it.cuen || p)));
     }
     if (!out.length) return ar ? cu : (it.cuen || cu);
-    return out.join(ar ? " و " : " " + t("common.and") + " ");
+    var uniq = [], j;
+    for (j = 0; j < out.length; j++) if (uniq.indexOf(out[j]) < 0) uniq.push(out[j]);
+    return uniq.join(ar ? " و " : " " + t("common.and") + " ");
   }
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
 
