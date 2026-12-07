@@ -306,6 +306,8 @@
   st.textContent = "@keyframes m2lg{from{transform:translateY(0) scale(1)}to{transform:translateY(-9px) scale(1.03)}}"
     + "#splash #pyr.m2logo{width:min(72vw,300px);height:auto;margin-top:5vh;border-radius:20px;box-shadow:0 14px 34px rgba(0,0,0,.38);animation:m2lg 3.4s ease-in-out infinite alternate}"
     + "#home4 #m2tgCard{display:none!important}"
+    + "#h4cTour .lb,#h4cTour{white-space:nowrap!important;font-size:12.5px!important}"
+    + "#home4 #h4cards #h4cInfo{grid-column:1/-1!important}"
     + "#m2plc{display:none!important}"
     + "#home4{background-image:linear-gradient(rgba(253,246,233,.52) 0%,rgba(253,246,233,.70) 45%,rgba(253,246,233,.90) 100%)!important}"
     + "#m2ptr{position:fixed;top:0;left:0;right:0;height:0;display:flex;align-items:center;justify-content:center;background:#14213d;color:#f4e3b3;font:700 13px/1 inherit;overflow:hidden;z-index:99;transition:height .18s}";
@@ -324,6 +326,8 @@
   }
   function ready() {
     load();
+    var tgc = document.getElementById("m2tgCard");
+    if (tgc && tgc.parentNode) { try { tgc.parentNode.removeChild(tgc); } catch (e) {} }
     var pyr = document.getElementById("pyr");
     if (pyr && window.LOGO && pyr.tagName.toLowerCase() !== "img") {
       var img = document.createElement("img");
