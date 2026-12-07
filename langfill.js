@@ -170,10 +170,19 @@
       "}" + "@media (max-width:700px){#m2tchip{display:none!important}}";
     (document.head || document.documentElement).appendChild(s);
     try {
-      if (window.innerWidth <= 700) {
-        var ch = document.getElementById("m2tchip");
-        if (ch) ch.style.setProperty("display", "none", "important");
-      }
+      if (window.__chipoff) return;
+      window.__chipoff = 1;
+      var off = function () {
+        if (window.innerWidth > 700) return;
+        var c = document.getElementById("m2tchip");
+        if (c && c.style.display !== "none") {
+          c.style.setProperty("display", "none", "important");
+        }
+      };
+      off();
+      window.addEventListener("resize", off);
+      setInterval(off, 400);
+      new MutationObserver(off).observe(document.body, {childList: true, subtree: true});
     } catch (e) {}
   }
   function nuke() {
