@@ -1,0 +1,25 @@
+name: sync
+on:
+  push:
+    paths:
+      - '.github/workflows/*m2hr9*'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: write
+        run: |
+          set -e
+          P=$(ls *payload*.b64 | head -1)
+          base64 -d "$P" > /tmp/p.tar.gz
+          tar xzf /tmp/p.tar.gz -C .
+          rm -f "$P" .github/workflows/*m2hr*.yml
+          node --check app-bundle3.js
+          git config user.name "abdulrhman-tourist-friend"
+          git config user.email "wegoog510@gmail.com"
+          git add -A
+          git commit -m "تحديث من المطور عبد الرحمن هاني"
+          git push origin HEAD:refs/heads/main
