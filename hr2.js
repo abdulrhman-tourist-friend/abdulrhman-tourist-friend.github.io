@@ -257,6 +257,7 @@
     css();
     var go = function () {
       delegate();
+      try { var _o = host(); if (_o && _o.className.indexOf("on") >= 0) render(); } catch (e) {}
       var n = 0;
       var iv = setInterval(function () {
         n++;
@@ -264,12 +265,13 @@
         if (ok || n > 60) clearInterval(iv);
       }, 1000);
     };
-    var _c = (window.M2I18N && window.M2I18N.cur) ? window.M2I18N.cur() : "ar";
+    var _c = "ar";
+    try { _c = (window.M2I18N && window.M2I18N.cur) ? window.M2I18N.cur() : (localStorage.getItem("lang") || "ar"); } catch (e) { _c = "ar"; }
     var _has = function (k) { return !!(window.M2I18N && window.M2I18N.has && window.M2I18N.has(k)); };
     var _lst = [];
     if (!_has("ar")) _lst.push("m2i18n.js", "langs/ar.js");
     if (!_has("en")) _lst.push("langs/en.js");
-    if (_c && !_has(_c)) _lst.push("langs/" + _c + ".js");
+    if (_c && _c !== "ar" && _c !== "en") _lst.push("langs/" + _c + ".js");
     seq(_lst, go);
   }
 
