@@ -1,3 +1,4 @@
+
 /* "Islam in Egypt" panel: prayer times (moved here) and, when its data arrives, the history timeline */
 (function(){try{
 var pr=document.getElementById('pr'),body=document.getElementById('prbody'),prt=document.getElementById('prt'),prb=document.getElementById('prb');
@@ -16,17 +17,16 @@ function title(){var t=ar()?'🕌 الديانات في مصر':'🕌 Religions 
 function hist(k){var a=ar(),D=dat(k);ib.textContent='';
  ib.appendChild(mk('div','isn',a?(k==='christ'?'خط زمني مختصر لتاريخ المسيحية في مصر. التواريخ والتفاصيل من المصادر المكتوبة تحت كل عصر.':'خط زمني مختصر لتاريخ الإسلام في مصر من الفتح لحد النهارده. التواريخ والتفاصيل من المصادر المكتوبة تحت كل عصر.'):(k==='christ'?'A short timeline of Christianity in Egypt. Dates and details come from the sources listed under each era.':'A short timeline of Islam in Egypt from the conquest to today. Dates and details come from the sources listed under each era.')));
  D.forEach(function(e){var d=mk('div','isc');d.appendChild(mk('div','nm',a?(e.era_ar||e.title_ar||e.name_ar):(e.era_en||e.title_en||e.name_en)));
-  var yr=(a?e.years:(e.years_en||e.years))||e.period||e.year;if(yr)d.appendChild(mk('span','bdg',String(yr)));if(e.sure===false)d.appendChild(mk('span','bdg mid',a?'مش مؤكد':'Not sure'));
-  var tt=a?e.title_ar:e.title_en;if(tt)d.appendChild(mk('p',null,tt));var tx=a?(e.body_ar||e.what_ar||e.text_ar):(e.body_en||e.what_en||e.text_en);if(tx)d.appendChild(mk('p',null,tx));
-  ((e.src||'').match(/https?:\/\/[^\s,]+/g)||[]).forEach(function(u,i){var l=mk('a',null,(a?'المصدر ':'Source ')+(i+1));l.href=u;l.target='_blank';l.rel='noopener';d.appendChild(l)});
-  ib.appendChild(d)})}
+ var yr=(a?e.years:(e.years_en||e.years))||e.period||e.year;if(yr)d.appendChild(mk('span','bdg',String(yr)));if(e.sure===false)d.appendChild(mk('span','bdg mid',a?'مش مؤكد':'Not sure'));
+ var tt=a?e.title_ar:e.title_en;if(tt)d.appendChild(mk('p',null,tt));var tx=a?(e.body_ar||e.what_ar||e.text_ar):(e.body_en||e.what_en||e.text_en);if(tx)d.appendChild(mk('p',null,tx));
+ ((e.src||'').match(/https?:\/\/[^\s,]+/g)||[]).forEach(function(u,i){var l=mk('a',null,(a?'المصدر ':'Source ')+(i+1));l.href=u;l.target='_blank';l.rel='noopener';d.appendChild(l)});
+ ib.appendChild(d)})}
 function show(){var h=hasHist(),a=ar();tabs.textContent='';tabs.style.display=h?'':'none';
  if(h){[['pray','🕌 مواقيت الصلاة','🕌 Prayer times'],['hist','📜 تاريخ الإسلام في مصر','📜 Islam in Egypt: history'],['christ','⛪ تاريخ المسيحية في مصر','⛪ Christianity in Egypt: history']].filter(function(c){return c[0]==='pray'||dat(c[0])}).forEach(function(c){var b=mk('button',c[0]===tab?'on':'',a?c[1]:c[2]);b.type='button';b.onclick=function(){tab=c[0];show()};tabs.appendChild(b)})}
  else tab='pray';
  body.style.display=tab==='pray'?'':'none';ib.hidden=tab==='pray';if(tab!=='pray')hist(tab);title()}
 new MutationObserver(function(){title()}).observe(prt,{childList:true,characterData:true,subtree:true});
 prb.addEventListener('click',function(){tab='pray';show()});
-window.RELOPEN=function(k){prb.click();tab=k;show()};
 var _ri=render;render=function(){_ri.apply(this,arguments);prb.textContent=ar()?'🕌 الديانات في مصر':'🕌 Religions in Egypt';title();if(!pr.hidden)show()};
 prb.textContent=ar()?'🕌 الديانات في مصر':'🕌 Religions in Egypt';
 }catch(e){}})();
@@ -37,21 +37,16 @@ var gb=[].slice.call(t.querySelectorAll('.gbtn'));
 function B(id){return document.getElementById(id)}
 var G=[
  [['🚨 أساسيات','🚨 Essentials'],['emb','phb','cub','hib','shb']],
- [['🕌 الديانات في مصر','🕌 Religions in Egypt'],['isb','pyb','chb']],
- [['🛂 قبل ما تسافر','🛂 Before you travel'],['apb','vsb','sfb']],
- [['🗺 خطط وزور','🗺 Plan and explore'],['itb','plb','atb','gvb','g2','mapb']],
+ [['🕌 الديانات في مصر','🕌 Religions in Egypt'],['prb']],
+ [['🛂 قبل ما تسافر','🛂 Before you travel'],['apb']],
+ [['🗺 خطط وزور','🗺 Plan and explore'],['itb','plb','atb','m2hrb','gvb','g2','mapb']],
  [['🚕 تنقل','🚕 Getting around'],['tpb','tvb']],
  [['🍽 أكل وشرب','🍽 Food and drink'],['fnb','fdb','drb']],
  [['🏛️ ثقافة وتاريخ','🏛️ Culture and history'],['trb','hxb','hgb']],
  [['🎲 تسلية','🎲 Fun'],['qzb','rfb']],
- [['ℹ️ المعلومات المهمة','ℹ️ Important info'],['g0','g1','gfb']]];
-function R(k){if(!k)return null;var m=/^g(\d)$/.exec(k);return m?gb[+m[1]]||null:B(k)}
+ [['ℹ️ المعلومات المهمة','ℹ️ Important info'],['vsb','g0','g1','sfb','gfb']]];
+function R(k){if(!k)return null;var m=/^g(\d)$/.exec(k);return m?t.querySelectorAll('.gbtn')[+m[1]]||null:B(k)}
 var oldtg=[].slice.call(t.querySelectorAll('.tg'));
-var REL=[['isb','hist','🕌 الإسلام','🕌 Islam','#2a6f97'],['pyb','pray','🕐 مواقيت الصلاة','🕐 Prayer times','#2f6f6b'],['chb','christ','⛪ المسيحية','⛪ Christianity','#7a5a2a']];
-var rst=document.createElement('style');rst.textContent='#prb{display:none!important}'+REL.map(function(r){return '#'+r[0]+'{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:'+r[4]+';color:#fff;font:inherit;cursor:pointer}'}).join('');document.head.appendChild(rst);
-REL.forEach(function(r){var b=document.createElement('button');b.id=r[0];b.type='button';b.onclick=function(){document.body.classList.remove('drawer');if(window.RELOPEN)window.RELOPEN(r[1])};t.appendChild(b)});
-function relab(){var a=typeof L!=='undefined'&&L==='ar';REL.forEach(function(r){var b=B(r[0]);if(b)b.textContent=a?r[2]:r[3]})}
-relab();
 var stc=B('stc');
 var heads=[];
 G.forEach(function(g){var h=document.createElement('div');h.className='tg';h.setAttribute('data-ar',g[0][0]);h.setAttribute('data-en',g[0][1]);heads.push(h)});
@@ -64,7 +59,7 @@ function place(){if(busy||ok())return;busy=true;var a=typeof L!=='undefined'&&L=
  oldtg.forEach(function(d){d.style.display='none'});
  seq().forEach(function(c){t.appendChild(c)});busy=false}
 place();
-var _rm=render;render=function(){_rm.apply(this,arguments);relab();var a=typeof L!=='undefined'&&L==='ar';heads.forEach(function(h,i){h.textContent=G[i][0][a?0:1]});place();setTimeout(place,0)};
+var _rm=render;render=function(){_rm.apply(this,arguments);var a=typeof L!=='undefined'&&L==='ar';heads.forEach(function(h,i){h.textContent=G[i][0][a?0:1]});place();setTimeout(place,0)};
 new MutationObserver(function(){place()}).observe(t,{childList:true});
 setTimeout(place,1500);setTimeout(place,4000);
 }catch(e){}})();
@@ -72,9 +67,9 @@ setTimeout(place,1500);setTimeout(place,4000);
 /* Governorate guide: chip per governorate, a card per place. A governorate = one data file + one line in GOV. */
 (function(){try{
 var t=document.getElementById('tools');if(!t)return;
-/* [slug, Arabic name, English name]. Data file: places-<slug>.js sets window.PLACES_<SLUG> (upper case, - becomes _). */
+/* [slug, Arabic name, English name]. Data file: places-.js sets window.PLACES_ (upper case, - becomes _). */
 var GOV=[['cairo','القاهرة','Cairo'],['giza','الجيزة','Giza'],['alex','الإسكندرية','Alexandria'],['luxor','الأقصر','Luxor'],['aswan','أسوان','Aswan'],['redsea','البحر الأحمر','Red Sea'],['ssinai','جنوب سيناء','South Sinai'],['nsinai','شمال سيناء','North Sinai'],['suez','السويس','Suez'],['ismailia','الإسماعيلية','Ismailia'],['portsaid','بورسعيد','Port Said'],['fayoum','الفيوم','Fayoum'],['matrouh','مطروح','Matrouh'],['minya','المنيا','Minya'],['asyut','أسيوط','Asyut'],['sohag','سوهاج','Sohag'],['qena','قنا','Qena'],['newvalley','الوادي الجديد','New Valley'],['benisuef','بني سويف','Beni Suef'],['qalyubia','القليوبية','Qalyubia'],['menoufia','المنوفية','Menoufia'],['gharbia','الغربية','Gharbia'],['dakahlia','الدقهلية','Dakahlia'],['sharqia','الشرقية','Sharqia'],['damietta','دمياط','Damietta'],['kafrelsheikh','كفر الشيخ','Kafr El Sheikh'],['beheira','البحيرة','Beheira']];
-/* data files: places-<slug>.js, unless a slug is listed in BUNDLE (several governorates in one file) */
+/* data files: places-.js, unless a slug is listed in BUNDLE (several governorates in one file) */
 var BUNDLE={};['giza','fayoum','matrouh','suez','ismailia','portsaid','qena','sohag','minya','newvalley','asyut','benisuef','nsinai'].forEach(function(s){BUNDLE[s]='places-b2.js'});
 ['sharqia','gharbia','dakahlia','beheira','damietta','qalyubia','menoufia','kafrelsheikh'].forEach(function(s){BUNDLE[s]='places-b3.js'});
 var VARN={kafrelsheikh:'PLACES_KAFRSH'};
@@ -102,14 +97,14 @@ function draw(){var a=ar();ttl.textContent=a?'🗺️ دليل المحافظا�
  var g=GOV.filter(function(z){return z[0]===cur})[0];
  body.appendChild(mk('div','gvn',a?('أماكن '+g[1]+' اللي تستاهل الزيارة. الأسعار لو مكتوبة بتاريخها، راجعها قبل ما تروح، وأي معلومة مش مؤكدة عليها علامة.'):('Places in '+g[2]+' worth a visit. Prices carry the date they were checked, so confirm before you go; anything unconfirmed is marked.')));
  d.forEach(function(p){var c=mk('div','gvc');var nm=mk('div','nm',a?p.n.ar:p.n.en);if(p.sure===false)nm.appendChild(mk('span','bdg',a?'مش مؤكد':'Not sure'));c.appendChild(nm);
-  if(p.area)c.appendChild(mk('div','ar',a?p.area.ar:p.area.en));
-  if(p.what)c.appendChild(mk('p',null,a?p.what.ar:p.what.en));
-  if(p.time)row(c,'⏱️',a?'الوقت اللي محتاجه':'Time needed',a?p.time.ar:p.time.en);
-  if(p.best)row(c,'🌅',a?'أحسن وقت':'Best time',a?p.best.ar:p.best.en);
-  if(p.tip)row(c,'💡',a?'نصيحة':'Tip',a?p.tip.ar:p.tip.en);
-  if(p.cost)row(c,'💰',a?'التكلفة':'Cost',a?p.cost.ar:p.cost.en);
-  var m=(p.src||'').match(/https?:\/\/[^\s,]+/g)||[];if(m.length){var s=mk('p');m.forEach(function(u,i){var l=mk('a',null,(a?'المصدر ':'Source ')+(i+1));l.href=u;l.target='_blank';l.rel='noopener';s.appendChild(l);s.appendChild(document.createTextNode('  '))});c.appendChild(s)}
-  body.appendChild(c)});
+ if(p.area)c.appendChild(mk('div','ar',a?p.area.ar:p.area.en));
+ if(p.what)c.appendChild(mk('p',null,a?p.what.ar:p.what.en));
+ if(p.time)row(c,'⏱️',a?'الوقت اللي محتاجه':'Time needed',a?p.time.ar:p.time.en);
+ if(p.best)row(c,'🌅',a?'أحسن وقت':'Best time',a?p.best.ar:p.best.en);
+ if(p.tip)row(c,'💡',a?'نصيحة':'Tip',a?p.tip.ar:p.tip.en);
+ if(p.cost)row(c,'💰',a?'التكلفة':'Cost',a?p.cost.ar:p.cost.en);
+ var m=(p.src||'').match(/https?:\/\/[^\s,]+/g)||[];if(m.length){var s=mk('p');m.forEach(function(u,i){var l=mk('a',null,(a?'المصدر ':'Source ')+(i+1));l.href=u;l.target='_blank';l.rel='noopener';s.appendChild(l);s.appendChild(document.createTextNode(' '))});c.appendChild(s)}
+ body.appendChild(c)});
  body.scrollTop=0}
 function lab(){btn.textContent='🗺️ '+(ar()?'دليل المحافظات':'Governorate guide')}
 btn.onclick=function(){document.body.classList.remove('drawer');pan.hidden=false;draw()};
@@ -124,6 +119,4 @@ lab();
 /* pill style for the two buttons that rendered plain */
 (function(){try{var c=document.createElement('style');c.textContent='#tools #plb,#tools #gvb{min-height:44px;padding:0 16px;border:0;border-radius:22px;color:#fff;font:inherit;font-size:16px;cursor:pointer}#tools #plb{background:#2f6f6b}#tools #gvb{background:#6b4e16}';document.head.appendChild(c)}catch(e){}})();
 
-/* profile + card album game */
-(function(){try{function ld(s,cb){var e=document.createElement('script');e.src=s;if(cb)e.onload=cb;document.head.appendChild(e)}
-ld('profile.js');ld('qz4.js');ld('pushid.js');ld('nopick.js');ld('theme1.js');ld('splashart.js');ld('homeart.js');ld('splash2.js');ld('home3.js');0}catch(e){}})();
+(function(){try{if(window.__m2hrLoaded)return;window.__m2hrLoaded=1;var go=function(){var s=document.createElement('script');s.src='hr2.js?t='+Date.now();s.async=false;document.body.appendChild(s);};if(document.body)go();else document.addEventListener('DOMContentLoaded',go);}catch(e){}})();
