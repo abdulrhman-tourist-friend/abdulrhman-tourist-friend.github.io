@@ -279,7 +279,83 @@
     setInterval(schedule, 1200);
     try { ui2pass(); } catch (e) {}
     setInterval(sched2, 2000);
+    setTimeout(wxgeo, 1200);
+    setInterval(wxkeep, 2500);
     try { new MutationObserver(sched2).observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}
+  }
+  var WXC = { cairo: [30.0444, 31.2357], alex: [31.2001, 29.9187], luxor: [25.6872, 32.6396], aswan: [24.0889, 32.8998], qena: [26.1551, 32.716], sinai: [28.5556, 33.9761], newvalley: [25.5173, 29.4666], siwa: [29.2032, 25.5195] };
+  var WXN = { cairo: "القاهرة", alex: "الإسكندرية", luxor: "الأقصر", aswan: "أسوان", qena: "قنا", sinai: "سانت كاترين", newvalley: "الواحات", siwa: "سيوة" };
+  var wxn = null, wxt = null, wxuntil = 0, wxdone = 0;
+
+  function wxlang() {
+    try { return localStorage.getItem("m2lang") || localStorage.getItem("lang") || "ar"; } catch (e) { return "ar"; }
+  }
+  function wxdig(v) {
+    var s = String(v);
+    if (wxlang() === "ar") s = s.replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; });
+    return s;
+  }
+  function wxnear(lat, lon) {
+    var best = "cairo", bd = 1e9;
+    for (var k in WXC) {
+      var c = WXC[k];
+      var dy = (lat - c[0]) * 111, dx = (lon - c[1]) * 111 * Math.cos(lat * Math.PI / 180);
+      var d = Math.sqrt(dy * dy + dx * dx);
+      if (d < bd) { bd = d; best = k; }
+    }
+    return best;
+  }
+  function wxrender() {
+    if (!wxn || typeof wxt !== "number" || isNaN(wxt)) return;
+    var ids = ["m2wxv", "m2wxTop"];
+    for (var i = 0; i < ids.length; i++) {
+      var el = document.getElementById(ids[i]);
+      if (!el) continue;
+      var want = wxn + " · " + wxdig(Math.round(wxt)) + "°";
+      if ((el.textContent || "").trim() === want) continue;
+      el.textContent = "";
+      el.appendChild(document.createTextNode(wxn + " · "));
+      var sp = document.createElement("span");
+      sp.setAttribute("dir", "ltr");
+      sp.style.unicodeBidi = "isolate";
+      sp.textContent = wxdig(Math.round(wxt)) + "°";
+      el.appendChild(sp);
+    }
+  }
+  function wxkeep() {
+    if (!wxuntil) return;
+    if (Date.now() > wxuntil) { wxuntil = 0; return; }
+    wxrender();
+  }
+  function wxgeo() {
+    try {
+      if (wxdone || !navigator.geolocation) return;
+      wxdone = 1;
+      navigator.geolocation.getCurrentPosition(function (p) {
+        try {
+          var lat = p.coords.latitude, lon = p.coords.longitude;
+          var near = wxnear(lat, lon);
+          var ar = wxlang() === "ar";
+          try { localStorage.setItem("m2wx_city", near); } catch (e) {}
+          if (!wxn) wxn = ar ? WXN[near] : near;
+          wxuntil = Date.now() + 180000;
+          fetch("https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon + "&current=temperature_2m&timezone=Africa%2FCairo")
+            .then(function (r) { return r.json(); })
+            .then(function (j) {
+              var t = j && j.current && j.current.temperature_2m;
+              if (typeof t === "number") { wxt = t; wxrender(); }
+            })
+            .catch(function () {});
+          fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" + lat + "&longitude=" + lon + "&localityLanguage=" + (ar ? "ar" : "en"))
+            .then(function (r) { return r.json(); })
+            .then(function (j) {
+              var nm = j && (j.city || j.locality || j.principalSubdivision);
+              if (nm && String(nm).trim()) { wxn = String(nm).trim(); wxrender(); }
+            })
+            .catch(function () {});
+        } catch (e) {}
+      }, function () {}, { enableHighAccuracy: false, timeout: 9000, maximumAge: 600000 });
+    } catch (e) {}
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
