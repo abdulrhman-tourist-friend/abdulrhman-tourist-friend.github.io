@@ -105,5 +105,10 @@
   "fill.afterlanding": "落地后的第一小时",
   "fill.tickets": "官方门票价格",
   "fill.date": "日期",
-  "fill.start": "开始"
+  "fill.start": "开始",
+  "ui.fh": "第一小时",
+  "ui.sim": "SIM 和网络",
+  "ui.tips": "小费与骗局",
+  "ui.fun": "玩乐",
+  "ui.oldegypt": "旧时埃及"
 });

@@ -1,4 +1,4 @@
-/* langfill.js — يترجم نصوص الواجهة القديمة اللي لسه عربي أو إنجليزي حسب اللغة الحالية */
+/* langfill.js — يترجم نصوص الواجهة القديمة حسب اللغة الحالية */
 (function () {
   if (window.__m2lf) return;
   window.__m2lf = 1;
@@ -12,17 +12,27 @@
     "Official ticket prices": "fill.tickets",
     "اختار سؤال": "fill.pickq",
     "Choose a question": "fill.pickq",
-    "أول ساعة": "fill.firsthour",
+    "أول ساعة": "ui.fh",
+    "First hour": "ui.fh",
     "التاريخ": "fill.date",
     "Date": "fill.date",
     "ابدأ": "fill.start",
-    "Start": "fill.start"
+    "Start": "fill.start",
+    "مصر زمان": "ui.oldegypt",
+    "Old Egypt": "ui.oldegypt",
+    "SIM & internet": "ui.sim",
+    "SIM et internet": "ui.sim",
+    "SIM and internet": "ui.sim",
+    "Tips & scams": "ui.tips",
+    "Pourboires et arnaques": "ui.tips",
+    "Places & fun": "ui.fun",
+    "Sorties et loisirs": "ui.fun"
   };
   var AR = [], i;
   for (i in MAP) if (Object.prototype.hasOwnProperty.call(MAP, i)) AR.push(i);
   AR.sort(function (a, b) { return b.length - a.length; });
   var SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, OPTION: 1 };
-  var VER = "?v=3";
+  var VER = "?v=4";
   var lastLoad = 0;
 
   window.M2F = function (k, fb) {
@@ -57,15 +67,18 @@
     if (!raw) return;
     var core = raw.trim();
     if (!core) return;
-    if (MAP[core]) {
-      var v = tr(MAP[core]);
-      if (v && v !== core) n.nodeValue = raw.replace(core, v);
+    var plain = core.replace(/^[^\u0600-\u06FFA-Za-z]+/, "").trim();
+    if (!plain) return;
+    var key = MAP[plain];
+    if (key) {
+      var v = tr(key);
+      if (v && v !== plain && raw.indexOf(plain) >= 0) n.nodeValue = raw.replace(plain, v);
       return;
     }
-    if (!/[\u0600-\u06FF]/.test(core)) return;
+    if (!/[\u0600-\u06FF]/.test(plain)) return;
     for (var j = 0; j < AR.length; j++) {
       var ar = AR[j];
-      if (ar.length < 6 || core.indexOf(ar) < 0) continue;
+      if (ar.length < 6 || plain.indexOf(ar) < 0) continue;
       var v2 = tr(MAP[ar]);
       if (!v2 || v2 === ar) return;
       var next = raw.split(ar).join(v2);

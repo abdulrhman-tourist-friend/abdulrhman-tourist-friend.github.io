@@ -105,5 +105,10 @@
   "fill.afterlanding": "Die erste Stunde nach der Landung",
   "fill.tickets": "Offizielle Ticketpreise",
   "fill.date": "Datum",
-  "fill.start": "Start"
+  "fill.start": "Start",
+  "ui.fh": "Die erste Stunde",
+  "ui.sim": "SIM & Internet",
+  "ui.tips": "Trinkgeld & Abzocke",
+  "ui.fun": "Ausgehen & Spaß",
+  "ui.oldegypt": "Altägypten"
 });

@@ -105,5 +105,10 @@
   "fill.afterlanding": "La première heure après l'atterrissage",
   "fill.tickets": "Prix officiels des billets",
   "fill.date": "Date",
-  "fill.start": "Commencer"
+  "fill.start": "Commencer",
+  "ui.fh": "La première heure",
+  "ui.sim": "SIM et internet",
+  "ui.tips": "Pourboires et arnaques",
+  "ui.fun": "Sorties et loisirs",
+  "ui.oldegypt": "Égypte d'autrefois"
 });

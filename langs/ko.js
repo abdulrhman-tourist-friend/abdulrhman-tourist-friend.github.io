@@ -105,5 +105,10 @@
   "fill.afterlanding": "착륙 후 첫 한 시간",
   "fill.tickets": "공식 입장권 가격",
   "fill.date": "날짜",
-  "fill.start": "시작"
+  "fill.start": "시작",
+  "ui.fh": "첫 한 시간",
+  "ui.sim": "SIM과 인터넷",
+  "ui.tips": "팁과 사기",
+  "ui.fun": "놀거리",
+  "ui.oldegypt": "옛 이집트"
 });

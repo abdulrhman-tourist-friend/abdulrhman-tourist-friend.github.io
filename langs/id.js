@@ -105,5 +105,10 @@
   "fill.afterlanding": "Jam pertama setelah mendarat",
   "fill.tickets": "Harga tiket resmi",
   "fill.date": "Tanggal",
-  "fill.start": "Mulai"
+  "fill.start": "Mulai",
+  "ui.fh": "Jam pertama",
+  "ui.sim": "SIM dan internet",
+  "ui.tips": "Tip dan penipuan",
+  "ui.fun": "Jalan-jalan",
+  "ui.oldegypt": "Mesir lama"
 });

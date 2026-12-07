@@ -105,5 +105,10 @@
   "fill.afterlanding": "Het eerste uur na de landing",
   "fill.tickets": "Officiële ticketprijzen",
   "fill.date": "Datum",
-  "fill.start": "Start"
+  "fill.start": "Start",
+  "ui.fh": "Het eerste uur",
+  "ui.sim": "SIM en internet",
+  "ui.tips": "Fooi en oplichting",
+  "ui.fun": "Uitjes",
+  "ui.oldegypt": "Oud Egypte"
 });

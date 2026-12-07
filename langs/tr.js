@@ -105,5 +105,10 @@
   "fill.afterlanding": "İnişten sonraki ilk saat",
   "fill.tickets": "Resmi bilet fiyatları",
   "fill.date": "Tarih",
-  "fill.start": "Başla"
+  "fill.start": "Başla",
+  "ui.fh": "İlk saat",
+  "ui.sim": "SIM ve internet",
+  "ui.tips": "Bahşiş ve dolandırıcılık",
+  "ui.fun": "Gezi ve eğlence",
+  "ui.oldegypt": "Eski Mısır"
 });

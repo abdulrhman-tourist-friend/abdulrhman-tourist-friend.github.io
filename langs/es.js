@@ -105,5 +105,10 @@
   "fill.afterlanding": "La primera hora tras aterrizar",
   "fill.tickets": "Precios oficiales de las entradas",
   "fill.date": "Fecha",
-  "fill.start": "Empezar"
+  "fill.start": "Empezar",
+  "ui.fh": "La primera hora",
+  "ui.sim": "SIM e internet",
+  "ui.tips": "Propinas y estafas",
+  "ui.fun": "Salidas y ocio",
+  "ui.oldegypt": "Egipto antiguo"
 });

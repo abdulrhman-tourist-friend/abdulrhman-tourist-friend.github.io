@@ -105,5 +105,10 @@
   "fill.afterlanding": "到着後の最初の1時間",
   "fill.tickets": "公式チケット価格",
   "fill.date": "日付",
-  "fill.start": "はじめる"
+  "fill.start": "はじめる",
+  "ui.fh": "最初の1時間",
+  "ui.sim": "SIMとインターネット",
+  "ui.tips": "チップと詐欺",
+  "ui.fun": "遊び",
+  "ui.oldegypt": "昔のエジプト"
 });

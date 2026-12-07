@@ -105,5 +105,10 @@
   "fill.afterlanding": "أول ساعة بعد الهبوط",
   "fill.tickets": "أسعار التذاكر الرسمية",
   "fill.date": "التاريخ",
-  "fill.start": "ابدأ"
+  "fill.start": "ابدأ",
+  "ui.fh": "أول ساعة",
+  "ui.sim": "شريحة وإنترنت",
+  "ui.tips": "بقشيش ونصب",
+  "ui.fun": "خروجات وفسح",
+  "ui.oldegypt": "مصر زمان"
 });
