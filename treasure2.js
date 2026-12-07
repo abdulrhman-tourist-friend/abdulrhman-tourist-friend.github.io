@@ -176,7 +176,9 @@
       "#m2tg .win .em{font-size:44px}" +
       "#m2tg .win h3{margin:10px 0 6px;font-size:18px;color:#e6c88a}" +
       "#m2tg .win p{margin:0;font-size:13px;color:#cfd8ea;line-height:1.7}" +
-      "#m2tg .src{font-size:11px;color:#8fa0bb;line-height:1.7}" +
+      "#m2tg .src{font-size:11px;color:#8fa0bb;line-height:1.7;word-break:break-word;overflow-wrap:anywhere}" +
+      "#m2tg .qc .p2,#m2tg .ps .p2{background:#eef2f9;color:#14213d;border:1px solid #d6dfec}" +
+      "#m2tg .hint{font-size:12.5px;color:#8a5a10;background:#fdf3dc;border:1px solid #f0dcae;border-radius:12px;padding:9px 12px;line-height:1.6}" +
       "#m2tg .ps{background:#fdf6e6;color:#14213d;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}" +
       "#m2tg .ps h4{margin:0;font-size:15px}" +
       "#m2tg .ps p{margin:0;font-size:13px;line-height:1.8;color:#3c4a63;max-height:46vh;overflow:auto}";
@@ -333,6 +335,14 @@
       })(opts[oi]);
     }
 
+    if (!st.revealed && st.tries > 0 && st.picked > -1) {
+      var left = 3 - st.tries;
+      var hint = el("div", "hint");
+      hint.textContent = T("مش دي. جرب تاني، فاضل لك " + ad(left) + (left === 1 ? " محاولة" : " محاولات"),
+        "Not that one. Try again, " + left + (left === 1 ? " try left" : " tries left"));
+      card.appendChild(hint);
+    }
+
     if (st.revealed) {
       var ok = st.picked === correctIdx;
       var fb = el("div", "fb " + (ok ? "ok" : "no"));
@@ -448,14 +458,14 @@
       t.id = "h4cTg";
       t.style.display = "";
       t.removeAttribute("aria-hidden");
-      t.style.backgroundImage = "linear-gradient(180deg,rgba(11,22,48,.10),rgba(11,22,48,.72))";
-      t.style.backgroundColor = "#12224a";
-      t.style.color = "#f7eed8";
+      t.style.backgroundImage = "";
+      t.style.backgroundColor = "";
+      t.style.color = "";
       var lb = t.querySelector(".lb");
       if (lb) {
         lb.textContent = T("سر الكنز", "Treasure Quest");
-        lb.style.color = "#f7eed8";
-        lb.style.textShadow = "0 1px 6px rgba(0,0,0,.55)";
+        lb.style.color = "";
+        lb.style.textShadow = "";
       }
       var ic = t.querySelector(".ic");
       if (ic) { ic.innerHTML = '<span style="font-size:20px;line-height:1">🗝️</span>'; ic.style.display = ""; }
