@@ -264,10 +264,12 @@
         if (ok || n > 60) clearInterval(iv);
       }, 1000);
     };
-    if (window.M2I18N && window.M2I18N.codes && window.M2I18N.codes().length) { go(); return; }
     var _c = (window.M2I18N && window.M2I18N.cur) ? window.M2I18N.cur() : "ar";
-    var _lst = ["m2i18n.js", "langs/ar.js", "langs/en.js"];
-    if (_c && _c !== "ar" && _c !== "en") _lst.push("langs/" + _c + ".js");
+    var _has = function (k) { return !!(window.M2I18N && window.M2I18N.has && window.M2I18N.has(k)); };
+    var _lst = [];
+    if (!_has("ar")) _lst.push("m2i18n.js", "langs/ar.js");
+    if (!_has("en")) _lst.push("langs/en.js");
+    if (_c && !_has(_c)) _lst.push("langs/" + _c + ".js");
     seq(_lst, go);
   }
 
