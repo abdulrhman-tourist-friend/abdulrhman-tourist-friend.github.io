@@ -360,3 +360,38 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
+
+/* --- header fit: keeps the language button, the title and the weather chip inside the screen --- */
+(function () {
+  if (window.__m2hdr) return;
+  window.__m2hdr = 1;
+  var CSS = "#h4head{overflow:hidden!important}"
+    + "#h4top{position:absolute!important;top:11px!important;left:112px!important;height:32px!important;display:flex!important;align-items:center!important;z-index:6!important;margin:0!important;padding:0!important;pointer-events:none!important}"
+    + "#h4top>*{position:static!important;top:auto!important;right:auto!important;left:auto!important;margin:0!important;max-width:100%!important;pointer-events:auto!important}"
+    + "#m2wxchip{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;min-width:0!important}"
+    + "#h4t1{font-size:clamp(19px,6.6vw,24px)!important;line-height:1.18!important}";
+  function apply() {
+    var head = document.getElementById("h4head");
+    if (!head) return;
+    if (!document.getElementById("m2hdrfix")) {
+      var st = document.createElement("style");
+      st.id = "m2hdrfix";
+      st.textContent = CSS;
+      (document.head || document.documentElement).appendChild(st);
+    }
+    var top = document.getElementById("h4top");
+    if (!top) { top = document.createElement("div"); top.id = "h4top"; head.appendChild(top); }
+    var chip = document.getElementById("m2wxchip");
+    if (chip && chip.parentNode !== top) top.appendChild(chip);
+    var lb = document.getElementById("m2lang4btn");
+    var bw = 110;
+    if (lb) { var r = lb.getBoundingClientRect(); if (r.width > 0 && r.height > 0) bw = r.width; }
+    var avail = Math.round(window.innerWidth - 112 - bw - 18);
+    top.style.maxWidth = Math.max(0, avail) + "px";
+    if (chip) chip.style.display = avail < 52 ? "none" : "";
+  }
+  apply();
+  setInterval(apply, 600);
+  window.addEventListener("resize", apply);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply);
+})();
