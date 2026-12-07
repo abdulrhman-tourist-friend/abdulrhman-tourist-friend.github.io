@@ -333,6 +333,12 @@
       img.src = window.LOGO;
       pyr.parentNode.replaceChild(img, pyr);
     }
+    var a2h = document.getElementById("m2a2h");
+    if (a2h) {
+      var spEl = document.getElementById("splash");
+      var splashOn = !!(spEl && getComputedStyle(spEl).display !== "none");
+      a2h.style.display = splashOn ? "none" : "";
+    }
     try {
       var lg = lang();
       var tour = document.getElementById("h4cTour");
