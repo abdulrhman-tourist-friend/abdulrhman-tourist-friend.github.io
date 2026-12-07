@@ -445,13 +445,24 @@
   /* ====== خانة في الرئيسية ====== */
   function homeCard() {
     try {
-      var hostEl = document.getElementById("home4");
-      if (!hostEl) return false;
-      if (document.getElementById("h4cTg")) return true;
-      var ref = document.getElementById("h4cTour");
+      var grid = document.getElementById("h4cards");
+      if (!grid) return false;
+      var old = document.getElementById("h4cTg");
+      if (old) {
+        if (grid.contains(old)) return true;
+        try { old.parentNode.removeChild(old); } catch (e) {}
+      }
+      var ref = null;
+      var cands = ["h4cMap", "h4cTour"];
+      for (var ci = 0; ci < cands.length && !ref; ci++) {
+        var el2 = document.getElementById(cands[ci]);
+        if (el2 && grid.contains(el2) && el2.querySelector(".lb")) ref = el2;
+      }
       if (!ref) {
-        var bs = hostEl.querySelectorAll("button");
-        for (var i = 0; i < bs.length; i++) { if (bs[i].offsetParent !== null) { ref = bs[i]; break; } }
+        var bs = grid.querySelectorAll("button");
+        for (var i = 0; i < bs.length; i++) {
+          if (bs[i].offsetParent !== null && bs[i].querySelector(".lb")) { ref = bs[i]; break; }
+        }
       }
       if (!ref) return false;
       var t = ref.cloneNode(true);
@@ -462,11 +473,10 @@
       t.style.backgroundColor = "";
       t.style.color = "";
       var lb = t.querySelector(".lb");
-      if (lb) {
-        lb.textContent = T("سر الكنز", "Treasure Quest");
-        lb.style.color = "";
-        lb.style.textShadow = "";
-      }
+      if (!lb) return false;
+      lb.textContent = T("سر الكنز", "Treasure Quest");
+      lb.style.color = "";
+      lb.style.textShadow = "";
       var ic = t.querySelector(".ic");
       if (ic) { ic.innerHTML = '<span style="font-size:20px;line-height:1">🗝️</span>'; ic.style.display = ""; }
       t.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); open(); }, true);
