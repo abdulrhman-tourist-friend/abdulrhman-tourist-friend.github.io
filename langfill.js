@@ -2,15 +2,18 @@
 (function () {
   if (window.__m2lf) return;
   window.__m2lf = 1;
-  var M = {
+  var MAP = {
     "تحب تعرف إيه عن مصر يا صاحبي؟": "fill.ask",
-    "اختار سؤال": "fill.pickq",
-    "أول ساعة": "fill.firsthour",
     "أول ساعة بعد الهبوط": "fill.afterlanding",
     "أسعار التذاكر الرسمية": "fill.tickets",
+    "اختار سؤال": "fill.pickq",
+    "أول ساعة": "fill.firsthour",
     "التاريخ": "fill.date",
     "ابدأ": "fill.start"
   };
+  var AR = [];
+  for (var k in MAP) if (Object.prototype.hasOwnProperty.call(MAP, k)) AR.push(k);
+  AR.sort(function (a, b) { return b.length - a.length; });
   var SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, OPTION: 1 };
 
   function lang() { try { return localStorage.getItem("lang") || "ar"; } catch (e) { return "ar"; } }
@@ -24,12 +27,15 @@
     if (!raw) return;
     var core = raw.trim();
     if (!core) return;
-    var k = M[core];
-    if (!k) return;
-    var v = tr(k);
-    if (!v || v === core) return;
-    var next = raw.replace(core, v);
-    if (n.nodeValue !== next) n.nodeValue = next;
+    for (var i = 0; i < AR.length; i++) {
+      var ar = AR[i];
+      if (core.indexOf(ar) < 0) continue;
+      var v = tr(MAP[ar]);
+      if (!v || v === ar) return;
+      var next = raw.split(ar).join(v);
+      if (n.nodeValue !== next) n.nodeValue = next;
+      return;
+    }
   }
   function walk() {
     if (lang() === "ar" || !ready() || !document.body) return;
