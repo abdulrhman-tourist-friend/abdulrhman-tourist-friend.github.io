@@ -447,7 +447,7 @@
     try {
       var grid = document.getElementById("h4cards");
       if (!grid) return false;
-      var old = document.getElementById("h4cTg");
+      var old = document.getElementById("m2tgCard");
       if (old) {
         if (grid.contains(old)) return true;
         try { old.parentNode.removeChild(old); } catch (e) {}
@@ -466,7 +466,7 @@
       }
       if (!ref) return false;
       var t = ref.cloneNode(true);
-      t.id = "h4cTg";
+      t.id = "m2tgCard";
       t.style.display = "";
       t.removeAttribute("aria-hidden");
       t.style.backgroundImage = "";
