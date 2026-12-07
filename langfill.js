@@ -368,8 +368,18 @@
   var CSS = "#h4head{overflow:hidden!important}"
     + "#h4top{position:absolute!important;top:11px!important;left:112px!important;height:32px!important;display:flex!important;align-items:center!important;z-index:6!important;margin:0!important;padding:0!important;pointer-events:none!important}"
     + "#h4top>*{position:static!important;top:auto!important;right:auto!important;left:auto!important;margin:0!important;max-width:100%!important;pointer-events:auto!important}"
-    + "#m2wxchip{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;min-width:0!important}"
+    + "#m2wxchip{display:none!important}"
     + "#h4t1{font-size:clamp(19px,6.6vw,24px)!important;line-height:1.18!important}";
+  function lang() {
+    try { return localStorage.getItem("lang") || "ar"; } catch (e) { return "ar"; }
+  }
+  function fixRow() {
+    try {
+      if (lang() !== "ar") return;
+      var row = document.getElementById("m2trow");
+      if (row && /audio\s*tour/i.test(row.textContent || "")) row.textContent = "جولة صوتية بالـGPS";
+    } catch (e) {}
+  }
   function apply() {
     var head = document.getElementById("h4head");
     if (!head) return;
@@ -388,7 +398,7 @@
     if (lb) { var r = lb.getBoundingClientRect(); if (r.width > 0 && r.height > 0) bw = r.width; }
     var avail = Math.round(window.innerWidth - 112 - bw - 18);
     top.style.maxWidth = Math.max(0, avail) + "px";
-    if (chip) chip.style.display = avail < 52 ? "none" : "";
+    fixRow();
   }
   apply();
   setInterval(apply, 600);
