@@ -297,3 +297,112 @@
   window.M2_HR_OPEN = open;
   if (document.body) boot(); else document.addEventListener("DOMContentLoaded", boot);
 })();
+
+/* --- splash: new logo, no location chip; home: no treasure card, arabic labels, clearer background, pull to refresh --- */
+(function () {
+  if (window.__m2spl) return;
+  window.__m2spl = 1;
+  var st = document.createElement("style");
+  st.textContent = "@keyframes m2lg{from{transform:translateY(0) scale(1)}to{transform:translateY(-9px) scale(1.03)}}"
+    + "#splash #pyr.m2logo{width:min(72vw,300px);height:auto;margin-top:5vh;border-radius:20px;box-shadow:0 14px 34px rgba(0,0,0,.38);animation:m2lg 3.4s ease-in-out infinite alternate}"
+    + "#home4 #m2tgCard{display:none!important}"
+    + "#m2plc{display:none!important}"
+    + "#home4{background-image:linear-gradient(rgba(253,246,233,.52) 0%,rgba(253,246,233,.70) 45%,rgba(253,246,233,.90) 100%)!important}"
+    + "#m2ptr{position:fixed;top:0;left:0;right:0;height:0;display:flex;align-items:center;justify-content:center;background:#14213d;color:#f4e3b3;font:700 13px/1 inherit;overflow:hidden;z-index:99;transition:height .18s}";
+  (document.head || document.documentElement).appendChild(st);
+
+  function lang() {
+    try { return localStorage.getItem("lang") || localStorage.getItem("m2lang") || "ar"; } catch (e) { return "ar"; }
+  }
+  function load() {
+    if (!window.LOGO && !window.__m2lgl) {
+      window.__m2lgl = 1;
+      var s = document.createElement("script");
+      s.src = "/logo.js?v=1";
+      (document.head || document.documentElement).appendChild(s);
+    }
+  }
+  function ready() {
+    load();
+    var pyr = document.getElementById("pyr");
+    if (pyr && window.LOGO && pyr.tagName.toLowerCase() !== "img") {
+      var img = document.createElement("img");
+      img.id = "pyr";
+      img.className = "m2logo";
+      img.alt = "";
+      img.src = window.LOGO;
+      pyr.parentNode.replaceChild(img, pyr);
+    }
+    try {
+      var lg = lang();
+      var tour = document.getElementById("h4cTour");
+      if (tour) {
+        var lb = tour.querySelector(".lb") || tour;
+        var txt = (lb.textContent || "").trim();
+        if (lg === "ar" && /audio\s*tour/i.test(txt)) lb.textContent = "جولة صوتية بالـGPS";
+        else if (lg !== "ar" && /جولة صوتية/.test(txt)) lb.textContent = "GPS audio tour";
+      }
+      var then = document.getElementById("h4cThen");
+      if (then) {
+        var lb2 = then.querySelector(".lb") || then;
+        var t2 = (lb2.textContent || "").trim();
+        if (lg === "ar" && /^old egypt$/i.test(t2)) lb2.textContent = "مصر زمان";
+        else if (lg !== "ar" && /^مصر زمان$/.test(t2)) lb2.textContent = "Old Egypt";
+      }
+    } catch (e) {}
+  }
+
+  /* pull to refresh */
+  var sy = 0, sx = 0, armed = false, dist = 0, ptrEl = null;
+  function scrollerFrom(el) {
+    while (el && el !== document.body && el !== document.documentElement) {
+      var cs = getComputedStyle(el);
+      if (/(auto|scroll)/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 4) return el;
+      el = el.parentElement;
+    }
+    var se = document.scrollingElement || document.documentElement;
+    return se;
+  }
+  function ptr() {
+    if (ptrEl && ptrEl.parentNode) return ptrEl;
+    ptrEl = document.createElement("div");
+    ptrEl.id = "m2ptr";
+    ptrEl.textContent = "اسحب للتحديث";
+    (document.body || document.documentElement).appendChild(ptrEl);
+    return ptrEl;
+  }
+  document.addEventListener("touchstart", function (e) {
+    if (e.touches.length !== 1) { armed = false; return; }
+    var t = e.touches[0];
+    var sc = scrollerFrom(e.target);
+    armed = !!(sc && sc.scrollTop <= 0) && t.clientY < window.innerHeight * 0.55;
+    sx = t.clientX;
+    sy = t.clientY;
+    dist = 0;
+  }, { passive: true });
+  document.addEventListener("touchmove", function (e) {
+    if (!armed || e.touches.length !== 1) return;
+    var t = e.touches[0];
+    var dy = t.clientY - sy, dx = Math.abs(t.clientX - sx);
+    if (dy <= 0 || dx > Math.abs(dy)) { dist = 0; if (ptrEl) ptrEl.style.height = "0px"; return; }
+    dist = Math.min(dy, 130);
+    var el = ptr();
+    el.style.height = Math.round(dist * 0.45) + "px";
+    el.textContent = dist > 95 ? "سيب عشان تحدّث" : "اسحب للتحديث";
+  }, { passive: true });
+  document.addEventListener("touchend", function () {
+    if (!armed) return;
+    armed = false;
+    if (dist > 95) {
+      if (ptrEl) { ptrEl.style.height = "44px"; ptrEl.textContent = "بيحدّث…"; }
+      location.reload();
+    } else if (ptrEl) {
+      ptrEl.style.height = "0px";
+    }
+    dist = 0;
+  }, { passive: true });
+
+  ready();
+  setInterval(ready, 500);
+  document.addEventListener("DOMContentLoaded", ready);
+})();
