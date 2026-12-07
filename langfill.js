@@ -169,6 +169,12 @@
       "#m2tchip{left:auto!important;right:20px!important;bottom:152px!important}" +
       "}" + "@media (max-width:700px){#m2tchip{display:none!important}}";
     (document.head || document.documentElement).appendChild(s);
+    try {
+      if (window.innerWidth <= 700) {
+        var ch = document.getElementById("m2tchip");
+        if (ch) ch.style.setProperty("display", "none", "important");
+      }
+    } catch (e) {}
   }
   function nuke() {
     try {
