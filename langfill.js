@@ -126,21 +126,36 @@
     b.setAttribute("data-m2sh", "1");
     b.addEventListener("click", function (ev) {
       var url = location.href;
+      var done = function () {
+        var old = b.textContent;
+        b.textContent = "\u2705";
+        setTimeout(function () { b.textContent = old; }, 1400);
+      };
       try {
         if (navigator.share) {
           if (ev && ev.preventDefault) ev.preventDefault();
-          navigator.share({ title: document.title, url: url });
+          navigator.share({ title: document.title, url: url }).then(done).catch(function () {});
           return;
         }
       } catch (e) {}
+      var ok = false;
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = url;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (e) { ok = false; }
+      if (ok) { if (ev && ev.preventDefault) ev.preventDefault(); done(); return; }
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           if (ev && ev.preventDefault) ev.preventDefault();
-          var old = b.textContent;
-          navigator.clipboard.writeText(url).then(function () {
-            b.textContent = "\u2705";
-            setTimeout(function () { b.textContent = old; }, 1400);
-          }).catch(function () {});
+          navigator.clipboard.writeText(url).then(done).catch(function () {});
         }
       } catch (e) {}
     });
