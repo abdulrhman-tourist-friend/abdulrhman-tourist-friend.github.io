@@ -1097,3 +1097,5 @@ setInterval(function(){try{hook()}catch(e){}},700);
 }()}catch(e){}
 
 try{if(!document.getElementById("m2thenjs")){var s=document.createElement("script");s.id="m2thenjs";s.src="then1.js?v=59";s.defer=true;document.head.appendChild(s)}}catch(e){}
+
+(function(){try{var t1=document.createElement("script");t1.src="treasure2.js?t="+Date.now();document.body.appendChild(t1);}catch(e){}})();
