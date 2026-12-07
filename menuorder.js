@@ -39,7 +39,7 @@ var G=[
  [['🚨 أساسيات','🚨 Essentials'],['emb','phb','cub','hib','shb']],
  [['🕌 الديانات في مصر','🕌 Religions in Egypt'],['prb']],
  [['🛂 قبل ما تسافر','🛂 Before you travel'],['apb']],
- [['🗺 خطط وزور','🗺 Plan and explore'],['itb','plb','atb','m2hrb','gvb','g2','mapb']],
+ [['🗺 خطط وزور','🗺 Plan and explore'],['itb','plb','atb','gvb','g2','mapb']],
  [['🚕 تنقل','🚕 Getting around'],['tpb','tvb']],
  [['🍽 أكل وشرب','🍽 Food and drink'],['fnb','fdb','drb']],
  [['🏛️ ثقافة وتاريخ','🏛️ Culture and history'],['trb','hxb','hgb']],
@@ -118,5 +118,3 @@ lab();
 
 /* pill style for the two buttons that rendered plain */
 (function(){try{var c=document.createElement('style');c.textContent='#tools #plb,#tools #gvb{min-height:44px;padding:0 16px;border:0;border-radius:22px;color:#fff;font:inherit;font-size:16px;cursor:pointer}#tools #plb{background:#2f6f6b}#tools #gvb{background:#6b4e16}';document.head.appendChild(c)}catch(e){}})();
-
-(function(){try{if(window.__m2hrLoaded)return;window.__m2hrLoaded=1;var go=function(){var s=document.createElement('script');s.src='hr2.js?t='+Date.now();s.async=false;document.body.appendChild(s);};if(document.body)go();else document.addEventListener('DOMContentLoaded',go);}catch(e){}})();
