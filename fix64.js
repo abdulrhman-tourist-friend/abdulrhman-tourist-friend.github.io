@@ -35,7 +35,7 @@ function sheet(){
  d=document.createElement("div");d.id="m2prSheet";d.dir="rtl";
  var h=document.createElement("div");h.className="p64h";
  var b=document.createElement("button");b.className="p64b";b.type="button";b.textContent="‹";b.onclick=function(){d.classList.remove("show")};
- var t=document.createElement("div");t.className="p64t";t.textContent="أسعار التذاكر الرسمية";
+ var t=document.createElement("div");t.className="p64t";t.textContent=(window.M2F?window.M2F("fill.tickets","أسعار التذاكر الرسمية"):"أسعار التذاكر الرسمية");
  h.appendChild(b);h.appendChild(t);
  var w=document.createElement("div");w.className="p64w";
  for(var i=0;i<P.length;i++){

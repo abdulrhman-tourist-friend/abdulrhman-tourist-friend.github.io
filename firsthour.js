@@ -49,7 +49,7 @@
   function ar(n) {
     return String(n).replace(/[0-9]/g, function (d) { return ARD[+d]; });
   }
-  function isEn() { return (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0; }
+  function isEn() { return (document.documentElement.lang || "").toLowerCase().indexOf("ar") !== 0; }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function money(v, en) {
     if (!v) return "";
