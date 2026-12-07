@@ -308,7 +308,7 @@
     + "#home4 #m2tgCard{display:none!important}"
     + "#h4cTour .lb,#h4cTour{white-space:nowrap!important;font-size:12.5px!important}"
     + "#home4 #h4cards #h4cInfo{grid-column:1/-1!important}"
-    + "#home4 #fdb{display:none!important}"
+    + "#fdb{display:none!important}"
     + "#m2plc{display:none!important}"
     + "#home4{background-image:linear-gradient(rgba(253,246,233,.52) 0%,rgba(253,246,233,.70) 45%,rgba(253,246,233,.90) 100%)!important}"
     + "#m2ptr{position:fixed;top:0;left:0;right:0;height:0;display:flex;align-items:center;justify-content:center;background:#14213d;color:#f4e3b3;font:700 13px/1 inherit;overflow:hidden;z-index:99;transition:height .18s}";
