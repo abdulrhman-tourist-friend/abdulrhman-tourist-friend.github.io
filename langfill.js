@@ -2,6 +2,17 @@
 (function () {
   if (window.__m2lf) return;
   window.__m2lf = 1;
+  try {
+    var __off = function () {
+      if (window.innerWidth > 700) return;
+      var c = document.getElementById("m2tchip");
+      if (c && c.style.display !== "none") c.style.setProperty("display", "none", "important");
+    };
+    __off();
+    window.addEventListener("resize", __off);
+    setInterval(__off, 400);
+    new MutationObserver(__off).observe(document.documentElement, {childList: true, subtree: true});
+  } catch (e) {}
   var MAP = {
     "تحب تعرف إيه عن مصر يا صاحبي؟": "fill.ask",
     "What do you want to know about Egypt, my friend?": "fill.ask",
@@ -169,21 +180,7 @@
       "#m2tchip{left:auto!important;right:20px!important;bottom:152px!important}" +
       "}" + "@media (max-width:700px){#m2tchip{display:none!important}}";
     (document.head || document.documentElement).appendChild(s);
-    try {
-      if (window.__chipoff) return;
-      window.__chipoff = 1;
-      var off = function () {
-        if (window.innerWidth > 700) return;
-        var c = document.getElementById("m2tchip");
-        if (c && c.style.display !== "none") {
-          c.style.setProperty("display", "none", "important");
-        }
-      };
-      off();
-      window.addEventListener("resize", off);
-      setInterval(off, 400);
-      new MutationObserver(off).observe(document.body, {childList: true, subtree: true});
-    } catch (e) {}
+    /* chip handled at top level */
   }
   function nuke() {
     try {
