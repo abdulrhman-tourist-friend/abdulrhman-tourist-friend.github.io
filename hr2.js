@@ -11,7 +11,7 @@
   function isEn() { return lang() !== "ar"; }
   function t(k, vars) { return window.M2T ? window.M2T(k, vars) : k; }
   function num(n) { return lang() === "ar" ? ad(n) : String(n); }
-  function itemName(it) { return it.n || it.nen || ""; }
+  function itemName(it) { return lang() === "ar" ? (it.n || it.nen || "") : (it.nen || it.n || ""); }
   function itemCity(it) { return lang() === "ar" ? (it.c || it.cen || "") : (it.cen || it.c || ""); }
   function itemDesc(it) {
     var d = it.d;
@@ -265,7 +265,10 @@
       }, 1000);
     };
     if (window.M2I18N && window.M2I18N.codes && window.M2I18N.codes().length) { go(); return; }
-    seq(["m2i18n.js", "langs/ar.js", "langs/en.js"], go);
+    var _c = (window.M2I18N && window.M2I18N.cur) ? window.M2I18N.cur() : "ar";
+    var _lst = ["m2i18n.js", "langs/ar.js", "langs/en.js"];
+    if (_c && _c !== "ar" && _c !== "en") _lst.push("langs/" + _c + ".js");
+    seq(_lst, go);
   }
 
   window.M2_HR_OPEN = open;
