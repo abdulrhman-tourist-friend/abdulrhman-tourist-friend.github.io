@@ -1,6 +1,6 @@
 (function () {
   if (window.__m2mu) return; window.__m2mu = 1;
-  var PHOTOS_V = 7, CHUNK = 80;
+  var PHOTOS_V = 8, CHUNK = 80;
   var AR = "٠١٢٣٤٥٦٧٨٩";
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
   function el(t, a, k) {
