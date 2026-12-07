@@ -98,5 +98,12 @@
   "cu.pizza": "Пицца",
   "cu.yemeni": "Йеменская",
   "cu.icecream": "Мороженое",
-  "common.and": "и"
+  "common.and": "и",
+  "fill.ask": "Что ты хочешь узнать о Египте, друг мой?",
+  "fill.pickq": "Выбери вопрос",
+  "fill.firsthour": "Первый час",
+  "fill.afterlanding": "Первый час после посадки",
+  "fill.tickets": "Официальные цены билетов",
+  "fill.date": "Дата",
+  "fill.start": "Начать"
 });

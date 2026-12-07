@@ -98,5 +98,12 @@
   "cu.pizza": "بيتزا",
   "cu.yemeni": "يمني",
   "cu.icecream": "آيس كريم",
-  "common.and": "و"
+  "common.and": "و",
+  "fill.ask": "تحب تعرف إيه عن مصر يا صاحبي؟",
+  "fill.pickq": "اختار سؤال",
+  "fill.firsthour": "أول ساعة",
+  "fill.afterlanding": "أول ساعة بعد الهبوط",
+  "fill.tickets": "أسعار التذاكر الرسمية",
+  "fill.date": "التاريخ",
+  "fill.start": "ابدأ"
 });

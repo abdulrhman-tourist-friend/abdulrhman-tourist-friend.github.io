@@ -98,5 +98,12 @@
   "cu.pizza": "Pizza",
   "cu.yemeni": "Yemen",
   "cu.icecream": "Dondurma",
-  "common.and": "ve"
+  "common.and": "ve",
+  "fill.ask": "Mısır hakkında ne bilmek istersin dostum?",
+  "fill.pickq": "Bir soru seç",
+  "fill.firsthour": "İlk saat",
+  "fill.afterlanding": "İnişten sonraki ilk saat",
+  "fill.tickets": "Resmi bilet fiyatları",
+  "fill.date": "Tarih",
+  "fill.start": "Başla"
 });

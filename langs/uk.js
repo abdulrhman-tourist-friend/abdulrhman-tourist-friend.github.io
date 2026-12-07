@@ -98,5 +98,12 @@
   "cu.pizza": "Піцца",
   "cu.yemeni": "Єменська",
   "cu.icecream": "Морозиво",
-  "common.and": "і"
+  "common.and": "і",
+  "fill.ask": "Що ти хочеш дізнатися про Єгипет, друже?",
+  "fill.pickq": "Обери питання",
+  "fill.firsthour": "Перша година",
+  "fill.afterlanding": "Перша година після приземлення",
+  "fill.tickets": "Офіційні ціни квитків",
+  "fill.date": "Дата",
+  "fill.start": "Почати"
 });

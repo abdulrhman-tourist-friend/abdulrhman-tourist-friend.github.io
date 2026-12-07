@@ -98,5 +98,12 @@
   "cu.pizza": "Pizza",
   "cu.yemeni": "Yemeni",
   "cu.icecream": "Ice cream",
-  "common.and": "and"
+  "common.and": "and",
+  "fill.ask": "What do you want to know about Egypt, my friend?",
+  "fill.pickq": "Choose a question",
+  "fill.firsthour": "The first hour",
+  "fill.afterlanding": "The first hour after landing",
+  "fill.tickets": "Official ticket prices",
+  "fill.date": "Date",
+  "fill.start": "Start"
 });

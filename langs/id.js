@@ -98,5 +98,12 @@
   "cu.pizza": "Pizza",
   "cu.yemeni": "Yaman",
   "cu.icecream": "Es krim",
-  "common.and": "dan"
+  "common.and": "dan",
+  "fill.ask": "Apa yang ingin kamu tahu tentang Mesir, teman?",
+  "fill.pickq": "Pilih pertanyaan",
+  "fill.firsthour": "Jam pertama",
+  "fill.afterlanding": "Jam pertama setelah mendarat",
+  "fill.tickets": "Harga tiket resmi",
+  "fill.date": "Tanggal",
+  "fill.start": "Mulai"
 });

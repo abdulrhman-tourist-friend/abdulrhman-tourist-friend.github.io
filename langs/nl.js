@@ -98,5 +98,12 @@
   "cu.pizza": "Pizza",
   "cu.yemeni": "Jemenitisch",
   "cu.icecream": "IJs",
-  "common.and": "en"
+  "common.and": "en",
+  "fill.ask": "Wat wil je over Egypte weten, mijn vriend?",
+  "fill.pickq": "Kies een vraag",
+  "fill.firsthour": "Het eerste uur",
+  "fill.afterlanding": "Het eerste uur na de landing",
+  "fill.tickets": "Officiële ticketprijzen",
+  "fill.date": "Datum",
+  "fill.start": "Start"
 });

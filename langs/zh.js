@@ -98,5 +98,12 @@
   "cu.pizza": "披萨",
   "cu.yemeni": "也门",
   "cu.icecream": "冰淇淋",
-  "common.and": "和"
+  "common.and": "和",
+  "fill.ask": "朋友，你想了解埃及的什么？",
+  "fill.pickq": "选择一个问题",
+  "fill.firsthour": "第一小时",
+  "fill.afterlanding": "落地后的第一小时",
+  "fill.tickets": "官方门票价格",
+  "fill.date": "日期",
+  "fill.start": "开始"
 });

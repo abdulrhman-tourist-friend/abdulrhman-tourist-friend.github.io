@@ -98,5 +98,12 @@
   "cu.pizza": "ピザ",
   "cu.yemeni": "イエメン",
   "cu.icecream": "アイスクリーム",
-  "common.and": "と"
+  "common.and": "と",
+  "fill.ask": "友よ、エジプトについて何を知りたい？",
+  "fill.pickq": "質問を選ぶ",
+  "fill.firsthour": "最初の1時間",
+  "fill.afterlanding": "到着後の最初の1時間",
+  "fill.tickets": "公式チケット価格",
+  "fill.date": "日付",
+  "fill.start": "はじめる"
 });

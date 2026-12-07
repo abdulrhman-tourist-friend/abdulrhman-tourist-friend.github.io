@@ -98,5 +98,12 @@
   "cu.pizza": "Pizza",
   "cu.yemeni": "Iemenita",
   "cu.icecream": "Sorvete",
-  "common.and": "e"
+  "common.and": "e",
+  "fill.ask": "O que queres saber sobre o Egito, meu amigo?",
+  "fill.pickq": "Escolhe uma pergunta",
+  "fill.firsthour": "A primeira hora",
+  "fill.afterlanding": "A primeira hora após a aterragem",
+  "fill.tickets": "Preços oficiais dos bilhetes",
+  "fill.date": "Data",
+  "fill.start": "Começar"
 });

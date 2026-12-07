@@ -98,5 +98,12 @@
   "cu.pizza": "पिज़्ज़ा",
   "cu.yemeni": "यमनी",
   "cu.icecream": "आइसक्रीम",
-  "common.and": "और"
+  "common.and": "और",
+  "fill.ask": "दोस्त, तुम मिस्र के बारे में क्या जानना चाहते हो?",
+  "fill.pickq": "एक सवाल चुनो",
+  "fill.firsthour": "पहला घंटा",
+  "fill.afterlanding": "उतरने के बाद पहला घंटा",
+  "fill.tickets": "आधिकारिक टिकट कीमतें",
+  "fill.date": "तारीख",
+  "fill.start": "शुरू करें"
 });

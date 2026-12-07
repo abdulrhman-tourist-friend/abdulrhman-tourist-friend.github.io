@@ -98,5 +98,12 @@
   "cu.pizza": "피자",
   "cu.yemeni": "예멘",
   "cu.icecream": "아이스크림",
-  "common.and": "그리고"
+  "common.and": "그리고",
+  "fill.ask": "친구여, 이집트에 대해 무엇을 알고 싶나요?",
+  "fill.pickq": "질문을 선택하세요",
+  "fill.firsthour": "첫 한 시간",
+  "fill.afterlanding": "착륙 후 첫 한 시간",
+  "fill.tickets": "공식 입장권 가격",
+  "fill.date": "날짜",
+  "fill.start": "시작"
 });
