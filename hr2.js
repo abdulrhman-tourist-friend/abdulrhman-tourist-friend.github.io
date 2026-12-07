@@ -333,12 +333,12 @@
       img.src = window.LOGO;
       pyr.parentNode.replaceChild(img, pyr);
     }
-    var a2h = document.getElementById("m2a2h");
-    if (a2h) {
-      var spEl = document.getElementById("splash");
-      var splashOn = !!(spEl && getComputedStyle(spEl).display !== "none");
-      a2h.style.display = splashOn ? "none" : "";
-    }
+    var spEl = document.getElementById("splash");
+    var splashOn = !!(spEl && getComputedStyle(spEl).display !== "none");
+    var top = document.getElementById("a2hs");
+    if (top) top.style.display = splashOn ? "none" : "";
+    var dup = document.getElementById("m2a2h");
+    if (dup) dup.style.display = "none";
     try {
       var lg = lang();
       var tour = document.getElementById("h4cTour");
