@@ -110,5 +110,6 @@
   "ui.sim": "SIM & Internet",
   "ui.tips": "Trinkgeld & Abzocke",
   "ui.fun": "Ausgehen & Spaß",
-  "ui.oldegypt": "Altägypten"
+  "ui.oldegypt": "Altägypten",
+  "fill.ph": "Schreib deine Frage hier"
 });

@@ -110,5 +110,6 @@
   "ui.sim": "SIM e internet",
   "ui.tips": "Mance e truffe",
   "ui.fun": "Uscite e divertimento",
-  "ui.oldegypt": "Egitto antico"
+  "ui.oldegypt": "Egitto antico",
+  "fill.ph": "Scrivi la tua domanda qui"
 });

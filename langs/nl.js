@@ -110,5 +110,6 @@
   "ui.sim": "SIM en internet",
   "ui.tips": "Fooi en oplichting",
   "ui.fun": "Uitjes",
-  "ui.oldegypt": "Oud Egypte"
+  "ui.oldegypt": "Oud Egypte",
+  "fill.ph": "Typ je vraag hier"
 });

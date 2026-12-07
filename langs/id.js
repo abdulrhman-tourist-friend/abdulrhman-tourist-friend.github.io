@@ -110,5 +110,6 @@
   "ui.sim": "SIM dan internet",
   "ui.tips": "Tip dan penipuan",
   "ui.fun": "Jalan-jalan",
-  "ui.oldegypt": "Mesir lama"
+  "ui.oldegypt": "Mesir lama",
+  "fill.ph": "Tulis pertanyaanmu di sini"
 });

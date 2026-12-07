@@ -110,5 +110,6 @@
   "ui.sim": "SIM & internet",
   "ui.tips": "Tips & scams",
   "ui.fun": "Places & fun",
-  "ui.oldegypt": "Old Egypt"
+  "ui.oldegypt": "Old Egypt",
+  "fill.ph": "Type your question here"
 });

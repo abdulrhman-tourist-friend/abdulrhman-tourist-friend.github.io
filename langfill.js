@@ -28,11 +28,16 @@
     "Places & fun": "ui.fun",
     "Sorties et loisirs": "ui.fun"
   };
+  var PH = {
+    "Type your question here": "fill.ph",
+    "اكتب سؤالك هنا": "fill.ph",
+    "Ask your question": "fill.ph"
+  };
   var AR = [], i;
   for (i in MAP) if (Object.prototype.hasOwnProperty.call(MAP, i)) AR.push(i);
   AR.sort(function (a, b) { return b.length - a.length; });
   var SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, OPTION: 1 };
-  var VER = "?v=4";
+  var VER = "?v=5";
   var lastLoad = 0;
 
   window.M2F = function (k, fb) {
@@ -99,6 +104,16 @@
     var arr = [], k;
     while (tw.nextNode()) arr.push(tw.currentNode);
     for (k = 0; k < arr.length; k++) { try { fix(arr[k]); } catch (e) {} }
+    try {
+      var ins = document.querySelectorAll("input[placeholder],textarea[placeholder]");
+      for (k = 0; k < ins.length; k++) {
+        var ph = (ins[k].getAttribute("placeholder") || "").trim();
+        var pk = PH[ph];
+        if (!pk) continue;
+        var pv = tr(pk);
+        if (pv && pv !== ph) ins[k].setAttribute("placeholder", pv);
+      }
+    } catch (e) {}
   }
   var pending = null;
   function schedule() {

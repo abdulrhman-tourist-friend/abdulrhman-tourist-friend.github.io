@@ -110,5 +110,6 @@
   "ui.sim": "SIM 和网络",
   "ui.tips": "小费与骗局",
   "ui.fun": "玩乐",
-  "ui.oldegypt": "旧时埃及"
+  "ui.oldegypt": "旧时埃及",
+  "fill.ph": "在这里输入你的问题"
 });

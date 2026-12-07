@@ -110,5 +110,6 @@
   "ui.sim": "SIMとインターネット",
   "ui.tips": "チップと詐欺",
   "ui.fun": "遊び",
-  "ui.oldegypt": "昔のエジプト"
+  "ui.oldegypt": "昔のエジプト",
+  "fill.ph": "ここに質問を入力"
 });

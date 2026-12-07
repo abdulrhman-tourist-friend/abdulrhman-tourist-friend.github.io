@@ -110,5 +110,6 @@
   "ui.sim": "SIM ve internet",
   "ui.tips": "Bahşiş ve dolandırıcılık",
   "ui.fun": "Gezi ve eğlence",
-  "ui.oldegypt": "Eski Mısır"
+  "ui.oldegypt": "Eski Mısır",
+  "fill.ph": "Sorunu buraya yaz"
 });
