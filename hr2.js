@@ -71,7 +71,7 @@
       "background:#fdf6e6;color:#14213d;border-radius:999px;padding:7px 12px;font:800 11.5px inherit;font-family:inherit;cursor:pointer}" +
       "#m2hr .empty{background:#fff;border:1px dashed #e0cfa0;border-radius:16px;padding:22px 16px;text-align:center;" +
       "font-size:12.5px;color:#7a869c;line-height:1.8}" +
-      "#m2hr .empty b{display:block;font-size:13.5px;color:#14213d;margin-bottom:4px}";
+      "#m2hr .empty b{display:block;font-size:13.5px;color:#14213d;margin-bottom:4px}" + "@media(min-width:720px){#m2hr .bd{max-width:1080px;margin:0 auto;width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;align-items:start}#m2hr .bd>.lead,#m2hr .bd>.seg,#m2hr .bd>.gv,#m2hr .bd>.empty{grid-column:1/-1}#m2hr .gv{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}}";
     document.head.appendChild(s);
   }
 
@@ -167,7 +167,8 @@
         card.appendChild(ct);
         card.appendChild(el("div", "ds", itemDesc(it)));
         var rw = el("div", "rw");
-        if (st.tab === "hotels" && it.st) rw.appendChild(el("span", "tag", num(it.st) + " " + t("hr.stars")));
+        var _stars = parseInt(it.st, 10) || 0;
+        if (st.tab === "hotels" && _stars > 0) rw.appendChild(el("span", "tag", num(_stars) + " " + t("hr.stars")));
         if (st.tab === "rests" && it.cu) rw.appendChild(el("span", "tag", cuisine(it)));
         if (st.tab === "rests" && it.pr) rw.appendChild(el("span", "tag", t("hr.price" + it.pr)));
         var mb = el("button", "map", '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="#14213d" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>' + t("common.map"));
