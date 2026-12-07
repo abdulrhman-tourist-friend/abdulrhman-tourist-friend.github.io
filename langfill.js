@@ -167,7 +167,7 @@
     s.textContent = "@media (min-width:1200px){" +
       "#m2prBtn{left:auto!important;right:20px!important;bottom:96px!important;max-width:320px!important;box-shadow:0 8px 22px rgba(20,33,61,.32)!important}" +
       "#m2tchip{left:auto!important;right:20px!important;bottom:152px!important}" +
-      "}";
+      "}" + "@media (max-width:700px){#m2tchip{display:none!important}}";
     (document.head || document.documentElement).appendChild(s);
   }
   var pending = null;
