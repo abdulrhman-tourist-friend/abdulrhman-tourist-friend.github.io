@@ -81,5 +81,22 @@
   "sec.12": "🍽️ 食事",
   "sec.13": "🏛️ 文化と歴史",
   "sec.14": "🗣️ 言語",
-  "sec.15": "🛟 実用と安全"
+  "sec.15": "🛟 実用と安全",
+  "cu.koshary": "コシャリ",
+  "cu.street": "屋台料理",
+  "cu.foul": "フール",
+  "cu.mediterranean": "地中海",
+  "cu.nubian": "ヌビア",
+  "cu.african": "アフリカ",
+  "cu.steak": "ステーキ",
+  "cu.bakery": "ベーカリー",
+  "cu.siwi": "スィワ",
+  "cu.modern": "モダン",
+  "cu.burger": "バーガー",
+  "cu.crepe": "クレープ",
+  "cu.sandwiches": "サンドイッチ",
+  "cu.pizza": "ピザ",
+  "cu.yemeni": "イエメン",
+  "cu.icecream": "アイスクリーム",
+  "common.and": "と"
 });

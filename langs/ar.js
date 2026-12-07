@@ -81,5 +81,22 @@
   "sec.12": "🍽️ الأكل والشرب",
   "sec.13": "🏛️ الثقافة والتاريخ",
   "sec.14": "🗣️ اللغة",
-  "sec.15": "🛟 معلومات مهمة"
+  "sec.15": "🛟 معلومات مهمة",
+  "cu.koshary": "كشري",
+  "cu.street": "أكل شارع",
+  "cu.foul": "فول",
+  "cu.mediterranean": "متوسطي",
+  "cu.nubian": "نوبي",
+  "cu.african": "أفريقي",
+  "cu.steak": "ستيك",
+  "cu.bakery": "مخبوزات",
+  "cu.siwi": "سيوي",
+  "cu.modern": "حديث",
+  "cu.burger": "برجر",
+  "cu.crepe": "كريب",
+  "cu.sandwiches": "ساندوتشات",
+  "cu.pizza": "بيتزا",
+  "cu.yemeni": "يمني",
+  "cu.icecream": "آيس كريم",
+  "common.and": "و"
 });

@@ -81,5 +81,22 @@
   "sec.12": "🍽️ Yeme içme",
   "sec.13": "🏛️ Kültür ve tarih",
   "sec.14": "🗣️ Dil",
-  "sec.15": "🛟 Pratik ve güvenlik"
+  "sec.15": "🛟 Pratik ve güvenlik",
+  "cu.koshary": "Koshary",
+  "cu.street": "Sokak yemeği",
+  "cu.foul": "Foul",
+  "cu.mediterranean": "Akdeniz",
+  "cu.nubian": "Nubya",
+  "cu.african": "Afrika",
+  "cu.steak": "Steak",
+  "cu.bakery": "Fırın",
+  "cu.siwi": "Siwi",
+  "cu.modern": "Modern",
+  "cu.burger": "Burger",
+  "cu.crepe": "Krep",
+  "cu.sandwiches": "Sandviç",
+  "cu.pizza": "Pizza",
+  "cu.yemeni": "Yemen",
+  "cu.icecream": "Dondurma",
+  "common.and": "ve"
 });

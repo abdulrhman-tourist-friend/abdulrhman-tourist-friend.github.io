@@ -81,5 +81,22 @@
   "sec.12": "🍽️ Makan dan minum",
   "sec.13": "🏛️ Budaya dan sejarah",
   "sec.14": "🗣️ Bahasa",
-  "sec.15": "🛟 Praktis dan keselamatan"
+  "sec.15": "🛟 Praktis dan keselamatan",
+  "cu.koshary": "Koshary",
+  "cu.street": "Makanan jalanan",
+  "cu.foul": "Foul",
+  "cu.mediterranean": "Mediterania",
+  "cu.nubian": "Nubia",
+  "cu.african": "Afrika",
+  "cu.steak": "Steak",
+  "cu.bakery": "Toko roti",
+  "cu.siwi": "Siwi",
+  "cu.modern": "Modern",
+  "cu.burger": "Burger",
+  "cu.crepe": "Crepe",
+  "cu.sandwiches": "Sandwich",
+  "cu.pizza": "Pizza",
+  "cu.yemeni": "Yaman",
+  "cu.icecream": "Es krim",
+  "common.and": "dan"
 });

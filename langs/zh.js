@@ -81,5 +81,22 @@
   "sec.12": "🍽️ 餐饮",
   "sec.13": "🏛️ 文化与历史",
   "sec.14": "🗣️ 语言",
-  "sec.15": "🛟 实用与安全"
+  "sec.15": "🛟 实用与安全",
+  "cu.koshary": "库沙里",
+  "cu.street": "街头小吃",
+  "cu.foul": "福尔豆",
+  "cu.mediterranean": "地中海",
+  "cu.nubian": "努比亚",
+  "cu.african": "非洲",
+  "cu.steak": "牛排",
+  "cu.bakery": "烘焙",
+  "cu.siwi": "锡瓦",
+  "cu.modern": "现代",
+  "cu.burger": "汉堡",
+  "cu.crepe": "可丽饼",
+  "cu.sandwiches": "三明治",
+  "cu.pizza": "披萨",
+  "cu.yemeni": "也门",
+  "cu.icecream": "冰淇淋",
+  "common.and": "和"
 });

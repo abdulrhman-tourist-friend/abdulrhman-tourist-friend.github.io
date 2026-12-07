@@ -81,5 +81,22 @@
   "sec.12": "🍽️ Manger et boire",
   "sec.13": "🏛️ Culture et histoire",
   "sec.14": "🗣️ Langue",
-  "sec.15": "🛟 Pratique et sécurité"
+  "sec.15": "🛟 Pratique et sécurité",
+  "cu.koshary": "Koshary",
+  "cu.street": "Cuisine de rue",
+  "cu.foul": "Foul",
+  "cu.mediterranean": "Méditerranéen",
+  "cu.nubian": "Nubien",
+  "cu.african": "Africain",
+  "cu.steak": "Steak",
+  "cu.bakery": "Boulangerie",
+  "cu.siwi": "Siwi",
+  "cu.modern": "Moderne",
+  "cu.burger": "Burger",
+  "cu.crepe": "Crêpe",
+  "cu.sandwiches": "Sandwichs",
+  "cu.pizza": "Pizza",
+  "cu.yemeni": "Yéménite",
+  "cu.icecream": "Glace",
+  "common.and": "et"
 });

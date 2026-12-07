@@ -19,9 +19,26 @@
     if (typeof it.d === "string") return lang() === "ar" ? it.d : (it.den || it.d);
     return it.den || "";
   }
+  var CU = { "مصري": "egyptian", "مشويات": "grills", "أسماك": "seafood", "كشري": "koshary",
+    "شرقي": "oriental", "أكل شارع مصري": "street", "قهوة": "cafe", "مشروبات": "cafe",
+    "فول": "foul", "طعمية": "foul", "لبناني": "lebanese", "آيس كريم": "icecream",
+    "حلويات": "dessert", "فرنسي": "french", "متوسطي": "mediterranean", "نوبي": "nubian",
+    "أفريقي": "african", "إيطالي": "italian", "ستيك": "steak", "مخبوزات": "bakery",
+    "فطور": "breakfast", "سيوي": "siwi", "حديث": "modern", "مأكولات بحرية": "seafood",
+    "برجر": "burger", "كريب": "crepe", "ساندوتشات": "sandwiches", "بيتزا": "pizza",
+    "سوري": "syrian", "يمني": "yemeni", "كافيه": "cafe" };
   function cuisine(it) {
-    if (it.cu && /^[a-z0-9_]+$/.test(it.cu)) return t("cu." + it.cu);
-    return lang() === "ar" ? (it.cu || "") : (it.cuen || it.cu || "");
+    var cu = it.cu || "";
+    if (/^[a-z0-9_]+$/.test(cu)) return t("cu." + cu);
+    var ar = lang() === "ar";
+    var parts = String(cu).split(" و"), out = [], i, p;
+    for (i = 0; i < parts.length; i++) {
+      p = parts[i].trim();
+      if (!p) continue;
+      out.push(CU[p] ? t("cu." + CU[p]) : (ar ? p : (it.cuen || p)));
+    }
+    if (!out.length) return ar ? cu : (it.cuen || cu);
+    return out.join(ar ? " و " : " " + t("common.and") + " ");
   }
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
 

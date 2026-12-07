@@ -81,5 +81,22 @@
   "sec.12": "🍽️ 음식과 음료",
   "sec.13": "🏛️ 문화와 역사",
   "sec.14": "🗣️ 언어",
-  "sec.15": "🛟 실용과 안전"
+  "sec.15": "🛟 실용과 안전",
+  "cu.koshary": "코샤리",
+  "cu.street": "길거리 음식",
+  "cu.foul": "풀",
+  "cu.mediterranean": "지중해",
+  "cu.nubian": "누비아",
+  "cu.african": "아프리카",
+  "cu.steak": "스테이크",
+  "cu.bakery": "베이커리",
+  "cu.siwi": "시와",
+  "cu.modern": "모던",
+  "cu.burger": "버거",
+  "cu.crepe": "크레페",
+  "cu.sandwiches": "샌드위치",
+  "cu.pizza": "피자",
+  "cu.yemeni": "예멘",
+  "cu.icecream": "아이스크림",
+  "common.and": "그리고"
 });

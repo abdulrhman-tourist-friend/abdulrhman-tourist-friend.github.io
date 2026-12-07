@@ -81,5 +81,22 @@
   "sec.12": "🍽️ Eten en drinken",
   "sec.13": "🏛️ Cultuur en geschiedenis",
   "sec.14": "🗣️ Taal",
-  "sec.15": "🛟 Praktisch en veiligheid"
+  "sec.15": "🛟 Praktisch en veiligheid",
+  "cu.koshary": "Koshary",
+  "cu.street": "Straateten",
+  "cu.foul": "Foul",
+  "cu.mediterranean": "Mediterraan",
+  "cu.nubian": "Nubisch",
+  "cu.african": "Afrikaans",
+  "cu.steak": "Steak",
+  "cu.bakery": "Bakkerij",
+  "cu.siwi": "Siwi",
+  "cu.modern": "Modern",
+  "cu.burger": "Burger",
+  "cu.crepe": "Crêpe",
+  "cu.sandwiches": "Broodjes",
+  "cu.pizza": "Pizza",
+  "cu.yemeni": "Jemenitisch",
+  "cu.icecream": "IJs",
+  "common.and": "en"
 });
