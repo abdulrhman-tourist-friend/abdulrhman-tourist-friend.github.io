@@ -217,18 +217,30 @@
   function hookInfo() {
     try {
       var atb = document.getElementById("atb");
-      if (!atb) return false;
       var b = document.getElementById("m2hrb");
-      if (!b) {
-        b = atb.cloneNode(true);
-        b.removeAttribute("id");
-        b.id = "m2hrb";
-        var host = document.getElementById("tools") || atb.parentElement;
-        host.appendChild(b);
-      }
+      if (!b || !atb) return false;
       decorate(b, atb);
       return true;
     } catch (e) { return false; }
+  }
+
+  /* لو الشيت أعاد الرسم، بنزيّن الزرار من جديد عند أول ضغطة عليه */
+  function delegate() {
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      while (t && t !== document.body) {
+        if (t.id === "m2hrb") {
+          var atb = document.getElementById("atb");
+          if (atb) decorate(t, atb);
+          e.preventDefault();
+          e.stopPropagation();
+          if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+          open();
+          return;
+        }
+        t = t.parentNode;
+      }
+    }, true);
   }
 
   function seq(list, done) {
@@ -243,15 +255,13 @@
   function boot() {
     css();
     var go = function () {
-      hookInfo();
-      setInterval(function () { hookInfo(); }, 2000);
-      try {
-        var mo = new MutationObserver(function () {
-          if (window.__m2hrMoves > 300) return;
-          hookInfo();
-        });
-        mo.observe(document.body, { childList: true, subtree: true });
-      } catch (e) {}
+      delegate();
+      var n = 0;
+      var iv = setInterval(function () {
+        n++;
+        var ok = hookInfo();
+        if (ok || n > 60) clearInterval(iv);
+      }, 1000);
     };
     if (window.M2I18N && window.M2I18N.codes && window.M2I18N.codes().length) { go(); return; }
     seq(["m2i18n.js", "langs/ar.js", "langs/en.js"], go);
