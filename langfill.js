@@ -19,10 +19,9 @@
       if (t) b.textContent = "\uD83D\uDD17 " + t;
     };
     __off();
-    try { __shb(); setInterval(__shb, 600); } catch (e) {}
+    try { __shb(); } catch (e) {}
     window.addEventListener("resize", __off);
-    setInterval(__off, 400);
-    new MutationObserver(__off).observe(document.documentElement, {childList: true, subtree: true});
+    new MutationObserver(function () { try { __off(); __shb(); } catch (e) {} }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   } catch (e) {}
   try {
     if (!window.HOME4 && !document.getElementById("home4") && !window.__h3load) {
@@ -404,7 +403,7 @@
     fixRow();
   }
   apply();
-  setInterval(apply, 600);
   window.addEventListener("resize", apply);
+  new MutationObserver(apply).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply);
 })();
