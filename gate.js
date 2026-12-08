@@ -42,7 +42,7 @@ x.onclick=function(){try{d.parentNode.removeChild(d)}catch(e){}};d.appendChild(x
 if(document.body)setTimeout(mkh,1500);else document.addEventListener('DOMContentLoaded',function(){setTimeout(mkh,1500)})}
 return}
 if((function(){try{return ls.getItem('sayyah_web')==='1'}catch(e){return false}})()||/[?&]web=1/.test(location.search)){try{ls.setItem('sayyah_web','1')}catch(e){};return}
-window.stop();L.replace('install.html');
+try{ls.setItem('sayyah_web','1')}catch(e){}
 }catch(e){}})();
 
 ;(function(){var g=document.createElement('script');g.src='game65.js?t='+Date.now();g.async=true;g.onload=g.onerror=function(){var s=document.createElement('script');s.src='nav.js?t='+Date.now();s.async=true;document.head.appendChild(s)};document.head.appendChild(g)})();
