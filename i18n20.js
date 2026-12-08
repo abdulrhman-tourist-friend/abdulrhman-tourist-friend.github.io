@@ -159,7 +159,7 @@
     }
   }
   function walk() {
-    if (!MAP) return;
+    if (!MAP || !document.body) return;
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
     var n;
     while ((n = w.nextNode())) {
@@ -180,7 +180,7 @@
       }
     }
   }
-  function all() { walk(); applyAttrs(); applyChip(); }
+  function all() { try { walk(); applyAttrs(); applyChip(); } catch (e) {} }
   function start() {
     var c = cur();
     if (c && c !== 'ar') {
@@ -205,6 +205,9 @@
     setTimeout(all, 2000);
     window.addEventListener('load', function () { setTimeout(all, 300); });
     document.addEventListener('click', function () { setTimeout(all, 80); setTimeout(all, 500); }, true);
+  }
+  function boot() {
+    try { start(); } catch (e) { window.__i20err = String(e); }
     if (!window.__i20loop) {
       var n20 = 0;
       var tick = function () {
@@ -213,16 +216,18 @@
           if (document.visibilityState !== 'hidden') {
             var c2 = cur();
             if (c2 !== MAPLANG) { MAPLANG = c2; ISAR = (c2 === 'ar'); MAP = build(); }
+            if (!MAP) { MAP = build(); MAPLANG = cur(); ISAR = (cur() === 'ar'); }
             if (MAP) all();
           }
         } catch (e) {}
         window.__i20loop = setTimeout(tick, n20 < 40 ? 600 : 2500);
       };
-      window.__i20loop = setTimeout(tick, 600);
+      window.__i20loop = setTimeout(tick, 500);
     }
   }
   window.__i20apply = all;
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
-  else start();
-  setTimeout(start, 1200);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+  setTimeout(boot, 1200);
+  setTimeout(boot, 3000);
 })();
