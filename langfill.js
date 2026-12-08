@@ -80,6 +80,7 @@
     try { return !!(window.M2I18N && window.M2I18N.get && window.M2I18N.get("fill.start")); } catch (e) { return false; }
   }
   function loadLang() {
+    if (window.__i20) return;
     var c = lang();
     if (c === "ar" || dictOk()) return;
     var now = Date.now();
@@ -122,6 +123,7 @@
     }
   }
   function walk() {
+    if (window.__i20) return;
     if (lang() === "ar" || !document.body) return;
     if (!dictOk()) { loadLang(); return; }
     var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
@@ -245,6 +247,7 @@
   }
   var SKIPT = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, CODE: 1 };
   function ui2pass() {
+    if (window.__i20) return;
     var lg = lang();
     if (lg === "ar" || lg === "en" || !document.body) return;
     var m = build2()[lg];
@@ -257,7 +260,6 @@
     for (i = 0; i < arr.length; i++) {
       var t = arr[i].nodeValue;
       if (!t || !t.trim()) continue;
-      if (window.__i20hit) { try { var hh = window.__i20hit(t.trim()); if (hh && hh !== t.trim()) continue; } catch (e) {} }
       var sp = split2(t), k = sp.body.toLowerCase();
       if (m[k] && sp.pre + m[k] !== t) arr[i].nodeValue = sp.pre + m[k];
     }
