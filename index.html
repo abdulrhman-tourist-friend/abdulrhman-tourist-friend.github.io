@@ -39,6 +39,7 @@ p.lead{font-size:15.5px;margin:0 0 20px;color:#3d4560}
   <p class="lead">تطبيق سياحي بجاوبك على أي سؤال عن مصر: أماكن سياحية وفنادق ومطاعم، جولة صوتية بالـGPS، لعبة سر الكنز، وأسعار ومواصلات وطوارئ في مكان واحد. بيتكلم معاك بالعربي والإنجليزي و١٨ لغة تانية، وبيتثبت على الشاشة الرئيسية.</p>
 
   <a class="btn" href="my-egyptian-friend.apk" download>تحميل للأندرويد<small>Android APK</small></a>
+  <p style="margin:10px 0 0;font-size:14px;line-height:1.6;color:#6b5a34">لو التحميل مش شغال، افتح اللينك ده في كروم أو سفاري. المتصفح اللي جوه واتساب أو انستجرام ساعات بيمنع تحميل التطبيقات.</p>
 
   <div class="card">
     <h3>لو معاك آيفون</h3>
@@ -58,5 +59,13 @@ p.lead{font-size:15.5px;margin:0 0 20px;color:#3d4560}
   </div>
   <p class="foot">صاحبي المصري · My Egyptian Friend</p>
 </div>
+<script id="deeplink-preserve">
+(function(){try{
+  if(!location.search&&!location.hash)return;
+  var a=document.querySelector('a.alt[href="app.html"]');
+  if(a)a.href='app.html'+location.search+location.hash;
+  var b=document.querySelector('a.btn[href$=".apk"]');
+}catch(e){}})();
+</script>
 </body>
 </html>
