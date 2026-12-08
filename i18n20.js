@@ -3,6 +3,7 @@
 (function () {
   if (window.__i20) return;
   window.__i20 = 1;
+  window.__i20v = 2;
   var L = ["ar", "en", "fr", "de", "es", "it", "pt", "ru", "tr", "zh", "ja", "ko", "hi", "id", "nl", "pl", "uk", "cs", "el", "sv"];
   var NAMES = {"ar": "العربية", "en": "English", "fr": "Français", "de": "Deutsch", "es": "Español", "it": "Italiano", "pt": "Português", "ru": "Русский", "tr": "Türkçe", "zh": "中文", "ja": "日本語", "ko": "한국어", "hi": "हिन्दी", "id": "Bahasa Indonesia", "nl": "Nederlands", "pl": "Polski", "uk": "Українська", "cs": "Čeština", "el": "Ελληνικά", "sv": "Svenska"};
   var ROWS = [
@@ -161,9 +162,10 @@
       if (el && (el.textContent || '').trim() !== nm) el.textContent = nm;
     }
   }
-  function walk() {
-    if (!MAP || !document.body) return;
-    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+  var BUSY = false, QSET = [], QT = null;
+  function walkRoot(root) {
+    if (!MAP || !root || !root.nodeType) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
     var n;
     while ((n = w.nextNode())) {
       var el = n.parentNode;
@@ -183,7 +185,27 @@
       }
     }
   }
-  function all() { try { walk(); applyAttrs(); applyChip(); } catch (e) {} }
+  function walk() { if (!MAP || !document.body) return; walkRoot(document.body); }
+  function all() {
+    if (BUSY) return;
+    BUSY = true;
+    try { walk(); applyAttrs(); applyChip(); } catch (e) {}
+    BUSY = false;
+  }
+  function queueNode(el) {
+    if (!el || !el.nodeType) return;
+    if (el.nodeType !== 1) { el = el.parentNode; if (!el) return; }
+    if (QSET.indexOf(el) < 0) QSET.push(el);
+    if (QT) clearTimeout(QT);
+    QT = setTimeout(function () {
+      QT = null;
+      var list = QSET; QSET = [];
+      if (BUSY) return;
+      BUSY = true;
+      try { for (var i = 0; i < list.length; i++) { if (list[i].isConnected) walkRoot(list[i]); } } catch (e) {}
+      BUSY = false;
+    }, 180);
+  }
   function start() {
     var c = cur();
     if (c && c !== 'ar') {
@@ -198,16 +220,18 @@
     MAPLANG = c;
     if (!MAP) return;
     all();
-    var t = null;
-    var mo = new MutationObserver(function () {
-      if (t) clearTimeout(t);
-      t = setTimeout(function () { t = null; all(); }, 120);
+    var mo = new MutationObserver(function (recs) {
+      if (BUSY) return;
+      for (var i = 0; i < recs.length; i++) {
+        var r = recs[i];
+        if (r.type === 'characterData') { queueNode(r.target); continue; }
+        var an = r.addedNodes;
+        for (var j = 0; an && j < an.length; j++) queueNode(an[j]);
+      }
     });
     try { mo.observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}
-    setTimeout(all, 800);
-    setTimeout(all, 2000);
     window.addEventListener('load', function () { setTimeout(all, 300); });
-    document.addEventListener('click', function () { setTimeout(all, 80); setTimeout(all, 500); }, true);
+    document.addEventListener('click', function () { setTimeout(all, 400); }, true);
   }
   function hookText() {
     if (window.__i20hook) return;
@@ -219,7 +243,7 @@
         get: d.get,
         set: function (v) {
           try {
-            if (typeof v === 'string' && MAP && v.length < 120) {
+            if (typeof v === 'string' && MAP && !BUSY && v.length < 120) {
               var t = v.trim(), h = hit(t);
               if (h && h !== t) v = v.replace(t, h);
               if (!ISAR) { var g = dig(v); if (g !== v) v = g; }
@@ -235,18 +259,18 @@
     try { start(); } catch (e) { window.__i20err = String(e); }
     hookText();
     if (!window.__i20loop) {
-      var n20 = 0;
       var tick = function () {
         try {
-          n20++;
           var c2 = cur();
-          if (c2 !== MAPLANG) { MAPLANG = c2; ISAR = (c2 === 'ar'); MAP = build(); }
-          if (!MAP) { MAPLANG = c2; ISAR = (c2 === 'ar'); MAP = build(); }
-          if (MAP) all();
+          if (c2 !== MAPLANG) {
+            MAPLANG = c2; ISAR = (c2 === 'ar'); MAP = build();
+            try { document.documentElement.lang = c2; document.documentElement.dir = (c2 === 'ar' ? 'rtl' : 'ltr'); document.body.dir = (c2 === 'ar' ? 'rtl' : 'ltr'); } catch (e) {}
+            all();
+          }
         } catch (e) {}
-        window.__i20loop = setTimeout(tick, n20 < 40 ? 600 : 2500);
+        window.__i20loop = setTimeout(tick, 900);
       };
-      window.__i20loop = setTimeout(tick, 500);
+      window.__i20loop = setTimeout(tick, 900);
     }
   }
   window.__i20apply = all;
