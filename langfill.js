@@ -257,6 +257,7 @@
     for (i = 0; i < arr.length; i++) {
       var t = arr[i].nodeValue;
       if (!t || !t.trim()) continue;
+      if (window.__i20hit) { try { var hh = window.__i20hit(t.trim()); if (hh && hh !== t.trim()) continue; } catch (e) {} }
       var sp = split2(t), k = sp.body.toLowerCase();
       if (m[k] && sp.pre + m[k] !== t) arr[i].nodeValue = sp.pre + m[k];
     }
