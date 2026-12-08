@@ -196,7 +196,11 @@
   function all() {
     if (BUSY) return;
     BUSY = true;
-    try { walk(); applyAttrs(); applyChip(); } catch (e) {}
+    try {
+      var c0 = cur();
+      if (c0 !== MAPLANG) { MAP = build(); MAPLANG = c0; ISAR = (c0 === 'ar'); }
+      walk(); applyAttrs(); applyChip();
+    } catch (e) {}
     BUSY = false;
   }
   function queueNode(el) {
