@@ -277,6 +277,7 @@
     }
   }
   window.__i20apply = all;
+  try { document.addEventListener('click', function () { setTimeout(function () { try { all(); } catch (e) {} }, 0); }, true); } catch (e) {}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
   setTimeout(boot, 1200);
