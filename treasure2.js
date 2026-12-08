@@ -202,6 +202,19 @@
   }
   function close() { var o = host(); if (o) o.classList.remove("on"); }
 
+  /* إغلاق مضمون من أول لمسة: بعض الطبقات تعيد رسم الصفحة على pointerdown قبل ما حدث click يوصل للزرار */
+  try {
+    window.addEventListener("pointerdown", function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (!t.closest("#m2tg .x")) return;
+      e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      e.preventDefault();
+      close();
+    }, true);
+  } catch (err) {}
+
   function stageOpen(i, d) { return i === 0 || d.done.indexOf(STAGES[i - 1].id) >= 0; }
 
   function render() {
