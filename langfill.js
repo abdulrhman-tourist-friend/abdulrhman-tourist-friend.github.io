@@ -278,11 +278,11 @@
     loadLang();
     schedule();
     try { new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}
-    setInterval(schedule, 1200);
+    setTimeout(schedule, 1200);
     try { ui2pass(); } catch (e) {}
-    setInterval(sched2, 2000);
+    setTimeout(sched2, 2000);
     setTimeout(wxgeo, 1200);
-    setInterval(wxkeep, 2500);
+    setTimeout(wxkeep, 2500);
     try { new MutationObserver(sched2).observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}
   }
   var WXC = { cairo: [30.0444, 31.2357], alex: [31.2001, 29.9187], luxor: [25.6872, 32.6396], aswan: [24.0889, 32.8998], qena: [26.1551, 32.716], sinai: [28.5556, 33.9761], newvalley: [25.5173, 29.4666], siwa: [29.2032, 25.5195] };
