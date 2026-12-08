@@ -527,3 +527,12 @@
   window.M2_TREASURE_OPEN = open;
   if (document.body) boot(); else document.addEventListener("DOMContentLoaded", boot);
 })();
+
+
+  /* زرار قفل مهمة الفرعون كان تحت كارت البداية (z-index 6) فمكانش بيتداس */
+  try {
+    var __rx = document.createElement("style");
+    __rx.id = "m2rx-fix";
+    __rx.textContent = "#m2run .rx{z-index:7 !important}";
+    document.head.appendChild(__rx);
+  } catch (err) {}
