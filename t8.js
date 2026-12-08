@@ -34,6 +34,6 @@
     fetch('t8-' + c + '.json?v=1').then(function (r) { return r.json(); }).then(function (j) { D = j || {}; apply(); }).catch(function () { D = {}; });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
-  document.addEventListener('click', function () { setTimeout(apply, 300); setTimeout(apply, 1500); }, true);
+  document.addEventListener('click', function () { setTimeout(apply, 300); setTimeout(apply, 1500); setTimeout(apply, 3000); }, true);
   window.__t8apply = function () { boot(); };
 })();
