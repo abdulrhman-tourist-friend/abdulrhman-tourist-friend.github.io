@@ -414,6 +414,7 @@
   }, { passive: true });
 
   ready();
-  setInterval(ready, 500);
   document.addEventListener("DOMContentLoaded", ready);
+  try { new MutationObserver(ready).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] }); } catch (e) {}
+  try { window.addEventListener("hashchange", ready); } catch (e) {}
 })();
