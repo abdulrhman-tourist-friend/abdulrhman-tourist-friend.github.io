@@ -1012,24 +1012,15 @@ window.addEventListener('popstate',()=>{
 
 window.APPV='sayyah-v119';
 function byeShow(){try{const b=$('bye'),c=$('byechar');if(c&&!c.firstChild){const v=mk();v.removeAttribute('width');c.appendChild(v)}$('byet').textContent=(UI[L]&&UI[L].bye)||'';b.classList.add('on')}catch(e){}}
-function updCheck(){try{fetch('version.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==window.APPV){const u=UI[L];$('updt').textContent=u.upd||'Update ready';$('updb').textContent=u.updb||'Update';$('upd').hidden=false}}).catch(()=>{})}catch(e){}}
-window.addEventListener('load',()=>{updCheck();if('serviceWorker' in navigator&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>{if(r)r.update()}).catch(()=>{})});
-$('updb').onclick=()=>{$('upd').hidden=true;byeShow();setTimeout(()=>location.reload(),900)};
+
+
 window.addEventListener('beforeunload',()=>{byeShow()});
 if(L!=='ar'&&L!=='en'){L='en';render()}else{render();$('splash').classList.add('hidden')}
 </script>
-<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})}).catch(function(){});if(window.caches){caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})}).catch(function(){})}})})</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})}).catch(function(){});if(window.caches){caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})}).catch(function(){})}})}</script>
 <button id="dkb" type="button" aria-label="night mode"></button>
 <script>(function(){const b=document.getElementById('dkb'),h=document.documentElement;function u(){const d=h.classList.contains('dk');b.textContent=d?'☀️':'🌙';b.setAttribute('aria-label',(document.documentElement.lang==='en'?(d?'Day mode':'Night mode'):(d?'الوضع النهاري':'الوضع الليلي')));b.title=b.getAttribute('aria-label')}
 b.onclick=()=>{h.classList.toggle('dk');try{localStorage.setItem('dk',h.classList.contains('dk')?'1':'0')}catch(e){}u()};u();new MutationObserver(u).observe(h,{attributes:true,attributeFilter:['lang']})})();</script>
-<script>/*m2prev*/(function(){
-  try{
-    if(navigator.serviceWorker){
-      navigator.serviceWorker.getRegistrations().then(function(rs){
-        rs.forEach(function(r){ try{ r.update(); }catch(e){} });
-      });
-    }
-  }catch(e){}
-})();</script><script>(function(){var L=["qa1.js","qa2.js","qa5.js","qa7.js","qa8.js","qa9.js","qa11.js","qa12.js","history.js","qa27.js","qa29.js","qa30.js","qa31.js","qa32.js","qa34.js","guides.js","cheers.js","qz2.js","itin-data2.js"];function n(){if(!L.length)return;var s=document.createElement("script");s.src=L.shift();s.async=false;s.onload=n;s.onerror=n;document.body.appendChild(s);}function st(){if(window.requestIdleCallback)requestIdleCallback(n,{timeout:2000});else setTimeout(n,600);}if(document.readyState==="complete")st();else window.addEventListener("load",st);})();</script><script src="deeplink.js?v=20261208c" defer></script>
+<script>(function(){var L=["qa1.js","qa2.js","qa5.js","qa7.js","qa8.js","qa9.js","qa11.js","qa12.js","history.js","qa27.js","qa29.js","qa30.js","qa31.js","qa32.js","qa34.js","guides.js","cheers.js","qz2.js","itin-data2.js"];function n(){if(!L.length)return;var s=document.createElement("script");s.src=L.shift();s.async=false;s.onload=n;s.onerror=n;document.body.appendChild(s);}function st(){if(window.requestIdleCallback)requestIdleCallback(n,{timeout:2000});else setTimeout(n,600);}if(document.readyState==="complete")st();else window.addEventListener("load",st);})();</script><script src="deeplink.js?v=20261208c" defer></script>
 <script src="/gxq.js?v=20261208c" defer></script>
 </body></html>
