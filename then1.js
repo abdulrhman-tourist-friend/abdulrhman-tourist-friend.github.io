@@ -349,7 +349,21 @@
 (function(){try{var s2=document.createElement("script");s2.src="then2.js?v=5";document.body.appendChild(s2);}catch(e){}})();
 (function(){try{var s4=document.createElement("script");s4.src="then4.js?v=13";document.body.appendChild(s4);}catch(e){}})();
 (function(){try{var p5=document.createElement("script");p5.src="phototime.js?v=1";p5.onload=function(){try{var s5=document.createElement("script");s5.src="then5.js?v=2";document.body.appendChild(s5);}catch(e){}};document.body.appendChild(p5);}catch(e){}})();
-(function(){try{var a3=document.createElement("script");a3.src="places-300.js?v=4";a3.onload=function(){try{var s6=document.createElement("script");s6.src="then6.js?v=10";document.body.appendChild(s6);}catch(e){}};document.body.appendChild(a3);}catch(e){}})();
+(function(){try{
+var __done=false;
+function __loadPlaces(){if(__done)return;__done=true;
+  try{var a3=document.createElement("script");a3.src="places-300.js?v=4";a3.onload=function(){try{var s6=document.createElement("script");s6.src="then6.js?v=10";document.body.appendChild(s6);}catch(e){}};document.body.appendChild(a3);}catch(e){}}
+window.__loadPlaces=__loadPlaces;
+var __ev=["pointerdown","touchstart","click"];
+function __first(){for(var i=0;i<__ev.length;i++){document.removeEventListener(__ev[i],__first,true);}__loadPlaces();}
+for(var i=0;i<__ev.length;i++){document.addEventListener(__ev[i],__first,true);}
+var __slow=false;
+try{var __c=navigator.connection||{};if(__c.saveData||/^(slow-2g|2g|3g)$/.test(__c.effectiveType||"")){__slow=true;}}catch(e){}
+if(!__slow){
+  if("requestIdleCallback" in window){requestIdleCallback(function(){setTimeout(__loadPlaces,2000);},{timeout:6000});}
+  else{setTimeout(__loadPlaces,3500);}
+}
+}catch(e){}})();
 (function(){try{var s7=document.createElement("script");s7.src="then7.js?v=12";document.body.appendChild(s7);}catch(e){}})();
 (function(){try{var s8=document.createElement("script");s8.src="firsthour.js?v=3";document.body.appendChild(s8);}catch(e){}})();
 (function(){try{var s9=document.createElement("script");s9.src="enfix.js?v=7";document.body.appendChild(s9);}catch(e){}})();
