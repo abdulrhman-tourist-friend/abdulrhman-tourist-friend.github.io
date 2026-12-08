@@ -3519,7 +3519,7 @@ function apply(){if(applying)return;applying=true;var l=lang();banner(WT[l],'',t
   setTimeout(function(){location.reload()},2500)}
  if('serviceWorker' in navigator){navigator.serviceWorker.addEventListener('controllerchange',function(){setTimeout(go,150)});
   regUpdate().then(function(r){if(r&&r.waiting)r.waiting.postMessage('skip');setTimeout(go,9000)})}else go()}
-function check(force,auto){var now=Date.now();if(!force&&now-lastCheck<60000)return;lastCheck=now;
+function check(force,auto){return;var now=Date.now();if(!force&&now-lastCheck<60000)return;lastCheck=now;
  fetch('version.json?v='+now,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
   if(!j||!j.v||j.v===V){var u=document.getElementById('upd');if(u&&!applying&&mode!=='done')u.hidden=true;return}
   pending=j.v;show();
@@ -3533,6 +3533,6 @@ if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js',{u
 addEventListener('load',function(){setTimeout(function(){check(true,true)},1500)});
 document.addEventListener('visibilitychange',function(){if(document.hidden){hiddenAt=Date.now();return}
  var away=hiddenAt?Date.now()-hiddenAt:0;check(true,away>10000)});
-setInterval(function(){if(!document.hidden)check(false,false)},30*60000);
-window.UPD={check:function(){check(true,false)},apply:apply};
+setInterval(function(){return},30*60000);
+window.UPD={check:function(){return},apply:function(){return}};
 })();
