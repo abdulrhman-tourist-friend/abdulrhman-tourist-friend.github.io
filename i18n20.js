@@ -206,19 +206,40 @@
     window.addEventListener('load', function () { setTimeout(all, 300); });
     document.addEventListener('click', function () { setTimeout(all, 80); setTimeout(all, 500); }, true);
   }
+  function hookText() {
+    if (window.__i20hook) return;
+    try {
+      var d = Object.getOwnPropertyDescriptor(Node.prototype, 'textContent');
+      if (!d || !d.set) return;
+      Object.defineProperty(Node.prototype, 'textContent', {
+        configurable: true,
+        get: d.get,
+        set: function (v) {
+          try {
+            if (typeof v === 'string' && MAP && v.length < 120) {
+              var t = v.trim(), h = hit(t);
+              if (h && h !== t) v = v.replace(t, h);
+              if (!ISAR) { var g = dig(v); if (g !== v) v = g; }
+            }
+          } catch (e) {}
+          d.set.call(this, v);
+        }
+      });
+      window.__i20hook = 1;
+    } catch (e) {}
+  }
   function boot() {
     try { start(); } catch (e) { window.__i20err = String(e); }
+    hookText();
     if (!window.__i20loop) {
       var n20 = 0;
       var tick = function () {
         try {
           n20++;
-          if (document.visibilityState !== 'hidden') {
-            var c2 = cur();
-            if (c2 !== MAPLANG) { MAPLANG = c2; ISAR = (c2 === 'ar'); MAP = build(); }
-            if (!MAP) { MAP = build(); MAPLANG = cur(); ISAR = (cur() === 'ar'); }
-            if (MAP) all();
-          }
+          var c2 = cur();
+          if (c2 !== MAPLANG) { MAPLANG = c2; ISAR = (c2 === 'ar'); MAP = build(); }
+          if (!MAP) { MAPLANG = c2; ISAR = (c2 === 'ar'); MAP = build(); }
+          if (MAP) all();
         } catch (e) {}
         window.__i20loop = setTimeout(tick, n20 < 40 ? 600 : 2500);
       };
