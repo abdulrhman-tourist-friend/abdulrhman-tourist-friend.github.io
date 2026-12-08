@@ -256,6 +256,7 @@
     } catch (e) {}
   }
   function boot() {
+    try { window.__i20hit = function (x) { return hit(String(x)); }; } catch (e) {}
     try { start(); } catch (e) { window.__i20err = String(e); }
     hookText();
     if (!window.__i20loop) {
