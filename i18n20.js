@@ -234,6 +234,7 @@
     document.addEventListener('click', function () { setTimeout(all, 400); }, true);
   }
   function hookText() {
+    return;
     if (window.__i20hook) return;
     try {
       var d = Object.getOwnPropertyDescriptor(Node.prototype, 'textContent');
