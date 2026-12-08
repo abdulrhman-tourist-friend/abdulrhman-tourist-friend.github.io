@@ -106,6 +106,13 @@
 ["", "Tips & scams", "", "", "", "", "", "", "", "", "チップと詐欺", "팁과 사기", "टिप और धोखे", "Tip dan penipuan", "Fooi en oplichting", "Napiwki i oszustwa", "Чайові та шахрайство", "Spropitné a podvody", "Φιλοδώρημα και απάτες", "Dricks och bedrägerier"],
 ["", "Places & fun", "", "", "", "", "", "", "", "", "行き先と遊び", "갈 만한 곳과 놀이", "जगहें और मज़ा", "Tempat dan hiburan", "Plekken en plezier", "Miejsca i zabawa", "Місця та розваги", "Místa a zábava", "Μέρη και διασκέδαση", "Platser och nöje"],
 ["", "SIM & internet", "", "", "", "", "", "", "", "", "SIMとインターネット", "SIM과 인터넷", "सिम और इंटरनेट", "SIM dan internet", "Sim en internet", "SIM i internet", "SIM та інтернет", "SIM a internet", "SIM και internet", "SIM och internet"]
+["المترجم الفوري", "Instant translator", "Traducteur instantané", "Sofortübersetzer", "Traductor instantáneo", "Traduttore istantaneo", "Tradutor instantâneo", "Мгновенный переводчик", "Anında çevirmen", "即时翻译", "即時翻訳", "실시간 번역기", "तुरंत अनुवादक", "Penerjemah instan", "Directe vertaler", "Tłumacz natychmiastowy", "Миттєвий перекладач", "Okamžitý překladač", "Άμεσος μεταφραστής", "Direktöversättare"],
+["الخريطة السياحية", "Tourist map", "Carte touristique", "Touristenkarte", "Mapa turístico", "Mappa turistica", "Mapa turístico", "Туристическая карта", "Turist haritası", "旅游地图", "観光マップ", "관광 지도", "पर्यटन नक्शा", "Peta wisata", "Toeristische kaart", "Mapa turystyczna", "Туристична карта", "Turistická mapa", "Τουριστικός χάρτης", "Turistkarta"],
+["جولات جاهزة", "Ready-made tours", "Circuits prêts", "Fertige Touren", "Rutas preparadas", "Tour già pronti", "Roteiros prontos", "Готовые маршруты", "Hazır turlar", "现成路线", "おすすめツアー", "준비된 투어", "तैयार टूर", "Tur siap pakai", "Kant-en-klare routes", "Gotowe trasy", "Готові тури", "Hotové okruhy", "Έτοιμες διαδρομές", "Färdiga turer"],
+["سر الكنز", "The treasure secret", "Le secret du trésor", "Das Schatzgeheimnis", "El secreto del tesoro", "Il segreto del tesoro", "O segredo do tesouro", "Тайна сокровища", "Hazinenin sırrı", "宝藏之谜", "宝物の秘密", "보물의 비밀", "खजाने का रहस्य", "Rahasia harta karun", "Het geheim van de schat", "Sekret skarbu", "Таємниця скарбу", "Tajemství pokladu", "Το μυστικό του θησαυρού", "Skattens hemlighet"],
+["رحلات يوم واحد", "Day trips", "Excursions d'un jour", "Tagesausflüge", "Excursiones de un día", "Gite di un giorno", "Passeios de um dia", "Однодневные поездки", "Günübirlik geziler", "一日游", "日帰り旅行", "당일 여행", "एक दिन की यात्रा", "Tur sehari", "Dagtochten", "Wycieczki jednodniowe", "Одноденні поїздки", "Jednodenní výlety", "Ημερήσιες εκδρομές", "Dagsutflykter"],
+["مواصلات بأسعار رسمية", "Transport at official prices", "Transports aux prix officiels", "Verkehr zu offiziellen Preisen", "Transporte a precios oficiales", "Trasporti a prezzi ufficiali", "Transporte a preços oficiais", "Транспорт по официальным ценам", "Resmi fiyatlarla ulaşım", "官方价格交通", "公定料金の交通", "공식 요금 교통", "आधिकारिक दरों पर परिवहन", "Transportasi tarif resmi", "Vervoer tegen officiële prijzen", "Transport w oficjalnych cenach", "Транспорт за офіційними цінами", "Doprava za oficiální ceny", "Μεταφορές σε επίσημες τιμές", "Transport till officiella priser"],
+["أهلا بك يا صديقي في مصر", "Welcome to Egypt, my friend", "Bienvenue en Égypte, mon ami", "Willkommen in Ägypten, mein Freund", "Bienvenido a Egipto, amigo mío", "Benvenuto in Egitto, amico mio", "Bem-vindo ao Egito, meu amigo", "Добро пожаловать в Египет, друг", "Mısır'a hoş geldin dostum", "欢迎来到埃及，我的朋友", "エジプトへようこそ、友よ", "이집트에 오신 것을 환영합니다, 친구", "मिस्र में आपका स्वागत है, मेरे दोस्त", "Selamat datang di Mesir, teman", "Welkom in Egypte, mijn vriend", "Witaj w Egipcie, przyjacielu", "Вітаю в Єгипті, друже", "Vítej v Egyptě, příteli", "Καλώς ήρθες στην Αίγυπτο, φίλε μου", "Välkommen till Egypten, min vän"],
 ];
 
   function cur() {
@@ -221,7 +228,7 @@
     if (!MAP) return;
     all();
     var mo = new MutationObserver(function (recs) {
-      if (BUSY) return;
+      if (BUSY) { setTimeout(function () { queueNode(document.body); }, 300); return; }
       for (var i = 0; i < recs.length; i++) {
         var r = recs[i];
         if (r.type === 'characterData') { queueNode(r.target); continue; }
@@ -230,8 +237,8 @@
       }
     });
     try { mo.observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}
-    window.addEventListener('load', function () { setTimeout(all, 300); });
-    document.addEventListener('click', function () { setTimeout(all, 400); }, true);
+    window.addEventListener('load', function () { setTimeout(all, 300); setTimeout(all, 1400); });
+    document.addEventListener('click', function () { setTimeout(all, 400); setTimeout(all, 1300); }, true);
   }
   function hookText() {
     return;
