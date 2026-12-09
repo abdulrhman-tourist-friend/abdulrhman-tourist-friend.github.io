@@ -204,6 +204,21 @@ try{!function(){if(!window.__m2pho){window.__m2pho=1;var e=[[/Giza Pyramids/i,"/
       '<path d="'+path.getAttribute('d')+'" fill="#e8d5a8" stroke="#c9a227" stroke-width="'+(Math.max(b.width,b.height)*0.006).toFixed(2)+'" stroke-linejoin="round"/>'+dlines+marks+'</svg></div>'+
       '<div id="m2gdc" style="flex:0 0 auto;max-height:38%;overflow:auto;padding:0 12px 14px;font-size:14px;line-height:1.7">'+
       '<div style="color:#c9b58a">اضغط على أي علامة تشوف اسمها وليه مشهورة</div></div></div>';
+    /* measure real glyph boxes and drop any label that leaves the frame or collides */
+    setTimeout(function(){
+      var sv=ov.querySelector('svg'); if(!sv)return;
+      var keep=[];
+      [].slice.call(sv.querySelectorAll('text.m2gl')).forEach(function(t){
+        var b; try{b=t.getBBox()}catch(e){t.remove();return}
+        var pad=1.5*u;
+        var out=(b.x-pad<vb[0])||(b.x+b.width+pad>vb[0]+vb[2])||(b.y-pad<vb[1])||(b.y+b.height+pad>vb[1]+vb[3]);
+        var clash=false;
+        for(var i=0;i<keep.length;i++){var q=keep[i];
+          if(b.x<q[2]&&b.x+b.width>q[0]&&b.y<q[3]&&b.y+b.height>q[1]){clash=true;break}}
+        if(out||clash){t.remove();}
+        else{keep.push([b.x,b.y,b.x+b.width,b.y+b.height]);}
+      });
+    },80);
     ov.querySelector('#m2gdb').onclick=function(){ov.remove()};
     ov.querySelector('svg').addEventListener('click',function(e){
       var t=e.target.closest&&e.target.closest('.m2gm'); if(!t)return;
