@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" translate="no"><head><base href="/"><script>try{if(localStorage.getItem('lang'))document.documentElement.classList.add('ns')}catch(e){}</script><meta charset="utf-8"><script src="app-bundle5.js?v=20261208q"></script><script src="menuorder.js?v=20261208p"></script><script src="hr.js?v=20261208p"></script><script src="m2hrbtn.js?v=20261208p"></script><script src="hr2.js?v=20261208p"></script><script src="langfill.js?v=20261208p"></script><script src="t8.js?v=20261208p"></script>
+<html lang="ar" dir="rtl" translate="no"><head><base href="/"><script>try{if(localStorage.getItem('lang'))document.documentElement.classList.add('ns','splret')}catch(e){}</script><meta charset="utf-8"><script src="app-bundle5.js?v=20261208q"></script><script src="menuorder.js?v=20261208p"></script><script src="hr.js?v=20261208p"></script><script src="m2hrbtn.js?v=20261208p"></script><script src="hr2.js?v=20261208p"></script><script src="langfill.js?v=20261208p"></script><script src="t8.js?v=20261208p"></script>
 <meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1a3a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My Egyptian Friend"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <title>My Egyptian Friend</title>
@@ -34,7 +34,7 @@ footer{color:#4a5568;font-size:14px;margin-top:24px;text-align:center}
 #splash{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:#fffaf0;background:linear-gradient(180deg,#0b1a3a 0%,#14305f 55%,#c9962b 130%);overflow:hidden;transition:opacity .5s}
 #splash.out{opacity:0;pointer-events:none}
 #splash.hidden{display:none}
-html.ns #splash{display:none}
+html.ns #splash:not(.waving):not(.out){display:none}#spw{display:none;position:relative;width:min(48vh,80vw);aspect-ratio:1024/1332;opacity:0;transition:opacity .22s;flex:0 0 auto}html.splret #spw{display:block}#spw.on{opacity:1}#spw img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .05s linear;pointer-events:none;user-select:none;-webkit-user-drag:none}#spw[data-w="a"] img[data-w="a"],#spw[data-w="n"] img[data-w="n"],#spw[data-w="b"] img[data-w="b"]{opacity:1}html.splret #sun,html.splret #pyr,html.splret #pick,html.splret #t1,html.splret #t2{display:none}#splash.waving{z-index:2147483001}
 #bye{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,#fff3d6 0%,#fffaf0 100%)}
 #bye.on{display:flex}
 #byechar svg{width:min(50vw,200px);height:auto}
@@ -296,14 +296,14 @@ html.dk img,html.dk svg,html.dk video,html.dk #map,html.dk .leaflet-container{fi
 #stc{font-size:.78rem;color:#5b5240;padding:10px 14px 4px;line-height:1.8}body.dark #stc{color:#b7ac97}
 .av{transition:opacity .5s,width .5s,margin-inline-end .5s}.av.gone{opacity:0;width:0;margin-inline-end:0}
 </style><style id="m2entryguard">#m2entry:not(.on){pointer-events:none!important}#m2entry.out{pointer-events:none!important;visibility:hidden}</style></head><body>
-<div id="splash" role="dialog" aria-label="Welcome">
+<div id="splash" role="dialog" aria-label="Welcome"><div id="spw" aria-hidden="true"><img data-w="a" src="phx_wave_a.png?v=20261210a" alt=""><img data-w="n" src="phx_wave.png?v=20261210a" alt=""><img data-w="b" src="phx_wave_b.png?v=20261210a" alt=""></div>
 <div id="sun"></div>
 <svg id="pyr" viewBox="0 0 120 64" aria-hidden="true"><polygon class="p1" points="4,56 34,22 64,56" fill="#c9962b"/><polygon class="p2" points="34,56 66,12 98,56" fill="#e0a526"/><polygon class="p3" points="70,56 92,30 114,56" fill="#c9962b"/><rect x="0" y="56" width="120" height="3" fill="#ffe08a"/></svg>
 <p id="t1" class="t">أهلا بك يا صديقي في مصر</p>
 <p id="t2" class="t">Welcome, my friend, to Egypt</p>
 <div id="pick"><button type="button" data-l="ar">العربية</button><button type="button" data-l="en">English</button></div>
 </div>
-<div id="bye" aria-hidden="true"><div id="byechar"></div><p id="byet"></p></div>
+<script>(function(){var s=document.getElementById("splash"),w=document.getElementById("spw");if(!s||!w)return;var q=["a","n","b","n"],i=0,t=null,e=null,played=0;function step(){w.setAttribute("data-w",q[i%4]);i++}function show(){s.classList.remove("hidden","out");s.classList.add("waving");w.classList.add("on")}function hide(){s.classList.remove("waving");s.classList.add("out");setTimeout(function(){s.classList.add("hidden");w.classList.remove("on")},520)}function play(ms){if(t)return true;if(e)clearTimeout(e);ms=ms||2000;document.documentElement.classList.add("splret");show();i=0;step();t=setInterval(step,120);e=setTimeout(function(){clearInterval(t);t=null;hide()},ms);return true}window.__phxWave=play;window.__phxWaveAuto=function(){if(played)return true;played=1;if(!document.documentElement.classList.contains("splret"))return false;play(2000);return true};window.__phxWaveStop=function(){if(t){clearInterval(t);t=null}if(e)clearTimeout(e)};try{window.__phxWaveAuto()}catch(x){}setTimeout(function(){if(document.documentElement.classList.contains("ns")&&!s.classList.contains("hidden")){if(t){clearInterval(t);t=null}hide()}},6000)})();</script><div id="bye" aria-hidden="true"><div id="byechar"></div><p id="byet"></p></div>
 <div id="upd" hidden><span id="updt"></span><button id="updb" type="button"></button></div>
 <div id="guide" role="dialog" aria-label="Guide">
 <div id="gchar" aria-hidden="true">
@@ -314,7 +314,7 @@ html.dk img,html.dk svg,html.dk video,html.dk #map,html.dk .leaflet-container{fi
 <img class="phxl" data-s="think" src="phx_think.png?v=20261209h" alt="">
 <span class="tq" aria-hidden="true">💭</span>
 </div>
-<script src="phx-anime.js?v=20261209h"></script>
+<script src="phx-anime.js?v=20261210a"></script>
 <div id="bubble"><p id="gtext" style="margin:0 0 22px;min-height:5.2em"></p><button id="gplay" type="button" aria-label="play">🔊</button></div>
 <button id="go" type="button"></button>
 </div>
@@ -995,7 +995,7 @@ function byeShow(){try{const b=$('bye'),c=$('byechar');if(c&&!c.firstChild){cons
 
 
 window.addEventListener('beforeunload',()=>{byeShow()});
-if(L!=='ar'&&L!=='en'){L='en';render()}else{render();$('splash').classList.add('hidden')}
+if(L!=='ar'&&L!=='en'){L='en';render()}else{render();if(!(window.__phxWaveAuto&&window.__phxWaveAuto()))$('splash').classList.add('hidden')}
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})}).catch(function(){});if(window.caches){caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})}).catch(function(){})}})}</script>
 <button id="dkb" type="button" aria-label="night mode"></button>
