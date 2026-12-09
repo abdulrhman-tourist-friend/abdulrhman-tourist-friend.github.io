@@ -285,3 +285,24 @@ try{!function(){if(!window.__m2pho){window.__m2pho=1;var e=[[/Giza Pyramids/i,"/
     document.addEventListener('touchstart',function(e){ if(e.touches.length===1) window.__m2ty=e.touches[0].clientY; },{passive:true,capture:true});
   }catch(e){}
 })();
+
+
+/* ---- remove unlabelled empty buttons the home list renders ---- */
+(function(){
+  function clean(){
+    try{
+      var h=document.getElementById('home4'); if(!h)return;
+      var bs=h.querySelectorAll('button');
+      for(var i=0;i<bs.length;i++){
+        var b=bs[i];
+        if((b.textContent||'').trim()!=='')continue;
+        if(b.querySelector('svg,img,path,canvas'))continue;
+        if(b.getAttribute('aria-label')||b.getAttribute('title'))continue;
+        if(b.hasAttribute('onclick'))continue;
+        b.remove();
+      }
+    }catch(e){}
+  }
+  setTimeout(clean,1200);
+  setInterval(clean,2500);
+})();
