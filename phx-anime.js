@@ -38,27 +38,4 @@
     el.classList.add('talking');
     setTimeout(function(){el.classList.remove('talking')},1200);
   },true);
-
-  /* pull-to-refresh on the home screen replays the greeting wave */
-  (function(){
-    if(!window.__phxWave)return;
-    var sy=null,blocked=function(){
-      if(!document.querySelector('.m2home.on'))return true;
-      var ids=['map','guide','bye','m2run','m2g'],i,el;
-      for(i=0;i<ids.length;i++){el=document.getElementById(ids[i]);
-        if(el&&(el.classList.contains('on')||el.classList.contains('show')))return true}
-      return false;
-    };
-    window.addEventListener('touchstart',function(e){
-      if(e.touches.length!==1){sy=null;return}
-      var y=window.pageYOffset||document.documentElement.scrollTop||0;
-      sy=(y<=2&&!blocked())?e.touches[0].clientY:null;
-    },{passive:true});
-    window.addEventListener('touchend',function(e){
-      if(sy===null)return;
-      var t=e.changedTouches&&e.changedTouches[0],dy=(t?t.clientY:sy)-sy;
-      sy=null;
-      if(dy>90){try{if(navigator.vibrate)navigator.vibrate(8)}catch(x){}window.__phxWave(2000)}
-    },{passive:true});
-  })();
 })();
