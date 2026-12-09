@@ -18,6 +18,30 @@
       ['أيام','days'],
       ['حدّد مكانك','Set your location'],
       ['طوارئ عاجلة','Emergency'],
+      ['كل المحافظات','All governorates'],
+      ['القليوبية','Qalyubia'],
+      ['الشرقية','Sharqia'],
+      ['الدقهلية','Dakahlia'],
+      ['البحيرة','Beheira'],
+      ['المنوفية','Menoufia'],
+      ['الغربية','Gharbia'],
+      ['كفر الشيخ','Kafr El Sheikh'],
+      ['دمياط','Damietta'],
+      ['بورسعيد','Port Said'],
+      ['الإسماعيلية','Ismailia'],
+      ['السويس','Suez'],
+      ['شمال سيناء','North Sinai'],
+      ['جنوب سيناء','South Sinai'],
+      ['البحر الأحمر','Red Sea'],
+      ['الوادي الجديد','New Valley'],
+      ['مطروح','Matrouh'],
+      ['قنا','Qena'],
+      ['رحلاتي','My trips'],
+      ['إغلاق','Close'],
+      ['مسافر جوه مصر؟','Travelling inside Egypt?'],
+      ['خريطة المدينة أوفلاين','Offline city map'],
+      ['دور على مكان أو محافظة','Search a place or governorate'],
+      ['دوّر على مكان أو محافظة','Search a place or governorate'],
       ['أهرامات الجيزة','Giza Pyramids'],
       ['أبو الهول','The Sphinx'],
       ['سقارة','Saqqara'],
@@ -56,7 +80,23 @@
       var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n;
       while(n=w.nextNode())fixNode(n);
     }
-    function run(){ if(lang()==='ar')return; sweep(document.body); }
+    function attrs(){
+      try{
+        var els=document.querySelectorAll('[placeholder],[title],[aria-label]');
+        for(var i=0;i<els.length;i++){
+          var e=els[i];
+          ['placeholder','title','aria-label'].forEach(function(a){
+            var v=e.getAttribute(a); if(!v)return;
+            if(!ARL.test(v))return;
+            var o=v;
+            for(var k=0;k<SUB.length;k++){ if(o.indexOf(SUB[k][0])>-1) o=o.split(SUB[k][0]).join(SUB[k][1]); }
+            if(ARD.test(o))o=conv(o);
+            if(o!==v)e.setAttribute(a,o);
+          });
+        }
+      }catch(e){}
+    }
+    function run(){ if(lang()==='ar')return; sweep(document.body); attrs(); }
     var tmr=null;
     function later(){ if(tmr)clearTimeout(tmr); tmr=setTimeout(run,120); }
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){run();later()});
