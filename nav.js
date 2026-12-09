@@ -86,6 +86,7 @@ try{!function(){if(!window.__m2pho){window.__m2pho=1;var e=[[/Giza Pyramids/i,"/
     try{el=document.elementFromPoint(t0.clientX,t0.clientY)}catch(x){}
     if(!el||!el.closest)return;
     if(!el.closest('#home4'))return;
+    if(el.closest('input,textarea,select,button,a,[contenteditable="true"],#h4q'))return;
     if(el.closest('#m2run,#m2g,#m2entry,#bye,#map,#guide,#m2nav,#m2plan,.rv,.m2card,[role="dialog"]'))return;
     sy=t0.clientY;
   },{passive:true});
