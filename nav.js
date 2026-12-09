@@ -217,3 +217,24 @@ try{!function(){if(!window.__m2pho){window.__m2pho=1;var e=[[/Giza Pyramids/i,"/
   },500);
   window.addEventListener('resize',function(){setTimeout(bubbles,300)});
 })();
+
+/* ---- stop the browser's own pull-to-refresh on every screen ---- */
+(function(){
+  try{
+    if(document.getElementById('m2over'))return;
+    var st=document.createElement('style'); st.id='m2over';
+    st.textContent='html,body{overscroll-behavior-y:contain!important;overscroll-behavior-x:contain!important}'+
+      'body{-webkit-overflow-scrolling:touch}'+
+      '#m2gd,#msvg,#mwrap,#home4,.m2lbd,.sheet,.m2sheet{overscroll-behavior-y:contain!important}';
+    document.head.appendChild(st);
+    /* belt and braces: if the document itself starts overscrolling, cancel the touchmove */
+    document.addEventListener('touchmove',function(e){
+      var sc=document.scrollingElement||document.documentElement;
+      if(sc.scrollTop<=0 && e.touches.length===1){
+        var dy=e.touches[0].clientY-(window.__m2ty||e.touches[0].clientY);
+        if(dy>8 && e.cancelable) e.preventDefault();
+      }
+    },{passive:false,capture:true});
+    document.addEventListener('touchstart',function(e){ if(e.touches.length===1) window.__m2ty=e.touches[0].clientY; },{passive:true,capture:true});
+  }catch(e){}
+})();
