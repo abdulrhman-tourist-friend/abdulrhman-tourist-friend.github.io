@@ -207,11 +207,17 @@
     function dirfix(){
       try{
         var ids=['m2tr','m2prSheet'];
+        var a2=lang()==='ar';
         for(var i=0;i<ids.length;i++){
           var p=document.getElementById(ids[i]);
           if(!p)continue;
-          if(lang()==='ar'){ if(p.getAttribute('dir')!=='rtl')p.setAttribute('dir','rtl'); }
-          else if(p.getAttribute('dir')!=='ltr'){ p.setAttribute('dir','ltr'); }
+          if(a2){
+            if(p.getAttribute('dir')!=='rtl')p.setAttribute('dir','rtl');
+            if(p.style.direction)p.style.direction='';
+          }else{
+            if(p.getAttribute('dir')!=='ltr')p.setAttribute('dir','ltr');
+            if(p.style.direction!=='ltr')p.style.direction='ltr';
+          }
         }
       }catch(e){}
     }
