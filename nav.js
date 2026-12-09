@@ -154,42 +154,12 @@ try{!function(){if(!window.__m2pho){window.__m2pho=1;var e=[[/Giza Pyramids/i,"/
       dd+='M'+r.map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1)}).join('L')+'Z'; });
     var dlines=dd?('<path d="'+dd+'" fill="none" stroke="#14213d" stroke-opacity=".32" stroke-width="'+(1.5*u).toFixed(2)+'" stroke-dasharray="'+(5*u).toFixed(2)+' '+(4*u).toFixed(2)+'" stroke-linejoin="round"/>'):'';
     var R=8.5*u, SW=1.6*u, FS=11*u, TSW=3.2*u;
-    /* markers + names beside them; labels that would collide or leave the frame are dropped */
-    var placed=[], marks='';
-    var FS2=10.5*u, LH=13*u, PAD=2.2*u;
-    var order=sites.map(function(p,i){var xy=pj(p.lo,p.la);return {i:i,p:p,x:xy[0],y:xy[1]};});
-    order.sort(function(a,b){return (a.y-b.y)||(a.x-b.x)});
-    function hits(r){
-      for(var k=0;k<placed.length;k++){var q=placed[k];
-        if(r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1])return true;}
-      return false;
-    }
-    var dots='';
-    order.forEach(function(o){
-      var name=(o.p.ar||'').trim(); if(!name)return;
-      var w=name.length*FS2*0.52, tries=[
-        [o.x+R+3*u, o.y+FS2*0.35],
-        [o.x-R-3*u-w, o.y+FS2*0.35],
-        [o.x-w/2, o.y-R-4*u],
-        [o.x-w/2, o.y+R+LH]
-      ];
-      for(var t=0;t<tries.length;t++){
-        var tx=tries[t][0], ty=tries[t][1];
-        var r=[tx-PAD, ty-FS2-PAD*0.4, tx+w+PAD, ty+PAD*0.8];
-        if(r[0]<vb[0]+2*u||r[2]>vb[0]+vb[2]-2*u||r[1]<vb[1]+2*u||r[3]>vb[1]+vb[3]-2*u) continue;
-        if(hits(r)) continue;
-        placed.push(r);
-        marks+='<text class="m2gl" x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" font-size="'+FS2.toFixed(2)+'" font-weight="600" fill="#14213d" stroke="#fffbe9" stroke-width="'+(3*u).toFixed(2)+'" paint-order="stroke" stroke-linejoin="round">'+name.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</text>';
-        break;
-      }
-    });
-    sites.forEach(function(p,i){
-      var xy=pj(p.lo,p.la);
-      dots+='<g class="m2gm" data-i="'+i+'" transform="translate('+xy[0].toFixed(1)+','+xy[1].toFixed(1)+')" style="cursor:pointer">'+
+    var marks=sites.map(function(p,i){
+      var xy=pj(p.lo,p.la), x=xy[0], y=xy[1];
+      return '<g class="m2gm" data-i="'+i+'" transform="translate('+x.toFixed(1)+','+y.toFixed(1)+')" style="cursor:pointer">'+
         '<circle r="'+R.toFixed(2)+'" fill="#c9a227" stroke="#14213d" stroke-width="'+SW.toFixed(2)+'"/>'+
-        '<circle r="'+(R*2.2).toFixed(2)+'" fill="transparent"/></g>';
-    });
-    marks=dots+marks;
+        '</g>';
+    }).join('');
     var ov=document.getElementById('m2gd');
     if(!ov){ov=document.createElement('div');ov.id='m2gd';document.body.appendChild(ov);}
     ov.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#0b1a3a;display:flex;flex-direction:column;color:#efe3c4;font-family:inherit;padding-bottom:88px;box-sizing:border-box';
@@ -204,21 +174,6 @@ try{!function(){if(!window.__m2pho){window.__m2pho=1;var e=[[/Giza Pyramids/i,"/
       '<path d="'+path.getAttribute('d')+'" fill="#e8d5a8" stroke="#c9a227" stroke-width="'+(Math.max(b.width,b.height)*0.006).toFixed(2)+'" stroke-linejoin="round"/>'+dlines+marks+'</svg></div>'+
       '<div id="m2gdc" style="flex:0 0 auto;max-height:38%;overflow:auto;padding:0 12px 14px;font-size:14px;line-height:1.7">'+
       '<div style="color:#c9b58a">اضغط على أي علامة تشوف اسمها وليه مشهورة</div></div></div>';
-    /* measure real glyph boxes and drop any label that leaves the frame or collides */
-    setTimeout(function(){
-      var sv=ov.querySelector('svg'); if(!sv)return;
-      var keep=[];
-      [].slice.call(sv.querySelectorAll('text.m2gl')).forEach(function(t){
-        var b; try{b=t.getBBox()}catch(e){t.remove();return}
-        var pad=1.5*u;
-        var out=(b.x-pad<vb[0])||(b.x+b.width+pad>vb[0]+vb[2])||(b.y-pad<vb[1])||(b.y+b.height+pad>vb[1]+vb[3]);
-        var clash=false;
-        for(var i=0;i<keep.length;i++){var q=keep[i];
-          if(b.x<q[2]&&b.x+b.width>q[0]&&b.y<q[3]&&b.y+b.height>q[1]){clash=true;break}}
-        if(out||clash){t.remove();}
-        else{keep.push([b.x,b.y,b.x+b.width,b.y+b.height]);}
-      });
-    },80);
     ov.querySelector('#m2gdb').onclick=function(){ov.remove()};
     ov.querySelector('svg').addEventListener('click',function(e){
       var t=e.target.closest&&e.target.closest('.m2gm'); if(!t)return;
