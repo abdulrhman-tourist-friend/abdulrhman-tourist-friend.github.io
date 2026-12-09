@@ -43,6 +43,7 @@
   (function(){
     if(!window.__phxWave)return;
     var sy=null,blocked=function(){
+      if(!document.querySelector('.m2home.on'))return true;
       var ids=['map','guide','bye'],i,el;
       for(i=0;i<ids.length;i++){el=document.getElementById(ids[i]);
         if(el&&(el.classList.contains('on')||el.classList.contains('show')))return true}
