@@ -46,6 +46,15 @@
       ['فنادق ومطاعم','Hotels and restaurants'],
       ['أسعار التذاكر الرسمية','Official ticket prices'],
       ['حدد مكانك','Set your location'],
+      ['الأهرامات وهضبة Giza','The Pyramids and the Giza plateau'],
+      ['المتحف المصري في التحرير','The Egyptian Museum in Tahrir'],
+      ['معبد الكرنك','Karnak Temple'],
+      ['معبد كوم أمبو','Kom Ombo Temple'],
+      ['معبد فيلة','Philae Temple'],
+      ['أجانب','Foreigners'],
+      ['مصريين','Egyptians'],
+      ['لو حد بره الشباك بيبيعلك تذكرة بأكتر من السعر ده، ده نصب. التذكرة من الشباك الرسمي أو الموقع الرسمي بس، وبلاش تدفع لحد على الطريق.','If someone outside the ticket window offers you a ticket for more than this price, it is a scam. Buy only from the official window or the official website, and do not pay anyone on the way.'],
+      ['الأسعار بالجنيه المصري، وآخر تحديث 5 ديسمبر 2026. الأسعار بتتغير، اتأكد قبل ما تروح.','Prices are in Egyptian pounds, last updated 5 December 2026. Prices change, so check before you go.'],
       ['مسافر جوه مصر؟','Travelling inside Egypt?'],
       ['خريطة المدينة أوفلاين','Offline city map'],
       ['دور على مكان أو محافظة','Search place…'],
@@ -151,7 +160,8 @@
       [/^من (.+?) جنيه للفرد في اليوم$/, function(m,a){return 'From '+a+' EGP per person per day'}],
       [/^أحسن وقت: (.+)$/, function(m,a){return 'Best time: '+a}],
       [/^(.+?) محطة$/, function(m,a){return a+' stops'}],
-      [/^لحد (.+?) جنيه$/, function(m,a){return 'Up to '+a+' EGP'}]
+      [/^لحد (.+?) جنيه$/, function(m,a){return 'Up to '+a+' EGP'}],
+      [/^(.+?) جنيه · طالب (.+)$/, function(m,a,b){return 'EGP '+a+' \u00b7 student '+b}]
     ];
     SUB.sort(function(a,b){return b[0].length-a[0].length});
     var ARL=/[\u0600-\u06FF]/, ARD=/[٠-٩]/;
@@ -196,10 +206,13 @@
     }
     function dirfix(){
       try{
-        var p=document.getElementById('m2tr');
-        if(!p)return;
-        if(lang()==='ar'){ if(p.getAttribute('dir')!=='rtl')p.setAttribute('dir','rtl'); }
-        else if(p.getAttribute('dir')!=='ltr'){ p.setAttribute('dir','ltr'); }
+        var ids=['m2tr','m2prSheet'];
+        for(var i=0;i<ids.length;i++){
+          var p=document.getElementById(ids[i]);
+          if(!p)continue;
+          if(lang()==='ar'){ if(p.getAttribute('dir')!=='rtl')p.setAttribute('dir','rtl'); }
+          else if(p.getAttribute('dir')!=='ltr'){ p.setAttribute('dir','ltr'); }
+        }
       }catch(e){}
     }
     function run(){
