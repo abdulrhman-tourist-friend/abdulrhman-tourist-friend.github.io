@@ -185,16 +185,30 @@ try{!function(){if(!window.__m2pho){window.__m2pho=1;var e=[[/Giza Pyramids/i,"/
     });
   }
 
-  function hit(e){
-    var svg=document.getElementById('msvg'); if(!svg||!svg.contains(e.target))return false;
-    var p=e.target.closest&&e.target.closest('path.g'); if(!p)return false;
-    var g=p.getAttribute('aria-label'); if(!g)return false;
-    e.stopPropagation(); e.preventDefault();
-    openGov(g); return true;
+  /* a tap opens the governorate, a drag still pans/zooms the country map */
+  var tap=null, swallow=false;
+  function gname(t){
+    var svg=document.getElementById('msvg'); if(!svg||!svg.contains(t))return null;
+    var p=t.closest&&t.closest('path.g'); if(!p)return null;
+    return p.getAttribute('aria-label')||null;
   }
-  ['pointerdown','mousedown','touchstart','click'].forEach(function(ev){
-    document.addEventListener(ev,function(e){ hit(e); },true);
-  });
+  document.addEventListener('pointerdown',function(e){
+    var g=gname(e.target); tap=g?{g:g,x:e.clientX,y:e.clientY,t:Date.now()}:null;
+  },true);
+  document.addEventListener('pointerup',function(e){
+    if(!tap)return;
+    var g=gname(e.target);
+    var dx=Math.abs(e.clientX-tap.x), dy=Math.abs(e.clientY-tap.y), dt=Date.now()-tap.t;
+    var same=(g===tap.g);
+    tap=null;
+    if(same && dx<12 && dy<12 && dt<700){
+      swallow=true; setTimeout(function(){swallow=false},700);
+      e.stopPropagation(); e.preventDefault(); openGov(g);
+    }
+  },true);
+  document.addEventListener('click',function(e){
+    if(swallow && gname(e.target)){ e.stopPropagation(); e.preventDefault(); }
+  },true);
 
   var n=0,iv=setInterval(function(){
     n++; var svg=document.getElementById('msvg');
