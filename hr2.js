@@ -383,7 +383,7 @@
     return ptrEl;
   }
   document.addEventListener("touchstart", function (e) {
-    if (e.touches.length !== 1) { armed = false; return; }
+    if (!e.touches || e.touches.length !== 1) { armed = false; return; }
     var t = e.touches[0];
     var sc = scrollerFrom(e.target);
     armed = !!(sc && sc.scrollTop <= 0) && t.clientY < window.innerHeight * 0.55;
