@@ -42,6 +42,10 @@
       ['جوباص','GoBus'],
       ['قطر','Train'],
       ['باص','Bus'],
+      ['🏨 فنادق ومطاعم','🏨 Hotels and restaurants'],
+      ['فنادق ومطاعم','Hotels and restaurants'],
+      ['أسعار التذاكر الرسمية','Official ticket prices'],
+      ['حدد مكانك','Set your location'],
       ['مسافر جوه مصر؟','Travelling inside Egypt?'],
       ['خريطة المدينة أوفلاين','Offline city map'],
       ['دور على مكان أو محافظة','Search place…'],
@@ -190,7 +194,19 @@
         }
       }catch(e){}
     }
-    function run(){ if(lang()==='ar')return; sweep(document.body); attrs(); }
+    function dirfix(){
+      try{
+        var p=document.getElementById('m2tr');
+        if(!p)return;
+        if(lang()==='ar'){ if(p.getAttribute('dir')!=='rtl')p.setAttribute('dir','rtl'); }
+        else if(p.getAttribute('dir')!=='ltr'){ p.setAttribute('dir','ltr'); }
+      }catch(e){}
+    }
+    function run(){
+      var a=lang()==='ar';
+      if(!a){ sweep(document.body); attrs(); }
+      dirfix();
+    }
     var tmr=null;
     function later(){ if(tmr)clearTimeout(tmr); tmr=setTimeout(run,120); }
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){run();later()});
