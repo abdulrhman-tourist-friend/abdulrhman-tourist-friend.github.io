@@ -413,5 +413,51 @@ map.on("styledata",addExtraLabels);
  };
 })();
 </script>
+<style>
+#locToast{position:fixed;left:50%;transform:translateX(-50%);top:64px;z-index:60;max-width:88vw;
+ background:rgba(28,28,30,.92);color:#fff;font:600 13.5px/1.5 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+ padding:9px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;visibility:hidden;
+ transition:opacity .35s ease;pointer-events:none;text-align:center;direction:rtl}
+</style>
+<div id="locToast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+ var TMSG="فعّل الوصول للموقع عشان نحدد مكانك";
+ function toast(msg){
+  var t=document.getElementById("locToast"); if(!t)return;
+  t.textContent=msg; t.style.visibility="visible"; t.style.opacity="1";
+  setTimeout(function(){t.style.opacity="0";setTimeout(function(){t.style.visibility="hidden"},420)},5000);
+ }
+ function addDot(pos){
+  try{
+   var c=[pos.coords.longitude,pos.coords.latitude];
+   var fc={type:"FeatureCollection",features:[{type:"Feature",properties:{},geometry:{type:"Point",coordinates:c}}]};
+   if(map.getSource("myLoc")){map.getSource("myLoc").setData(fc);return;}
+   map.addSource("myLoc",{type:"geojson",data:fc});
+   map.addLayer({id:"myLocHalo",type:"circle",source:"myLoc",paint:{
+    "circle-radius":["interpolate",["linear"],["zoom"],9,11,14,20,17,28],
+    "circle-color":"#1a73e8","circle-opacity":0.16,"circle-stroke-width":0}});
+   map.addLayer({id:"myLocDot",type:"circle",source:"myLoc",paint:{
+    "circle-radius":["interpolate",["linear"],["zoom"],9,6,14,8.5,17,12],
+    "circle-color":"#1a73e8","circle-stroke-color":"#ffffff","circle-stroke-width":3}});
+  }catch(e){}
+ }
+ function start(){
+  if(!navigator.geolocation)return;
+  try{navigator.geolocation.getCurrentPosition(addDot,function(){},{enableHighAccuracy:true,timeout:9000,maximumAge:60000});}catch(e){}
+  try{navigator.geolocation.watchPosition(addDot,function(){},{enableHighAccuracy:true,maximumAge:20000,timeout:20000});}catch(e){}
+ }
+ function ask(){
+  if(!navigator.geolocation)return;
+  if(!navigator.permissions||!navigator.permissions.query){toast(TMSG);start();return;}
+  navigator.permissions.query({name:"geolocation"}).then(function(st){
+   if(st.state==="granted"){start();return;}
+   if(st.state==="denied"){return;}
+   toast(TMSG); start();
+  }).catch(function(){toast(TMSG);start();});
+ }
+ setTimeout(ask,700);
+})();
+</script>
 </body>
 </html>
