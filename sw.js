@@ -1,13 +1,13 @@
 /* صاحبي المصري: كاش بسيط يخلي التطبيق يفتح من غير نت */
-var C='mef-v18';
-var PRE=["/gxq.js?v=20261208p", "app-bundle5.js?v=20261211e", "apple-touch-icon.png", "deeplink.js?v=20261208p", "enfix.js?v=20261209g", "hr.js?v=20261208p", "hr2.js?v=20261208p", "langfill.js?v=20261208p", "m2hrbtn.js?v=20261208p", "manifest.webmanifest", "menuorder.js?v=20261208p", "phx-anime.js?v=20261211a", "phx_blink.png?v=20261209h", "phx_laugh.png?v=20261209h", "phx_normal.png?v=20261209h", "phx_talk.png?v=20261209h", "phx_think.png?v=20261209h", "phx_wave.png?v=20261210e", "phx_wave_a.png?v=20261210e", "phx_wave_b.png?v=20261210e", "t8.js?v=20261208p", "app.html", "gps.js?v=4", "street.html?v=30", "index.html", "places.geojson", "siteinfo.json", "gov.geojson", "cty.geojson", "maplibre-gl.js", "maplibre-gl.css", "rtl-text.js"];
+var C='mef-v19';
+var PRE=["/gxq.js?v=20261208p", "app-bundle5.js?v=20261211e", "apple-touch-icon.png", "deeplink.js?v=20261208p", "enfix.js?v=20261209g", "hr.js?v=20261208p", "hr2.js?v=20261208p", "langfill.js?v=20261208p", "m2hrbtn.js?v=20261208p", "manifest.webmanifest", "menuorder.js?v=20261208p", "phx-anime.js?v=20261211a", "phx_blink.png?v=20261209h", "phx_laugh.png?v=20261209h", "phx_normal.png?v=20261209h", "phx_talk.png?v=20261209h", "phx_think.png?v=20261209h", "phx_wave.png?v=20261210e", "phx_wave_a.png?v=20261210e", "phx_wave_b.png?v=20261210e", "t8.js?v=20261208p", "app.html", "gps.js?v=5", "street.html?v=30", "index.html", "places.geojson", "siteinfo.json", "gov.geojson", "cty.geojson", "maplibre-gl.js", "maplibre-gl.css", "rtl-text.js"];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(C).then(function(c){
     return Promise.all(PRE.map(function(u){return c.add(new Request(u,{cache:'reload'})).catch(function(){})}))
   }).then(function(){return self.skipWaiting()}));
 });
 self.addEventListener('activate',function(e){e.waitUntil(
-  caches.keys().then(function(ks){return Promise.all(ks.map(function(k){if(k!==C&&k.indexOf('mef-')===0)return caches.delete(k)}))}).then(function(){return self.clients.claim()})
+  caches.keys().then(function(ks){return Promise.all(ks.map(function(k){if(k!==C)return caches.delete(k)}))}).then(function(){return self.clients.claim()})
 )});
 self.addEventListener('fetch',function(e){
   var r=e.request;

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" translate="no"><head><base href="/"><script>try{if(localStorage.getItem('lang'))document.documentElement.classList.add('ns','splret')}catch(e){}</script><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>window.render=window.render||function(){};</script><script src="app-bundle5.js?v=20261211e"></script><script src="menuorder.js?v=20261208p"></script><script src="gps.js?v=4"></script><script src="hr.js?v=20261208p"></script><script src="m2hrbtn.js?v=20261208p"></script><script src="hr2.js?v=20261208p"></script><script src="langfill.js?v=20261208p"></script><script src="t8.js?v=20261208p"></script>
+<html lang="ar" dir="rtl" translate="no"><head><base href="/"><script>try{if(localStorage.getItem('lang'))document.documentElement.classList.add('ns','splret')}catch(e){}</script><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>window.render=window.render||function(){};</script><script src="app-bundle5.js?v=20261211e"></script><script src="menuorder.js?v=20261208p"></script><script src="gps.js?v=5"></script><script src="hr.js?v=20261208p"></script><script src="m2hrbtn.js?v=20261208p"></script><script src="hr2.js?v=20261208p"></script><script src="langfill.js?v=20261208p"></script><script src="t8.js?v=20261208p"></script>
 <meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1a3a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My Egyptian Friend"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <title>My Egyptian Friend</title>
@@ -304,7 +304,22 @@ html.dk img,html.dk svg,html.dk video,html.dk #map,html.dk .leaflet-container{fi
 #m2stry{border:1px solid #22314e;background:#14213d;color:#e8e2d2;border-radius:12px;padding:9px 18px;font:700 14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 #m2stry[hidden]{display:none!important}
 </style>
-</head><body>
+</head><body><script>(function(){try{
+var V='20261211f',K='mefPurgeV';
+if(localStorage.getItem(K)===V)return;
+localStorage.setItem(K,V);
+var done=false;
+function go(){if(done)return;done=true;try{location.reload()}catch(e){}}
+try{setTimeout(go,3000)}catch(e){}
+function fin(){go()}
+try{
+ if(!('caches' in window)){return}
+ caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(function(){
+   if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){return navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){try{return r.unregister()}catch(e){}}))})}
+ }).then(fin).catch(fin);
+}catch(e){}
+}catch(e){}})();</script>
+
 <div id="splash" role="dialog" aria-label="Welcome"><div id="spw" aria-hidden="true"><img data-w="a" src="phx_wave_a.png?v=20261210e" alt=""><img data-w="n" src="phx_wave.png?v=20261210e" alt=""><img data-w="b" src="phx_wave_b.png?v=20261210e" alt=""></div>
 <div id="sun"></div>
 <svg id="pyr" viewBox="0 0 120 64" aria-hidden="true"><polygon class="p1" points="4,56 34,22 64,56" fill="#c9962b"/><polygon class="p2" points="34,56 66,12 98,56" fill="#e0a526"/><polygon class="p3" points="70,56 92,30 114,56" fill="#c9962b"/><rect x="0" y="56" width="120" height="3" fill="#ffe08a"/></svg>
@@ -999,7 +1014,7 @@ window.addEventListener('popstate',()=>{
  stack.pop();ignore=0;$(OV[top]).click()});
 })();
 
-window.APPV='20261211e';
+window.APPV='20261211f';
 function byeShow(){try{const b=$('bye'),c=$('byechar');if(c&&!c.firstChild){const v=mk();v.removeAttribute('width');c.appendChild(v)}$('byet').textContent=(UI[L]&&UI[L].bye)||'';b.classList.add('on')}catch(e){}}
 
 
@@ -1046,7 +1061,7 @@ b.onclick=()=>{h.classList.toggle('dk');try{localStorage.setItem('dk',h.classLis
  if(location.hash==="#map")setTimeout(open,600);
 })();
 </script>
-<!--APPVER:20261211e-->
+<!--APPVER:20261211f-->
 <!-- self-check removed -->
 <style id="abtcss">
 #abtp{position:fixed;inset:0;z-index:2147483300;background:#0b1a3a;display:none;flex-direction:column;color:#fffaf0}
