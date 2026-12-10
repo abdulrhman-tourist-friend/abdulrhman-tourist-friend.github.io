@@ -65,12 +65,22 @@ var PS_CITIES=[["ﺍﻠﻘﺪﺲ",35.2258,31.7788,2],["ﻏﺰﺔ",34.4581,31.512
 function psFC(){
   var fs=[];
   for(var i=0;i<PS_CITIES.length;i++){
-    fs.push({type:"Feature",properties:{n:PS_CITIES[i][0],k:PS_CITIES[i][3]},geometry:{type:"Point",coordinates:[PS_CITIES[i][1],PS_CITIES[i][2]]}});
+    fs.push({type:"Feature",properties:{n:PS_CITIES[i][0],k:PS_CITIES[i][3],e:_en(PS_CITIES[i][0])},geometry:{type:"Point",coordinates:[PS_CITIES[i][1],PS_CITIES[i][2]]}});
   }
   return {type:"FeatureCollection",features:fs};
 }
 var PS_SHAPE_TBL={"مصر": "ﻣﺼﺮ", "فلسطين": "ﻓﻠﺴﻄﻴﻦ", "الأردن": "ﺍﻸﺮﺪﻦ", "سوريا": "ﺳﻮﺮﻴﺎ", "لبنان": "ﻟﺒﻨﺎﻦ", "ليبيا": "ﻟﻴﺒﻴﺎ", "السودان": "ﺍﻠﺴﻮﺪﺎﻦ", "السعودية": "ﺍﻠﺴﻌﻮﺪﻴﺔ", "قبرص": "ﻗﺒﺮﺺ"};
 function PS_SHAPE(t){return PS_SHAPE_TBL[t]||t;}
+var LANG=(function(){try{var m=/[?&]lang=([a-zA-Z]{2})/.exec(location.search);return m?m[1].toLowerCase():"ar"}catch(e){return "ar"}})();
+var ENMAP={"القاهرة":"Cairo","الجيزة":"Giza","الإسكندرية":"Alexandria","القليوبية":"Al Qalyubiya","الشرقية":"Al Sharqia Governorate","الدقهلية":"Dakahlia Governorate","كفر الشيخ":"Kafr Al Sheikh","البحيرة":"Lake","الإسماعيلية":"Al Ismailiya","بورسعيد":"Port Said","السويس":"Suez","شمال سيناء":"North Sinai","جنوب سيناء":"South Sinai","الفيوم":"Faiyum","بني سويف":"Beni Suef","المنيا":"Al Minya","أسيوط":"Asyut","سوهاج":"Suhaj","قنا":"Qena","الأقصر":"Luxor","أسوان":"Aswan","البحر الأحمر":"Red Sea","الوادي الجديد":"New Valley","مطروح":"Matruh","الغربية":"Gharbiyya Governorate","المنوفية":"Monufia Governorate","دمياط":"Damietta","شبرا الخيمة":"Shubra al Khayma","العاشر من رمضان":"Tenth Of Ramadan","رأس غارب":"Ras Ghareb","سفاجا":"Safaga","القصير":"El Quseir","مرسى علم":"Marsa Alam","شرم الشيخ":"Sharm El Sheikh","دهب":"Dahab","نويبع":"Nueiba","إسنا":"Esna","إدفو":"Idfu","كوم أمبو":"Kawm Ombo","ملوي":"Mallawi","جرجا":"Girga","نجع حمادي":"Nag Hammadi","السلوم":"As Sallum","العلمين":"El Alamein","بلبيس":"Bilbeis","كفر الدوار":"Kafr al Dawar","قويسنا":"Quwaysina","طابا":"Taba","أخميم":"Akhmim","6 أكتوبر":"6th of October","المحلة الكبرى":"El Mahalla El Kubra","الداخلة":"El Dakhla Oases","سيوة":"Siwa Oasis","بلطيم":"Baltim","سانت كاترين":"Saint Catherine","المنصورة الجديدة":"New Mansoura","يافا":"Jaffa","حيفا":"Haifa","عكا":"Acre","صفد":"Safed","طبريا":"Tiberias","الناصرة":"Nazareth","بيسان":"Beit She'an","بئر السبع":"Beersheba","اللد":"Lod","الرملة":"Ramla","المجدل":"Ashkelon","غزة":"Gaza","رفح":"Rafah","خان يونس":"Khan Yunis","دير البلح":"Deir al-Balah","القدس":"Jerusalem","بيت لحم":"Bethlehem","بيت جالا":"Beit Jala","أريحا":"Jericho","نابلس":"Nablus","جنين":"Jenin","طولكرم":"Tulkarm","قلقيلية":"Qalqilya","سلفيت":"Salfit","الخليل":"Hebron","دورا":"Dura","رام الله":"Ramallah","البيرة":"Al-Bireh","طوباس":"Tubas","عرابة":"Arraba","شفا عمرو":"Shefa-Amr","أم الفحم":"Umm al-Fahm","الطيبة":"Tayibe","الطيرة":"Tira","كفر قاسم":"Kafr Qasim","كفر كنا":"Kafr Kanna","فيجي":"Fiji","تنزانيا":"Tanzania","الصحراء الغربية":"Western Sahara","كندا":"Canada","الولايات المتحدة":"United States of America","كازاخستان":"Kazakhstan","أوزبكستان":"Uzbekistan","بابوا غينيا الجديدة":"Papua New Guinea","إندونيسيا":"Indonesia","الأرجنتين":"Argentina","تشيلي":"Chile","جمهورية الكونغو الديمقراطية":"Democratic Republic of the Congo","الصومال":"Somalia","كينيا":"Kenya","السودان":"Sudan","تشاد":"Chad","هايتي":"Haiti","جمهورية الدومينيكان":"Dominican Republic","روسيا":"Russia","باهاماس":"The Bahamas","جزر فوكلاند":"Falkland Islands","النرويج":"Norway","جرينلاند":"Greenland","أراض فرنسية جنوبية وأنتارتيكية":"French Southern and Antarctic Lands","تيمور الشرقية":"East Timor","جنوب أفريقيا":"South Africa","ليسوتو":"Lesotho","المكسيك":"Mexico","الأوروغواي":"Uruguay","البرازيل":"Brazil","بوليفيا":"Bolivia","بيرو":"Peru","كولومبيا":"Colombia","بنما":"Panama","كوستاريكا":"Costa Rica","نيكاراغوا":"Nicaragua","هندوراس":"Honduras","السلفادور":"El Salvador","غواتيمالا":"Guatemala","بليز":"Belize","فنزويلا":"Venezuela","غيانا":"Guyana","سورينام":"Suriname","فرنسا":"France","الإكوادور":"Ecuador","بورتوريكو":"Puerto Rico","جامايكا":"Jamaica","كوبا":"Cuba","زيمبابوي":"Zimbabwe","بوتسوانا":"Botswana","ناميبيا":"Namibia","السنغال":"Senegal","مالي":"Mali","موريتانيا":"Mauritania","بنين":"Benin","النيجر":"Niger","نيجيريا":"Nigeria","الكاميرون":"Cameroon","توغو":"Togo","غانا":"Ghana","ساحل العاج":"Ivory Coast","غينيا":"Guinea","غينيا بيساو":"Guinea-Bissau","ليبيريا":"Liberia","سيراليون":"Sierra Leone","بوركينا فاسو":"Burkina Faso","جمهورية أفريقيا الوسطى":"Central African Republic","جمهورية الكونغو":"Republic of the Congo","الغابون":"Gabon","غينيا الاستوائية":"Equatorial Guinea","زامبيا":"Zambia","مالاوي":"Malawi","موزمبيق":"Mozambique","إسواتيني":"Eswatini","أنغولا":"Angola","بوروندي":"Burundi","إسرائيل":"Israel","لبنان":"Lebanon","مدغشقر":"Madagascar","فلسطين":"Palestine","غامبيا":"The Gambia","تونس":"Tunisia","الجزائر":"Algeria","الأردن":"Jordan","الإمارات العربية المتحدة":"United Arab Emirates","قطر":"Qatar","الكويت":"Kuwait","العراق":"Iraq","سلطنة عمان":"Oman","فانواتو":"Vanuatu","كمبوديا":"Cambodia","تايلاند":"Thailand","لاوس":"Laos","ميانمار":"Myanmar","فيتنام":"Vietnam","كوريا الشمالية":"North Korea","كوريا الجنوبية":"South Korea","منغوليا":"Mongolia","الهند":"India","بنغلاديش":"Bangladesh","بوتان":"Bhutan","نيبال":"Nepal","باكستان":"Pakistan","أفغانستان":"Afghanistan","طاجيكستان":"Tajikistan","قيرغيزستان":"Kyrgyzstan","تركمانستان":"Turkmenistan","إيران":"Iran","سوريا":"Syria","أرمينيا":"Armenia","السويد":"Sweden","بيلاروسيا":"Belarus","أوكرانيا":"Ukraine","بولندا":"Poland","النمسا":"Austria","المجر":"Hungary","مولدوفا":"Moldova","رومانيا":"Romania","ليتوانيا":"Lithuania","لاتفيا":"Latvia","إستونيا":"Estonia","ألمانيا":"Germany","بلغاريا":"Bulgaria","اليونان":"Greece","تركيا":"Turkey","ألبانيا":"Albania","كرواتيا":"Croatia","سويسرا":"Switzerland","لوكسمبورغ":"Luxembourg","بلجيكا":"Belgium","هولندا":"Netherlands","البرتغال":"Portugal","إسبانيا":"Spain","جمهورية أيرلندا":"Ireland","كاليدونيا الجديدة":"New Caledonia","جزر سليمان":"Solomon Islands","نيوزيلندا":"New Zealand","أستراليا":"Australia","سريلانكا":"Sri Lanka","الصين":"People's Republic of China","تايوان":"Taiwan","إيطاليا":"Italy","الدنمارك":"Denmark","المملكة المتحدة":"United Kingdom","آيسلندا":"Iceland","أذربيجان":"Azerbaijan","جورجيا":"Georgia","الفلبين":"Philippines","ماليزيا":"Malaysia","بروناي":"Brunei","سلوفينيا":"Slovenia","فنلندا":"Finland","سلوفاكيا":"Slovakia","التشيك":"Czech Republic","إريتريا":"Eritrea","اليابان":"Japan","باراغواي":"Paraguay","اليمن":"Yemen","السعودية":"Saudi Arabia","القارة القطبية الجنوبية":"Antarctica","قبرص الشمالية":"Turkish Republic of Northern Cyprus","قبرص":"Cyprus","المغرب":"Morocco","مصر":"Egypt","ليبيا":"Libya","إثيوبيا":"Ethiopia","جيبوتي":"Djibouti","صوماليلاند":"Somaliland","أوغندا":"Uganda","رواندا":"Rwanda","البوسنة والهرسك":"Bosnia and Herzegovina","مقدونيا الشمالية":"North Macedonia","صربيا":"Serbia","الجبل الأسود":"Montenegro","كوسوفو":"Kosovo","ترينيداد وتوباغو":"Trinidad and Tobago","جنوب السودان":"South Sudan"};
+function _plain(s){try{return (s&&s.normalize)?s.normalize("NFKC"):s}catch(e){return s}}
+function _en(x){var p=_plain(x);return (p&&ENMAP[p])||x}
+function _addEn(fc){try{(fc.features||[]).forEach(function(f){var p=f.properties||{};if(p.e)return;var a=p.n||p.ar||"";p.e=(ENMAP[_plain(a)]||a)||"";});}catch(e){}return fc;}
+try{_addEn(CITY_FC);_addEn(GOV_FC);_addEn(CTY_FC);}catch(e){}
+function tfN(){return LANG==="en"?["get","e"]:["get","n"]}
+function tfB(){return LANG==="en"?["coalesce",["get","name:en"],["get","name"]]:["coalesce",["get","name:ar"],["get","name"]]}
+function tfS(){return LANG==="en"?["coalesce",["get","en"],["get","sar"]]:["coalesce",["get","sar"],["get","ar"]]}
+
 var PAL48={"type":"FeatureCollection","features":[{"type":"Feature","properties":{"n":"فلسطين","y0":"1920-08-10","y1":"1948-05-14","src":"OpenHistoricalMap relation 2848316"},"geometry":{"type":"Polygon","coordinates":[[[34.904114,29.487793],[34.878566,29.54335],[34.866368,29.597207],[34.877096,29.613274],[34.878588,29.643659],[34.856572,29.688034],[34.848638,29.75885],[34.611483,30.371098],[34.543526,30.412947],[34.541858,30.441917],[34.55771,30.494724],[34.518625,30.532527],[34.518828,30.591921],[34.496963,30.679224],[34.403365,30.859099],[34.239975,31.295912],[34.215905,31.326385],[34.333692,31.4261],[34.491248,31.594988],[34.607491,31.756503],[34.627471,31.792232],[34.625641,31.798408],[34.628667,31.793903],[34.64017,31.816681],[34.634494,31.825059],[34.637586,31.844366],[34.635235,31.823704],[34.643971,31.82119],[34.641308,31.828833],[34.647896,31.827542],[34.639818,31.831438],[34.6503,31.832035],[34.643974,31.836138],[34.652027,31.837785],[34.65198,31.844089],[34.653248,31.839237],[34.692956,31.922836],[34.707983,31.942515],[34.744929,32.046961],[34.759812,32.062211],[34.77592,32.102599],[34.772994,32.108537],[34.777344,32.105504],[34.847345,32.324587],[34.883525,32.464414],[34.879154,32.473589],[34.884363,32.468856],[34.881137,32.473196],[34.912874,32.580017],[34.914186,32.613169],[34.929222,32.674068],[34.927371,32.697863],[34.941637,32.709829],[34.946622,32.727607],[34.954252,32.82444],[34.98353,32.836319],[35.006909,32.825675],[35.016482,32.827235],[34.991594,32.830264],[34.991334,32.826124],[35.004318,32.818023],[35.009453,32.822773],[35.011514,32.813987],[35.015582,32.820952],[35.017748,32.812448],[35.022902,32.816054],[35.019546,32.81271],[35.025752,32.813927],[35.03133,32.804401],[35.03591,32.813708],[35.022784,32.817622],[35.037658,32.820022],[35.052178,32.83462],[35.076016,32.884345],[35.080089,32.915641],[35.065841,32.919441],[35.073359,32.944952],[35.010329,32.954469],[35.013427,33.002618],[35.03746,33.046372],[35.038146,33.080324],[35.047623,33.109959],[35.103767,33.094251],[35.155569,33.091519],[35.156432,33.086382],[35.1777,33.094202],[35.193353,33.08544],[35.207526,33.087569],[35.212244,33.099871],[35.238342,33.092135],[35.293273,33.107998],[35.300585,33.100462],[35.317054,33.104871],[35.324253,33.096063],[35.321828,33.086503],[35.34836,33.059815],[35.37823,33.05504],[35.38221,33.061541],[35.431434,33.065444],[35.446497,33.090885],[35.503499,33.089483],[35.502856,33.114325],[35.519904,33.116347],[35.533068,33.129762],[35.52706,33.141675],[35.541973,33.192138],[35.537199,33.23062],[35.54679,33.237961],[35.546436,33.254318],[35.555969,33.258463],[35.568468,33.290414],[35.584587,33.281699],[35.583722,33.266084],[35.624971,33.241927],[35.650664,33.250316],[35.684307,33.244581],[35.683087,33.237086],[35.666933,33.225536],[35.6629,33.190089],[35.670582,33.153496],[35.652807,33.122978],[35.646644,33.063367],[35.628979,33.013639],[35.633097,32.99086],[35.627312,32.91185],[35.613213,32.895264],[35.644069,32.864124],[35.649811,32.844418],[35.641939,32.834317],[35.64434,32.810621],[35.655676,32.808445],[35.654851,32.792839],[35.662447,32.777199],[35.649825,32.714606],[35.637626,32.705194],[35.635609,32.687819],[35.64872,32.68213],[35.671095,32.69097],[35.674957,32.686181],[35.66354,32.680046],[35.655799,32.685248],[35.645795,32.677697],[35.634734,32.686479],[35.625408,32.678249],[35.61631,32.680478],[35.597091,32.66762],[35.606533,32.660105],[35.605331,32.651723],[35.588165,32.651434],[35.590396,32.645218],[35.581298,32.647531],[35.574956,32.640547],[35.569282,32.647387],[35.561264,32.645902],[35.56813,32.642361],[35.561178,32.637301],[35.567928,32.63288],[35.561526,32.624737],[35.572765,32.613736],[35.56718,32.596553],[35.578108,32.597023],[35.576885,32.568539],[35.570448,32.565428],[35.576971,32.552624],[35.569418,32.551973],[35.569418,32.538877],[35.561435,32.544882],[35.559891,32.531279],[35.56705,32.525159],[35.552513,32.514749],[35.55992,32.507339],[35.562395,32.514601],[35.564545,32.506999],[35.558323,32.502054],[35.575118,32.497213],[35.580175,32.487406],[35.565374,32.480964],[35.569878,32.477203],[35.562379,32.463481],[35.573848,32.458746],[35.566424,32.452943],[35.565823,32.435785],[35.555534,32.430904],[35.562239,32.423931],[35.551768,32.422374],[35.559117,32.418488],[35.56063,32.401161],[35.546318,32.400581],[35.56339,32.38385],[35.558841,32.379329],[35.563838,32.374769],[35.561242,32.363596],[35.552906,32.366233],[35.55959,32.348289],[35.553839,32.343476],[35.553056,32.321909],[35.563774,32.309687],[35.555065,32.298299],[35.567765,32.283659],[35.557455,32.273209],[35.564911,32.261243],[35.562658,32.250909],[35.57108,32.251054],[35.567736,32.241918],[35.560867,32.241472],[35.564066,32.228787],[35.572733,32.229429],[35.566542,32.219445],[35.573902,32.211267],[35.562765,32.204477],[35.570332,32.191659],[35.558549,32.188616],[35.560129,32.173634],[35.553464,32.176938],[35.552101,32.170927],[35.55739,32.167603],[35.547734,32.166504],[35.560698,32.150883],[35.557704,32.144088],[35.543776,32.142406],[35.55106,32.134366],[35.545557,32.130423],[35.551189,32.128342],[35.532467,32.107033],[35.546061,32.082252],[35.533605,32.076675],[35.530002,32.0509],[35.519314,32.047943],[35.523756,32.044015],[35.518909,32.035376],[35.529155,32.018585],[35.522339,32.013944],[35.528929,32.008869],[35.525408,32.002754],[35.53922,31.995647],[35.534506,31.985734],[35.54742,31.970888],[35.540219,31.958417],[35.544136,31.954346],[35.539059,31.953046],[35.54428,31.931939],[35.53607,31.93018],[35.539113,31.92381],[35.527241,31.922796],[35.524281,31.90797],[35.534099,31.893772],[35.532442,31.882694],[35.539028,31.874242],[35.549314,31.873218],[35.536545,31.856354],[35.548659,31.843401],[35.548637,31.823569],[35.53933,31.816636],[35.551861,31.792738],[35.548251,31.781354],[35.558665,31.758259],[35.527757,31.721551],[35.502234,31.660724],[35.487986,31.600981],[35.467526,31.393786],[35.453439,31.356569],[35.406704,31.281632],[35.39928,31.253093],[35.410974,31.210214],[35.449233,31.157437],[35.454683,31.104355],[35.425887,31.044809],[35.416424,30.950874],[35.394087,30.92658],[35.371138,30.926783],[35.354337,30.908374],[35.331302,30.859427],[35.329821,30.841465],[35.341108,30.815503],[35.336902,30.798769],[35.322161,30.796889],[35.315643,30.790161],[35.313803,30.769624],[35.308224,30.762268],[35.295811,30.76201],[35.294523,30.735049],[35.286326,30.722949],[35.293644,30.712323],[35.281799,30.710405],[35.262696,30.672523],[35.26386,30.660175],[35.222189,30.619097],[35.204015,30.581918],[35.203865,30.548476],[35.195067,30.533969],[35.193146,30.498921],[35.161979,30.441348],[35.165777,30.400455],[35.192031,30.346056],[35.154705,30.306688],[35.145972,30.281973],[35.151422,30.202522],[35.144641,30.162549],[35.15492,30.155017],[35.150993,30.143531],[35.160906,30.134439],[35.162172,30.122505],[35.151508,30.082426],[35.145843,30.062761],[35.130737,30.061573],[35.100911,30.012254],[35.110388,30.009207],[35.11621,29.995232],[35.098808,29.991478],[35.088916,29.963338],[35.07529,29.950324],[35.083594,29.947033],[35.077286,29.924868],[35.084517,29.885434],[35.055678,29.833478],[35.043962,29.788031],[35.029929,29.77194],[35.011926,29.696814],[35.02111,29.672505],[35.019672,29.656004],[34.978602,29.576816],[34.977851,29.543691],[34.921245,29.453649],[34.904114,29.487793]]]}}]}
 
 var map=new maplibregl.Map({
@@ -96,7 +106,7 @@ function quietBase(){
 }
 function labelLayer(id,minz,grade,size){
   map.addLayer({id:id,type:"symbol",source:"sites",minzoom:minz,filter:["==",["get","t"],grade],
-    layout:{"text-field":["coalesce",["get","sar"],["get","ar"]],"text-font":["Noto Sans Bold"],
+    layout:{"text-field":tfS(),"text-font":["Noto Sans Bold"],
       "text-size":size,"text-variable-anchor":["top","bottom","left","right"],
       "text-radial-offset":1.1,"text-justify":"auto","text-padding":14,
       "text-max-width":12,"text-line-height":1.3,"text-allow-overlap":false,
@@ -149,20 +159,20 @@ map.on("load",function(){
   labelLayer("sites-label-c",12.5,"C",["interpolate",["linear"],["zoom"],12.5,11.5,16,14]);
   map.addLayer({id:"town-keep",type:"symbol",source:"openmaptiles","source-layer":"place",minzoom:9,
     filter:["all",["==",["geometry-type"],"Point"],["==",["get","class"],"town"]],
-    layout:{"text-field":["coalesce",["get","name:ar"],["get","name"]],"text-font":["Noto Sans Bold"],
+    layout:{"text-field":tfB(),"text-font":["Noto Sans Bold"],
       "text-size":["interpolate",["linear"],["zoom"],9,11,14,13],
       "text-allow-overlap":false,"text-ignore-placement":true,"text-padding":4,
       "text-max-width":9,"text-line-height":1.2},
     paint:{"text-color":"#4a463d","text-halo-color":"#ffffff","text-halo-width":1.6,"text-halo-blur":0.4}});
   map.addLayer({id:"state-keep",type:"symbol",source:"openmaptiles","source-layer":"place",minzoom:4,maxzoom:24,
     filter:["all",["==",["geometry-type"],"Point"],["==",["get","class"],"state"]],
-    layout:{"text-field":["coalesce",["get","name:ar"],["get","name"]],"text-font":["Noto Sans Bold"],
+    layout:{"text-field":tfB(),"text-font":["Noto Sans Bold"],
       "text-size":["interpolate",["linear"],["zoom"],4,11,8,13],
       "text-allow-overlap":false,"text-ignore-placement":true,"text-padding":6,"text-max-width":9},
     paint:{"text-color":"#6b6559","text-halo-color":"#ffffff","text-halo-width":1.6,"text-halo-blur":0.4}});
   map.addLayer({id:"city-keep",type:"symbol",source:"openmaptiles","source-layer":"place",minzoom:3,maxzoom:24,
     filter:["all",["==",["geometry-type"],"Point"],["==",["get","class"],"city"]],
-    layout:{"text-field":["coalesce",["get","name:ar"],["get","name"]],"text-font":["Noto Sans Bold"],
+    layout:{"text-field":tfB(),"text-font":["Noto Sans Bold"],
       "text-size":["interpolate",["linear"],["zoom"],3,12,7,14,12,17],
       "text-allow-overlap":true,"text-ignore-placement":true,"text-padding":2,
       "text-max-width":9,"text-line-height":1.2},
@@ -173,19 +183,19 @@ map.on("load",function(){
   map.addSource("psc",{type:"geojson",data:psFC()});
   map.addLayer({id:"ps-sm",type:"symbol",source:"psc",minzoom:7.6,maxzoom:24,
     filter:["==",["get","k"],0],
-    layout:{"text-field":["get","n"],"text-font":["Noto Sans Bold"],
+    layout:{"text-field":tfN(),"text-font":["Noto Sans Bold"],
       "text-size":["interpolate",["linear"],["zoom"],7.6,9.5,10,11.5,14,13.5],
       "text-allow-overlap":false,"text-ignore-placement":false,"text-padding":5,"text-max-width":9,"text-line-height":1.15},
     paint:{"text-color":"#2f2b23","text-halo-color":"#ffffff","text-halo-width":1.9,"text-halo-blur":0.5}});
   map.addLayer({id:"ps-mid",type:"symbol",source:"psc",minzoom:6.4,maxzoom:24,
     filter:["==",["get","k"],1],
-    layout:{"text-field":["get","n"],"text-font":["Noto Sans Bold"],
+    layout:{"text-field":tfN(),"text-font":["Noto Sans Bold"],
       "text-size":["interpolate",["linear"],["zoom"],6.4,10.5,9,12.5,13,15],
       "text-allow-overlap":false,"text-ignore-placement":false,"text-padding":5,"text-max-width":9,"text-line-height":1.15},
     paint:{"text-color":"#2f2b23","text-halo-color":"#ffffff","text-halo-width":1.9,"text-halo-blur":0.5}});
   map.addLayer({id:"ps-big",type:"symbol",source:"psc",minzoom:5,maxzoom:24,
     filter:["==",["get","k"],2],
-    layout:{"text-field":["get","n"],"text-font":["Noto Sans Bold"],
+    layout:{"text-field":tfN(),"text-font":["Noto Sans Bold"],
       "text-size":["interpolate",["linear"],["zoom"],5,12,8,14.5,12,17],
       "text-allow-overlap":false,"text-ignore-placement":false,"text-padding":5,"text-max-width":9,"text-line-height":1.15},
     paint:{"text-color":"#2f2b23","text-halo-color":"#ffffff","text-halo-width":1.9,"text-halo-blur":0.5}});
@@ -193,7 +203,7 @@ map.on("load",function(){
   try{ if(!map.getLayer("ctyBig")){
     map.addLayer({id:"ctyBig",type:"symbol",source:"ctySrc",minzoom:2.2,maxzoom:24,
       filter:["any",["==",["get","k"],1],[">",["get","pop"],20000000]],
-      layout:{"text-field":["get","n"],"text-font":["Noto Sans Bold"],
+      layout:{"text-field":tfN(),"text-font":["Noto Sans Bold"],
         "text-size":["interpolate",["linear"],["zoom"],2.2,12,5,16,8,19],
         "text-allow-overlap":false,"text-ignore-placement":false,"text-padding":8,"text-max-width":9},
       paint:{"text-color":"#57503f","text-halo-color":"#ffffff","text-halo-width":2}});
@@ -201,7 +211,7 @@ map.on("load",function(){
   try{ if(!map.getLayer("ctyMid")){
     map.addLayer({id:"ctyMid",type:"symbol",source:"ctySrc",minzoom:3.4,maxzoom:24,
       filter:["all",["!=",["get","k"],1],[">",["get","pop"],5000000],["<=",["get","pop"],20000000]],
-      layout:{"text-field":["get","n"],"text-font":["Noto Sans Bold"],
+      layout:{"text-field":tfN(),"text-font":["Noto Sans Bold"],
         "text-size":["interpolate",["linear"],["zoom"],3.4,10,6,13,9,15],
         "text-allow-overlap":false,"text-ignore-placement":false,"text-padding":7,"text-max-width":9},
       paint:{"text-color":"#57503f","text-halo-color":"#ffffff","text-halo-width":2}});
@@ -209,7 +219,7 @@ map.on("load",function(){
   try{ if(!map.getLayer("ctySml")){
     map.addLayer({id:"ctySml",type:"symbol",source:"ctySrc",minzoom:4.6,maxzoom:24,
       filter:["all",["!=",["get","k"],1],["<=",["get","pop"],5000000]],
-      layout:{"text-field":["get","n"],"text-font":["Noto Sans Bold"],
+      layout:{"text-field":tfN(),"text-font":["Noto Sans Bold"],
         "text-size":["interpolate",["linear"],["zoom"],4.6,9,7,11,10,13],
         "text-allow-overlap":false,"text-ignore-placement":false,"text-padding":6,"text-max-width":9},
       paint:{"text-color":"#57503f","text-halo-color":"#ffffff","text-halo-width":2}});
@@ -221,7 +231,7 @@ function addExtraLabels(){
     try{
       if(!map.getSource("cityc"))map.addSource("cityc",{type:"geojson",data:CITY_FC});
       map.addLayer({id:"city-labels",type:"symbol",source:"cityc",minzoom:7.5,maxzoom:24,
-        layout:{"text-field":["get","n"],"text-font":["Noto Sans Bold"],
+        layout:{"text-field":tfN(),"text-font":["Noto Sans Bold"],
           "text-size":["interpolate",["linear"],["zoom"],6,11,10,12.5,14,14],
           "text-allow-overlap":false,"text-ignore-placement":true,"text-padding":4,"text-max-width":9},
         paint:{"text-color":"#4a463d","text-halo-color":"#ffffff","text-halo-width":1.7,"text-halo-blur":0.4}});
@@ -231,7 +241,7 @@ function addExtraLabels(){
     try{
       if(!map.getSource("govc"))map.addSource("govc",{type:"geojson",data:GOV_FC});
       map.addLayer({id:"gov-labels",type:"symbol",source:"govc",minzoom:6.5,maxzoom:24,
-        layout:{"text-field":["get","n"],"text-font":["Noto Sans Bold"],
+        layout:{"text-field":tfN(),"text-font":["Noto Sans Bold"],
           "text-size":["interpolate",["linear"],["zoom"],4.5,11,8,13,12,15],
           "text-allow-overlap":false,"text-ignore-placement":true,"text-padding":5,"text-max-width":9},
         paint:{"text-color":"#6b6559","text-halo-color":"#ffffff","text-halo-width":1.7,"text-halo-blur":0.4}});
@@ -241,7 +251,7 @@ function addExtraLabels(){
     try{
       if(!map.getSource("ctySrc"))map.addSource("ctySrc",{type:"geojson",data:CTY_FC});
       map.addLayer({id:"ctyLbl",type:"symbol",source:"ctySrc",minzoom:2.5,maxzoom:24,
-        layout:{"text-field":["get","n"],"text-font":["Noto Sans Bold"],
+        layout:{"text-field":tfN(),"text-font":["Noto Sans Bold"],
           "text-size":["match",["get","k"],1,["interpolate",["linear"],["zoom"],2.5,14,5,19,8,24],["interpolate",["linear"],["zoom"],2.5,11,5,15,8,19]],
           "text-allow-overlap":true,"text-ignore-placement":true,"text-padding":2,"text-letter-spacing":0.04},
         paint:{"text-color":"#5d574a","text-halo-color":"#ffffff","text-halo-width":2.0,"text-halo-blur":0.6}});
