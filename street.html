@@ -8,7 +8,7 @@
 <style>
 html,body{margin:0;height:100%;background:#0b1220}
 #map{position:absolute;inset:0}
-#hud{position:fixed;top:10px;right:10px;left:10px;z-index:5;font:700 13px/1.4 system-ui,sans-serif;color:#e8e2d2;background:#0f1729cc;border:1px solid #22314e;border-radius:14px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(6px)}
+#hud{position:fixed;top:10px;right:10px;left:10px;z-index:5;font:700 14px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;color:#e8e2d2;background:#0f1729e6;border:1px solid #22314e;border-radius:14px;padding:9px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;backdrop-filter:blur(6px);white-space:nowrap}
 #hud b{font-size:15px}
 .maplibregl-ctrl-attrib{font-size:10px}
 </style>
@@ -20,12 +20,11 @@ html,body{margin:0;height:100%;background:#0b1220}
 <script>
 var AR="٠١٢٣٤٥٦٧٨٩";
 function ad(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d]});}
+maplibregl.setRTLTextPlugin("./rtl-text.js", false);
 var map=new maplibregl.Map({
   container:"map",
   style:"https://tiles.openfreemap.org/styles/liberty",
-  center:[30.9,27.2],
-  zoom:6,
-  maxZoom:18,
+  center:[30.9,27.2], zoom:6, maxZoom:18,
   attributionControl:{compact:true}
 });
 map.addControl(new maplibregl.NavigationControl({showCompass:false}),"bottom-left");
@@ -35,14 +34,25 @@ map.on("load",function(){
     paint:{"circle-radius":["interpolate",["linear"],["zoom"],5,3,10,9,14,16],
            "circle-color":"#d9b264","circle-opacity":0.18,"circle-blur":0.6}});
   map.addLayer({id:"sites-dot",type:"circle",source:"sites",
-    paint:{"circle-radius":["interpolate",["linear"],["zoom"],5,2.2,10,5.5,14,9],
+    paint:{"circle-radius":["interpolate",["linear"],["zoom"],5,2.2,10,5,14,8],
            "circle-color":["match",["get","t"],"A","#e9c46a","B","#d9b264","#a8894a"],
            "circle-stroke-width":1.2,"circle-stroke-color":"#0b1220"}});
-  map.addLayer({id:"sites-label",type:"symbol",source:"sites",minzoom:8.5,
-    layout:{"text-field":["get","ar"],"text-size":["interpolate",["linear"],["zoom"],9,10,14,13],
-            "text-offset":[0,1.1],"text-anchor":"top","text-font":["Noto Sans Regular"],
-            "text-allow-overlap":false,"text-padding":4},
-    paint:{"text-color":"#f4ecd8","text-halo-color":"#0b1220","text-halo-width":1.4}});
+  map.addLayer({id:"sites-label",type:"symbol",source:"sites",minzoom:8,
+    layout:{
+      "text-field":["get","ar"],
+      "text-font":["Noto Sans Regular"],
+      "text-size":["interpolate",["linear"],["zoom"],8,9.5,11,11,14,13],
+      "text-variable-anchor":["top","bottom","left","right"],
+      "text-radial-offset":0.9,
+      "text-justify":"auto",
+      "text-padding":7,
+      "text-max-width":7,
+      "text-allow-overlap":false,
+      "text-ignore-placement":false,
+      "symbol-sort-key":["match",["get","t"],"A",0,"B",1,2],
+      "text-optional":true
+    },
+    paint:{"text-color":"#f7efdb","text-halo-color":"#0b1220","text-halo-width":1.5,"text-halo-blur":0.3}});
   document.getElementById("cnt").textContent=ad(300)+" موقع";
   window.__mapready=1;
 });
