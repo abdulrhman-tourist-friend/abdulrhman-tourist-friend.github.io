@@ -14,8 +14,8 @@ html,body{margin:0;height:100%;background:#0b1220}
 .maplibregl-ctrl-attrib{font-size:10px}
 #botL{position:fixed;bottom:14px;left:12px;z-index:6;display:flex;flex-direction:column-reverse;gap:10px;align-items:center}
 #botL button{border:0;width:56px;height:56px;border-radius:50%;background:#0f1729ee;color:#e8e2d2;font:700 10.5px/1.15 system-ui,-apple-system,"Segoe UI",sans-serif;padding:0;box-shadow:0 4px 14px #0006;display:flex;align-items:center;justify-content:center;text-align:center}
-#expb{background:#1f7a3d}
-#hpb{background:#b3261e}
+#botL #expb{background:#1f7a3d}
+#botL #hpb{background:#b3261e}
 #flt{display:none;align-items:center;gap:8px;border:1px solid #d9b264;border-radius:12px;background:#1a2438ee;color:#f4ead0;font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding:7px 11px;box-shadow:0 4px 14px #0006}
 #flt.on{display:flex}
 #fltx{border:0;background:transparent;color:#f4ead0;font-size:15px;line-height:1;padding:0 2px}
@@ -40,12 +40,22 @@ html,body{margin:0;height:100%;background:#0b1220}
 var AR="٠١٢٣٤٥٦٧٨٩";
 function ad(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d]});}
 maplibregl.setRTLTextPlugin("./rtl-text.js", false);
+var EG=[[24.2,21.6],[37.2,32.2]];
 var map=new maplibregl.Map({
   container:"map",
   style:"https://tiles.openfreemap.org/styles/liberty",
-  center:[30.9,27.2], zoom:6, maxZoom:18,
+  center:[30.9,27.2], zoom:5.6, maxZoom:18,
+  maxBounds:EG, renderWorldCopies:false,
   attributionControl:{compact:true}
 });
+var egFit=false;
+function fitEG(){
+  var c=map.cameraForBounds(EG,{padding:0});
+  if(!c||!c.zoom)return;
+  map.setMinZoom(c.zoom);
+  if(!egFit){egFit=true;map.jumpTo({center:c.center,zoom:c.zoom});}
+}
+map.on("resize",fitEG);
 window.__map=map;
 map.addControl(new maplibregl.NavigationControl({showCompass:false}),"bottom-right");
 function quietBase(){
@@ -91,6 +101,7 @@ function fitPts(pts){
 }
 map.on("load",function(){
   quietBase();
+  fitEG();
   map.addSource("sites",{type:"geojson",data:"./places.geojson"});
   map.addLayer({id:"sites-halo",type:"circle",source:"sites",minzoom:8,
     paint:{"circle-radius":["interpolate",["linear"],["zoom"],5,3,10,9,14,16],
