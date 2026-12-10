@@ -1,6 +1,6 @@
 /* عن التطبيق: كارت في القائمة وشاشة بهوية التطبيق الغامقة والذهبي */
 (function(){
-var VER='20261210y';
+var VER='20261211a';
 var built=false;
 function ar(){return !(typeof L!=='undefined'&&L&&String(L).slice(0,2)==='en')}
 var T={
@@ -13,7 +13,7 @@ var T={
   desc:'Find ancient sites, plan your day, and ask anything about travelling in Egypt.',
   dev:'Developer',devName:'Abdulrhman Hani',devRole:'App developer',
   wa:'Message the developer on WhatsApp',ver:'Version ',
-  copy:'© 2026 Abdulrahman Hany · All rights reserved',card:'ℹ️ About'}
+  copy:'© 2026 Abdulrhman Hani · All rights reserved',card:'ℹ️ About'}
 };
 function t(){return ar()?T.ar:T.en}
 function txt(){
