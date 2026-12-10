@@ -12,6 +12,14 @@ html,body{margin:0;height:100%;background:#0b1220}
 #hud b{font-size:15px}
 #hud[hidden]{display:none!important}
 .maplibregl-ctrl-attrib{font-size:10px}
+#expb{position:fixed;top:10px;left:10px;z-index:6;border:0;border-radius:12px;background:#0f1729ee;color:#e8e2d2;font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding:9px 13px;box-shadow:0 4px 14px #0006}
+#expp{position:fixed;inset:0;z-index:7;background:#0b1220f2;display:none;flex-direction:column}
+#expp.on{display:flex}
+#exph{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;color:#f4ead0;font:700 15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;border-bottom:1px solid #22314e}
+#expx{border:0;background:transparent;color:#f4ead0;font-size:20px;line-height:1;padding:2px 8px}
+#expl{flex:1;overflow-y:auto;padding:8px 10px 16px}
+#expl button{display:flex;justify-content:space-between;align-items:center;width:100%;margin:0 0 8px;padding:13px 14px;border:1px solid #22314e;border-radius:12px;background:#111c31;color:#efe6d2;font:700 14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+#expl button span{color:#9aa3b6;font-size:12px}
 </style>
 </head>
 <body>
@@ -70,6 +78,40 @@ map.on("load",function(){
 </script>
 <script>
 (function(){try{if(window.self===window.top){var h=document.getElementById("hud");if(h)h.hidden=false;}}catch(e){}})();
+</script>
+<button id="expb" type="button">استكشف المحافظات</button>
+<div id="expp"><div id="exph"><span>المحافظات</span><button id="expx" type="button" aria-label="إغلاق">✕</button></div><div id="expl"></div></div>
+<script>
+(function(){
+ var btn=document.getElementById("expb"),pan=document.getElementById("expp"),lst=document.getElementById("expl");
+ if(!btn||!pan||!lst)return;
+ var G={};
+ function build(){
+  for(var k in G)delete G[k];
+  var f=map.querySourceFeatures("sites");
+  for(var i=0;i<f.length;i++){
+   var p=f[i].properties||{}, g=p.g; if(!g)continue;
+   var c=f[i].geometry&&f[i].geometry.coordinates; if(!c)continue;
+   if(!G[g])G[g]={n:0,b:[999,999,-999,-999]};
+   var o=G[g]; o.n++;
+   if(c[0]<o.b[0])o.b[0]=c[0]; if(c[1]<o.b[1])o.b[1]=c[1];
+   if(c[0]>o.b[2])o.b[2]=c[0]; if(c[1]>o.b[3])o.b[3]=c[1];
+  }
+  var ks=Object.keys(G).sort(function(a,b){return G[b].n-G[a].n});
+  var h="";
+  for(var j=0;j<ks.length;j++){h+='<button type="button" data-g="'+ks[j]+'">'+ks[j]+'<span>'+ad(G[ks[j]].n)+' موقع</span></button>';}
+  lst.innerHTML=h||'<div style="color:#9aa3b6;padding:16px">لأ، مفيش بيانات</div>';
+ }
+ btn.onclick=function(){build();pan.classList.add("on");};
+ document.getElementById("expx").onclick=function(){pan.classList.remove("on");};
+ lst.onclick=function(e){
+  var t=e.target; while(t&&t!==lst&&!t.getAttribute("data-g"))t=t.parentNode;
+  if(!t||t===lst)return;
+  var g=t.getAttribute("data-g"), o=G[g]; if(!o)return;
+  pan.classList.remove("on");
+  map.fitBounds([[o.b[0],o.b[1]],[o.b[2],o.b[3]]],{padding:40,maxZoom:12,duration:700});
+ };
+})();
 </script>
 </body>
 </html>
