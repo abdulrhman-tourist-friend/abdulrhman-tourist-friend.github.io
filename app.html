@@ -1033,6 +1033,7 @@ b.onclick=()=>{h.classList.toggle('dk');try{localStorage.setItem('dk',h.classLis
  function close(){if(s.hidden)return;s.hidden=true;unmark();}
  window.addEventListener("message",function(e){if(e&&e.data==="m2mapready"){ok=true;if(tmr){clearTimeout(tmr);tmr=null;}hideLoad();}});
  f.addEventListener("error",function(){showErr();});
+ f.addEventListener("load",function(){setTimeout(function(){try{if(f.contentWindow&&f.contentWindow.__mapready){ok=true;if(tmr){clearTimeout(tmr);tmr=null;}hideLoad();}}catch(e){}},2500);});
  var rt=el("m2stry");
  if(rt)rt.addEventListener("click",function(){ok=false;showLoad();arm();f.removeAttribute("src");setTimeout(load,60);});
  document.addEventListener("click",function(e){
