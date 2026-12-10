@@ -102,8 +102,6 @@ function fitPts(pts){
 map.on("load",function(){
   quietBase();
   fitEG();
-  map.addSource("egmask",{type:"geojson",data:"./egypt_mask.geojson"});
-  map.addLayer({id:"egmask",type:"fill",source:"egmask",paint:{"fill-color":"#0b1220","fill-opacity":1}});
   map.addSource("sites",{type:"geojson",data:"./places.geojson"});
   map.addLayer({id:"sites-halo",type:"circle",source:"sites",minzoom:8,
     paint:{"circle-radius":["interpolate",["linear"],["zoom"],5,3,10,9,14,16],
@@ -135,6 +133,8 @@ map.on("load",function(){
       "text-allow-overlap":true,"text-ignore-placement":true,"text-padding":2,
       "text-max-width":9,"text-line-height":1.2},
     paint:{"text-color":"#2f2b23","text-halo-color":"#ffffff","text-halo-width":2.0,"text-halo-blur":0.5}});
+  map.addSource("egmask",{type:"geojson",data:"./egypt_mask.geojson"});
+  map.addLayer({id:"egmask",type:"fill",source:"egmask",paint:{"fill-color":"#0b1220","fill-opacity":1}});
   document.getElementById("cnt").textContent=ad(300)+" موقع";
   window.__mapready=1;
   try{parent.postMessage("m2mapready","*");}catch(e){}
