@@ -29,6 +29,11 @@ html,body{margin:0;height:100%;background:#0b1220}
 #hpl .sec{color:#9aa3b6;font:700 12px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:8px 6px 6px}
 #hpl a.tel{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;padding:13px 14px;border:1px solid #22314e;border-radius:12px;background:#111c31;color:#efe6d2;text-decoration:none;font:700 14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 #hpl a.tel b{color:#e9c46a;font-size:16px;direction:ltr}
+#mcard{position:fixed;left:12px;right:12px;bottom:14px;z-index:8;background:#111c31f2;border:1px solid #22314e;border-radius:16px;padding:14px 16px 16px;box-shadow:0 10px 30px #0008}
+#mcard[hidden]{display:none!important}
+#mcardx{position:absolute;top:8px;left:8px;border:0;background:transparent;color:#9aa3b6;font-size:17px;line-height:1;padding:6px 9px}
+#mcardt{color:#f4ead0;font:700 15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding-left:30px}
+#mcardd{color:#9aa3b6;font:400 12.5px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;margin-top:5px}
 #hpl .src{color:#6f7889;font:400 11px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 6px 14px}
 </style>
 </head>
@@ -155,6 +160,7 @@ map.on("load",function(){
   <button id="hpb" type="button">مساعدة</button>
   <div id="flt"><span id="fltt"></span><button id="fltx" type="button" aria-label="مسح">✕</button></div>
 </div>
+<div id="mcard" hidden><button id="mcardx" type="button" aria-label="إغلاق">✕</button><div id="mcardt"></div><div id="mcardd"></div></div>
 <div id="expp"><div id="exph"><span>المحافظات</span><button id="expx" type="button" aria-label="إغلاق">✕</button></div><div id="expl"></div></div>
 <div id="hpp"><div id="hph"><span>مساعدة</span><button id="hpx" type="button" aria-label="إغلاق">✕</button></div><div id="hpl"></div></div>
 <script>
@@ -164,6 +170,28 @@ map.on("load",function(){
  var expb=document.getElementById("expb"),expp=document.getElementById("expp"),expl=document.getElementById("expl");
  var hpb=document.getElementById("hpb"),hpp=document.getElementById("hpp"),hpl=document.getElementById("hpl");
  var flt=document.getElementById("flt"),fltt=document.getElementById("fltt");
+ var card=document.getElementById("mcard"),cardT=document.getElementById("mcardt"),cardD=document.getElementById("mcardd"),cardX=document.getElementById("mcardx");
+ function lineOf(p){
+  var c=p.c||"";
+  var w=c==="معبد"?"معبد أثري":c==="هرم"?"هرم أثري":c==="مقبرة"?"مقبرة أثرية":c==="متحف"?"متحف":"موقع أثري";
+  return w+" في محافظة "+(p.g||"مصر");
+ }
+ function showCard(p){
+  cardT.textContent=p.ar||"";
+  cardD.textContent=lineOf(p);
+  card.hidden=false;
+  expb.style.visibility="hidden";hpb.style.visibility="hidden";flt.style.visibility="hidden";
+ }
+ function hideCard(){
+  card.hidden=true;
+  expb.style.visibility="";hpb.style.visibility="";flt.style.visibility="";
+ }
+ cardX.onclick=function(){hideCard();};
+ map.on("click",function(e){
+  var fs=map.queryRenderedFeatures(e.point,{layers:["sites-dot","sites-label-a","sites-label-b","sites-label-c"]});
+  if(!fs||!fs.length)return;
+  showCard(fs[0].properties||{});
+ });
  function idx(){
   var i,f,p,c;
   for(i=0;i<ALL.length;i++){
