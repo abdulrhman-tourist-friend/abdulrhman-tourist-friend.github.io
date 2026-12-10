@@ -46,21 +46,16 @@ var AR="٠١٢٣٤٥٦٧٨٩";
 function ad(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d]});}
 maplibregl.setRTLTextPlugin("./rtl-text.js", false);
 var EG=[[24.7,22.0],[36.9,31.7]];
-var EGP=[[19,17],[42,37]];
 var map=new maplibregl.Map({
   container:"map",
   style:"https://tiles.openfreemap.org/styles/liberty",
-  center:[30.9,27.2], zoom:5.6, maxZoom:18,
-  maxBounds:EGP, renderWorldCopies:false,
+  center:[30.6,26.8], zoom:5.6, maxZoom:18, minZoom:2,
   attributionControl:{compact:true}
 });
-var egFit=false;
-function fitEG(){
-  var lo=map.cameraForBounds(EGP,{padding:0}),hi=map.cameraForBounds(EG,{padding:0});
-  if(lo&&lo.zoom)map.setMinZoom(lo.zoom);
-  if(!egFit&&hi&&hi.zoom){egFit=true;map.jumpTo({center:hi.center,zoom:hi.zoom});}
+function goEgypt(anim){
+  map.fitBounds(EG,{padding:20,duration:anim?800:0});
 }
-map.on("resize",fitEG);
+function fitEG(){goEgypt(false);}
 window.__map=map;
 map.addControl(new maplibregl.NavigationControl({showCompass:false}),"bottom-right");
 function quietBase(){
@@ -144,8 +139,6 @@ map.on("load",function(){
       "text-allow-overlap":true,"text-ignore-placement":true,"text-padding":2,
       "text-max-width":9,"text-line-height":1.2},
     paint:{"text-color":"#2f2b23","text-halo-color":"#ffffff","text-halo-width":2.0,"text-halo-blur":0.5}});
-  map.addSource("egmask",{type:"geojson",data:"./egypt_mask.geojson"});
-  map.addLayer({id:"egmask",type:"fill",source:"egmask",paint:{"fill-color":"#0b1220","fill-opacity":1}});
   document.getElementById("cnt").textContent=ad(300)+" موقع";
   window.__mapready=1;
   try{parent.postMessage("m2mapready","*");}catch(e){}
@@ -158,6 +151,7 @@ map.on("load",function(){
 <div id="botL">
   <button id="expb" type="button">استكشف</button>
   <button id="hpb" type="button">مساعدة</button>
+  <button id="egb" type="button">مصر</button>
   <div id="flt"><span id="fltt"></span><button id="fltx" type="button" aria-label="مسح">✕</button></div>
 </div>
 <div id="mcard" hidden><button id="mcardx" type="button" aria-label="إغلاق">✕</button><div id="mcardt"></div><div id="mcardd"></div></div>
@@ -187,6 +181,8 @@ map.on("load",function(){
   expb.style.visibility="";hpb.style.visibility="";flt.style.visibility="";
  }
  cardX.onclick=function(){hideCard();};
+ var egb=document.getElementById("egb");
+ if(egb)egb.onclick=function(){hideCard();goEgypt(true);};
  map.on("click",function(e){
   var fs=map.queryRenderedFeatures(e.point,{layers:["sites-dot","sites-label-a","sites-label-b","sites-label-c"]});
   if(!fs||!fs.length)return;
