@@ -16,7 +16,7 @@ var ITEMS=[
  {t:"إصلاحات في الشكل",d:"الخلفية رجعت زي الأصل من غير أي بهتان، وزرار اللغة بقى أوضح وأشيك."}
 ];
 var FOOT="آخر تحديث: ٥ ديسمبر ٢٠٢٦";
-function lang(){var l="";try{l=(document.documentElement.getAttribute("lang")||"")||localStorage.getItem("m2lang")||localStorage.getItem("lang")||""}catch(e){}
+function lang(){var l="";try{l=(typeof L!=="undefined"&&L)?L:(localStorage.getItem("lang")||document.documentElement.getAttribute("lang")||localStorage.getItem("m2lang")||"")}catch(e){}
  l=String(l||"ar").slice(0,2).toLowerCase();return LBL[l]?l:"ar"}
 function css(){if(document.getElementById("m2f63css"))return;
  var s=document.createElement("style");s.id="m2f63css";
