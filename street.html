@@ -175,33 +175,9 @@ map.on("load",function(){
       "text-allow-overlap":false,"text-ignore-placement":false,"text-padding":6,"text-max-width":9},
     paint:{"text-color":"#2f2b23","text-halo-color":"#ffffff","text-halo-width":1.9,"text-halo-blur":0.5}});
   if(!map.getSource("ctySrc")){map.addSource("ctySrc",{type:"geojson",data:CTY_FC});}
-  ensureCty();
+  if(!map.getLayer("ctyLbl")){map.addLayer({id:"ctyLbl",type:"symbol",source:"ctySrc",minzoom:2.2,maxzoom:24,layout:{"text-field":["get","n"],"text-font":["Noto Sans Bold"],"text-size":["*",["interpolate",["linear"],["zoom"],2.2,10,5,15,8,19],["get","sc"]],"text-allow-overlap":false,"text-ignore-placement":false,"text-padding":8,"text-max-width":9},paint:{"text-color":"#57503f","text-halo-color":"#ffffff","text-halo-width":2}});}
 
-function ensureCty(){
-  if(!map.getSource("ctySrc")){try{map.addSource("ctySrc",{type:"geojson",data:CTY_FC})}catch(e){}}
-  try{ if(!map.getLayer("ctyLbl")){
-    map.addLayer({id:"ctyLbl",type:"symbol",source:"ctySrc",minzoom:2.2,maxzoom:24,
-      filter:["any",["==",["get","k"],1],[">",["get","pop"],20000000]],
-      layout:{"text-field":["get","n"],"text-font":["Noto Sans Bold"],
-        "text-size":["*",["interpolate",["linear"],["zoom"],2.2,11,5,16,8,20],["get","sc"]],
-        "text-allow-overlap":false,"text-ignore-placement":false,"text-padding":8,"text-max-width":9},
-      paint:{"text-color":"#57503f","text-halo-color":"#ffffff","text-halo-width":2}});
-  }}catch(e){window.__ctyErr1=String(e&&e.message||e)}
-  try{ if(!map.getLayer("ctyLbl2")){
-    map.addLayer({id:"ctyLbl2",type:"symbol",source:"ctySrc",minzoom:4.2,maxzoom:24,
-      filter:["all",["!=",["get","k"],1],["<=",["get","pop"],20000000]],
-      layout:{"text-field":["get","n"],"text-font":["Noto Sans Bold"],
-        "text-size":["*",["interpolate",["linear"],["zoom"],4.2,10,7,14,10,17],["get","sc"]],
-        "text-allow-overlap":false,"text-ignore-placement":false,"text-padding":8,"text-max-width":9},
-      paint:{"text-color":"#57503f","text-halo-color":"#ffffff","text-halo-width":2}});
-  }}catch(e){window.__ctyErr2=String(e&&e.message||e)}
-  if(!map.getLayer("ctyLbl")||!map.getLayer("ctyLbl2")){setTimeout(function(){try{
-    if(!map.getLayer("ctyLbl")&&map.getSource("ctySrc")){map.addLayer({id:"ctyLbl",type:"symbol",source:"ctySrc",minzoom:2.2,maxzoom:24,filter:["any",["==",["get","k"],1],[">",["get","pop"],20000000]],layout:{"text-field":["get","n"],"text-font":["Noto Sans Bold"],"text-size":["*",["interpolate",["linear"],["zoom"],2.2,11,5,16,8,20],["get","sc"]],"text-allow-overlap":false,"text-ignore-placement":false,"text-padding":8,"text-max-width":9},paint:{"text-color":"#57503f","text-halo-color":"#ffffff","text-halo-width":2}});}
-    if(!map.getLayer("ctyLbl2")&&map.getSource("ctySrc")){map.addLayer({id:"ctyLbl2",type:"symbol",source:"ctySrc",minzoom:4.2,maxzoom:24,filter:["all",["!=",["get","k"],1],["<=",["get","pop"],20000000]],layout:{"text-field":["get","n"],"text-font":["Noto Sans Bold"],"text-size":["*",["interpolate",["linear"],["zoom"],4.2,10,7,14,10,17],["get","sc"]],"text-allow-overlap":false,"text-ignore-placement":false,"text-padding":8,"text-max-width":9},paint:{"text-color":"#57503f","text-halo-color":"#ffffff","text-halo-width":2}});}
-  }catch(e){}},1500);}
-}
 function addExtraLabels(){
-  ensureCty();
   if(!map.getLayer("city-labels")){
     try{
       if(!map.getSource("cityc"))map.addSource("cityc",{type:"geojson",data:CITY_FC});
