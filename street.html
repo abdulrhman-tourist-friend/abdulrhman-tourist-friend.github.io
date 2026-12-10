@@ -40,20 +40,20 @@ html,body{margin:0;height:100%;background:#0b1220}
 var AR="٠١٢٣٤٥٦٧٨٩";
 function ad(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d]});}
 maplibregl.setRTLTextPlugin("./rtl-text.js", false);
-var EG=[[24.2,21.6],[37.2,32.2]];
+var EG=[[24.7,22.0],[36.9,31.7]];
+var EGP=[[19,17],[42,37]];
 var map=new maplibregl.Map({
   container:"map",
   style:"https://tiles.openfreemap.org/styles/liberty",
   center:[30.9,27.2], zoom:5.6, maxZoom:18,
-  maxBounds:EG, renderWorldCopies:false,
+  maxBounds:EGP, renderWorldCopies:false,
   attributionControl:{compact:true}
 });
 var egFit=false;
 function fitEG(){
-  var c=map.cameraForBounds(EG,{padding:0});
-  if(!c||!c.zoom)return;
-  map.setMinZoom(c.zoom);
-  if(!egFit){egFit=true;map.jumpTo({center:c.center,zoom:c.zoom});}
+  var lo=map.cameraForBounds(EGP,{padding:0}),hi=map.cameraForBounds(EG,{padding:0});
+  if(lo&&lo.zoom)map.setMinZoom(lo.zoom);
+  if(!egFit&&hi&&hi.zoom){egFit=true;map.jumpTo({center:hi.center,zoom:hi.zoom});}
 }
 map.on("resize",fitEG);
 window.__map=map;
@@ -102,6 +102,8 @@ function fitPts(pts){
 map.on("load",function(){
   quietBase();
   fitEG();
+  map.addSource("egmask",{type:"geojson",data:"./egypt_mask.geojson"});
+  map.addLayer({id:"egmask",type:"fill",source:"egmask",paint:{"fill-color":"#0b1220","fill-opacity":1}});
   map.addSource("sites",{type:"geojson",data:"./places.geojson"});
   map.addLayer({id:"sites-halo",type:"circle",source:"sites",minzoom:8,
     paint:{"circle-radius":["interpolate",["linear"],["zoom"],5,3,10,9,14,16],
