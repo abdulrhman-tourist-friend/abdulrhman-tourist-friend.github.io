@@ -1046,16 +1046,5 @@ b.onclick=()=>{h.classList.toggle('dk');try{localStorage.setItem('dk',h.classLis
 })();
 </script>
 <!--APPVER:20261210o-->
-<script>
-(function(){
- var V="20261210o";
- try{
-  if(sessionStorage.getItem("upchk")===V)return;
-  fetch("./app.html",{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
-   var m=t.match(/APPVER:([0-9a-z]+)/i);
-   if(m&&m[1]!==V){sessionStorage.setItem("upchk",m[1]);location.reload();}
-  }).catch(function(){});
- }catch(e){}
-})();
-</script>
+<!-- self-check removed -->
 </body></html>
