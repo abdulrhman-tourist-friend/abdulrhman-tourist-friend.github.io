@@ -456,6 +456,7 @@ map.on("styledata",addExtraLabels);
    toast(TMSG); start();
   }).catch(function(){toast(TMSG);start();});
  }
+ window.__locToast=toast; window.__locAsk=ask;
  setTimeout(ask,700);
 })();
 </script>
