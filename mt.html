@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>mt</title>
+<style>
+body{margin:0;background:#111;display:flex;gap:16px;padding:12px;font:13px/1.5 system-ui,sans-serif;color:#eee}
+.box{width:390px;height:844px;flex:0 0 390px;border:2px solid #e8b93f;border-radius:10px;overflow:hidden;background:#fff;position:relative}
+iframe{width:390px;height:844px;border:0;display:block}
+#log{max-width:560px;white-space:pre-wrap;font-family:monospace;font-size:11px;color:#9fe}
+</style></head>
+<body>
+<div class="box"><iframe id="fr" src="street.html?v=29"></iframe></div>
+<div id="log">waiting...</div>
+<script>
+var LOG=[],T0=Date.now(),IF=document.getElementById('fr'),LG=document.getElementById('log');
+function add(s){LOG.push(s);LG.textContent=LOG.slice(-40).join('\n');document.title='MT|'+LOG.length+'|'+(LOG[LOG.length-1]||'')}
+function hook(w){
+  try{
+    w.addEventListener('error',function(e){add('JSERR '+(e.message||'')+' '+(e.filename||'').slice(-30)+':'+(e.lineno||''))});
+    var f=w.fetch;
+    if(f){w.fetch=function(u,o){var uu=String(u&&u.url||u);return f.apply(w,arguments).then(function(r){if(!r.ok)add('HTTP'+r.status+' '+uu.slice(0,70));return r})['catch'](function(e){add('FETCHX '+uu.slice(0,60)+' '+e);throw e})}}
+    var oo=w.XMLHttpRequest.prototype.open;
+    w.XMLHttpRequest.prototype.open=function(m,u){var self=this;var uu=String(u);this.addEventListener('error',function(){add('XERR '+uu.slice(0,70))});this.addEventListener('loadend',function(){if(self.status>=400)add('X'+self.status+' '+uu.slice(0,70))});return oo.apply(this,arguments)};
+    var ce=w.console.error;
+    w.console.error=function(){add('CONS '+Array.prototype.map.call(arguments,String).join(' ').slice(0,110));return ce.apply(w,arguments)};
+    add('HOOKED');
+  }catch(e){add('HOOKFAIL '+e)}
+}
+IF.addEventListener('load',function(){
+  var w=IF.contentWindow;hook(w);
+  setTimeout(function(){
+    try{
+      var d=w.document, m=w.__map, cv=d.querySelector('canvas');
+      var box=d.getElementById('map');
+      add('T='+Math.round((Date.now()-T0)/1000)+'s');
+      add('mapEl='+(box?box.offsetWidth+'x'+box.offsetHeight:'none'));
+      add('canvas='+(cv?cv.width+'x'+cv.height+' css '+cv.offsetWidth+'x'+cv.offsetHeight:'none'));
+      if(m){add('map.loaded='+m.loaded()+' styleLoaded='+m.isStyleLoaded()+' zoom='+m.getZoom().toFixed(2));try{add('srcs='+Object.keys(m.getStyle().sources).join(','))}catch(e){add('srcs?')}}
+      add('title='+(d.title||'').slice(0,40));
+    }catch(e){add('PROBE '+e)}
+  },18000);
+});
+</script>
+</body></html>
