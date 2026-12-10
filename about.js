@@ -19,7 +19,7 @@ function boot(){try{
  if(!tools)return;
  if(!document.getElementById('abtp')){
   var css=document.createElement('style');
-  css.textContent='#abtp{position:fixed;inset:0;z-index:41;background:#fffaf0;display:none;flex-direction:column}'+
+  css.textContent='#abtp{position:fixed;inset:0;z-index:2147482000;background:#fffaf0;display:none;flex-direction:column}'+
   '#abtp.on{display:flex}'+
   '#abtpt{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#14213d;color:#ffe08a;padding:10px 16px;font:700 18px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}'+
   '#abtpt button{background:none;border:0;color:#ffe08a;font-size:20px;line-height:1;cursor:pointer;padding:6px}'+
@@ -30,7 +30,7 @@ function boot(){try{
   '#abtpb .abc{background:#fff;border:1px solid #e6d3a3;border-radius:14px;padding:14px 16px;margin:0 0 12px;font:400 15px/1.8 system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;color:#2b2b2b}'+
   '#abtpb .abl{display:block;font:700 13px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;color:#8a7a52;margin:0 0 4px}'+
   '#abtpb .abv{font:800 17px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;color:#14213d}'+
-  '#abtpb a.abwa{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:14px;background:#25d366;color:#08331b;text-decoration:none;font:800 16px/1.5 system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;margin:4px 0 0}'+
+  '#abtpb a.abwa{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:14px;background:#25d366;color:#08331b;text-decoration:none;font:800 16px/1.5 system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;margin:4px 0 0}'+'#abtpb a.abwa svg{flex:0 0 auto}'+
   '#abtpb a.abwa:active{filter:brightness(.95)}';
   document.head.appendChild(css);
   var p=document.createElement('div');
@@ -40,7 +40,7 @@ function boot(){try{
   '<p class="abn" id="abtname"></p><p class="abs" id="abtsub"></p>'+
   '<div class="abc" id="abtdesc"></div>'+
   '<div class="abc"><span class="abl" id="abtdevl"></span><span class="abv">عبد الرحمن هاني</span></div>'+
-  '<a class="abwa" id="abtwa" href="https://wa.me/201271806069" target="_blank" rel="noopener"><span>\uD83D\uDCAC</span><span id="abtwat"></span></a>'+
+  '<a class="abwa" id="abtwa" href="https://wa.me/201271806069" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="#ffffff" d="M12 3C6.9 3 3 6.4 3 10.6c0 2.3 1.2 4.4 3.2 5.8-.1 1.3-.6 2.6-1.4 3.7 1.6-.2 3.1-.8 4.4-1.7 1 .3 1.9.4 2.8.4 5.1 0 9-3.4 9-7.6S17.1 3 12 3z"/></svg><span id="abtwat"></span></a>'+
   '</div></div>';
   document.body.appendChild(p);
   document.getElementById('abtpx').onclick=function(){p.classList.remove('on')};
@@ -56,8 +56,22 @@ function boot(){try{
  }
  built=true;
  txt();
+ wire();
 }catch(e){}}
-function later(){boot();var n=0;var iv=setInterval(function(){n++;boot();if(built||n>40)clearInterval(iv)},700)}
+function wire(){
+ try{
+  var rows=[].slice.call(document.querySelectorAll("#m2set .m2r"));
+  for(var i=0;i<rows.length;i++){
+   var r=rows[i];var b=r.querySelector(".tx b");if(!b)continue;
+   var v=b.textContent.trim();
+   if((v==="عن التطبيق"||v==="About")&&!r.getAttribute("data-abt")){
+    r.setAttribute("data-abt","1");r.style.cursor="pointer";
+    r.onclick=function(){try{txt();document.getElementById("abtp").classList.add("on")}catch(e){}};
+   }
+  }
+ }catch(e){}
+}
+function later(){boot();wire();setInterval(function(){boot();wire()},1500)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',later);else later();
 document.addEventListener('langchange',function(){built=false;boot()});
 })();
