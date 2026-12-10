@@ -64,6 +64,7 @@ map.on("load",function(){
   labelLayer("sites-label-c",12.5,"C",["interpolate",["linear"],["zoom"],12.5,11.5,16,14]);
   document.getElementById("cnt").textContent=ad(300)+" موقع";
   window.__mapready=1;
+  try{parent.postMessage("m2mapready","*");}catch(e){}
 });
 </script>
 </body>

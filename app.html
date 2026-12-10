@@ -299,6 +299,10 @@ html.dk img,html.dk svg,html.dk video,html.dk #map,html.dk .leaflet-container{fi
 #m2street{position:fixed;inset:0 0 64px 0;z-index:2147482000;background:#0b1220;display:block}
 #m2street[hidden]{display:none!important}
 #m2sfr{position:absolute;inset:0;width:100%;height:100%;border:0;background:#eaf3f7}
+#m2stld{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#0b1220;color:#e8e2d2;font:700 14px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:20px;z-index:2}
+#m2stld[hidden]{display:none!important}
+#m2stry{border:1px solid #22314e;background:#14213d;color:#e8e2d2;border-radius:12px;padding:9px 18px;font:700 14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+#m2stry[hidden]{display:none!important}
 </style>
 </head><body>
 <div id="splash" role="dialog" aria-label="Welcome"><div id="spw" aria-hidden="true"><img data-w="a" src="phx_wave_a.png?v=20261210e" alt=""><img data-w="n" src="phx_wave.png?v=20261210e" alt=""><img data-w="b" src="phx_wave_b.png?v=20261210e" alt=""></div>
@@ -1009,7 +1013,7 @@ b.onclick=()=>{h.classList.toggle('dk');try{localStorage.setItem('dk',h.classLis
 <script>(function(){var L=["qa1.js","qa2.js","qa5.js","qa7.js","qa8.js","qa9.js","qa11.js","qa12.js","history.js","qa27.js","qa29.js","qa30.js","qa31.js","qa32.js","qa34.js","guides.js","cheers.js","qz2.js","itin-data2.js"];var w=0;function n(){if(!L.length)return;if(typeof window.QAadd!=="function"){if(w++<1200)setTimeout(n,150);return;}var s=document.createElement("script");s.src=L.shift();s.async=false;s.onload=n;s.onerror=n;document.body.appendChild(s);}function st(){if(window.requestIdleCallback)requestIdleCallback(n,{timeout:1200});else setTimeout(n,200);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",st);else st();})();</script><script src="deeplink.js?v=20261208p" defer></script>
 <script src="/gxq.js?v=20261208p" defer></script>
 <script src="enfix.js?v=20261209g"></script>
-<div id="m2street" hidden><iframe id="m2sfr" data-src="./street.html" title="خريطة الشوارع" loading="lazy"></iframe></div>
+<div id="m2street" hidden><iframe id="m2sfr" data-src="./street.html" title="خريطة الشوارع"></iframe><div id="m2stld" hidden><span id="m2stlt">بيحمّل الخريطة…</span><button id="m2stry" type="button" hidden>جرب تاني</button></div></div>
 <script>
 (function(){
  var s=document.getElementById("m2street"),f=document.getElementById("m2sfr");
@@ -1018,8 +1022,19 @@ b.onclick=()=>{h.classList.toggle('dk');try{localStorage.setItem('dk',h.classLis
  function isMap(b){return (b.textContent||"").indexOf("الخريطة")>-1;}
  function markMap(){var bs=document.querySelectorAll("#m2nav button");for(var i=0;i<bs.length;i++){if(bs[i].classList.contains("on"))prev=bs[i];bs[i].classList.remove("on");if(isMap(bs[i]))bs[i].classList.add("on");}}
  function unmark(){var bs=document.querySelectorAll("#m2nav button"),any=false;for(var i=0;i<bs.length;i++){if(isMap(bs[i]))bs[i].classList.remove("on");else if(bs[i].classList.contains("on"))any=true;}if(!any&&prev)prev.classList.add("on");}
- function open(){if(!f.getAttribute("src"))f.setAttribute("src",f.getAttribute("data-src")||"./street.html");s.hidden=false;markMap();}
+ var ok=false,tmr=null;
+ function el(i){return document.getElementById(i);}
+ function showLoad(){var l=el("m2stld"),t=el("m2stlt"),r=el("m2stry");if(!l)return;l.hidden=false;if(t)t.textContent="بيحمّل الخريطة…";if(r)r.hidden=true;}
+ function showErr(){var l=el("m2stld"),t=el("m2stlt"),r=el("m2stry");if(!l)return;l.hidden=false;if(t)t.textContent="مفيش نت، جرب تاني";if(r)r.hidden=false;}
+ function hideLoad(){var l=el("m2stld");if(l)l.hidden=true;}
+ function arm(){if(tmr)clearTimeout(tmr);tmr=setTimeout(function(){if(!ok)showErr();},25000);}
+ function load(){f.setAttribute("src",f.getAttribute("data-src")||"./street.html");}
+ function open(){if(!f.getAttribute("src")){showLoad();arm();load();}else if(!ok){showLoad();arm();}s.hidden=false;markMap();}
  function close(){if(s.hidden)return;s.hidden=true;unmark();}
+ window.addEventListener("message",function(e){if(e&&e.data==="m2mapready"){ok=true;if(tmr){clearTimeout(tmr);tmr=null;}hideLoad();}});
+ f.addEventListener("error",function(){showErr();});
+ var rt=el("m2stry");
+ if(rt)rt.addEventListener("click",function(){ok=false;showLoad();arm();f.removeAttribute("src");setTimeout(load,60);});
  document.addEventListener("click",function(e){
    var t=e.target;
    if(!t||!t.closest)return;
