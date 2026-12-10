@@ -5,7 +5,7 @@ function ar(){return !(typeof L!=='undefined'&&L&&String(L).slice(0,2)==='en')}
 function st(){try{return localStorage.getItem(KEY)}catch(e){return null}}
 function setSt(v){try{localStorage.setItem(KEY,v)}catch(e){}}
 function send(cmd){var f=document.getElementById('m2sfr');if(f&&f.contentWindow){try{f.contentWindow.postMessage({mefLocCmd:cmd},'*')}catch(e){}}}
-var wid=null;
+var wid=null,gen=0,pending=false;
 function watch(){
  if(wid!=null||!navigator.geolocation)return;
  try{wid=navigator.geolocation.watchPosition(function(){},function(){},{enableHighAccuracy:true,maximumAge:20000,timeout:20000})}catch(e){}
@@ -32,18 +32,32 @@ function paint(){
  var on=st()==='1',a=ar();
  var b=document.getElementById('gpsb'),s=document.getElementById('gpss'),w=document.getElementById('gpssw');
  if(b)b.textContent=a?'الموقع (GPS)':'Location (GPS)';
- if(s)s.textContent=on?(a?'مفعل':'On'):(a?'مطفي':'Off');
- if(w){if(on)w.classList.add('on');else w.classList.remove('on')}
+ if(s){
+  var v;
+  if(pending)v=a?'بيحدد الموقع...':'Locating...';
+  else if(on)v=a?'مفعل':'On';
+  else v=a?'مطفي':'Off';
+  s.textContent=v;
+ }
+ if(w){if(on&&!pending)w.classList.add('on');else w.classList.remove('on')}
 }
-function on(){setSt('1');paint();watch();send('on')}
-function off(){setSt('0');paint();unwatch();send('off')}
+function on(){setSt('1');pending=false;paint();watch();send('on')}
+function off(){gen++;pending=false;setSt('0');paint();unwatch();send('off')}
 function toggle(){
+ if(pending){off();return}
  if(st()==='1'){off();return}
  if(!navigator.geolocation){off();blocked();return}
- navigator.geolocation.getCurrentPosition(function(){on();done()},function(e){
+ pending=true;paint();
+ var g=++gen;
+ navigator.geolocation.getCurrentPosition(function(){
+  if(g!==gen)return;
+  on();done();
+ },function(e){
+  if(g!==gen)return;
+  pending=false;
   var c=e&&e.code;
   if(c===1){off();blocked()}
-  else{on();nofix()}
+  else{off();nofix()}
  },{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
 }
 function build(){
@@ -71,5 +85,5 @@ window.addEventListener('message',function(e){
 document.addEventListener('langchange',paint);
 function tick(){build();paint()}
 tick();setInterval(tick,1500);
-window.__gps={toggle:toggle,paint:paint,st:st,off:off,msg:msg};
+window.__gps={toggle:toggle,paint:paint,st:st,off:off,msg:msg,isPending:function(){return pending}};
 })();

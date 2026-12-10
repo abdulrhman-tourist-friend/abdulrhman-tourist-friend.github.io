@@ -445,7 +445,7 @@ map.on("styledata",addExtraLabels);
  var TMSG="فعّل الوصول للموقع عشان نحدد مكانك";
  var KEY="mefLoc";
  var t=document.getElementById("locToast");
- var wid=null;
+ var wid=null,gen=0;
  function st(){try{return localStorage.getItem(KEY)}catch(e){return null}}
  function setSt(v){try{localStorage.setItem(KEY,v)}catch(e){}}
  function show(){ if(!t)return; t.textContent=TMSG; t.classList.add("on"); }
@@ -474,7 +474,8 @@ map.on("styledata",addExtraLabels);
  }
  function startWatch(){
   if(wid!=null||!navigator.geolocation)return;
-  try{wid=navigator.geolocation.watchPosition(addDot,function(){},{enableHighAccuracy:true,maximumAge:20000,timeout:20000});}catch(e){}
+  var g=gen;
+  try{wid=navigator.geolocation.watchPosition(function(p){if(g===gen)addDot(p)},function(){},{enableHighAccuracy:true,maximumAge:20000,timeout:20000});}catch(e){}
  }
  function stopWatch(){
   if(wid!=null&&navigator.geolocation){try{navigator.geolocation.clearWatch(wid)}catch(e){}}
@@ -487,15 +488,17 @@ map.on("styledata",addExtraLabels);
  }
  function request(){
   if(!navigator.geolocation){hide();return;}
-  navigator.geolocation.getCurrentPosition(ok,err,{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+  var g=++gen;
+  navigator.geolocation.getCurrentPosition(function(p){if(g===gen)ok(p)},function(e){if(g===gen)err(e)},{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
  }
  function applyOn(){
   hide();
   if(!navigator.geolocation)return;
-  navigator.geolocation.getCurrentPosition(addDot,function(){},{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+  var g=++gen;
+  navigator.geolocation.getCurrentPosition(function(p){if(g===gen)addDot(p)},function(){},{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
   startWatch();
  }
- function applyOff(){ stopWatch(); removeDot(); hide(); }
+ function applyOff(){ gen++; stopWatch(); removeDot(); hide(); }
  if(t)t.onclick=request;
  window.addEventListener("message",function(e){
   var d=e.data||{};
