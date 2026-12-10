@@ -15,7 +15,7 @@ html,body{margin:0;height:100%;background:#0b1220}
 </head>
 <body>
 <div id="map"></div>
-<div id="hud"><span>خريطة الشوارع</span><b id="cnt">٣٠٠ موقع</b></div>
+<div id="hud" hidden><span>خريطة الشوارع</span><b id="cnt">٣٠٠ موقع</b></div>
 <script src="./maplibre-gl.js"></script>
 <script>
 var AR="٠١٢٣٤٥٦٧٨٩";
@@ -66,6 +66,9 @@ map.on("load",function(){
   window.__mapready=1;
   try{parent.postMessage("m2mapready","*");}catch(e){}
 });
+</script>
+<script>
+(function(){try{if(window.self===window.top){var h=document.getElementById("hud");if(h)h.hidden=false;}}catch(e){}})();
 </script>
 </body>
 </html>
