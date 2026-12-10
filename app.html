@@ -295,13 +295,7 @@ html.dk img,html.dk svg,html.dk video,html.dk #map,html.dk .leaflet-container{fi
 #shb{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#0e7490;color:#fff;font:inherit;cursor:pointer}
 #stc{font-size:.78rem;color:#5b5240;padding:10px 14px 4px;line-height:1.8}body.dark #stc{color:#b7ac97}
 .av{transition:opacity .5s,width .5s,margin-inline-end .5s}.av.gone{opacity:0;width:0;margin-inline-end:0}
-</style><style id="m2entryguard">#m2entry:not(.on){pointer-events:none!important}#m2entry.out{pointer-events:none!important;visibility:hidden}</style>
-<style id="smcss">
-#mwrap iframe#sfr{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3;background:#eaf3f7}
-body.sm #mwrap svg#msvg,body.sm #mwrap #zc,body.sm #mwrap::after{display:none!important}
-body.sm #map{filter:none!important}
-</style>
-</head><body>
+</style><style id="m2entryguard">#m2entry:not(.on){pointer-events:none!important}#m2entry.out{pointer-events:none!important;visibility:hidden}</style></head><body>
 <div id="splash" role="dialog" aria-label="Welcome"><div id="spw" aria-hidden="true"><img data-w="a" src="phx_wave_a.png?v=20261210e" alt=""><img data-w="n" src="phx_wave.png?v=20261210e" alt=""><img data-w="b" src="phx_wave_b.png?v=20261210e" alt=""></div>
 <div id="sun"></div>
 <svg id="pyr" viewBox="0 0 120 64" aria-hidden="true"><polygon class="p1" points="4,56 34,22 64,56" fill="#c9962b"/><polygon class="p2" points="34,56 66,12 98,56" fill="#e0a526"/><polygon class="p3" points="70,56 92,30 114,56" fill="#c9962b"/><rect x="0" y="56" width="120" height="3" fill="#ffe08a"/></svg>
@@ -325,7 +319,7 @@ body.sm #map{filter:none!important}
 <button id="go" type="button"></button>
 </div>
 <div id="map" hidden role="dialog"><div id="mtop"><strong id="mt"></strong><button id="mx" type="button" aria-label="close">✕</button></div>
-<div id="mbody"><div id="mwrap"><svg id="msvg" role="img" aria-label="Egypt" preserveAspectRatio="xMidYMid meet"></svg><div id="zc"><button id="zi" type="button">+</button><button id="zo" type="button">&minus;</button><button id="zr" type="button">&#x27F2;</button></div></div><iframe id="sfr" data-src="./street.html" title="خريطة الشوارع" loading="lazy"></iframe><div id="mside"><div id="mcard"></div><div id="mlist"></div></div></div></div>
+<div id="mbody"><div id="mwrap"><svg id="msvg" role="img" aria-label="Egypt" preserveAspectRatio="xMidYMid meet"></svg><div id="zc"><button id="zi" type="button">+</button><button id="zo" type="button">&minus;</button><button id="zr" type="button">&#x27F2;</button></div></div><div id="mside"><div id="mcard"></div><div id="mlist"></div></div></div></div>
 <div id="pl" hidden role="dialog"><div id="pltop"><strong id="plt"></strong><button id="plx" type="button" aria-label="close">✕</button></div><div id="plbody"></div></div>
 <div id="ph" hidden role="dialog"><div id="phtop"><strong id="pht"></strong><button id="phx" type="button" aria-label="close">✕</button></div><div id="phbody"></div><div id="phmsg" role="status"></div></div>
 <div id="hs" hidden role="dialog"><div id="hstop"><strong id="hst"></strong><button id="hsx" type="button" aria-label="close">✕</button></div><div id="hsbody"></div></div>
@@ -1010,14 +1004,4 @@ b.onclick=()=>{h.classList.toggle('dk');try{localStorage.setItem('dk',h.classLis
 <script>(function(){var L=["qa1.js","qa2.js","qa5.js","qa7.js","qa8.js","qa9.js","qa11.js","qa12.js","history.js","qa27.js","qa29.js","qa30.js","qa31.js","qa32.js","qa34.js","guides.js","cheers.js","qz2.js","itin-data2.js"];var w=0;function n(){if(!L.length)return;if(typeof window.QAadd!=="function"){if(w++<1200)setTimeout(n,150);return;}var s=document.createElement("script");s.src=L.shift();s.async=false;s.onload=n;s.onerror=n;document.body.appendChild(s);}function st(){if(window.requestIdleCallback)requestIdleCallback(n,{timeout:1200});else setTimeout(n,200);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",st);else st();})();</script><script src="deeplink.js?v=20261208p" defer></script>
 <script src="/gxq.js?v=20261208p" defer></script>
 <script src="enfix.js?v=20261209g"></script>
-<script>
-(function(){
- var d=document.getElementById("map"),f=document.getElementById("sfr");
- if(!d||!f)return;
- function on(){document.body.classList.add("sm");if(!f.getAttribute("src"))f.setAttribute("src",f.getAttribute("data-src")||"./street.html");}
- function off(){document.body.classList.remove("sm");}
- try{new MutationObserver(function(){if(d.hasAttribute("hidden"))off();else on();}).observe(d,{attributes:true,attributeFilter:["hidden"]});}catch(e){}
- if(!d.hasAttribute("hidden"))on();
-})();
-</script>
 </body></html>

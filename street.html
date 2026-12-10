@@ -40,14 +40,14 @@ function quietBase(){
 }
 function labelLayer(id,minz,grade,size){
   map.addLayer({id:id,type:"symbol",source:"sites",minzoom:minz,filter:["==",["get","t"],grade],
-    layout:{"text-field":["get","ar"],"text-font":["Noto Sans Regular"],
+    layout:{"text-field":["get","ar"],"text-font":["Noto Sans Bold"],
       "text-size":size,"text-variable-anchor":["top","bottom","left","right"],
       "text-radial-offset":1.1,"text-justify":"auto","text-padding":14,
       "text-max-width":12,"text-line-height":1.3,"text-allow-overlap":false,
       "text-ignore-placement":false,"symbol-sort-key":["match",["get","t"],"A",0,"B",1,2],
       "text-optional":true},
     paint:{"text-color":grade==="A"?"#fdf6e5":(grade==="B"?"#efe6d2":"#e6dcc6"),
-      "text-halo-color":"#0b1220","text-halo-width":1.7,"text-halo-blur":0.3}});
+      "text-halo-color":"#0b1220","text-halo-width":2.0,"text-halo-blur":0.6}});
 }
 map.on("load",function(){
   quietBase();
@@ -59,9 +59,9 @@ map.on("load",function(){
     paint:{"circle-radius":["interpolate",["linear"],["zoom"],5,2.2,10,5,14,8],
            "circle-color":["match",["get","t"],"A","#e9c46a","B","#d9b264","#a8894a"],
            "circle-stroke-width":1.2,"circle-stroke-color":"#0b1220"}});
-  labelLayer("sites-label-a",8,"A",["interpolate",["linear"],["zoom"],8,11,11,13,14,15]);
-  labelLayer("sites-label-b",10.5,"B",["interpolate",["linear"],["zoom"],10.5,11,14,13]);
-  labelLayer("sites-label-c",12.5,"C",["interpolate",["linear"],["zoom"],12.5,10.5,16,13]);
+  labelLayer("sites-label-a",8,"A",["interpolate",["linear"],["zoom"],8,12,11,14,14,16]);
+  labelLayer("sites-label-b",10.5,"B",["interpolate",["linear"],["zoom"],10.5,12,14,14]);
+  labelLayer("sites-label-c",12.5,"C",["interpolate",["linear"],["zoom"],12.5,11.5,16,14]);
   document.getElementById("cnt").textContent=ad(300)+" موقع";
   window.__mapready=1;
 });
