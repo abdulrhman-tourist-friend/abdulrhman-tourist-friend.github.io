@@ -57,6 +57,7 @@ var AR="٠١٢٣٤٥٦٧٨٩";
 function ad(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d]});}
 maplibregl.setRTLTextPlugin("./rtl-text.js", false);
 var EG=[[24.7,22.0],[36.9,31.7]];
+var CITY_FC={"type":"FeatureCollection","features":[{"type":"Feature","properties":{"n":"ﺩﻤﻴﺎﻂ"},"geometry":{"type":"Point","coordinates":[31.8144,31.4175]}},{"type":"Feature","properties":{"n":"ﺷﺒﺮﺎ ﺍﻠﺨﻴﻤﺔ"},"geometry":{"type":"Point","coordinates":[31.245,30.1286]}},{"type":"Feature","properties":{"n":"6 ﺃﻜﺘﻮﺒﺮ"},"geometry":{"type":"Point","coordinates":[29.94,29.9285]}},{"type":"Feature","properties":{"n":"ﺍﻠﻌﺎﺸﺮ ﻣﻦ ﺭﻤﻀﺎﻦ"},"geometry":{"type":"Point","coordinates":[31.744,30.297]}},{"type":"Feature","properties":{"n":"ﺍﻠﻤﺤﻠﺔ ﺍﻠﻜﺒﺮﻰ"},"geometry":{"type":"Point","coordinates":[31.1686,30.9706]}},{"type":"Feature","properties":{"n":"ﺭﺄﺲ ﻏﺎﺮﺐ"},"geometry":{"type":"Point","coordinates":[33.113,28.36]}},{"type":"Feature","properties":{"n":"ﺳﻔﺎﺠﺎ"},"geometry":{"type":"Point","coordinates":[33.936,26.729]}},{"type":"Feature","properties":{"n":"ﺍﻠﻘﺼﻴﺮ"},"geometry":{"type":"Point","coordinates":[34.28,26.104]}},{"type":"Feature","properties":{"n":"ﻣﺮﺴﻰ ﻋﻠﻢ"},"geometry":{"type":"Point","coordinates":[34.895,25.07]}},{"type":"Feature","properties":{"n":"ﺷﺮﻢ ﺍﻠﺸﻴﺦ"},"geometry":{"type":"Point","coordinates":[34.33,27.915]}},{"type":"Feature","properties":{"n":"ﺩﻬﺐ"},"geometry":{"type":"Point","coordinates":[34.515,28.5]}},{"type":"Feature","properties":{"n":"ﻧﻮﻴﺒﻊ"},"geometry":{"type":"Point","coordinates":[34.67,29.03]}},{"type":"Feature","properties":{"n":"ﺇﺴﻨﺎ"},"geometry":{"type":"Point","coordinates":[32.554,25.293]}},{"type":"Feature","properties":{"n":"ﺇﺪﻔﻮ"},"geometry":{"type":"Point","coordinates":[32.874,24.978]}},{"type":"Feature","properties":{"n":"ﻛﻮﻢ ﺃﻤﺒﻮ"},"geometry":{"type":"Point","coordinates":[32.946,24.477]}},{"type":"Feature","properties":{"n":"ﻣﻠﻮﻲ"},"geometry":{"type":"Point","coordinates":[30.84,27.731]}},{"type":"Feature","properties":{"n":"ﺟﺮﺠﺎ"},"geometry":{"type":"Point","coordinates":[31.89,26.34]}},{"type":"Feature","properties":{"n":"ﻧﺠﻊ ﺣﻤﺎﺪﻲ"},"geometry":{"type":"Point","coordinates":[32.24,26.05]}},{"type":"Feature","properties":{"n":"ﺍﻠﺪﺎﺨﻠﺔ"},"geometry":{"type":"Point","coordinates":[29.66,25.51]}},{"type":"Feature","properties":{"n":"ﺳﻴﻮﺔ"},"geometry":{"type":"Point","coordinates":[25.52,29.203]}},{"type":"Feature","properties":{"n":"ﺍﻠﺴﻠﻮﻢ"},"geometry":{"type":"Point","coordinates":[25.15,31.55]}},{"type":"Feature","properties":{"n":"ﺍﻠﻌﻠﻤﻴﻦ"},"geometry":{"type":"Point","coordinates":[28.95,30.83]}},{"type":"Feature","properties":{"n":"ﺑﻠﺒﻴﺲ"},"geometry":{"type":"Point","coordinates":[31.55,30.42]}},{"type":"Feature","properties":{"n":"ﻛﻔﺮ ﺍﻠﺪﻮﺎﺮ"},"geometry":{"type":"Point","coordinates":[30.13,31.13]}},{"type":"Feature","properties":{"n":"ﻗﻮﻴﺴﻨﺎ"},"geometry":{"type":"Point","coordinates":[31.1,30.56]}},{"type":"Feature","properties":{"n":"ﺑﻠﻄﻴﻢ"},"geometry":{"type":"Point","coordinates":[31.0,31.57]}},{"type":"Feature","properties":{"n":"ﻃﺎﺒﺎ"},"geometry":{"type":"Point","coordinates":[34.895,29.492]}},{"type":"Feature","properties":{"n":"ﺳﺎﻨﺖ ﻛﺎﺘﺮﻴﻦ"},"geometry":{"type":"Point","coordinates":[33.95,28.555]}},{"type":"Feature","properties":{"n":"ﺃﺨﻤﻴﻢ"},"geometry":{"type":"Point","coordinates":[31.745,26.562]}},{"type":"Feature","properties":{"n":"ﺍﻠﻤﻨﺼﻮﺮﺔ ﺍﻠﺠﺪﻴﺪﺔ"},"geometry":{"type":"Point","coordinates":[31.0,31.4]}}]};
 var GOV_FC={"type":"FeatureCollection","features":[{"type":"Feature","properties":{"n":"ﺍﻠﻘﺎﻬﺮﺔ"},"geometry":{"type":"Point","coordinates":[31.2357,30.0444]}},{"type":"Feature","properties":{"n":"ﺍﻠﺠﻴﺰﺔ"},"geometry":{"type":"Point","coordinates":[31.2089,30.0131]}},{"type":"Feature","properties":{"n":"ﺍﻺﺴﻜﻨﺪﺮﻴﺔ"},"geometry":{"type":"Point","coordinates":[29.9187,31.2001]}},{"type":"Feature","properties":{"n":"ﺍﻠﻘﻠﻴﻮﺒﻴﺔ"},"geometry":{"type":"Point","coordinates":[31.1833,30.4667]}},{"type":"Feature","properties":{"n":"ﺍﻠﺸﺮﻘﻴﺔ"},"geometry":{"type":"Point","coordinates":[31.502,30.5877]}},{"type":"Feature","properties":{"n":"ﺍﻠﺪﻘﻬﻠﻴﺔ"},"geometry":{"type":"Point","coordinates":[31.3785,31.0409]}},{"type":"Feature","properties":{"n":"ﻛﻔﺮ ﺍﻠﺸﻴﺦ"},"geometry":{"type":"Point","coordinates":[30.9388,31.1107]}},{"type":"Feature","properties":{"n":"ﺍﻠﻐﺮﺒﻴﺔ"},"geometry":{"type":"Point","coordinates":[31.0004,30.7865]}},{"type":"Feature","properties":{"n":"ﺍﻠﻤﻨﻮﻔﻴﺔ"},"geometry":{"type":"Point","coordinates":[31.009,30.5543]}},{"type":"Feature","properties":{"n":"ﺍﻠﺒﺤﻴﺮﺔ"},"geometry":{"type":"Point","coordinates":[30.4682,31.0341]}},{"type":"Feature","properties":{"n":"ﺍﻺﺴﻤﺎﻌﻴﻠﻴﺔ"},"geometry":{"type":"Point","coordinates":[32.2715,30.5965]}},{"type":"Feature","properties":{"n":"ﺑﻮﺮﺴﻌﻴﺪ"},"geometry":{"type":"Point","coordinates":[32.3019,31.2653]}},{"type":"Feature","properties":{"n":"ﺍﻠﺴﻮﻴﺲ"},"geometry":{"type":"Point","coordinates":[32.5498,29.9668]}},{"type":"Feature","properties":{"n":"ﺷﻤﺎﻞ ﺳﻴﻨﺎﺀ"},"geometry":{"type":"Point","coordinates":[33.7984,31.1316]}},{"type":"Feature","properties":{"n":"ﺟﻨﻮﺐ ﺳﻴﻨﺎﺀ"},"geometry":{"type":"Point","coordinates":[33.6222,28.2417]}},{"type":"Feature","properties":{"n":"ﺍﻠﻔﻴﻮﻢ"},"geometry":{"type":"Point","coordinates":[30.8428,29.3084]}},{"type":"Feature","properties":{"n":"ﺑﻨﻲ ﺳﻮﻴﻒ"},"geometry":{"type":"Point","coordinates":[31.0994,29.0661]}},{"type":"Feature","properties":{"n":"ﺍﻠﻤﻨﻴﺎ"},"geometry":{"type":"Point","coordinates":[30.7618,28.0871]}},{"type":"Feature","properties":{"n":"ﺃﺴﻴﻮﻂ"},"geometry":{"type":"Point","coordinates":[31.1837,27.1809]}},{"type":"Feature","properties":{"n":"ﺳﻮﻬﺎﺞ"},"geometry":{"type":"Point","coordinates":[31.6957,26.5591]}},{"type":"Feature","properties":{"n":"ﻗﻨﺎ"},"geometry":{"type":"Point","coordinates":[32.716,26.1551]}},{"type":"Feature","properties":{"n":"ﺍﻸﻘﺼﺮ"},"geometry":{"type":"Point","coordinates":[32.6396,25.6872]}},{"type":"Feature","properties":{"n":"ﺃﺴﻮﺎﻦ"},"geometry":{"type":"Point","coordinates":[32.8998,24.0889]}},{"type":"Feature","properties":{"n":"ﺍﻠﺒﺤﺮ ﺍﻸﺤﻤﺮ"},"geometry":{"type":"Point","coordinates":[33.8116,27.2579]}},{"type":"Feature","properties":{"n":"ﺍﻠﻮﺎﺪﻲ ﺍﻠﺠﺪﻴﺪ"},"geometry":{"type":"Point","coordinates":[30.5464,25.4514]}},{"type":"Feature","properties":{"n":"ﻣﻄﺮﻮﺢ"},"geometry":{"type":"Point","coordinates":[27.2373,31.3543]}}]};
 var CTY_FC={"type":"FeatureCollection","features":[{"type":"Feature","properties":{"n":"ﻣﺼﺮ","w":1.18},"geometry":{"type":"Point","coordinates":[29.9,26.6]}},{"type":"Feature","properties":{"n":"ﻓﻠﺴﻄﻴﻦ","w":1.3},"geometry":{"type":"Point","coordinates":[35.16,31.92]}},{"type":"Feature","properties":{"n":"ﺍﻸﺮﺪﻦ","w":1.0},"geometry":{"type":"Point","coordinates":[36.6,31.25]}},{"type":"Feature","properties":{"n":"ﺳﻮﺮﻴﺎ","w":1.0},"geometry":{"type":"Point","coordinates":[38.3,35.0]}},{"type":"Feature","properties":{"n":"ﻟﺒﻨﺎﻦ","w":0.85},"geometry":{"type":"Point","coordinates":[35.95,33.95]}},{"type":"Feature","properties":{"n":"ﻟﻴﺒﻴﺎ","w":1.0},"geometry":{"type":"Point","coordinates":[22.5,27.0]}},{"type":"Feature","properties":{"n":"ﺍﻠﺴﻮﺪﺎﻦ","w":1.0},"geometry":{"type":"Point","coordinates":[30.0,17.0]}},{"type":"Feature","properties":{"n":"ﺍﻠﺴﻌﻮﺪﻴﺔ","w":1.0},"geometry":{"type":"Point","coordinates":[42.0,24.5]}},{"type":"Feature","properties":{"n":"ﻗﺒﺮﺺ","w":0.8},"geometry":{"type":"Point","coordinates":[33.2,35.05]}}]};
 var PS={"type":"Polygon","coordinates":[[[34.10,31.10],[35.98,31.10],[35.98,33.50],[34.10,33.50],[34.10,31.10]]]};
@@ -165,24 +166,48 @@ map.on("load",function(){
   map.setLayoutProperty("city-keep","visibility","none");
   map.setLayoutProperty("state-keep","visibility","none");
   map.setLayoutProperty("town-keep","visibility","none");
-  map.addSource("govc",{type:"geojson",data:GOV_FC});
-  map.addLayer({id:"gov-labels",type:"symbol",source:"govc",minzoom:4.5,maxzoom:24,
-    layout:{"text-field":["get","n"],"text-font":["Noto Sans Bold"],
-      "text-size":["interpolate",["linear"],["zoom"],4.5,11,8,13,12,15],
-      "text-allow-overlap":false,"text-ignore-placement":true,"text-padding":5,"text-max-width":9},
-    paint:{"text-color":"#6b6559","text-halo-color":"#ffffff","text-halo-width":1.7,"text-halo-blur":0.4}});
-  map.addSource("ctyc",{type:"geojson",data:CTY_FC});
-  map.addLayer({id:"cty-labels",type:"symbol",source:"ctyc",minzoom:2.5,maxzoom:24,
-    layout:{"text-field":["get","n"],"text-font":["Noto Sans Bold"],
-      "text-size":["*",["get","w"],["interpolate",["linear"],["zoom"],2.5,12,5,15.5,8,20]],
-      "text-allow-overlap":true,"text-ignore-placement":true,"text-padding":2,"text-letter-spacing":0.04},
-    paint:{"text-color":"#5d574a","text-halo-color":"#ffffff","text-halo-width":2.0,"text-halo-blur":0.6}});
   map.addSource("psc",{type:"geojson",data:psFC()});
   map.addLayer({id:"ps-labels",type:"symbol",source:"psc",minzoom:5,maxzoom:24,
     layout:{"text-field":["get","n"],"text-font":["Noto Sans Bold"],
       "text-size":["interpolate",["linear"],["zoom"],5,11,8,13,12,15],
       "text-allow-overlap":false,"text-ignore-placement":false,"text-padding":6,"text-max-width":9},
     paint:{"text-color":"#2f2b23","text-halo-color":"#ffffff","text-halo-width":1.9,"text-halo-blur":0.5}});
+
+function addExtraLabels(){
+  if(!map.getLayer("city-labels")){
+    try{
+      if(!map.getSource("cityc"))map.addSource("cityc",{type:"geojson",data:CITY_FC});
+      map.addLayer({id:"city-labels",type:"symbol",source:"cityc",minzoom:6,maxzoom:24,
+        layout:{"text-field":["get","n"],"text-font":["Noto Sans Bold"],
+          "text-size":["interpolate",["linear"],["zoom"],6,11,10,12.5,14,14],
+          "text-allow-overlap":false,"text-ignore-placement":true,"text-padding":4,"text-max-width":9},
+        paint:{"text-color":"#4a463d","text-halo-color":"#ffffff","text-halo-width":1.7,"text-halo-blur":0.4}});
+    }catch(e){}
+  }
+  if(!map.getLayer("gov-labels")){
+    try{
+      if(!map.getSource("govc"))map.addSource("govc",{type:"geojson",data:GOV_FC});
+      map.addLayer({id:"gov-labels",type:"symbol",source:"govc",minzoom:4.5,maxzoom:24,
+        layout:{"text-field":["get","n"],"text-font":["Noto Sans Bold"],
+          "text-size":["interpolate",["linear"],["zoom"],4.5,11,8,13,12,15],
+          "text-allow-overlap":false,"text-ignore-placement":true,"text-padding":5,"text-max-width":9},
+        paint:{"text-color":"#6b6559","text-halo-color":"#ffffff","text-halo-width":1.7,"text-halo-blur":0.4}});
+    }catch(e){}
+  }
+  if(!map.getLayer("cty-labels")){
+    try{
+      if(!map.getSource("ctyc"))map.addSource("ctyc",{type:"geojson",data:CTY_FC});
+      map.addLayer({id:"cty-labels",type:"symbol",source:"ctyc",minzoom:2.5,maxzoom:24,
+        layout:{"text-field":["get","n"],"text-font":["Noto Sans Bold"],
+          "text-size":["*",["get","w"],["interpolate",["linear"],["zoom"],2.5,12,5,15.5,8,20]],
+          "text-allow-overlap":true,"text-ignore-placement":true,"text-padding":2,"text-letter-spacing":0.04},
+        paint:{"text-color":"#5d574a","text-halo-color":"#ffffff","text-halo-width":2.0,"text-halo-blur":0.6}});
+    }catch(e){}
+  }
+}
+addExtraLabels();
+map.on("idle",addExtraLabels);
+map.on("styledata",addExtraLabels);
   document.getElementById("cnt").textContent=ad(300)+" موقع";
   window.__mapready=1;
   try{parent.postMessage("m2mapready","*");}catch(e){}
