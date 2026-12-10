@@ -57,6 +57,15 @@ var AR="٠١٢٣٤٥٦٧٨٩";
 function ad(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d]});}
 maplibregl.setRTLTextPlugin("./rtl-text.js", false);
 var EG=[[24.7,22.0],[36.9,31.7]];
+var PS={"type":"Polygon","coordinates":[[[34.10,31.10],[35.98,31.10],[35.98,33.50],[34.10,33.50],[34.10,31.10]]]};
+var PS_CITIES=[["القدس",35.2137,31.7683],["يافا",34.7520,32.0530],["حيفا",34.9896,32.7940],["عكا",35.0818,32.9280],["غزة",34.4667,31.5016],["نابلس",35.2611,32.2211],["الخليل",35.0996,31.5326],["رام الله",35.2042,31.9038],["بيت لحم",35.2024,31.7054],["أريحا",35.4444,31.8569],["صفد",35.4982,32.9646],["بئر السبع",34.7915,31.2518],["اللد",34.8953,31.9514],["الرملة",34.8663,31.9280],["طولكرم",35.0286,32.3109],["جنين",35.3000,32.4616]];
+function psFC(){
+  var fs=[];
+  for(var i=0;i<PS_CITIES.length;i++){
+    fs.push({type:"Feature",properties:{n:PS_CITIES[i][0]},geometry:{type:"Point",coordinates:[PS_CITIES[i][1],PS_CITIES[i][2]]}});
+  }
+  return {type:"FeatureCollection",features:fs};
+}
 var map=new maplibregl.Map({
   container:"map",
   style:"https://tiles.openfreemap.org/styles/liberty",
@@ -75,6 +84,7 @@ function quietBase(){
     var id=ls[i].id;
     if(id.indexOf("shield")>-1){map.setLayoutProperty(id,"visibility","none");continue;}
     if(id==="label_other"||id==="label_village"||id==="label_town"||id==="label_city"||id==="label_city_capital"||id==="label_state"||id==="poi_r20"){map.setLayoutProperty(id,"visibility","none");continue;}
+    if(id.indexOf("label_country")===0){try{var bf=map.getFilter(id);map.setFilter(id,bf?["all",bf,["!","within",PS]]:["!","within",PS]);}catch(e){}continue;}
   }
 }
 function labelLayer(id,minz,grade,size){
@@ -150,6 +160,12 @@ map.on("load",function(){
       "text-allow-overlap":true,"text-ignore-placement":true,"text-padding":2,
       "text-max-width":9,"text-line-height":1.2},
     paint:{"text-color":"#2f2b23","text-halo-color":"#ffffff","text-halo-width":2.0,"text-halo-blur":0.5}});
+  map.addSource("psc",{type:"geojson",data:psFC()});
+  map.addLayer({id:"ps-labels",type:"symbol",source:"psc",minzoom:5,maxzoom:24,
+    layout:{"text-field":["get","n"],"text-font":["Noto Sans Bold"],
+      "text-size":["interpolate",["linear"],["zoom"],5,11,8,13,12,15],
+      "text-allow-overlap":false,"text-ignore-placement":false,"text-padding":6,"text-max-width":9},
+    paint:{"text-color":"#2f2b23","text-halo-color":"#ffffff","text-halo-width":1.9,"text-halo-blur":0.5}});
   document.getElementById("cnt").textContent=ad(300)+" موقع";
   window.__mapready=1;
   try{parent.postMessage("m2mapready","*");}catch(e){}
