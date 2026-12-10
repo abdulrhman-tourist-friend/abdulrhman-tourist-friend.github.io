@@ -12,8 +12,8 @@ html,body{margin:0;height:100%;background:#0b1220}
 #hud b{font-size:15px}
 #hud[hidden]{display:none!important}
 .maplibregl-ctrl-attrib{font-size:10px}
-#topL{position:fixed;top:10px;left:10px;z-index:6;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-#topL button{border:0;border-radius:12px;background:#0f1729ee;color:#e8e2d2;font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding:9px 13px;box-shadow:0 4px 14px #0006}
+#botL{position:fixed;bottom:14px;left:12px;z-index:6;display:flex;flex-direction:column-reverse;gap:10px;align-items:center}
+#botL button{border:0;width:56px;height:56px;border-radius:50%;background:#0f1729ee;color:#e8e2d2;font:700 10.5px/1.15 system-ui,-apple-system,"Segoe UI",sans-serif;padding:0;box-shadow:0 4px 14px #0006;display:flex;align-items:center;justify-content:center;text-align:center}
 #flt{display:none;align-items:center;gap:8px;border:1px solid #d9b264;border-radius:12px;background:#1a2438ee;color:#f4ead0;font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding:7px 11px;box-shadow:0 4px 14px #0006}
 #flt.on{display:flex}
 #fltx{border:0;background:transparent;color:#f4ead0;font-size:15px;line-height:1;padding:0 2px}
@@ -45,14 +45,13 @@ var map=new maplibregl.Map({
   attributionControl:{compact:true}
 });
 window.__map=map;
-map.addControl(new maplibregl.NavigationControl({showCompass:false}),"bottom-left");
+map.addControl(new maplibregl.NavigationControl({showCompass:false}),"bottom-right");
 function quietBase(){
   var ls=map.getStyle().layers||[];
   for(var i=0;i<ls.length;i++){
     var id=ls[i].id;
     if(id.indexOf("shield")>-1){map.setLayoutProperty(id,"visibility","none");continue;}
-    if(id==="label_other"||id==="label_village"||id==="poi_r20"){map.setLayoutProperty(id,"visibility","none");continue;}
-    if(id==="label_town"){map.setLayerZoomRange(id,9,24);}
+    if(id==="label_other"||id==="label_village"||id==="label_town"||id==="label_city"||id==="label_city_capital"||id==="label_state"||id==="poi_r20"){map.setLayoutProperty(id,"visibility","none");continue;}
   }
 }
 function labelLayer(id,minz,grade,size){
@@ -91,16 +90,36 @@ function fitPts(pts){
 map.on("load",function(){
   quietBase();
   map.addSource("sites",{type:"geojson",data:"./places.geojson"});
-  map.addLayer({id:"sites-halo",type:"circle",source:"sites",
+  map.addLayer({id:"sites-halo",type:"circle",source:"sites",minzoom:8,
     paint:{"circle-radius":["interpolate",["linear"],["zoom"],5,3,10,9,14,16],
            "circle-color":"#d9b264","circle-opacity":0.18,"circle-blur":0.6}});
-  map.addLayer({id:"sites-dot",type:"circle",source:"sites",
+  map.addLayer({id:"sites-dot",type:"circle",source:"sites",minzoom:8,
     paint:{"circle-radius":["interpolate",["linear"],["zoom"],5,2.2,10,5,14,8],
            "circle-color":["match",["get","t"],"A","#e9c46a","B","#d9b264","#a8894a"],
            "circle-stroke-width":1.2,"circle-stroke-color":"#0b1220"}});
   labelLayer("sites-label-a",8,"A",["interpolate",["linear"],["zoom"],8,12,11,14,14,16]);
   labelLayer("sites-label-b",10.5,"B",["interpolate",["linear"],["zoom"],10.5,12,14,14]);
   labelLayer("sites-label-c",12.5,"C",["interpolate",["linear"],["zoom"],12.5,11.5,16,14]);
+  map.addLayer({id:"town-keep",type:"symbol",source:"openmaptiles","source-layer":"place",minzoom:9,
+    filter:["all",["==",["geometry-type"],"Point"],["==",["get","class"],"town"]],
+    layout:{"text-field":["coalesce",["get","name:ar"],["get","name"]],"text-font":["Noto Sans Bold"],
+      "text-size":["interpolate",["linear"],["zoom"],9,11,14,13],
+      "text-allow-overlap":false,"text-ignore-placement":true,"text-padding":4,
+      "text-max-width":9,"text-line-height":1.2},
+    paint:{"text-color":"#4a463d","text-halo-color":"#ffffff","text-halo-width":1.6,"text-halo-blur":0.4}});
+  map.addLayer({id:"state-keep",type:"symbol",source:"openmaptiles","source-layer":"place",minzoom:4,maxzoom:24,
+    filter:["all",["==",["geometry-type"],"Point"],["==",["get","class"],"state"]],
+    layout:{"text-field":["coalesce",["get","name:ar"],["get","name"]],"text-font":["Noto Sans Bold"],
+      "text-size":["interpolate",["linear"],["zoom"],4,11,8,13],
+      "text-allow-overlap":false,"text-ignore-placement":true,"text-padding":6,"text-max-width":9},
+    paint:{"text-color":"#6b6559","text-halo-color":"#ffffff","text-halo-width":1.6,"text-halo-blur":0.4}});
+  map.addLayer({id:"city-keep",type:"symbol",source:"openmaptiles","source-layer":"place",minzoom:3,maxzoom:24,
+    filter:["all",["==",["geometry-type"],"Point"],["==",["get","class"],"city"]],
+    layout:{"text-field":["coalesce",["get","name:ar"],["get","name"]],"text-font":["Noto Sans Bold"],
+      "text-size":["interpolate",["linear"],["zoom"],3,12,7,14,12,17],
+      "text-allow-overlap":true,"text-ignore-placement":true,"text-padding":2,
+      "text-max-width":9,"text-line-height":1.2},
+    paint:{"text-color":"#2f2b23","text-halo-color":"#ffffff","text-halo-width":2.0,"text-halo-blur":0.5}});
   document.getElementById("cnt").textContent=ad(300)+" موقع";
   window.__mapready=1;
   try{parent.postMessage("m2mapready","*");}catch(e){}
@@ -110,7 +129,7 @@ map.on("load",function(){
 <script>
 (function(){try{if(window.self===window.top){var h=document.getElementById("hud");if(h)h.hidden=false;}}catch(e){}})();
 </script>
-<div id="topL">
+<div id="botL">
   <button id="expb" type="button">استكشف المحافظات</button>
   <button id="hpb" type="button">مساعدة</button>
   <div id="flt"><span id="fltt"></span><button id="fltx" type="button" aria-label="مسح">✕</button></div>
