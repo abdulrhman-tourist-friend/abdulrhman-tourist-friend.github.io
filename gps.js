@@ -11,23 +11,54 @@ function watch(){
  try{wid=navigator.geolocation.watchPosition(function(){},function(){},{enableHighAccuracy:true,maximumAge:20000,timeout:20000})}catch(e){}
 }
 function unwatch(){if(wid!=null&&navigator.geolocation){try{navigator.geolocation.clearWatch(wid)}catch(e){}}wid=null}
-function msg(txt){
+function ensure(){
  var m=document.getElementById('gpsmsg');
- if(!m){
-  var css=document.createElement('style');
-  css.textContent='#gpsmsg{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;max-width:86vw;background:#14213d;color:#fffaf0;padding:12px 16px;border-radius:14px;font:600 14px/1.75 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;z-index:2147482400;box-shadow:0 10px 28px rgba(0,0,0,.35);display:none;text-align:start}'
-  +'#gpsmsg.on{display:block}';
-  document.head.appendChild(css);
-  m=document.createElement('div');m.id='gpsmsg';m.setAttribute('role','alert');
-  document.body.appendChild(m);
-  m.addEventListener('click',function(){m.classList.remove('on')});
- }
- m.textContent=txt;m.classList.add('on');
- clearTimeout(m._t);m._t=setTimeout(function(){m.classList.remove('on')},11000);
+ if(m)return m;
+ var css=document.createElement('style');
+ css.textContent='#gpsmsg{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;width:min(86vw,420px);background:#14213d;color:#fffaf0;padding:14px 16px;border-radius:16px;font:600 14px/1.7 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;z-index:2147482400;box-shadow:0 12px 30px rgba(0,0,0,.45);display:none;text-align:start;border:1px solid rgba(201,150,43,.55)}'
+ +'#gpsmsg.on{display:block}'
+ +'#gpsmsg .gt{font:800 15px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#ffe08a;margin:0 0 6px}'
+ +'#gpsmsg .gx{font:600 13.5px/1.8 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#f4ecd8;margin:0 0 10px}'
+ +'#gpsmsg button{display:block;width:100%;min-height:46px;border:0;border-radius:12px;background:#c9962b;color:#14213d;font:800 15px/1.5 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;cursor:pointer}'
+ +'#gpsmsg button:active{filter:brightness(.94)}'
+ +'#gpsmsg .gy{font:600 12px/1.8 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#cdbf9a;margin:9px 0 0}';
+ document.head.appendChild(css);
+ m=document.createElement('div');m.id='gpsmsg';m.setAttribute('role','alert');
+ document.body.appendChild(m);
+ return m;
 }
-function blocked(){msg(ar()?'الموقع مقفول من إعدادات المتصفح، افتح إعدادات الموقع في المتصفح واسمح للموقع':'Location is blocked in your browser settings. Open the site settings in your browser and allow location.')}
-function nofix(){msg(ar()?'مش قادرين نحدد مكانك دلوقتي، جرب تاني بعد شوية':'We could not get your location right now. Try again in a moment.')}
-function done(){msg(ar()?'تم تفعيل الموقع، هتلاقي النقطة الزرقا على الخريطة':'Location is on. You will see the blue dot on the map.')}
+function hide(){var m=document.getElementById('gpsmsg');if(m)m.classList.remove('on')}
+function note(txt){
+ var m=ensure();
+ m.innerHTML='<div class="gx">'+txt+'</div>';
+ m.classList.add('on');
+ clearTimeout(m._t);m._t=setTimeout(hide,9000);
+}
+function openSettings(){
+ try{
+  var ua=navigator.userAgent||'';
+  var url='';
+  if(/Android/i.test(ua))url='intent://settings/content/location#Intent;package=com.android.chrome;scheme=chrome;end';
+  if(url){
+   var a=document.createElement('a');a.href=url;a.style.display='none';
+   document.body.appendChild(a);a.click();
+   setTimeout(function(){try{a.parentNode.removeChild(a)}catch(e){}},1500);
+  }
+ }catch(e){}
+}
+function blocked(){
+ var a=ar();
+ var m=ensure();
+ m.innerHTML='<div class="gt">'+(a?'الموقع مقفول':'Location is blocked')+'</div>'
+  +'<div class="gx">'+(a?'المتصفح قافل إذن الموقع للتطبيق، محتاج تسمحله مرة واحدة عشان النقطة الزرقا تشتغل.':'Your browser is blocking location for this app. Allow it once so the blue dot works.')+'</div>'
+  +'<button type="button" id="gpsopen">'+(a?'افتح إعدادات الموقع':'Open location settings')+'</button>'
+  +'<div class="gy">'+(a?'أو من علامة القفل جنب عنوان الموقع: إعدادات الموقع ← السماح':'Or tap the lock icon next to the address: Site settings, then Allow')+'</div>';
+ m.classList.add('on');
+ var b=document.getElementById('gpsopen');
+ if(b)b.onclick=openSettings;
+}
+function nofix(){note(ar()?'مش قادرين نحدد مكانك دلوقتي، جرب تاني بعد شوية':'We could not get your location right now. Try again in a moment.')}
+function done(){note(ar()?'تم تفعيل الموقع، هتلاقي النقطة الزرقا على الخريطة':'Location is on. You will see the blue dot on the map.')}
 function paint(){
  var on=st()==='1',a=ar();
  var b=document.getElementById('gpsb'),s=document.getElementById('gpss'),w=document.getElementById('gpssw');
@@ -85,5 +116,5 @@ window.addEventListener('message',function(e){
 document.addEventListener('langchange',paint);
 function tick(){build();paint()}
 tick();setInterval(tick,1500);
-window.__gps={toggle:toggle,paint:paint,st:st,off:off,msg:msg,isPending:function(){return pending}};
+window.__gps={toggle:toggle,paint:paint,st:st,off:off,isPending:function(){return pending}};
 })();

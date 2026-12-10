@@ -6,12 +6,12 @@ function ar(){return !(typeof L!=='undefined'&&L&&String(L).slice(0,2)==='en')}
 var T={
  ar:{title:'عن التطبيق',name:'صاحبي المصري',sub:'دليلك السياحي في مصر',
   desc:'تعرف منه على الأماكن الأثرية، وتخطط يومك، وتسأل أي حاجة عن السياحة في مصر.',
-  dev:'المطور',devName:'عبد الرحمن هاني',devRole:'مطور التطبيق',
+  dev:'Developer',devName:'Abdulrhman Hani',devRole:'مطور التطبيق',
   wa:'تواصل مع المطور على واتساب',ver:'الإصدار ',
   copy:'© 2026 عبد الرحمن هاني · جميع الحقوق محفوظة',card:'ℹ️ عن التطبيق'},
  en:{title:'About',name:'My Egyptian Friend',sub:'Your tour guide in Egypt',
   desc:'Find ancient sites, plan your day, and ask anything about travelling in Egypt.',
-  dev:'Developer',devName:'Abdulrahman Hany',devRole:'App developer',
+  dev:'Developer',devName:'Abdulrhman Hani',devRole:'App developer',
   wa:'Message the developer on WhatsApp',ver:'Version ',
   copy:'© 2026 Abdulrahman Hany · All rights reserved',card:'ℹ️ About'}
 };
