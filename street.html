@@ -194,15 +194,15 @@ function addExtraLabels(){
         paint:{"text-color":"#6b6559","text-halo-color":"#ffffff","text-halo-width":1.7,"text-halo-blur":0.4}});
     }catch(e){}
   }
-  if(!map.getLayer("cty-labels")){
+  if(!map.getLayer("ctyLbl")){
     try{
-      if(!map.getSource("ctyc"))map.addSource("ctyc",{type:"geojson",data:CTY_FC});
-      map.addLayer({id:"cty-labels",type:"symbol",source:"ctyc",minzoom:2.5,maxzoom:24,
+      if(!map.getSource("ctySrc"))map.addSource("ctySrc",{type:"geojson",data:CTY_FC});
+      map.addLayer({id:"ctyLbl",type:"symbol",source:"ctySrc",minzoom:2.5,maxzoom:24,
         layout:{"text-field":["get","n"],"text-font":["Noto Sans Bold"],
           "text-size":["match",["get","k"],1,["interpolate",["linear"],["zoom"],2.5,14,5,19,8,24],["interpolate",["linear"],["zoom"],2.5,11,5,15,8,19]],
           "text-allow-overlap":true,"text-ignore-placement":true,"text-padding":2,"text-letter-spacing":0.04},
         paint:{"text-color":"#5d574a","text-halo-color":"#ffffff","text-halo-width":2.0,"text-halo-blur":0.6}});
-    }catch(e){}
+    }catch(e){window.__xerr=(window.__xerr||"")+"cty:"+(e&&e.message?e.message.slice(0,120):e)+" | ";}
   }
 }
 addExtraLabels();
