@@ -67,11 +67,6 @@ function psFC(){
   for(var i=0;i<PS_CITIES.length;i++){
     fs.push({type:"Feature",properties:{n:PS_CITIES[i][0],c:0},geometry:{type:"Point",coordinates:[PS_CITIES[i][1],PS_CITIES[i][2]]}});
   }
-  var C=[[1,"مصر",29.9,26.6],[1,"فلسطين",35.16,31.92],[0,"الأردن",36.6,31.25],[0,"سوريا",38.3,35.0],
-         [0,"لبنان",35.95,33.95],[0,"ليبيا",22.5,27.0],[0,"السودان",30.0,17.0],[0,"السعودية",42.0,24.5],[0,"قبرص",33.2,35.05]];
-  for(var j=0;j<C.length;j++){
-    fs.push({type:"Feature",properties:{n:PS_SHAPE(C[j][1]),c:C[j][0]},geometry:{type:"Point",coordinates:[C[j][2],C[j][3]]}});
-  }
   return {type:"FeatureCollection",features:fs};
 }
 var PS_SHAPE_TBL={"مصر": "ﻣﺼﺮ", "فلسطين": "ﻓﻠﺴﻄﻴﻦ", "الأردن": "ﺍﻸﺮﺪﻦ", "سوريا": "ﺳﻮﺮﻴﺎ", "لبنان": "ﻟﺒﻨﺎﻦ", "ليبيا": "ﻟﻴﺒﻴﺎ", "السودان": "ﺍﻠﺴﻮﺪﺎﻦ", "السعودية": "ﺍﻠﺴﻌﻮﺪﻴﺔ", "قبرص": "ﻗﺒﺮﺺ"};
@@ -174,13 +169,19 @@ map.on("load",function(){
   map.setLayoutProperty("state-keep","visibility","none");
   map.setLayoutProperty("town-keep","visibility","none");
   map.addSource("psc",{type:"geojson",data:psFC()});
-  map.addLayer({id:"ps-labels",type:"symbol",source:"psc",minzoom:2.5,maxzoom:24,
+  map.addLayer({id:"ps-labels",type:"symbol",source:"psc",minzoom:5,maxzoom:24,
     layout:{"text-field":["get","n"],"text-font":["Noto Sans Bold"],
-      "text-size":["match",["get","c"],1,["interpolate",["linear"],["zoom"],2.5,13,5,18,8,23],["interpolate",["linear"],["zoom"],4.6,0,5,11,8,13,12,15]],
-      "symbol-sort-key":["match",["get","c"],1,0,1],
-      "text-letter-spacing":["match",["get","c"],1,0.04,0],
+      "text-size":["interpolate",["linear"],["zoom"],5,11,8,13,12,15],
       "text-allow-overlap":false,"text-ignore-placement":false,"text-padding":6,"text-max-width":9},
-    paint:{"text-color":["match",["get","c"],1,"#57503f","#2f2b23"],"text-halo-color":"#ffffff","text-halo-width":1.9,"text-halo-blur":0.5}});
+    paint:{"text-color":"#2f2b23","text-halo-color":"#ffffff","text-halo-width":1.9,"text-halo-blur":0.5}});
+  if(!map.getLayer("ctyLbl")){
+    map.addSource("ctySrc",{type:"geojson",data:CTY_FC});
+    map.addLayer({id:"ctyLbl",type:"symbol",source:"ctySrc",minzoom:2.5,maxzoom:24,
+      layout:{"text-field":["get","n"],"text-font":["Noto Sans Bold"],
+        "text-size":["interpolate",["linear"],["zoom"],2.5,12,5,16,8,20],
+        "text-allow-overlap":true,"text-ignore-placement":true},
+      paint:{"text-color":"#57503f","text-halo-color":"#ffffff","text-halo-width":2}});
+  }
 
 function addExtraLabels(){
   if(!map.getLayer("city-labels")){
