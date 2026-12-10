@@ -37,7 +37,28 @@ map.on("load",function(){
     paint:{"circle-radius":["interpolate",["linear"],["zoom"],5,2.2,10,5,14,8],
            "circle-color":["match",["get","t"],"A","#e9c46a","B","#d9b264","#a8894a"],
            "circle-stroke-width":1.2,"circle-stroke-color":"#0b1220"}});
-  map.addLayer({id:"sites-label",type:"symbol",source:"sites",minzoom:8,
+  map.addLayer({id:"sites-label-a",type:"symbol",source:"sites",minzoom:8,filter:["==",["get","t"],"A"],
+    layout:{"text-field":["get","ar"],"text-font":["Noto Sans Regular"],
+      "text-size":["interpolate",["linear"],["zoom"],8,10,11,12,14,14],
+      "text-variable-anchor":["top","bottom","left","right"],"text-radial-offset":1.0,
+      "text-justify":"auto","text-padding":10,"text-max-width":6,
+      "text-allow-overlap":false,"text-ignore-placement":false,"text-optional":true},
+    paint:{"text-color":"#fbf4e2","text-halo-color":"#0b1220","text-halo-width":1.6,"text-halo-blur":0.3}});
+  map.addLayer({id:"sites-label-b",type:"symbol",source:"sites",minzoom:10.5,filter:["==",["get","t"],"B"],
+    layout:{"text-field":["get","ar"],"text-font":["Noto Sans Regular"],
+      "text-size":["interpolate",["linear"],["zoom"],10.5,10,14,12],
+      "text-variable-anchor":["top","bottom","left","right"],"text-radial-offset":1.0,
+      "text-justify":"auto","text-padding":12,"text-max-width":6,
+      "text-allow-overlap":false,"text-ignore-placement":false,"text-optional":true},
+    paint:{"text-color":"#efe6d2","text-halo-color":"#0b1220","text-halo-width":1.5,"text-halo-blur":0.3}});
+  map.addLayer({id:"sites-label-c",type:"symbol",source:"sites",minzoom:12.5,filter:["==",["get","t"],"C"],
+    layout:{"text-field":["get","ar"],"text-font":["Noto Sans Regular"],
+      "text-size":["interpolate",["linear"],["zoom"],12.5,9.5,16,12],
+      "text-variable-anchor":["top","bottom","left","right"],"text-radial-offset":1.0,
+      "text-justify":"auto","text-padding":12,"text-max-width":6,
+      "text-allow-overlap":false,"text-ignore-placement":false,"text-optional":true},
+    paint:{"text-color":"#e6dcc6","text-halo-color":"#0b1220","text-halo-width":1.4,"text-halo-blur":0.3}});
+  map.addLayer({id:"sites-label",type:"symbol",source:"sites",minzoom:99,
     layout:{
       "text-field":["get","ar"],
       "text-font":["Noto Sans Regular"],
