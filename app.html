@@ -1014,8 +1014,12 @@ b.onclick=()=>{h.classList.toggle('dk');try{localStorage.setItem('dk',h.classLis
 (function(){
  var s=document.getElementById("m2street"),f=document.getElementById("m2sfr");
  if(!s||!f)return;
- function open(){if(!f.getAttribute("src"))f.setAttribute("src",f.getAttribute("data-src")||"./street.html");s.hidden=false;}
- function close(){s.hidden=true;}
+ var prev=null;
+ function isMap(b){return (b.textContent||"").indexOf("الخريطة")>-1;}
+ function markMap(){var bs=document.querySelectorAll("#m2nav button");for(var i=0;i<bs.length;i++){if(bs[i].classList.contains("on"))prev=bs[i];bs[i].classList.remove("on");if(isMap(bs[i]))bs[i].classList.add("on");}}
+ function unmark(){var bs=document.querySelectorAll("#m2nav button"),any=false;for(var i=0;i<bs.length;i++){if(isMap(bs[i]))bs[i].classList.remove("on");else if(bs[i].classList.contains("on"))any=true;}if(!any&&prev)prev.classList.add("on");}
+ function open(){if(!f.getAttribute("src"))f.setAttribute("src",f.getAttribute("data-src")||"./street.html");s.hidden=false;markMap();}
+ function close(){if(s.hidden)return;s.hidden=true;unmark();}
  document.addEventListener("click",function(e){
    var t=e.target;
    if(!t||!t.closest)return;
