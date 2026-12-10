@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>الخريطة</title>
+<link href="./maplibre-gl.css" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#0b1220}
+#map{position:absolute;inset:0}
+#hud{position:fixed;top:10px;right:10px;left:10px;z-index:5;font:700 13px/1.4 system-ui,sans-serif;color:#e8e2d2;background:#0f1729cc;border:1px solid #22314e;border-radius:14px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(6px)}
+#hud b{font-size:15px}
+.maplibregl-ctrl-attrib{font-size:10px}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="hud"><span>خريطة الشوارع</span><b id="cnt">٣٠٠ موقع</b></div>
+<script src="./maplibre-gl.js"></script>
+<script>
+var AR="٠١٢٣٤٥٦٧٨٩";
+function ad(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d]});}
+var map=new maplibregl.Map({
+  container:"map",
+  style:"https://tiles.openfreemap.org/styles/liberty",
+  center:[30.9,27.2],
+  zoom:6,
+  maxZoom:18,
+  attributionControl:{compact:true}
+});
+map.addControl(new maplibregl.NavigationControl({showCompass:false}),"bottom-left");
+map.on("load",function(){
+  map.addSource("sites",{type:"geojson",data:"./places.geojson"});
+  map.addLayer({id:"sites-halo",type:"circle",source:"sites",
+    paint:{"circle-radius":["interpolate",["linear"],["zoom"],5,3,10,9,14,16],
+           "circle-color":"#d9b264","circle-opacity":0.18,"circle-blur":0.6}});
+  map.addLayer({id:"sites-dot",type:"circle",source:"sites",
+    paint:{"circle-radius":["interpolate",["linear"],["zoom"],5,2.2,10,5.5,14,9],
+           "circle-color":["match",["get","t"],"A","#e9c46a","B","#d9b264","#a8894a"],
+           "circle-stroke-width":1.2,"circle-stroke-color":"#0b1220"}});
+  map.addLayer({id:"sites-label",type:"symbol",source:"sites",minzoom:8.5,
+    layout:{"text-field":["get","ar"],"text-size":["interpolate",["linear"],["zoom"],9,10,14,13],
+            "text-offset":[0,1.1],"text-anchor":"top","text-font":["Noto Sans Regular"],
+            "text-allow-overlap":false,"text-padding":4},
+    paint:{"text-color":"#f4ecd8","text-halo-color":"#0b1220","text-halo-width":1.4}});
+  document.getElementById("cnt").textContent=ad(300)+" موقع";
+  window.__mapready=1;
+});
+</script>
+</body>
+</html>
