@@ -12,14 +12,22 @@ html,body{margin:0;height:100%;background:#0b1220}
 #hud b{font-size:15px}
 #hud[hidden]{display:none!important}
 .maplibregl-ctrl-attrib{font-size:10px}
-#expb{position:fixed;top:10px;left:10px;z-index:6;border:0;border-radius:12px;background:#0f1729ee;color:#e8e2d2;font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding:9px 13px;box-shadow:0 4px 14px #0006}
-#expp{position:fixed;inset:0;z-index:7;background:#0b1220f2;display:none;flex-direction:column}
-#expp.on{display:flex}
-#exph{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;color:#f4ead0;font:700 15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;border-bottom:1px solid #22314e}
-#expx{border:0;background:transparent;color:#f4ead0;font-size:20px;line-height:1;padding:2px 8px}
-#expl{flex:1;overflow-y:auto;padding:8px 10px 16px}
-#expl button{display:flex;justify-content:space-between;align-items:center;width:100%;margin:0 0 8px;padding:13px 14px;border:1px solid #22314e;border-radius:12px;background:#111c31;color:#efe6d2;font:700 14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-#expl button span{color:#9aa3b6;font-size:12px}
+#topL{position:fixed;top:10px;left:10px;z-index:6;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+#topL button{border:0;border-radius:12px;background:#0f1729ee;color:#e8e2d2;font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding:9px 13px;box-shadow:0 4px 14px #0006}
+#flt{display:none;align-items:center;gap:8px;border:1px solid #d9b264;border-radius:12px;background:#1a2438ee;color:#f4ead0;font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding:7px 11px;box-shadow:0 4px 14px #0006}
+#flt.on{display:flex}
+#fltx{border:0;background:transparent;color:#f4ead0;font-size:15px;line-height:1;padding:0 2px}
+#expp,#hpp{position:fixed;inset:0;z-index:7;background:#0b1220f2;display:none;flex-direction:column}
+#expp.on,#hpp.on{display:flex}
+#exph,#hph{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;color:#f4ead0;font:700 15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;border-bottom:1px solid #22314e}
+#expx,#hpx{border:0;background:transparent;color:#f4ead0;font-size:20px;line-height:1;padding:2px 8px}
+#expl,#hpl{flex:1;overflow-y:auto;padding:8px 10px 16px}
+#expl button,#hpl button{display:flex;justify-content:space-between;align-items:center;width:100%;margin:0 0 8px;padding:13px 14px;border:1px solid #22314e;border-radius:12px;background:#111c31;color:#efe6d2;font:700 14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+#expl button span,#hpl button span{color:#9aa3b6;font-size:12px}
+#hpl .sec{color:#9aa3b6;font:700 12px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:8px 6px 6px}
+#hpl a.tel{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;padding:13px 14px;border:1px solid #22314e;border-radius:12px;background:#111c31;color:#efe6d2;text-decoration:none;font:700 14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hpl a.tel b{color:#e9c46a;font-size:16px;direction:ltr}
+#hpl .src{color:#6f7889;font:400 11px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 6px 14px}
 </style>
 </head>
 <body>
@@ -58,6 +66,28 @@ function labelLayer(id,minz,grade,size){
     paint:{"text-color":grade==="A"?"#fdf6e5":(grade==="B"?"#efe6d2":"#e6dcc6"),
       "text-halo-color":"#0b1220","text-halo-width":2.0,"text-halo-blur":0.6}});
 }
+var BASE={"sites-label-a":["==",["get","t"],"A"],"sites-label-b":["==",["get","t"],"B"],"sites-label-c":["==",["get","t"],"C"]};
+function setF(expr){
+  if(map.getLayer("sites-halo"))map.setFilter("sites-halo",expr||null);
+  if(map.getLayer("sites-dot"))map.setFilter("sites-dot",expr||null);
+  for(var k in BASE){if(map.getLayer(k))map.setFilter(k,expr?["all",BASE[k],expr]:BASE[k]);}
+}
+function fitPts(pts){
+  if(!pts||!pts.length)return;
+  var n=pts.length,i,cx=0,cy=0;
+  if(n===1){map.easeTo({center:pts[0],zoom:13,duration:700});return;}
+  for(i=0;i<n;i++){cx+=pts[i][0];cy+=pts[i][1];}
+  cx/=n;cy/=n;
+  var arr=[];
+  for(i=0;i<n;i++){arr.push({p:pts[i],d:(pts[i][0]-cx)*(pts[i][0]-cx)+(pts[i][1]-cy)*(pts[i][1]-cy)});}
+  arr.sort(function(a,b){return a.d-b.d});
+  var k=Math.max(3,Math.ceil(n*0.8)),b=[999,999,-999,-999];
+  for(i=0;i<k&&i<n;i++){var p=arr[i].p;
+    if(p[0]<b[0])b[0]=p[0]; if(p[1]<b[1])b[1]=p[1];
+    if(p[0]>b[2])b[2]=p[0]; if(p[1]>b[3])b[3]=p[1];}
+  if(b[0]===b[2]&&b[1]===b[3]){map.easeTo({center:[b[0],b[1]],zoom:13,duration:700});return;}
+  map.fitBounds([[b[0],b[1]],[b[2],b[3]]],{padding:36,maxZoom:13,duration:700});
+}
 map.on("load",function(){
   quietBase();
   map.addSource("sites",{type:"geojson",data:"./places.geojson"});
@@ -74,42 +104,116 @@ map.on("load",function(){
   document.getElementById("cnt").textContent=ad(300)+" موقع";
   window.__mapready=1;
   try{parent.postMessage("m2mapready","*");}catch(e){}
+  if(window.__onData)window.__onData();
 });
 </script>
 <script>
 (function(){try{if(window.self===window.top){var h=document.getElementById("hud");if(h)h.hidden=false;}}catch(e){}})();
 </script>
-<button id="expb" type="button">استكشف المحافظات</button>
+<div id="topL">
+  <button id="expb" type="button">استكشف المحافظات</button>
+  <button id="hpb" type="button">مساعدة</button>
+  <div id="flt"><span id="fltt"></span><button id="fltx" type="button" aria-label="مسح">✕</button></div>
+</div>
 <div id="expp"><div id="exph"><span>المحافظات</span><button id="expx" type="button" aria-label="إغلاق">✕</button></div><div id="expl"></div></div>
+<div id="hpp"><div id="hph"><span>مساعدة</span><button id="hpx" type="button" aria-label="إغلاق">✕</button></div><div id="hpl"></div></div>
 <script>
 (function(){
- var btn=document.getElementById("expb"),pan=document.getElementById("expp"),lst=document.getElementById("expl");
- if(!btn||!pan||!lst)return;
- var G={};
- function build(){
-  for(var k in G)delete G[k];
-  var f=map.querySourceFeatures("sites");
-  for(var i=0;i<f.length;i++){
-   var p=f[i].properties||{}, g=p.g; if(!g)continue;
-   var c=f[i].geometry&&f[i].geometry.coordinates; if(!c)continue;
-   if(!G[g])G[g]={n:0,b:[999,999,-999,-999]};
-   var o=G[g]; o.n++;
-   if(c[0]<o.b[0])o.b[0]=c[0]; if(c[1]<o.b[1])o.b[1]=c[1];
-   if(c[0]>o.b[2])o.b[2]=c[0]; if(c[1]>o.b[3])o.b[3]=c[1];
+ var ALL=null, G={}, CAT={};
+ var coast=["الإسكندرية","مطروح","البحر الأحمر","جنوب سيناء","شمال سيناء","السويس","بورسعيد"];
+ var expb=document.getElementById("expb"),expp=document.getElementById("expp"),expl=document.getElementById("expl");
+ var hpb=document.getElementById("hpb"),hpp=document.getElementById("hpp"),hpl=document.getElementById("hpl");
+ var flt=document.getElementById("flt"),fltt=document.getElementById("fltt");
+ function idx(){
+  var i,f,p,c;
+  for(i=0;i<ALL.length;i++){
+   f=ALL[i];p=f.properties||{};c=f.geometry&&f.geometry.coordinates;
+   if(!c||!p.g)continue;
+   if(!G[p.g])G[p.g]=[];
+   G[p.g].push(c);
+   CAT[p.c]=(CAT[p.c]||0)+1;
   }
-  var ks=Object.keys(G).sort(function(a,b){return G[b].n-G[a].n});
-  var h="";
-  for(var j=0;j<ks.length;j++){h+='<button type="button" data-g="'+ks[j]+'">'+ks[j]+'<span>'+ad(G[ks[j]].n)+' موقع</span></button>';}
-  lst.innerHTML=h||'<div style="color:#9aa3b6;padding:16px">لأ، مفيش بيانات</div>';
  }
- btn.onclick=function(){build();pan.classList.add("on");};
- document.getElementById("expx").onclick=function(){pan.classList.remove("on");};
- lst.onclick=function(e){
-  var t=e.target; while(t&&t!==lst&&!t.getAttribute("data-g"))t=t.parentNode;
-  if(!t||t===lst)return;
-  var g=t.getAttribute("data-g"), o=G[g]; if(!o)return;
-  pan.classList.remove("on");
-  map.fitBounds([[o.b[0],o.b[1]],[o.b[2],o.b[3]]],{padding:40,maxZoom:12,duration:700});
+ function countGov(g){return G[g]?G[g].length:0;}
+ function buildGov(){
+  var ks=Object.keys(G).sort(function(a,b){return G[b].length-G[a].length});
+  var h="";
+  for(var j=0;j<ks.length;j++){h+='<button type="button" data-g="'+ks[j]+'">'+ks[j]+'<span>'+ad(G[ks[j]].length)+' موقع</span></button>';}
+  expl.innerHTML=h||'<div style="color:#9aa3b6;padding:16px">مفيش بيانات</div>';
+ }
+ function ptsWhere(fn){
+  var out=[];
+  for(var i=0;i<ALL.length;i++){
+   var f=ALL[i],p=f.properties||{},c=f.geometry&&f.geometry.coordinates;
+   if(c&&fn(p))out.push(c);
+  }
+  return out;
+ }
+ var TOPICS=[
+  {k:"all",t:"آثار",f:function(){return true}},
+  {k:"temple",t:"معابد",f:function(p){return p.c==="معبد"}},
+  {k:"pyr",t:"أهرامات",f:function(p){return p.c==="هرم"}},
+  {k:"tomb",t:"مقابر",f:function(p){return p.c==="مقبرة"}},
+  {k:"mus",t:"متاحف",f:function(p){return p.c==="متحف"}},
+  {k:"sea",t:"بحر وسواحل",f:function(p){return coast.indexOf(p.g)>-1}},
+  {k:"souq",t:"أسواق",f:function(p){return p.ar==="خان الخليلي"}}
+ ];
+ var TELS=[["الإسعاف","123"],["الشرطة","122"],["المطافي","180"],["شرطة السياحة","126"],["الطوارئ الموحّد","112"]];
+ function buildHelp(){
+  var h='<div class="sec">اختار نوع الرحلة</div>',i,n;
+  for(i=0;i<TOPICS.length;i++){
+   n=ptsWhere(TOPICS[i].f).length;
+   h+='<button type="button" data-k="'+TOPICS[i].k+'">'+TOPICS[i].t+'<span>'+ad(n)+' موقع</span></button>';
+  }
+  h+='<div class="sec">أرقام رسمية</div>';
+  for(i=0;i<TELS.length;i++){
+   h+='<a class="tel" href="tel:'+TELS[i][1]+'">'+TELS[i][0]+'<b>'+ad(TELS[i][1])+'</b></a>';
+  }
+  h+='<div class="src">أرقام الطوارئ الرسمية في مصر</div>';
+  hpl.innerHTML=h;
+ }
+ function clearF(){
+  setF(null);
+  flt.classList.remove("on");
+ }
+ function applyTopic(tk){
+  var t=null,i;
+  for(i=0;i<TOPICS.length;i++){if(TOPICS[i].k===tk){t=TOPICS[i];break;}}
+  if(!t)return;
+  var pts=ptsWhere(t.f);
+  var expr=null;
+  if(tk==="temple")expr=["==",["get","c"],"معبد"];
+  else if(tk==="pyr")expr=["==",["get","c"],"هرم"];
+  else if(tk==="tomb")expr=["==",["get","c"],"مقبرة"];
+  else if(tk==="mus")expr=["==",["get","c"],"متحف"];
+  else if(tk==="sea")expr=["in",["get","g"],["literal",coast]];
+  else if(tk==="souq")expr=["==",["get","ar"],"خان الخليلي"];
+  setF(expr);
+  fltt.textContent=t.t+" · "+ad(pts.length)+" موقع";
+  flt.classList.add("on");
+  fitPts(pts);
+ }
+ function ready(fn){ if(ALL)fn(); else window.__onData=fn; }
+ function openP(pan){ expb.style.display="none"; hpb.style.display="none"; pan.classList.add("on"); }
+ function closeP(pan){ pan.classList.remove("on"); expb.style.display=""; hpb.style.display=""; }
+ fetch("./places.geojson").then(function(r){return r.json()}).then(function(j){
+  ALL=(j.features||[]); idx(); buildGov(); buildHelp(); if(window.__onData)window.__onData();
+ }).catch(function(){});
+ expb.onclick=function(){ ready(buildGov); openP(expp); };
+ document.getElementById("expx").onclick=function(){ closeP(expp); };
+ hpb.onclick=function(){ ready(buildHelp); openP(hpp); };
+ document.getElementById("hpx").onclick=function(){ closeP(hpp); };
+ document.getElementById("fltx").onclick=function(){ clearF(); };
+ expl.onclick=function(e){
+  var t=e.target; while(t&&t!==expl&&!t.getAttribute("data-g"))t=t.parentNode;
+  if(!t||t===expl)return;
+  var g=t.getAttribute("data-g"); if(!G[g])return;
+  closeP(expp); clearF(); fitPts(G[g]);
+ };
+ hpl.onclick=function(e){
+  var t=e.target; while(t&&t!==hpl&&!t.getAttribute("data-k"))t=t.parentNode;
+  if(!t||t===hpl)return;
+  closeP(hpp); applyTopic(t.getAttribute("data-k"));
  };
 })();
 </script>
