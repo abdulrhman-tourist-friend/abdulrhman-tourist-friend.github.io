@@ -1006,7 +1006,7 @@ function byeShow(){try{const b=$('bye'),c=$('byechar');if(c&&!c.firstChild){cons
 window.addEventListener('beforeunload',()=>{byeShow()});
 if(L!=='ar'&&L!=='en'){L='en';render()}else{render();if(!(window.__phxWaveAuto&&window.__phxWaveAuto()))$('splash').classList.add('hidden')}
 </script>
-<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})}).catch(function(){});if(window.caches){caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})}).catch(function(){})}})}</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}</script>
 <button id="dkb" type="button" aria-label="night mode"></button>
 <script>(function(){const b=document.getElementById('dkb'),h=document.documentElement;function u(){const d=h.classList.contains('dk');b.textContent=d?'☀️':'🌙';b.setAttribute('aria-label',(document.documentElement.lang==='en'?(d?'Day mode':'Night mode'):(d?'الوضع النهاري':'الوضع الليلي')));b.title=b.getAttribute('aria-label')}
 b.onclick=()=>{h.classList.toggle('dk');try{localStorage.setItem('dk',h.classList.contains('dk')?'1':'0')}catch(e){}u()};u();new MutationObserver(u).observe(h,{attributes:true,attributeFilter:['lang']})})();</script>
